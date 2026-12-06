@@ -1,0 +1,68 @@
+# Install or update Web KPI System
+
+[Overview](../README.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Help](HELP.md)
+
+Copy the complete [web-kpi-system folder](../skills/web-kpi-system/). The skill needs no installer, software packages, or analytics account.
+
+## Get the files
+
+1. Open the [repository](https://github.com/ThoseGormans/web-kpi-system) with a GitHub account that has access.
+2. Select **Code → Download ZIP** on `main`.
+3. Extract the archive.
+4. Open the `skills` folder in the extracted repository.
+
+Keep the extracted repository if you want to try the example. The `tests` and `docs` folders are outside the skill.
+
+## Choose where to install the skill
+
+Choose 1 destination. A personal installation makes the skill available across projects. A project installation adds files to that project.
+
+| Assistant | Personal folder | Folder in the project |
+| --- | --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
+
+The symbol `~` means your home folder. On Windows, enter `%USERPROFILE%` in the File Explorer address bar to open that folder.
+
+1. If the destination already contains this skill, use the [update procedure](#update-an-existing-installation).
+2. If the destination folder does not exist, create it.
+3. Copy `web-kpi-system` from the extracted `skills` folder into the destination.
+4. Check that `web-kpi-system` contains `SKILL.md`, `references`, and `agents`.
+5. Open a new session in your assistant.
+
+For example, a personal Codex installation contains `~/.agents/skills/web-kpi-system/SKILL.md`.
+
+## Check the installation
+
+In **Codex**, send this request.
+
+> Explain $web-kpi-system with a fictional example. Do not open an application.
+
+In **Claude Code**, enter this command.
+
+```text
+/web-kpi-system Explain the review with a fictional example. Do not open an application.
+```
+
+The assistant should explain how it checks an existing measure and when it asks for a decision. It should leave your application closed.
+
+If the assistant cannot find the skill, check for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
+
+## Use another assistant
+
+Give the assistant access to [SKILL.md](../skills/web-kpi-system/SKILL.md) and the 5 files in [references](../skills/web-kpi-system/references/). Ask it to follow the instructions for the selected task.
+
+Available checks depend on the assistant’s access to files, screens, and tools. You can start with the [fictional example](EXAMPLE.md).
+
+## Update an existing installation
+
+Use the location your assistant already reads. For example, an earlier Codex installation can be in `~/.codex/skills/`.
+
+1. Save your current review status in a private location outside the skill folder.
+2. Move the old skill folder to a backup location outside all skill directories.
+3. Copy the new `web-kpi-system` folder into the original location.
+4. Repeat the [installation check](#check-the-installation).
+
+If the check fails, move the new copy out of the skill directory. Restore the old folder from your backup.
+
+Keep only 1 active copy for each assistant. An update leaves your previous decisions in effect for their recorded scope.

@@ -1,0 +1,58 @@
+# KPI register
+
+The register is the list of existing and proposed key performance indicators (KPIs). Keep 1 entry for each distinct definition. Give each entry a permanent identifier (ID).
+
+## Group the register by goal
+
+Use the project's categories when available. For proposed KPIs, use the [selection procedure](selection.md). Add a category when the goal requires it.
+
+Give each KPI 1 primary category. Keep the category separate from the client, layer, and user role.
+
+For each decision, identify the measure of the outcome. A supporting measure helps explain the outcome. A safeguard measures possible harm when the outcome improves.
+
+If you can measure only an indirect sign of success, name the sign. Explain when it can give the wrong impression. For example, leaving a help page does not prove that the user solved the problem.
+
+## Record each definition
+
+Start each category with a short table. Use the following columns.
+
+| ID and version | Current or proposed name | Decision and role | Where the result appears | Verification | Owner decision |
+| --- | --- | --- | --- | --- | --- |
+
+Below the table, give each entry the applicable details. Use **Unknown** for missing evidence. Use **None** only when evidence confirms absence.
+
+| Field | What to record |
+| --- | --- |
+| Purpose | Goal, person responsible, dashboard audience, action, and limits on interpretation |
+| Origin | Task type, existing or proposed definition, related IDs, exact current labels, and source references |
+| Counting rule | Plain description, exact formula or query reference, unit, and entity counted |
+| Population | Eligible records, filters, exclusions, access scope, and client or role differences |
+| Calculation | Source fields, keys for links and duplicates, treatment of retries, rounding, and missing values |
+| Time | Event or record timestamp, start and end boundaries, time zone, update frequency, and delay |
+| Comparison | Reference period, preferred direction if known, and impact of definition changes on past results |
+| Target | Value, source, decision date, and applicable period, or “No approved target” if the owner confirms there is none |
+| Evidence | Evidence IDs for collection, calculation, and display by layer |
+| Decision | Link to the decision ID and rule version |
+
+For a percentage, define the numerator and denominator.
+
+For a time limit, identify when the observation period starts for each record. Include only records with a complete observation period in a final result. Show incomplete groups separately.
+
+For a duration, define both endpoints, the clock, and the treatment of incomplete tasks. For a count, identify the key that makes each unit distinct.
+
+Keep alternate labels with the same definition. If the rules differ, keep separate entries. Link them and show the difference.
+
+Preserve the old version when a definition changes.
+
+## Keep the checks separate
+
+| Check | Evidence to record |
+| --- | --- |
+| Definition | Written rule or rule inferred from code |
+| Collection | Available records, received events, or code that could send an event |
+| Implementation | Calculation in the code or report and evidence that it ran |
+| Display | Observed dashboard value and location, or evidence of a configured display only |
+| Verification | Observed and expected results, arithmetic check, meaning check, period, and limits |
+| Approval | Owner decision on the specified version and scope |
+
+A proposal can use data that already exists. A working calculation can have no approved definition. Approval alone does not verify the value.

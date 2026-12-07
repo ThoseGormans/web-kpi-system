@@ -60,6 +60,8 @@ async function run() {
     }
 
     async function saveAndReopen(n) {
+      const expectedTitle = await title();
+      const notes = await page.locator('.note').allTextContents();
       const warnsOnClose = () => page.evaluate(() =>
         !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
       const [download] = await Promise.all([page.waitForEvent('download'), click('Save a copy')]);
@@ -73,14 +75,21 @@ async function run() {
       assert.equal(await warnsOnClose(), false);
       assert.equal(await page.locator('#unsaved').count(), 0);
       await open(file);
-      assert.equal(await title(), 'Morning review');
-      assert.equal(await page.locator('.note').innerText(), attack);
+      assert.equal(await title(), expectedTitle);
+      assert.deepEqual(await page.locator('.note').allTextContents(), notes);
       assert.equal(await page.locator('img').count(), 0);
       assert.equal(await page.evaluate(() => window.injected), undefined);
       assert.equal(await page.locator('#unsaved').count(), 0);
     }
 
     const original = await fs.readFile(asset, 'utf8');
+    async function fixture(file, id, changes) {
+      const block = /(<script id="dashboard-data" type="application\/json">)([^<]*)(<\/script>)/;
+      const data = JSON.parse(original.match(block)[2]);
+      Object.assign(data.items.find(item => item.id === id), changes);
+      const payload = JSON.stringify(data).replace(/</g, '\\u003c');
+      await fs.writeFile(file, original.replace(block, (_, start, sample, end) => start + payload + end));
+    }
     await open(asset);
     assert.equal(await title(), 'Daily staffing review');
     assert.deepEqual(await numbers(), ['2', '6', '1']);
@@ -127,6 +136,7 @@ async function run() {
     await field('Show', box('S1')).uncheck();
     await click('Apply changes');
     assert.equal(await title(), 'Morning review');
+    assert.equal(await page.locator('.note').innerText(), attack);
     assert.ok(await page.locator('#unsaved').isVisible());
     await overflow('rows');
     for (const pass of [0, 1]) {
@@ -145,32 +155,113 @@ async function run() {
     await click('Move up', w2);
     await click('Apply changes');
     await saveAndReopen(2);
+    assert.equal(await page.locator('.note').innerText(), attack);
     assert.deepEqual(await numbers(), ['2', '6', '1']);
     for (const [id, info] of Object.entries(baseline)) assert.deepEqual(await details(id), info);
     assert.equal(await fs.readFile(asset, 'utf8'), original);
 
     const empty = path.join(tmp, 'browser-empty.html');
-    await fs.writeFile(empty, original.replace(/"value"\s*:\s*"2"/, '"value":"No eligible records"'));
+    await fixture(empty, 'W2', { value: 'No eligible records' });
     await open(empty);
     assert.equal((await numbers())[0], 'No eligible records');
     await click('Edit dashboard');
     assert.ok(await entered.isDisabled());
     await click('Cancel');
     const versions = path.join(tmp, 'versions.html');
-    await fs.writeFile(versions, original.replace('"W1", "version": "1"', '"W2", "version": "2"'));
+    await fixture(versions, 'W1', { id: 'W2', version: '2' });
     await open(versions);
     assert.match(await cards.first().innerText(), /Version 1/);
     assert.match(await cards.nth(1).innerText(), /Version 2/);
     await click('Edit dashboard');
     assert.equal(await box('W2 · Version 2').count(), 1);
     await click('Cancel');
+
+    const view = id => page.getByRole('button', { name: new RegExp('^View values for ' + id + ' ') });
+    const chart = id => box(id).getByRole('combobox', { name: /^Chart/ });
+    const table = page.getByRole('dialog').getByRole('table');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'].map(month => month + ' 2026');
+    async function checkHistory(values, periods = months) {
+      assert.deepEqual(await table.getByRole('rowheader').allTextContents(), periods);
+      assert.deepEqual(await table.getByRole('cell').allTextContents(), values);
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    }
+
+    async function openExample(example, totals) {
+      await open(path.resolve(__dirname, '../examples', example + '.html'));
+      assert.deepEqual(await numbers(), totals);
+      assert.equal(await cards.locator('svg').count(), 3);
+      assert.match(await cards.first().innerText(), /Latest · Match/);
+      await overflow(example + ' charts');
+    }
+
+    await openExample('service', ['1200', '350', '120']);
+    await view('P1').click();
+    await checkHistory(['500', '650', '580', '850', '1000', '1200']);
+
+    await openExample('store', ['90', '1600', '60']);
+    const orders = ['32', '55', '40', '72', '70', '90'];
+    assert.equal(await view('E1').locator('rect').count(), 6);
+    await view('E1').press('Enter');
+    await overflow('history');
+    await checkHistory(orders);
+    assert.ok(await view('E1').evaluate(el => el === document.activeElement));
+    await click('Edit dashboard');
+    await page.getByRole('combobox', { name: /^Layout/ }).selectOption('rows');
+    await chart('E1').selectOption('line');
+    await chart('E3').selectOption('none');
+    await field('My value', box('E1')).fill('0');
+    await click('Apply changes');
+    await saveAndReopen(3);
+    assert.deepEqual(await numbers(), ['0', '1600', '60']);
+    assert.equal(await cards.locator('svg').count(), 1);
+    assert.equal(await view('E1').count(), 0);
+    await click('Details for E1 Paid orders');
+    await checkHistory(orders);
+    await click('Edit dashboard');
+    await field('My value', box('E1')).fill('');
+    await click('Apply changes');
+    await saveAndReopen(4);
+    assert.deepEqual(await numbers(), ['90', '1600', '60']);
+    assert.equal(await page.locator('.metrics.rows').count(), 1);
+    assert.equal(await view('E1').locator('circle').count(), 6);
+    assert.equal(await view('E3').count(), 0);
+    await overflow('chart rows');
+
+    const gaps = path.join(tmp, 'gaps.html');
+    const periods = [attack, 'Second', 'Third', 'Fourth', 'Fifth', 'May 4, 2026 · UTC'];
+    const values = ['-2.50', '0', 'Unknown', '0.0001', '2', 'Unknown'];
+    const series = periods.map((period, i) => ({ period, value: values[i] }));
+    await fixture(gaps, 'W2', { value: 'Unknown', check: 'Unverified', chart: 'line', series });
+    await open(gaps);
+    const trend = view('W2');
+    assert.equal((await numbers())[0], 'Unknown');
+    assert.match(await cards.first().innerText(), /Unit · requests/);
+    assert.equal(await trend.locator('.segment').count(), 2);
+    const points = await trend.locator('circle').evaluateAll(nodes => nodes.map(n => n.cy.baseVal.value));
+    assert.equal(points.length, 4);
+    assert.ok(points[0] > points[1] && points[1] > points[3]);
+    await click('Edit dashboard');
+    await chart('W2').selectOption('bars');
+    await click('Apply changes');
+    await saveAndReopen(5);
+    const bars = trend.locator('rect');
+    assert.equal(await bars.count(), 4);
+    assert.equal(await trend.locator('rect.zero').count(), 1);
+    assert.match(await bars.nth(1).getAttribute('class'), /\bzero\b/);
+    assert.ok(await bars.nth(2).evaluate(bar => bar.getBBox().height >= 2));
+    assert.match(await trend.innerText(), /gaps/i);
+    await trend.click();
+    await checkHistory(values, periods);
+    assert.equal(await page.locator('img').count(), 0);
+    assert.equal(await page.evaluate(() => window.injected), undefined);
     assert.deepEqual(errors, []);
-    console.log('Offline browser checks passed for 4 widths, edits, rule versions, and 2 saved copies.');
+    console.log('Offline browser checks passed for 4 widths, edits, rule versions, charts, and 5 saved copies.');
     console.log('No network requests, console errors, or page errors detected.');
   } finally {
     if (errors.length) console.error(errors);
     await browser.close();
-    for (const file of ['browser-copy-1.html', 'browser-copy-2.html', 'browser-empty.html', 'versions.html'])
+    for (const file of await fs.readdir(tmp))
       await fs.rm(path.join(tmp, file), { force: true });
     await fs.rmdir(tmp);
   }

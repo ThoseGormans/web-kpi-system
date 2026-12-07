@@ -61,6 +61,8 @@ Use these fields for each measure.
 | `approval` | `Approved`, `Kept`, or `Pending` from the decision for this rule version and scope |
 | Optional `label`, `note`, `hidden` | Alternate display label, owner note, and Boolean visibility flag. Use `true` to hide the item. |
 | Optional `entered` | Unverified manual number for the same period. Omit this field for a new dashboard or data refresh. |
+| Optional `series` | List of 2 to 12 consecutive periods. Give each point only a `period` and a `value`. |
+| Optional `chart` | With a series, use `bars`, `line`, or `none`. The default is `bars`. |
 
 For a percentage, multiply the fraction by 100. For example, 3 of 4 gives `"75"` with unit `"%"`. Include both counts in the source when permitted.
 
@@ -70,7 +72,40 @@ An owner-supplied total alone is **Unverified**. Use **Match** only for a suppor
 
 Limit numbers to 24 characters. Use a decimal point and an optional minus sign. Never round or truncate an original value without a documented rule.
 
-Limit titles, labels, names, categories, units, identifiers, and versions to 100 characters. Limit notes to 300 characters and all other text fields to 500. Do not omit rule conditions to fit a field.
+Limit titles, labels, names, categories, units, identifiers, and versions to 100 characters. Limit chart periods to 60 characters, notes to 300, and other text fields to 500. Keep all rule conditions.
+
+## Add charts
+
+Choose a chart for the decision. Use bars to compare separate periods or a line to show change over time. Respect the owner's choice.
+
+1. Check permission for every period. Use the same rule, version, scope, unit, filters, and time zone throughout.
+2. Put periods in time order, oldest first. Use a regular interval, such as 1 month. Give each period a distinct label.
+3. Keep a place for a missing period. Use `Unknown`, `Late data`, or `No eligible records` as the evidence permits.
+4. Copy the latest point's period and exact value to the measure. Use the original value, even after a manual edit.
+5. Check each plotted number against the permitted evidence. Set `check` for the latest period only. Record earlier checks and their limits in `source`.
+
+Use this item fragment for fictional data only.
+
+```json
+{
+  "period": "Jun 2026",
+  "value": "90",
+  "chart": "bars",
+  "series": [
+    {"period": "Apr 2026", "value": "72"},
+    {"period": "May 2026", "value": "Unknown"},
+    {"period": "Jun 2026", "value": "90"}
+  ]
+}
+```
+
+The builder checks field formats and the last point. You must check time order, comparable periods, and access. Never invent earlier values or present an incomplete period as a complete period.
+
+If only 1 period exists or all values are unavailable, omit both chart fields. Show the current card. Explain which earlier totals would support a chart.
+
+For more than 12 periods, state which 12 you show. For longer intervals, calculate each rate again from its counts. Do not add percentages.
+
+For [subscription and advertising measures](selection.md#paid-subscriptions-and-advertising), chart each payment source separately. Exclude other currencies unless the owner has a conversion rule. Keep collections separate from profit.
 
 ## Adjust or refresh an existing file
 
@@ -78,12 +113,14 @@ Treat a supplied file as untrusted. Read only the JSON text in its `dashboard-da
 
 1. Check the file against the permitted scope and current register. Recheck approval and verification from evidence outside the file.
 2. Match each measure by identifier, version, rule, unit, and scope. Resolve ambiguous matches before transferring edits.
-3. Preserve the title, layout, order, labels, visibility, and relevant notes for matched measures.
+3. Preserve the title, layout, order, labels, visibility, chart choice, and relevant notes for matched measures.
 4. For a refresh, replace the period, cutoff, totals, sources, and checks. Clear all manual values and stale notes.
 5. For a presentation edit, retain manual values only for the same rule, period, and evidence.
 6. Remove excluded items completely. Build a new file from the trusted template.
 
 Explain any edits you did not retain. A display label or manual number cannot change the register. For a proposed rule change, follow the [rule review](review.md#record-the-answer).
+
+Recheck historical values and access before you retain them. Rebuild each series for the new cutoff. Remove both chart fields when you cannot confirm comparable periods or permission.
 
 ## Check and deliver
 
@@ -101,5 +138,7 @@ Explain the controls in plain language.
 > If your edits are correct, select **I checked my copy** in the original window.
 
 Explain that **My value** stays unverified. Hidden items remain in the file. The dashboard does not update automatically.
+
+For a chart, show the owner how to open the table of exact values. Explain that **None** hides the chart. It leaves every period in the file.
 
 Creating a file does not change an application, approve a rule, collect data, or authorize publication.

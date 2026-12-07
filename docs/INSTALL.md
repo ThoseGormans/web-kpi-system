@@ -9,9 +9,9 @@ To install the skill, copy the complete [web-kpi-system folder](../skills/web-kp
 1. Open the [repository](https://github.com/ThoseGormans/web-kpi-system) with a GitHub account that has access.
 2. Select **Code → Download ZIP** on `main`.
 3. Extract the archive.
-4. Open the `skills` folder in the extracted repository.
+4. If you want to install the skill, open the `skills` folder in the extracted repository.
 
-Keep the extracted repository if you want to try the example. The `tests` and `docs` folders are outside the skill.
+To try the [chart examples](CHART-EXAMPLES.md), open `examples/store.html` or `examples/service.html` in your browser. Both files work offline. The `examples`, `tests`, and `docs` folders are outside the skill.
 
 ## Choose where to install the skill
 

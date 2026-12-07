@@ -4,7 +4,7 @@
 
 You can keep your key performance indicators (KPIs) in 1 private dashboard file. Open it offline in your browser. You can view and edit it without installing the skill or signing in to your app.
 
-The file shows a snapshot for the period you choose. The values do not update automatically.
+The file shows results for the period you choose. You can add charts to compare periods. The values do not update automatically.
 
 ![The Alder Repairs dashboard shows 3 measures, suggested actions, and the Edit dashboard and Save a copy buttons.](dashboard-preview.png)
 
@@ -43,6 +43,22 @@ You can also start with a short list. You do not need a prior review. Use only t
 >
 > We saved 12 new requests and completed 9 repairs that day. Count each request or repair once. Leave both rules open for review.
 
+## Compare periods with a chart
+
+For each chart, supply results for 2 to 12 comparable periods in date order. Use the same counting rule, unit, and filters throughout.
+
+> Chart the monthly totals from my report. Use bars for new requests. Leave a gap for each missing month.
+
+The labels show the first and last periods. Select the chart to open **Details** and see all the original periods and values.
+
+Each chart includes 0 on its scale. Scales can differ, so check the values before you compare charts.
+
+**Latest** gives the check result for the last period. Open **Details** to see the source and any limits on earlier checks.
+
+The chart leaves a gap for each missing value. It never replaces a missing value with 0.
+
+The [store and service examples](CHART-EXAMPLES.md) compare monthly results from January to June 2026. Both use fictional data.
+
 ## Edit and save a copy
 
 1. Select **Edit dashboard**.
@@ -58,6 +74,7 @@ You can also start with a short list. You do not need a prior review. Use only t
 | --- | --- |
 | **Dashboard title** | Name the dashboard. |
 | **Layout** | Choose **Cards** or **Rows**. |
+| **Chart** | Choose **Bars** or **Line** for a measure with several periods. Choose **None** to hide the chart. |
 | **Display label** | Change the name shown for a measure. |
 | **Note** | Add a reminder, such as “Check for late requests.” |
 | **My value** | Enter an optional number for the same period. Clear the field to restore the original value. |
@@ -66,15 +83,15 @@ You can also start with a short list. You do not need a prior review. Use only t
 
 Your number remains **Unverified**. Enter a number such as `2.5` without a unit. If the measure shows **No eligible records**, you cannot enter a number.
 
-The original value stays in **Details**. Leave at least 1 measure visible.
+**My value** temporarily hides the chart for that measure. Clear the field to show the chart again. The original values stay in **Details**.
 
-**Hidden measures remain in the file.** Anyone with the file can see all its contents. Keep each copy private.
+Leave at least 1 measure visible. **Each download includes hidden measures and their full history.** Keep each copy private.
 
 ## Update the dashboard
 
 Check that you have permission to share the entire file with the assistant. Provide your saved copy and the permitted totals for the new period.
 
-> Refresh my saved dashboard for the period shown in the attached totals. Keep my title, layout, labels, notes, order, and hidden measures. Do not carry my manual values into the new period.
+> Refresh my saved dashboard for the period shown in the attached totals. Keep my title, layout, chart choices, labels, notes, order, and hidden measures. Do not carry my manual values into the new period.
 
 To add or remove a measure, ask the assistant in chat. To change a rule, ask for a [guided review](BEGINNERS-GUIDE.md#start-the-guided-review).
 

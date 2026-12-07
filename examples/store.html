@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-bS85bDLyYcnDYFlHnk1QMHgsLVNefVCAKChavmYgJpI='; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web KPI System</title>
+<style>
+:root {
+  color-scheme: light;
+  --green:#14594c; --ink:#1b2c29; --muted:#50655e; --line:#cddbd1; --light:#edf3ed;
+  font: 100%/1.48 "Segoe UI", Arial, sans-serif; color:var(--ink);
+}
+* { box-sizing:border-box }
+body { margin:0; padding:clamp(.6rem,4vw,3.75rem) 1rem;
+  background:linear-gradient(120deg,var(--light),#faf7f1); min-height:100vh; overflow-wrap:anywhere }
+main { margin:auto; max-width:66rem; border:1px solid #bacfc1; border-radius:1.25rem;
+  background:linear-gradient(white,#f7f9f6); box-shadow:0 12px 36px #14594c12 }
+header, .line, .buttons, .tags, .status { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem }
+header, .line, .status { justify-content:space-between }
+header { padding:1rem var(--pad); background:var(--green); color:white; border-radius:1.2rem 1.2rem 0 0 }
+main { --pad:clamp(1.1rem,3vw,2.3rem) }
+#content { padding:1.55rem var(--pad) 1rem }
+.brand { display:flex; align-items:center; gap:.75rem; font-size:1.2rem; font-weight:650 }
+.mark { position:relative; flex:none; width:30px; height:30px; border-radius:8px; background:#e2efdf }
+.mark:before { content:""; position:absolute; left:8px; top:8px; width:9px; height:9px; border:5px solid var(--green); border-width:5px 0 0 5px }
+.mark:after { content:""; position:absolute; bottom:8px; right:8px; width:5px; height:5px; background:var(--green) }
+.small, .tag, .eyebrow, dt { font-size:.89rem }
+.eyebrow, dt { font-weight:600; color:var(--muted) }
+.tag { background:var(--light); color:var(--green); padding:.17rem .6rem; border-radius:1rem; font-weight:600 }
+.match { background:#e5efdc; color:#32603c }
+.warn { background:#faecd7; color:#734900 }
+.muted, .small { color:var(--muted) }
+.tags { gap:.5rem }
+h1, h2, h3, p, dd, dl { margin:0 }
+h1 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.035em; line-height:1.18 }
+h2 { font-size:1.22rem; line-height:1.3 }
+button, input, select, textarea { font:inherit; color:inherit; max-width:100% }
+button { background:white; color:var(--green); border:1px solid #778e80; border-radius:.55rem;
+  padding:.5rem .95rem; min-height:2.65rem; cursor:pointer; font-weight:600 }
+button.primary { background:var(--green); color:white; border-color:var(--green) }
+button:hover { background:var(--light) }
+button.primary:hover { background:#103f35 }
+button:disabled { opacity:.55; cursor:default }
+:focus-visible { outline:3px solid #125caa; outline-offset:3px }
+button.link { text-decoration:underline; text-underline-offset:.19em; border:none; font-size:.92rem }
+.context { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--muted) }
+.metrics { display:grid; gap:1rem; margin:1.5rem 0; grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr)) }
+.card, .steps, fieldset, dialog { background:white; border:1px solid var(--line); border-radius:.85rem; min-width:0 }
+.card { display:flex; flex-direction:column; gap:1rem; padding:1.25rem }
+.card h2 { margin-top:.3rem; font-size:1.12rem }
+.reading { margin-top:auto; color:var(--green); font-weight:600 }
+.number { display:inline; font-size:2.45rem; font-weight:700; line-height:1.12; letter-spacing:-.025em; font-variant-numeric:tabular-nums }
+.long { font-size:1.45rem }
+.unit { margin-left:.45rem; font-size:1rem; color:var(--muted) }
+.chart { display:grid; width:100%; grid-template-columns:auto minmax(0,1fr); gap:0 .45rem;
+  padding:.25rem; border:1px solid transparent; font-size:.8rem; font-weight:500; color:var(--muted) }
+.chart:hover { background:#f7faf8; border-color:var(--line) }
+.chart svg { width:100%; height:114px; display:block }
+.scale { display:flex; flex-direction:column; justify-content:space-between; text-align:right; font-variant-numeric:tabular-nums }
+.ends { grid-column:2; display:flex; justify-content:space-between; gap:.4rem; margin-top:.24rem }
+.ends span { text-align:left; overflow-wrap:anywhere; min-width:0 }
+.ends span:last-child { text-align:right }
+.gap { grid-column:1/-1; margin-top:.3rem; text-align:left }
+.grid { stroke:#cddbd1; stroke-dasharray:4 3 }
+.baseline { stroke:#778e80 }
+.bar { fill:#318472 }
+.bar.latest { fill:var(--green) }
+.bar.zero { fill:white; stroke:var(--green) }
+.segment { stroke:#285d93; stroke-width:3 }
+.point { fill:white; stroke:#285d93; stroke-width:2 }
+.point.latest { fill:#285d93 }
+.guidance { margin-top:.55rem }
+.history { width:100%; border-collapse:collapse; text-align:left; font-variant-numeric:tabular-nums }
+.history caption { margin:1rem 0 .4rem; font-weight:650; text-align:left }
+.history th, .history td { padding:.4rem .65rem; border-bottom:1px solid var(--line); text-align:left }
+.history tr > :last-child { text-align:right }
+.history thead, .history tbody tr:last-child { background:var(--light) }
+.history tbody th { font-weight:500 }
+.note { white-space:pre-line; border-left:3px solid #b7cdbb; padding-left:.65rem }
+.rows { grid-template-columns:1fr; gap:.55rem }
+.rows .card { padding:.9rem 1.25rem }
+.steps { margin:.65rem 0 1.1rem; overflow:hidden }
+.step { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) 6rem; gap:.3rem 1rem;
+  align-items:center; padding:.55rem 1.1rem }
+.step+.step { border-top:1px solid var(--line) }
+.step.head { background:var(--light); font-weight:600; color:var(--muted); font-size:.9rem }
+.step b { font-size:.95rem; font-weight:600 }
+.status { border-top:1px solid var(--line); margin:0 var(--pad); padding:1rem 0; color:var(--muted); font-size:.9rem }
+#message { color:var(--green); font-weight:650 }
+dialog { color:var(--ink); padding:1.45rem; width:min(92vw,35rem); max-height:90vh; overflow:auto }
+dialog::backdrop { background:#102b26aa }
+dl div { padding:.65rem 0; border-bottom:1px solid var(--line) }
+dialog button { margin-top:1rem }
+.dialog-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8rem; align-items:center }
+.dialog-header button { margin:0 }
+fieldset { margin:1.2rem 0; padding:.8rem 1rem 1rem }
+legend, label { font-weight:600 }
+label { display:block; min-width:0 }
+legend { padding:0 .35rem; max-width:100% }
+input:not([type=checkbox]), textarea, select {
+  display:block; width:100%; margin-top:.25rem; border:1px solid #778e80;
+  padding:.55rem .65rem; background:white; border-radius:.42rem; font-weight:400
+}
+input[type=checkbox] { width:1.2rem; height:1.2rem; vertical-align:middle; accent-color:var(--green) }
+textarea { resize:vertical }
+.editor { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:.8rem; margin:.9rem 0 }
+.editor.with-chart { grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) }
+form > .buttons { position:sticky; bottom:0; padding:.5rem 0; background:#f7f9f6 }
+form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
+#download:not(:empty) { margin-top:.9rem; background:var(--light); padding:.75rem; border-radius:.55rem }
+@media(min-width:50rem) {
+  .rows .card { display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center }
+  .rows .reading { margin:0 }
+  .rows .card:has(.chart) { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) }
+  .rows .chart { grid-area:1 / 3 / 3 / 4 }
+  .rows .card:has(.chart) .tags { grid-column:1/3 }
+  .rows .note { grid-column:1/-1 }
+}
+@media(max-width:40rem) {
+  .editor,.editor.with-chart,.step { grid-template-columns:1fr }
+  .step { padding:.85rem 1rem }
+  .step button { justify-self:start; padding:.35rem 0 }
+  .step.head { display:none }
+  body { padding:.55rem }
+  form button { padding:.48rem .65rem }
+}
+@media print {
+  body, main { padding:0; background:white; box-shadow:none }
+  header { color:var(--ink); background:white }
+  .buttons, button:not(.chart), .status, #download { display:none }
+  .card, .step { break-inside:avoid }
+}
+</style>
+</head>
+<body>
+<main>
+  <header><div class="brand"><span class="mark" aria-hidden="true"></span><span id="scope"></span></div><span id="kind"></span></header>
+  <div id="content"><p>This dashboard could not open. Open a trusted copy in a browser that allows scripts.</p></div>
+  <footer class="status"><span>Offline copy · Values do not update automatically. Hidden measures stay in the file.</span><span role="status" id="message"></span></footer>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<script id="dashboard-data" type="application/json">{"title":"Orders and sales","scope":"Birch Paper","audience":"Store owner","period":"Jun 2026","asOf":"July 1, 2026 at 00:00 UTC","fictional":true,"layout":"cards","items":[{"id":"E1","version":"1","category":"Sales","name":"Paid orders","unit":"orders","rule":"Count each order once when its full payment settles during the UTC month. Exclude test orders and unpaid cancellations. Refunds reduce net sales but do not remove paid orders.","source":"The chart examples guide gives fictional monthly checkout totals. In June, 150 starts minus 60 unpaid checkouts gave 90 paid orders. The check covers only these totals.","action":"Compare paid orders with the number of notebooks available.","period":"Jun 2026","value":"90","check":"Match","approval":"Pending","chart":"bars","series":[{"period":"Jan 2026","value":"32"},{"period":"Feb 2026","value":"55"},{"period":"Mar 2026","value":"40"},{"period":"Apr 2026","value":"72"},{"period":"May 2026","value":"70"},{"period":"Jun 2026","value":"90"}]},{"id":"E2","version":"1","category":"Sales","name":"Net sales","unit":"USD","rule":"Each paid order contains 1 notebook priced at 20 US dollars (USD). Subtract discounts and confirmed item refunds once in the UTC month. The calculation excludes tax, shipping charges, and costs.","source":"The chart examples guide gives fictional monthly sales totals. In June, 90 \u00d7 20 \u2212 120 \u2212 80 = 1600 USD. The check covers only these totals.","action":"Check how discounts and refunds affected sales.","period":"Jun 2026","value":"1600","check":"Match","approval":"Pending","chart":"line","series":[{"period":"Jan 2026","value":"580"},{"period":"Feb 2026","value":"940"},{"period":"Mar 2026","value":"700"},{"period":"Apr 2026","value":"1300"},{"period":"May 2026","value":"1280"},{"period":"Jun 2026","value":"1600"}]},{"id":"E3","version":"1","category":"Conversion","name":"Paid checkout rate","unit":"%","rule":"Count each checkout started in the UTC month, including abandoned and cancelled checkouts. Exclude tests and repeated attempts. Show the percentage of these checkouts with full payment settled in the same month.","source":"The chart examples guide gives fictional monthly checkout totals. In June, 90 paid checkouts \u00f7 150 starts \u00d7 100 = 60%. The check covers only these totals.","action":"Check where buyers stopped before payment.","period":"Jun 2026","value":"60","check":"Match","approval":"Pending","chart":"line","series":[{"period":"Jan 2026","value":"40"},{"period":"Feb 2026","value":"55"},{"period":"Mar 2026","value":"50"},{"period":"Apr 2026","value":"60"},{"period":"May 2026","value":"70"},{"period":"Jun 2026","value":"60"}]}]}</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const shell = document.documentElement.cloneNode(true);
+let data = JSON.parse(byId("dashboard-data").textContent);
+const content = byId("content"), message = byId("message"), dialog = byId("detail");
+let changed = false, editing = false;
+const numeric = value => /^-?[0-9]+(\.[0-9]+)?$/.test(value) && value.length <= 24;
+const label = item => item.label || item.name;
+function reference(item) {
+  return data.items.some(other => other.id === item.id && other.version !== item.version)
+    ? item.id + " · Version " + item.version : item.id;
+}
+
+function add(parent, tag, text = "", style = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = style;
+  parent.append(node);
+  return node;
+}
+
+function button(parent, text, action, style) {
+  const control = add(parent, "button", text, style);
+  control.type = "button";
+  control.onclick = action;
+  return control;
+}
+
+function showChart(card, item) {
+  if (!item.series || item.chart === "none") return;
+  if (item.entered) {
+    add(card, "p", "Clear My value to show the original chart.", "small");
+    return;
+  }
+  const chart = button(card, "", () => details(item, true), "chart");
+  const series = item.series;
+  chart.setAttribute("aria-label", "View values for " + reference(item) + " " + label(item));
+  // Use numbers only for drawing. Keep the exact strings in the table and saved copy.
+  const values = series.map(p => numeric(p.value) ? Number(p.value) : null);
+  const min = Math.min(0, ...values);
+  const high = Math.max(0, ...values);
+  const max = min === high ? 1 : high;
+  const y = v => 104 - 94 * (v - min) / (max - min);
+  const x = i => (i + 0.5) * 100 / values.length;
+  const axis = v => String(v).length <= 7 ? String(v) : "≈" + v.toExponential(1);
+  const scale = add(chart, "span", "", "scale");
+  add(scale, "span", axis(max));
+  add(scale, "span", axis(min));
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  chart.append(svg);
+  function shape(type, attrs, style) {
+    const node = document.createElementNS(ns, type);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    node.setAttribute("class", style);
+    svg.append(node);
+    return node;
+  }
+  const zero = y(0);
+  for (const tick of [10, 57, 104]) {
+    if (Math.abs(tick - zero) > 2)
+      shape("line", {x1:0, y1:tick, x2:"100%", y2:tick}, "grid");
+  }
+  shape("line", {x1:0, y1:zero, x2:"100%", y2:zero}, "baseline");
+  const line = item.chart === "line";
+  if (line) {
+    for (let i = 1; i < values.length; i++) {
+      if (values[i-1] === null || values[i] === null) continue;
+      shape("line", {x1:x(i-1)+"%", y1:y(values[i-1]), x2:x(i)+"%", y2:y(values[i])}, "segment");
+    }
+  }
+  const width = Math.min(16, 64 / values.length);
+  let tiny = false;
+  values.forEach((value, i) => {
+    if (value === null) return;
+    const latest = i === values.length - 1 ? " latest" : "";
+    let mark;
+    if (line) {
+      mark = shape("circle", {cx:x(i)+"%", cy:y(value), r:4}, "point" + latest);
+    } else {
+      const size = Math.abs(y(value) - zero);
+      if (value !== 0 && size < 2) tiny = true;
+      const height = Math.max(2, size);
+      const top = value === 0 ? zero-1 : value > 0 ? zero-height : zero;
+      mark = shape("rect", {x:(x(i)-width/2)+"%", y:top, width:width+"%", height, rx:2},
+                   "bar" + latest + (value === 0 ? " zero" : ""));
+    }
+    const tip = document.createElementNS(ns, "title");
+    tip.textContent = series[i].period + " · " + series[i].value + " " + item.unit;
+    mark.append(tip);
+  });
+  const ends = add(chart, "span", "", "ends");
+  add(ends, "span", series[0].period);
+  add(ends, "span", item.period);
+  if (values.includes(null)) add(chart, "span", "Gaps show periods without a number.", "gap");
+  if (!line && values.includes(0)) add(chart, "span", "An empty mark shows zero.", "gap");
+  if (tiny) add(chart, "span", "Very small bars appear larger so you can see them.", "gap");
+}
+
+function historyTable(item) {
+  const table = add(dialog, "table", "", "history");
+  add(table, "caption", "Original values · " + item.unit);
+  const header = add(add(table, "thead"), "tr");
+  add(header, "th", "Period").scope = "col";
+  add(header, "th", "Value").scope = "col";
+  const rows = add(table, "tbody");
+  for (const point of item.series) {
+    const row = add(rows, "tr");
+    add(row, "th", point.period).scope = "row";
+    add(row, "td", point.value);
+  }
+}
+
+function details(item, chartFirst = false) {
+  dialog.replaceChildren();
+  const top = item.series ? add(dialog, "div", "", "dialog-header") : dialog;
+  const heading = add(top, "h2", item.name);
+  heading.id = "detailTitle";
+  heading.tabIndex = -1;
+  heading.autofocus = true;
+  add(dialog, "p", item.category + " · " + item.id + " · Version " + item.version, "muted");
+  if (chartFirst) historyTable(item);
+  const list = add(dialog, "dl");
+  function field(title, text) {
+    const group = add(list, "div");
+    add(group, "dt", title);
+    add(group, "dd", text);
+  }
+  field("Counting rule", item.rule);
+  field("Rule decision", item.approval);
+  field("Period", item.period);
+  field("Unit", item.unit);
+  field("Original value · " + item.check, item.value);
+  if (item.entered) field("My value · Unverified", item.entered);
+  field("Source and check", item.source);
+  if (item.series && !chartFirst) historyTable(item);
+  button(top, "Close", () => dialog.close(), "primary");
+  dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function showItem(item, cards, steps) {
+  const card = add(cards, "section", "", "card");
+  const heading = add(card, "div");
+  const ref = reference(item);
+  add(heading, "div", item.category + " · " + ref, "eyebrow");
+  add(heading, "h2", label(item));
+  if (item.label && item.label !== item.name) add(heading, "p", item.name, "small");
+  if (item.period !== data.period) add(heading, "p", item.period, "small");
+  const reading = add(card, "div", "", "reading");
+  const value = item.entered || item.value;
+  add(reading, "span", value, value.length > 8 ? "number long" : "number");
+  if (numeric(value)) add(reading, "span", item.unit, "unit");
+  else if (item.series) add(reading, "p", "Unit · " + item.unit, "small");
+  showChart(card, item);
+  const tags = add(card, "div", "", "tags");
+  const check = item.entered ? "My value · Unverified" : item.check;
+  const when = item.series && !item.entered ? "Latest · " : "";
+  add(tags, "span", when + check, check === "Match" ? "tag match" : "tag warn");
+  add(tags, "span", "Rule · " + item.approval, "small");
+  if (item.note) add(card, "p", item.note, "note");
+  const row = add(steps, "div", "", "step");
+  add(row, "b", ref + " · " + label(item));
+  add(row, "p", item.action);
+  const open = button(row, "Details", () => details(item), "link");
+  open.setAttribute("aria-label", "Details for " + ref + " " + label(item));
+}
+
+function show(focus) {
+  editing = false;
+  content.replaceChildren();
+  byId("scope").textContent = data.scope;
+  byId("kind").textContent = data.audience + (data.fictional ? " · Fictional data" : " · Private copy");
+  const bar = add(content, "div", "", "line");
+  add(bar, "h1", data.title);
+  const actions = add(bar, "div", "", "buttons");
+  const editButton = button(actions, "Edit dashboard", edit);
+  const saveButton = button(actions, "Save a copy", save, "primary");
+  const context = add(content, "div", "", "context");
+  add(context, "span", "Period · " + data.period);
+  add(context, "span", "Data as of · " + data.asOf);
+  if (changed) add(context, "strong", "Unsaved changes").id = "unsaved";
+  if (data.items.some(i => i.series && !i.hidden && !i.entered && i.chart !== "none"))
+    add(content, "p", "Each chart has its own scale. Select a chart to see exact values for each period.", "small guidance");
+  const notice = add(content, "div", "", "line");
+  notice.id = "download";
+  notice.setAttribute("aria-live", "polite");
+  const cards = add(content, "div", "", data.layout === "rows" ? "metrics rows" : "metrics");
+  add(content, "h2", "Next steps");
+  const steps = add(content, "div", "", "steps");
+  const head = add(steps, "div", "", "step head");
+  add(head, "span", "Measure");
+  add(head, "span", "Suggested action");
+  add(head, "span", "Rule & source");
+  for (const item of data.items) {
+    if (!item.hidden) showItem(item, cards, steps);
+  }
+  if (focus === "save") saveButton.focus();
+  if (focus === "edit") editButton.focus();
+}
+
+function input(parent, title, value, limit, tag = "input") {
+  const element = add(add(parent, "label", title), tag);
+  element.value = value || "";
+  if (limit) element.maxLength = limit;
+  return element;
+}
+
+function choice(parent, title, names, value) {
+  const control = add(add(parent, "label", title), "select");
+  for (const name of names) add(control, "option", name).value = name.toLowerCase();
+  control.value = value;
+  return control;
+}
+
+function edit() {
+  editing = true;
+  content.replaceChildren();
+  message.textContent = "";
+  add(content, "h1", "Edit dashboard");
+  add(content, "p", "Apply your changes to see them. Then save a copy to keep them.", "context");
+  const form = add(content, "form");
+  const top = add(form, "div", "", "editor");
+  const title = input(top, "Dashboard title", data.title, 100);
+  const layout = choice(top, "Layout", ["Cards", "Rows"], data.layout);
+  add(form, "p", "Keep at least 1 measure visible. Hidden measures stay in the file.");
+  add(form, "p", "My value applies to the same period. It stays unverified. Clear it to restore the original.");
+  if (data.items.some(item => item.series))
+    add(form, "p", "My value hides the chart. Details keeps the original values for each period.");
+  const list = add(form, "div");
+  for (const item of data.items) {
+    const box = add(list, "fieldset");
+    add(box, "legend", reference(item) + " · " + item.name);
+    const bar = add(box, "div", "", "line");
+    const toggle = add(bar, "label");
+    const include = add(toggle, "input");
+    include.type = "checkbox";
+    include.checked = !item.hidden;
+    toggle.append(" Show");
+    const moves = add(bar, "div", "", "buttons");
+    box.up = button(moves, "Move up", () => move(box, -1));
+    box.down = button(moves, "Move down", () => move(box, 1));
+    const inputs = add(box, "div", "", item.series ? "editor with-chart" : "editor");
+    const shownLabel = input(inputs, "Display label", item.label, 100);
+    shownLabel.placeholder = item.name;
+    const entered = input(inputs, "My value", item.entered);
+    entered.placeholder = item.value;
+    entered.disabled = item.value === "No eligible records";
+    const chart = item.series && choice(inputs, "Chart", ["Bars", "Line", "None"], item.chart || "bars");
+    add(box, "p", "Original · " + item.value + "   |   Unit · " + item.unit + "   |   " + item.period, "small");
+    const note = input(box, "Note", item.note, 300, "textarea");
+    box.readItem = () => ({...item, label:shownLabel.value.trim(), note:note.value.trim(),
+                          entered:entered.value.trim(), hidden:!include.checked, ...(chart ? {chart:chart.value} : {})});
+    box.numberInput = entered;
+  }
+  function updateMoves() {
+    for (const box of list.children) {
+      box.up.disabled = !box.previousElementSibling;
+      box.down.disabled = !box.nextElementSibling;
+    }
+  }
+  function move(box, direction) {
+    if (direction < 0) box.previousElementSibling.before(box);
+    else box.nextElementSibling.after(box);
+    updateMoves();
+    const target = direction < 0 ? box.up : box.down;
+    (target.disabled ? (direction < 0 ? box.down : box.up) : target).focus();
+    message.textContent = reference(box.readItem()) + " moved to position " + (Array.from(list.children).indexOf(box) + 1) + ".";
+  }
+  updateMoves();
+  const actions = add(form, "div", "", "buttons");
+  const apply = add(actions, "button", "Apply changes", "primary");
+  apply.type = "submit";
+  button(actions, "Cancel", () => { message.textContent = ""; show("edit"); });
+  function error(control, text) {
+    control.setCustomValidity(text);
+    control.reportValidity();
+    control.setCustomValidity("");
+    message.textContent = text;
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!title.value.trim()) return error(title, "Enter a dashboard title.");
+    const items = [];
+    for (const box of list.children) {
+      const item = box.readItem();
+      if (item.entered && !numeric(item.entered))
+        return error(box.numberInput, "Enter a number such as 12 or 2.5. Use up to 24 characters. Leave out the unit.");
+      items.push(item);
+    }
+    if (items.every(item => item.hidden)) return error(list.querySelector("input"), "Show at least 1 measure.");
+    data = {...data, title:title.value.trim(), layout:layout.value, items};
+    changed = true;
+    message.textContent = "Select Save a copy to keep your changes.";
+    show("save");
+  };
+  title.focus();
+}
+
+function save() {
+  // Preserve the original shell. Only replace its inert, HTML-safe data.
+  shell.querySelector("#dashboard-data").textContent = JSON.stringify(data).replace(/[<>&\u2028\u2029]/g,
+    char => "\\u" + char.charCodeAt(0).toString(16).padStart(4, "0"));
+  const file = new Blob(["<!doctype html>\n", shell.outerHTML], {type:"text/html;charset=utf-8"});
+  const url = URL.createObjectURL(file);
+  const link = add(document.body, "a");
+  link.href = url;
+  link.download = "KPI-dashboard.html";
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  const notice = byId("download");
+  notice.replaceChildren();
+  message.textContent = "";
+  add(notice, "span", "Check Downloads. Open the new copy before you close this file.");
+  if (changed) {
+    byId("unsaved").textContent = "Check your copy";
+    button(notice, "I checked my copy", () => {
+      changed = false;
+      show("save");
+      message.textContent = "Use your new copy for further changes.";
+    });
+  }
+}
+
+window.addEventListener("beforeunload", event => {
+  if (changed || editing) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+show();
+</script>
+</body>
+</html>

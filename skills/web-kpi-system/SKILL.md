@@ -1,6 +1,6 @@
 ---
 name: web-kpi-system
-description: Review key performance indicators (KPIs) for websites and applications. Find missing measures by category and verify counting rules for stores, inventory systems, services, and other tasks. Plan, create, edit, or refresh a portable dashboard from a KPI review or a short list.
+description: Review key performance indicators (KPIs) for websites and apps. Check measures for online stores, inventory, services, subscriptions, and advertising. Plan, create, edit, or refresh an offline dashboard with optional bar and line charts.
 ---
 
 # Web KPI System
@@ -25,6 +25,8 @@ For an application review, identify the selected project and permitted environme
 | Resume | Restore the saved mode, step, version, and scope. Check for changed evidence. Continue with the next unfinished task. |
 
 “Create a dashboard from my KPIs” requests a file. “Help me plan a dashboard” starts the guided review. An explicit request for a file does not require a guided review.
+
+For a graphical dashboard, use the [chart procedure](references/dashboard.md#add-charts). Use comparable totals from permitted periods. If you lack earlier totals, explain what you need.
 
 If the owner requests a review and a file, use the requested review mode first. Then prepare the file within that scope. Keep open decisions pending.
 

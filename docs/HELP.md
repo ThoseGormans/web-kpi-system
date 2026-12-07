@@ -58,9 +58,22 @@ If the download fails, leave the original window open. Select **Save a copy** ag
 
 No. A number you enter in **My value** remains unverified. **Details** keeps the original source, counting rule, check result, and approval status.
 
+## Why is my chart missing?
+
+Open **Details** to check the periods. A chart needs 2 to 12 comparable periods. The [chart examples](CHART-EXAMPLES.md) show 6 months.
+
+If the file has comparable results, check these settings.
+
+1. Select **Edit dashboard**.
+2. Clear **My value** for this measure.
+3. Under **Chart**, select **Bars** or **Line**.
+4. Select **Apply changes**.
+
+**My value** hides the chart until you clear the field. **None** hides the chart but keeps every period. A blank period in the chart means the value is unavailable.
+
 ## Can I hide a KPI to keep it private?
 
-No. The saved file still contains hidden items. Share it only with people who have permission to see all the data in the file.
+No. Your download includes hidden measures and values for every period. Share it only with people who have permission to see all the data in the file.
 
 ## Can I exclude public searches?
 

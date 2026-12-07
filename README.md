@@ -3,9 +3,9 @@
 | 📖 New to Web KPI System? | ☕ Buy me a coffee |
 | :--- | :--- |
 | Try a review with fictional records. You can follow the example without opening an app or connecting to your data. | If this skill helped you find a counting error, you can support my work on Venmo. |
-| **[Try the editable dashboard](docs/DASHBOARD.md#try-the-example)** | **[Open Venmo](https://venmo.com/u/BeastISNT)** |
+| **[Try the store and service dashboards](docs/CHART-EXAMPLES.md)** | **[Open Venmo](https://venmo.com/u/BeastISNT)** |
 
-Web KPI System helps you check what each key performance indicator (KPI) on your website or app measures. It documents existing rules and recommends what to track by category. You can ask for a dashboard that you can edit without writing code.
+Web KPI System helps you check what each key performance indicator (KPI) on your website or app measures. It documents existing rules and recommends what to track by category. You can create and edit a dashboard with bar or line charts without writing code.
 
 <p align="center"><img src="docs/assets/hero.svg" alt="The website counts 6 event rows. These rows represent 5 button presses. The app counts 2 saved requests." width="1040"></p>
 
@@ -17,21 +17,38 @@ Both reports match their queries. Only the app counts the requests that the serv
 
 Use the skill with Codex, Claude Code, or an assistant that can read project files. You choose the task, the evidence, and the rules.
 
+## Try a dashboard with charts
+
+The [illustrated examples](docs/CHART-EXAMPLES.md) use 6 months of fictional data. Download the [ZIP file](https://github.com/ThoseGormans/web-kpi-system/archive/refs/heads/main.zip). Extract it and open the **examples** folder.
+
+| Open this file | Question to investigate |
+| --- | --- |
+| **store.html** | How did paid orders and net sales rise while the paid checkout rate fell? |
+| **service.html** | How did more paying subscriptions offset lower advertising payments? |
+
+Double-click either file to open it in your browser. Select a chart to see the exact amounts for each month.
+
 ## Create a dashboard you can keep
 
 Give the assistant a short list of measures or use the results of a review. Ask for the file in plain language.
 
 > Create an editable dashboard from my KPIs.
 
+For charts, supply totals for 2 to 12 comparable periods. You can also ask for a specific chart.
+
+> Show subscription fees and advertising payments on separate monthly charts. Use the totals after refunds. Leave a gap for each missing month.
+
 1. Open the file in your browser.
 2. Select **Edit dashboard**.
-3. Change the title, layout, labels, order, or notes.
+3. Choose **Bars**, **Line**, or **None** for each chart.
 4. Select **Apply changes**.
 5. Select **Save a copy**.
 6. Open the download to check your changes.
 7. If your edits are correct, select **I checked my copy** in the original window.
 
-The file works offline. **Details** shows the original rule, value, and source. A number you enter yourself stays **Unverified**.
+You can also change the title, layout, labels, order, and notes. The file works offline.
+
+**Details** shows the original rule, values, and source. A number you enter yourself stays **Unverified** and temporarily hides the chart.
 
 Hidden measures remain in the file. Keep it private. For new totals, [ask the assistant to refresh the dashboard](docs/DASHBOARD.md#update-the-dashboard).
 
@@ -43,7 +60,7 @@ Hidden measures remain in the file. Keep it private. For new totals, [ask the as
 | Create, change, or save a dashboard | [Dashboard guide](docs/DASHBOARD.md) |
 | Start a review and answer each question | [Owner’s guide](docs/BEGINNERS-GUIDE.md) |
 | Review code or screens with optional sign-in | [Access and inspection](docs/BEGINNERS-GUIDE.md#choose-how-to-inspect-the-application) |
-| Choose measures for my type of app | [15 starting rules by category](skills/web-kpi-system/references/selection.md) |
+| Choose measures for my type of app | [18 starting rules by category](skills/web-kpi-system/references/selection.md) |
 | Understand missing data or different totals | [Help and troubleshooting](docs/HELP.md) |
 | Continue an earlier review | [Stop and resume](docs/BEGINNERS-GUIDE.md#stop-and-resume) |
 | Test the skill or investigate an error | [Developer checks](#developer-checks) |
@@ -71,6 +88,7 @@ The assistant first identifies what people do and which record confirms success.
 | Sell products online | Conversion, sales, fulfillment | Paid checkout rate, average order value, late orders |
 | Keep a household inventory | Activation, data quality, reliability | First saved item, receipt coverage, export success |
 | Provide a service | Workload, responsiveness, resolution | Open work, first response time, resolution time |
+| Sell subscriptions or advertising | Collections, subscriptions | Subscription fees collected, ad payments received, paying subscriptions |
 
 A parts store that also books repairs can use 2 lists. Payment confirms a sale. It cannot confirm that someone completed a repair.
 

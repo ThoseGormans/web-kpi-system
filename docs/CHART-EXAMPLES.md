@@ -1,0 +1,95 @@
+# Try 2 dashboards with monthly charts
+
+[Overview](../README.md) · [Dashboard guide](DASHBOARD.md)
+
+**Can orders rise while the paid checkout rate falls?** The store example shows how. The service example shows how more paying subscriptions can offset lower ad payments.
+
+Both dashboards use fictional monthly totals from January through June 2026. You can open them offline without installing the skill or signing in to an app.
+
+## Open a dashboard
+
+1. On the [repository page](https://github.com/ThoseGormans/web-kpi-system), select **Code → Download ZIP**.
+2. Extract the ZIP file.
+3. Double-click `examples/store.html` or `examples/service.html` in the extracted folder.
+4. Select a chart to see every monthly value.
+5. Select **Details** for a measure to see its counting rule and source.
+
+If you see code, use **Open with** to select your browser. See the [dashboard guide](DASHBOARD.md#edit-and-save-a-copy) to edit and save your copy.
+
+Each card shows the June value. Each chart shows 6 months. **Match** applies only to the arithmetic in the tables below.
+
+All rule decisions remain **Pending**. The examples cannot confirm what your app measures.
+
+## Online store · Birch Paper
+
+![The store dashboard shows paid orders, net sales, and the paid checkout rate from January through June.](store-preview.png)
+
+**Paid orders rose from 70 in May to 90 in June.** Checkout starts rose from 100 to 150. The paid checkout rate fell from 70% to 60%.
+
+Check where buyers stopped before you change the payment process. The figures alone cannot explain why they stopped.
+
+### Check the orders and sales
+
+Each checkout can produce 1 paid order. Each order contains 1 notebook priced at 20 US dollars (USD) before discounts.
+
+| Monthly totals | Jan | Feb | Mar | Apr | May | Jun |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Eligible checkout starts | 80 | 100 | 80 | 120 | 100 | 150 |
+| Unpaid checkouts | 48 | 45 | 40 | 48 | 30 | 60 |
+| **E1 · Paid orders** | **32** | **55** | **40** | **72** | **70** | **90** |
+| Item discounts (USD) | 40 | 100 | 60 | 90 | 100 | 120 |
+| Confirmed item refunds (USD) | 20 | 60 | 40 | 50 | 20 | 80 |
+| **E2 · Net sales (USD)** | **580** | **940** | **700** | **1300** | **1280** | **1600** |
+| **E3 · Paid checkout rate** | **40%** | **55%** | **50%** | **60%** | **70%** | **60%** |
+
+All paid checkouts in this example reached full payment in their start month. Unpaid checkouts include abandoned and cancelled checkouts. The counts exclude tests and repeated attempts.
+
+| Measure | June calculation |
+| --- | --- |
+| Paid orders | 150 starts − 60 unpaid checkouts = **90 orders** |
+| Net sales | (90 × 20) − 120 in discounts − 80 in refunds = **1600 USD** |
+| Paid checkout rate | 90 paid checkouts ÷ 150 eligible starts × 100 = **60%** |
+
+Count each paid order once, even after a refund. Subtract each full or partial item refund once from sales. Exclude shipping charges.
+
+## Subscription service · Elm Bulletin
+
+![The service dashboard shows subscription fees, advertising payments, and paying subscriptions from January through June.](service-preview.png)
+
+**After refunds, the service collected 1550 USD in both May and June.** It collected 200 USD more from subscriptions in June. It received 200 USD less from ads.
+
+Check unpaid ad invoices before you estimate next month’s collections. A payment delay can reduce collections even if advertisers buy the same number of ads.
+
+### Check the fees and ad payments
+
+The monthly fee is 10 USD per subscription. Each subscription has at most 1 settled fee per month. In this example, all subscription refunds cover the full fee.
+
+| Monthly totals | Jan | Feb | Mar | Apr | May | Jun |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Subscriptions with a settled fee | 55 | 68 | 60 | 89 | 104 | 123 |
+| Subscriptions with a full refund | 5 | 3 | 2 | 4 | 4 | 3 |
+| **P3 · Paying subscriptions** | **50** | **65** | **58** | **85** | **100** | **120** |
+| **P1 · Subscription fees collected (USD)** | **500** | **650** | **580** | **850** | **1000** | **1200** |
+| Settled ad payments (USD) | 330 | 500 | 410 | 310 | 570 | 350 |
+| Confirmed ad refunds (USD) | 30 | 0 | 50 | 10 | 20 | 0 |
+| **P2 · Ad payments received (USD)** | **300** | **500** | **360** | **300** | **550** | **350** |
+
+Count each subscription once if the service kept a fee for that month, even after cancellation. Exclude free trials, unpaid renewals, and duplicate charges. Exclude unpaid ad invoices from collections.
+
+| Measure | June calculation |
+| --- | --- |
+| Paying subscriptions | 123 subscriptions − 3 with full refunds = **120 subscriptions** |
+| Subscription fees collected | 120 × 10 = **1200 USD** |
+| Ad payments received | 350 in payments − 0 in refunds = **350 USD** |
+
+## Rules for both examples
+
+Each month starts at midnight on day 1 in Coordinated Universal Time (UTC). Exclude midnight on day 1 of the next month. The June cutoff is July 1, 2026 at 00:00 UTC.
+
+In both examples, refunds occur in the same month as the original payment. The amounts exclude tax. Neither example deducts costs or calculates profit.
+
+## Ask for your own charts
+
+> Use $web-kpi-system to create an editable dashboard from these permitted monthly totals. Use bars for counts and lines for rates. Leave missing months unknown.
+>
+> Show which payments and refunds count. Identify any rule I still need to review.

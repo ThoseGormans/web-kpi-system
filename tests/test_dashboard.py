@@ -8,9 +8,11 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
-SCRIPTS = Path(__file__).resolve().parents[1] / "skills" / "web-kpi-system" / "scripts"
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "skills" / "web-kpi-system" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 import build_dashboard as builder
 
@@ -19,6 +21,7 @@ ITEM = dict(id="A1", version="1", name="Arrivals", category="Demand", unit="visi
             period="Monday", value="0", check="Match", approval="Pending")
 DATA = dict(title="Visits", scope="Front desk", audience="Manager", period="Monday",
             asOf="Tuesday", fictional=True, layout="rows", items=[ITEM])
+LAST = dict(period="Monday", value="0")
 
 
 class DashboardTests(unittest.TestCase):
@@ -70,6 +73,92 @@ class DashboardTests(unittest.TestCase):
                  dict(ITEM, version="3", value="No eligible records", entered=""),
                  dict(ITEM, version="4", value="Late data", entered="-2.5", check="Difference")]
         builder.validate(dict(DATA, items=items))
+
+    def test_series_preserves_text_precision_and_order(self):
+        points = [dict(period="</script><script>alert('&')</script>\u2028\u2029",
+                       value="-9007199254740993.000001"),
+                  dict(period="Friday", value="Unknown"),
+                  dict(period="Saturday", value="No eligible records"),
+                  dict(period="Sunday", value="Late data"), LAST]
+        item = dict(ITEM, version="2", series=points, entered="1")
+        data = dict(DATA, items=[ITEM, item])
+        page = builder.render(data, builder.TEMPLATE.read_bytes())
+        payload = page.split(builder.START)[1].split(builder.END)[0]
+        self.assertEqual(json.loads(payload), data)
+        for unsafe in ("<", ">", "&", "\u2028", "\u2029"):
+            self.assertNotIn(unsafe.encode(), payload)
+
+    def test_series_limits_and_chart_choices(self):
+        points = [dict(period=str(i).zfill(60), value="0") for i in range(11)]
+        for chart in ("bars", "line", "none"):
+            for size in (2, 12):
+                series = points[:size - 1] + [dict(LAST, value="Late data")]
+                item = dict(ITEM, series=series, chart=chart, value="Late data", check="Unverified")
+                builder.validate(dict(DATA, items=[item]))
+
+    def test_invalid_series(self):
+        first = dict(period="Sunday", value="1")
+        for point in (None, {}, dict(period="Sunday"), dict(first, extra=0), dict(first, period=" "),
+                      dict(first, period="a" * 61), dict(first, period=" Monday "),
+                      dict(first, value=1), dict(first, value="1e3"), dict(first, value="0" * 25)):
+            with self.subTest(point=point), self.assertRaises(ValueError):
+                builder.validate(dict(DATA, items=[dict(ITEM, series=[point, LAST])]))
+        too_many = [dict(first, period=str(i)) for i in range(12)] + [LAST]
+        for patch in (dict(chart="none"), dict(chart="pie", series=[first, LAST]),
+                      dict(series=None), dict(series=[]), dict(series=[LAST]), dict(series=too_many),
+                      dict(series=[first, dict(LAST, period="Tuesday")]),
+                      dict(series=[first, dict(LAST, value="0.0")]),
+                      dict(value="Unknown", check="Unverified",
+                           series=[dict(first, value="Late data"), dict(LAST, value="Unknown")])):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                builder.validate(dict(DATA, items=[dict(ITEM, **patch)]))
+
+    def test_chart_examples(self):
+        guide = (ROOT / "docs" / "CHART-EXAMPLES.md").read_text(encoding="utf-8")
+        months = "Jan Feb Mar Apr May Jun".split()
+        price = int(re.search(r"priced at (\d+) US dollars", guide)[1])
+        fee = int(re.search(r"monthly fee is (\d+) USD", guide)[1])
+        rows = {}
+        for line in guide.splitlines():
+            cells = [cell.strip(" *%") for cell in line.split("|")[1:-1]]
+            if len(cells) != 7 or cells[0] == "---":
+                continue
+            if cells[0] == "Monthly totals":
+                self.assertEqual(cells[1:], months)
+                continue
+            key = cells[0].split(" · ")[0]
+            self.assertNotIn(key, rows)
+            rows[key] = list(map(int, cells[1:]))
+
+        for i, month in enumerate(months):
+            with self.subTest(month=month):
+                starts = rows["Eligible checkout starts"][i]
+                paid = starts - rows["Unpaid checkouts"][i]
+                sales = paid * price - rows["Item discounts (USD)"][i] - rows["Confirmed item refunds (USD)"][i]
+                paying = rows["Subscriptions with a settled fee"][i] - rows["Subscriptions with a full refund"][i]
+                ads = rows["Settled ad payments (USD)"][i] - rows["Confirmed ad refunds (USD)"][i]
+                rate = Fraction(100 * paid, starts)
+                self.assertEqual([rows[k][i] for k in ("E1", "E2", "E3")], [paid, sales, rate])
+                self.assertEqual([rows[k][i] for k in ("P1", "P2", "P3")], [paying * fee, ads, paying])
+
+        template = builder.TEMPLATE.read_bytes().replace(b"\r\n", b"\n")
+        before, tail = template.split(builder.START)
+        _, after = tail.split(builder.END, 1)
+        for name, ids in (("store", ["E1", "E2", "E3"]), ("service", ["P1", "P2", "P3"])):
+            with self.subTest(dashboard=name):
+                page = (ROOT / "examples" / (name + ".html")).read_bytes().replace(b"\r\n", b"\n")
+                payload = page.split(builder.START)[1].split(builder.END)[0]
+                self.assertNotIn(b"<", payload)
+                self.assertEqual(page, before + builder.START + payload + builder.END + after)
+                data = json.loads(payload, object_pairs_hook=builder.unique_keys)
+                builder.validate(data)
+                self.assertTrue(data["fictional"])
+                self.assertCountEqual([item["id"] for item in data["items"]], ids)
+                for item in data["items"]:
+                    self.assertEqual((item["check"], item["approval"]), ("Match", "Pending"))
+                    self.assertFalse(item.get("entered") or item.get("hidden") or item.get("chart") == "none")
+                    self.assertEqual(item["series"], [dict(period=month + " 2026", value=str(value))
+                                                      for month, value in zip(months, rows[item["id"]])])
 
     def test_cli_rejects_duplicates_and_preserves_files(self):
         with tempfile.TemporaryDirectory() as directory:

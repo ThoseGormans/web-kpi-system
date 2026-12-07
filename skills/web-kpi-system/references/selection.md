@@ -19,6 +19,7 @@ If the owner or direct evidence identifies the task, use **Confirmed**. If only 
 | Customers order products online | Online store |
 | People record their belongings by household | Household inventory |
 | People request, book, perform, or resolve work | Service |
+| Customers pay subscription fees or advertisers pay for ad space | Paid subscriptions and advertising |
 | The project supports several of these tasks | Use the applicable lists by task. Keep shared definitions in 1 entry. |
 | The evidence supports another task or leaves the outcome unclear | Use the research procedure below. |
 
@@ -98,6 +99,24 @@ Use a separate authorized scope for measures across households. Photo coverage c
 Select measures for the service that the project provides. Identify the job, request, or visit key. Keep cancellations, reopened work, and jobs without deadlines visible.
 
 Exclude automatic replies from staff response times. Show unanswered and unresolved work separately. State how business hours, pauses, and reopened requests affect the clock.
+
+## Paid subscriptions and advertising
+
+If the project sells only subscriptions, consider the 2 subscription measures. If it sells only ads, consider ad payments. If it sells both, keep the 2 sources of money separate.
+
+| Category | Candidate and rule | Decision |
+| --- | --- | --- |
+| Collections | Subscription fees collected. Add subscription fees settled during the period. Subtract subscription refunds confirmed during that period. | Compare fee changes with the number of paying subscriptions. |
+| Collections | Ad payments received. Add advertiser payments settled during the period. Subtract ad refunds confirmed during that period. | Check unpaid ad invoices before you estimate future payments. |
+| Subscriptions | Paying subscriptions. Count each subscription once if the service retained part or all of a fee settled during the period. | Compare new subscriptions and renewals before you change the fee. |
+
+For collections, exclude tax and unpaid amounts. Show each currency separately, before processing fees and other costs. Buying ads is a cost.
+
+Use each payment and refund record once. Link each refund or chargeback to the original payment. State how chargebacks affect each rule so you never deduct a reversal twice.
+
+For paying subscriptions, check retained fees at the cutoff. Exclude free trials, unpaid renewals, duplicate charges, and fully reversed fees. Include cancelled subscriptions with a retained fee.
+
+Keep cash collected, recurring revenue, and earned revenue separate. An annual subscription can stay active for months without another payment. Count subscriptions separately from people.
 
 ## Other tasks and research
 

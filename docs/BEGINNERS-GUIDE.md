@@ -83,6 +83,8 @@ Use the KPIs from your review or supply a short list. Send this request.
 
 The dashboard is 1 file that works offline in your browser. You do not need to install software. Creating the file does not approve any KPI or start new tracking.
 
+If you have results for 2 to 12 comparable periods, ask for a bar or line chart. Try the [store and service examples](CHART-EXAMPLES.md).
+
 Select **Edit dashboard** to change the layout, labels, or notes. [Save a copy](DASHBOARD.md#edit-and-save-a-copy) before you close or reload the page.
 
 ## Stop and resume

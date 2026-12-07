@@ -10,6 +10,7 @@ START = b'<script id="dashboard-data" type="application/json">'
 END = b"</script>"
 ROOT_TEXT = ("title", "scope", "audience", "period", "asOf")
 ITEM_TEXT = ("id", "version", "category", "name", "unit", "rule", "source", "action", "period")
+STATUSES = ("Unknown", "No eligible records", "Late data")
 LIMITS = dict.fromkeys(("title", "label", "name", "category", "unit", "id", "version"), 100)
 LIMITS["note"] = 300
 
@@ -27,7 +28,7 @@ def unique_keys(pairs):
 
 def fields(obj, text, other, optional=()):
     if not isinstance(obj, dict):
-        raise Invalid("The dashboard and each item must be JSON objects.")
+        raise Invalid("Use a JSON object for the dashboard, each item, and each chart point.")
     if set(obj) - set(text + other + optional):
         raise Invalid("Remove fields that the dashboard format does not define.")
     for key in text + other:
@@ -49,6 +50,34 @@ def numeric(value):
             and re.fullmatch(r"-?[0-9]+(?:\.[0-9]+)?", value) is not None)
 
 
+def validate_series(item):
+    if "series" not in item:
+        if "chart" in item:
+            raise Invalid("Add a series or remove the chart field.")
+        return
+    if item.get("chart", "bars") not in ("bars", "line", "none"):
+        raise Invalid("Use bars, line, or none for chart.")
+    series = item["series"]
+    if not isinstance(series, list) or not 2 <= len(series) <= 12:
+        raise Invalid("Supply a series of 2 to 12 points.")
+    labels = set()
+    has_number = False
+    for point in series:
+        fields(point, ("period",), ("value",))
+        label = " ".join(point["period"].split())
+        if len(point["period"]) > 60 or label in labels:
+            raise Invalid("Give each point a distinct period of up to 60 characters.")
+        labels.add(label)
+        if numeric(point["value"]):
+            has_number = True
+        elif point["value"] not in STATUSES:
+            raise Invalid("Check the format of each value in the series.")
+    if not has_number:
+        raise Invalid("Include at least 1 numeric value in the series.")
+    if series[-1] != {"period": item["period"], "value": item["value"]}:
+        raise Invalid("The last point must match the period and original value of the item.")
+
+
 def validate(data):
     fields(data, ROOT_TEXT, ("fictional", "layout", "items"))
     if not isinstance(data["fictional"], bool) or data["layout"] not in ("cards", "rows"):
@@ -58,7 +87,8 @@ def validate(data):
         raise Invalid("Supply a list of 1 to 100 items.")
     seen = set()
     for item in items:
-        fields(item, ITEM_TEXT, ("value", "check", "approval"), ("label", "note", "entered", "hidden"))
+        fields(item, ITEM_TEXT, ("value", "check", "approval"),
+               ("label", "note", "entered", "hidden", "series", "chart"))
         pair = (item["id"], item["version"])
         if pair in seen:
             raise Invalid("Each item must have a unique combination of id and version.")
@@ -70,13 +100,14 @@ def validate(data):
         if item["approval"] not in ("Approved", "Kept", "Pending"):
             raise Invalid("Use Approved, Kept, or Pending for approval.")
         value = item["value"]
-        if value not in ("Unknown", "No eligible records", "Late data") and not numeric(value):
+        if value not in STATUSES and not numeric(value):
             raise Invalid("Check the format of value.")
         if value in ("Unknown", "Late data") and item["check"] == "Match":
             raise Invalid("Do not use Match for Unknown or Late data.")
         entered = item.get("entered", "")
         if entered != "" and (value == "No eligible records" or not numeric(entered)):
             raise Invalid("Check the entered value and the record status.")
+        validate_series(item)
     if all(item.get("hidden", False) for item in items):
         raise Invalid("Show at least 1 item.")
 

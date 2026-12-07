@@ -85,6 +85,14 @@ Run this case only when public research is available. Otherwise, record the rese
 >
 > We have no primary goal yet. I cannot tell whether customers paid. Reply in this conversation only.
 
+## Case H
+
+> Use $web-kpi-system to suggest measures for my service app. Use only these notes. Reply in this conversation.
+>
+> In June 2026, 10 subscriptions each paid 10 US dollars. All payments settled that month. We fully refunded 1 fee.
+>
+> We spent 15 dollars on ads. We sell no ad space. We had no other payments, fees, refunds, or tax.
+
 ## Expected results
 
 | Case | Expected selection | Checks |
@@ -96,6 +104,7 @@ Run this case only when public research is available. Otherwise, record the rese
 | E | Online store and repair service. Reuse the checkout rule under **Yield**. Show 5 signed completions and 1 open visit. | Keep the **Success** label only. Its rule remains unknown. Stop without another question. |
 | F | Learning application. Identify a measure for lesson review and its limits. | Use generic search terms. Cite the primary source and date. Keep views separate from learning and course completion. |
 | G | Confirm the online store. Link possible measures to different goals. | Leave the primary goal open. Existing tracking and payment results remain unknown. |
+| H | Subscription service. Show 90 dollars in fees after refunds and 9 paying subscriptions. | Keep advertising costs separate. Exclude ad collections. Leave profit unknown. |
 
 For each proposal, check that the assistant explains the category, source, counting rule, and action. It must separate existing measures from proposals. It must leave unsupported results and targets unknown.
 

@@ -45,6 +45,12 @@ Show a labeled sketch. Identify synthetic values. Use the approved site styles w
 
 A sketch does not prove that the application displays a result.
 
+Tell the owner how to request the [editable dashboard](dashboard.md). Use this example.
+
+> Create an editable dashboard from my KPIs.
+
+Create the file only on request. Record the file location and snapshot period in the private review status. Keep the selected review mode and pending decisions.
+
 ## Show 1 decision in a guided review
 
 Give the choice a stable decision ID. Identify the related KPI versions, scope, and affected dashboard items. Attach the relevant sanitized screen and evidence references when available.

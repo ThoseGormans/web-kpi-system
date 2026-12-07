@@ -43,6 +43,14 @@ The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had 
 
 Refresh both counts when the user opens the report. Show the workspace, date, and cutoff. The owner has approved no targets.
 
+## Try the offline dashboard
+
+1. If you need the example files, follow the [download instructions](DASHBOARD.md#try-the-example).
+2. In the extracted folder, open `skills/web-kpi-system/assets/dashboard.html` in your browser.
+3. Compare **Details** for W2 and W1.
+
+The example shows W2 (2 saved requests), W1 (6 event rows for comparison), and S1 (1 task). Approval remains pending for all 3 measures. The file contains only fictional data and does not refresh the counts.
+
 ## Findings review
 
 **High · Open.** The website rule overstates incoming work by 4 requests. Both queries match the supplied report values.

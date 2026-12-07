@@ -1,5 +1,7 @@
 # Test Web KPI System
 
+Use the [dashboard checks](dashboard.md) for the optional file and its editing controls.
+
 ## Prepare the test
 
 Use a new session with the skill for each test. For tests 1, 2, and 4, supply copies of the 3 files in [repairs](repairs/). Keep this test guide outside the test workspace.

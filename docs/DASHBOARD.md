@@ -1,0 +1,81 @@
+# Create and edit a dashboard
+
+[Overview](../README.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Worked example](EXAMPLE.md)
+
+You can keep your key performance indicators (KPIs) in 1 private dashboard file. Open it offline in your browser. You can view and edit it without installing the skill or signing in to your app.
+
+The file shows a snapshot for the period you choose. The values do not update automatically.
+
+![The Alder Repairs dashboard shows 3 measures, suggested actions, and the Edit dashboard and Save a copy buttons.](dashboard-preview.png)
+
+## Try the example
+
+1. On the [repository page](https://github.com/ThoseGormans/web-kpi-system), select **Code → Download ZIP**.
+2. Extract the ZIP file.
+3. In the extracted folder, open **skills → web-kpi-system → assets**.
+4. Double-click **dashboard.html**.
+
+If you see code, use **Open with** to select your browser. Open only files from a trusted source.
+
+The fictional Alder Repairs dashboard shows 3 measures for May 4, 2026. All times use Coordinated Universal Time (UTC).
+
+| Measure | Value | What the value means |
+| --- | ---: | --- |
+| W2 | 2 | The service saved 2 new requests that day. |
+| W1 | 6 | The website report counted 6 event records. They represent 5 button presses. |
+| S1 | 1 | Of the tasks with a press that day, 1 still had no saved request at 00:10 on May 5. |
+
+Open **Details** for a measure. Check the original rule, value, source, approval status, and verification result.
+
+**Match** means the result agrees with the evidence checked. **Difference** means the numbers disagree or the rule measures the wrong thing. **Unverified** means the evidence is incomplete.
+
+**Pending** means you have not selected that rule. You can try a dashboard before you make a decision.
+
+## Create your own dashboard
+
+If the assistant already has your KPI list, send this request.
+
+> Create an editable dashboard from my KPIs.
+
+You can also start with a short list. You do not need a prior review. Use only totals you have permission to share.
+
+> Use $web-kpi-system to create an editable dashboard for my repair team. Use only these totals from my daily report for May 4, 2026, UTC.
+>
+> We saved 12 new requests and completed 9 repairs that day. Count each request or repair once. Leave both rules open for review.
+
+## Edit and save a copy
+
+1. Select **Edit dashboard**.
+2. Choose your changes from the table below.
+3. Select **Apply changes** to see the result or **Cancel** to discard these edits.
+4. Select **Save a copy** to download `KPI-dashboard.html`.
+5. Open the downloaded file to check your changes.
+6. If the changes are correct, select **I checked my copy** in the original window.
+
+**Save before you close or reload the page.** If you cannot find the new file, select **Save a copy** again. Choose a new name if your browser asks to replace an existing file.
+
+| Control | What you can change |
+| --- | --- |
+| **Dashboard title** | Name the dashboard. |
+| **Layout** | Choose **Cards** or **Rows**. |
+| **Display label** | Change the name shown for a measure. |
+| **Note** | Add a reminder, such as “Check for late requests.” |
+| **My value** | Enter an optional number for the same period. Clear the field to restore the original value. |
+| **Show** | Clear the box to hide a measure. |
+| **Move up** or **Move down** | Change the order of the measures. |
+
+Your number remains **Unverified**. Enter a number such as `2.5` without a unit. If the measure shows **No eligible records**, you cannot enter a number.
+
+The original value stays in **Details**. Leave at least 1 measure visible.
+
+**Hidden measures remain in the file.** Anyone with the file can see all its contents. Keep each copy private.
+
+## Update the dashboard
+
+Check that you have permission to share the entire file with the assistant. Provide your saved copy and the permitted totals for the new period.
+
+> Refresh my saved dashboard for the period shown in the attached totals. Keep my title, layout, labels, notes, order, and hidden measures. Do not carry my manual values into the new period.
+
+To add or remove a measure, ask the assistant in chat. To change a rule, ask for a [guided review](BEGINNERS-GUIDE.md#start-the-guided-review).
+
+Creating or editing a dashboard does not approve a rule, change your app, or publish the file.

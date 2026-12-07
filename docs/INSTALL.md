@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Help](HELP.md)
 
-Copy the complete [web-kpi-system folder](../skills/web-kpi-system/). The skill needs no installer, software packages, or analytics account.
+To install the skill, copy the complete [web-kpi-system folder](../skills/web-kpi-system/). If you already have a [dashboard file](DASHBOARD.md), open it in your browser. You can edit it without installing the skill.
 
 ## Get the files
 
@@ -27,7 +27,7 @@ The symbol `~` means your home folder. On Windows, enter `%USERPROFILE%` in the 
 1. If the destination already contains this skill, use the [update procedure](#update-an-existing-installation).
 2. If the destination folder does not exist, create it.
 3. Copy `web-kpi-system` from the extracted `skills` folder into the destination.
-4. Check that `web-kpi-system` contains `SKILL.md`, `references`, and `agents`.
+4. Check that `web-kpi-system` contains `SKILL.md`, `agents`, `assets`, `references`, and `scripts`.
 5. Open a new session in your assistant.
 
 For example, a personal Codex installation contains `~/.agents/skills/web-kpi-system/SKILL.md`.
@@ -50,7 +50,7 @@ If the assistant cannot find the skill, check for an extra `web-kpi-system` fold
 
 ## Use another assistant
 
-Give the assistant access to [SKILL.md](../skills/web-kpi-system/SKILL.md) and the 5 files in [references](../skills/web-kpi-system/references/). Ask it to follow the instructions for the selected task.
+Give the assistant access to the whole skill folder. The 6 files in [references](../skills/web-kpi-system/references/) include [dashboard.md](../skills/web-kpi-system/references/dashboard.md). Ask the assistant to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
 
 Available checks depend on the assistant’s access to files, screens, and tools. You can start with the [fictional example](EXAMPLE.md).
 

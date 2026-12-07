@@ -44,6 +44,8 @@ Keep alternate labels with the same definition. If the rules differ, keep separa
 
 Preserve the old version when a definition changes.
 
+Use the same ID and version in an [editable dashboard](dashboard.md). Keep display labels, notes, and manual values separate from the register.
+
 ## Keep the checks separate
 
 | Check | Evidence to record |

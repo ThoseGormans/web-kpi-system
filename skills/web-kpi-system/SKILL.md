@@ -1,6 +1,6 @@
 ---
 name: web-kpi-system
-description: Identify website and application tasks. Compare existing key performance indicators (KPIs) with measures for online stores, inventory systems, services, and other applications. Use this skill to find missing KPIs, plan a dashboard by category, or verify a counting rule.
+description: Review key performance indicators (KPIs) for websites and applications. Find missing measures by category and verify counting rules for stores, inventory systems, services, and other tasks. Plan, create, edit, or refresh a portable dashboard from a KPI review or a short list.
 ---
 
 # Web KPI System
@@ -21,11 +21,16 @@ For an application review, identify the selected project and permitted environme
 | Audit, code review, or second check | Complete step 1 within the requested scope. Report findings and verification results. Stop before proposals and approvals. |
 | Suggest, define, or propose | Complete steps 1 and 2. Stop before decisions unless the owner also requests a guided review. |
 | Verify | Use the [verification procedure](references/investigation.md#check-a-kpi) for the selected KPI. Report differences and gaps. |
+| Create, edit, or refresh a dashboard file | Use the [dashboard procedure](references/dashboard.md). Deliver an editable offline file. Preserve existing decisions. |
 | Resume | Restore the saved mode, step, version, and scope. Check for changed evidence. Continue with the next unfinished task. |
 
-For a new dashboard plan without a mode, use the guided review. A request to inspect screens or code selects an audit unless the owner also requests a plan. Follow all stated limits.
+“Create a dashboard from my KPIs” requests a file. “Help me plan a dashboard” starts the guided review. An explicit request for a file does not require a guided review.
 
-Only the guided review includes decisions and approval requests. If the owner says **stop** or **quit**, stop work in any mode. Save the mode, step, version, scope, and next task.
+If the owner requests a review and a file, use the requested review mode first. Then prepare the file within that scope. Keep open decisions pending.
+
+A request to inspect screens or code selects an audit unless the owner also requests a plan. Follow all stated limits. A plan alone does not request a file.
+
+Only the guided review includes rule decisions and approval requests. If the owner says **stop** or **quit**, stop work in any mode. Save the mode, step, version, scope, and next task.
 
 Wait for an explicit request to resume. If the saved mode or scope is unclear, ask before you continue.
 

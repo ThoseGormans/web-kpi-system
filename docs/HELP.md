@@ -1,6 +1,6 @@
 # Help and troubleshooting
 
-[Web KPI System](../README.md) · [Installation](INSTALL.md) · [Owner’s guide](BEGINNERS-GUIDE.md)
+[Web KPI System](../README.md) · [Installation](INSTALL.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Dashboard guide](DASHBOARD.md)
 
 ## Can I check a key performance indicator (KPI) without signing in?
 
@@ -39,6 +39,28 @@ Keep both definitions visible until you know why the results differ. See the [wo
 Use the [starting lists](../skills/web-kpi-system/references/selection.md) for the tasks that apply. A parts store can track paid orders and completed repair visits separately. Payment alone cannot confirm a completed repair.
 
 If no list fits, describe the decision you need to make. Identify the record that confirms the result, if you know it.
+
+## Why did I receive a plan without a dashboard file?
+
+The file is optional. Ask the assistant to [create an editable dashboard](BEGINNERS-GUIDE.md#create-an-editable-dashboard).
+
+If the assistant cannot create the file, it must say so. Ask for the KPI list in the conversation. If permitted, give the list to an assistant that can create files.
+
+## Why did my dashboard edits disappear?
+
+**Apply changes** updates only the open page. If you close or reload the page before you save a copy, you lose your changes.
+
+**Save a copy** downloads `KPI-dashboard.html`. Open the most recent download to see your saved changes.
+
+If the download fails, leave the original window open. Select **Save a copy** again. Select **I checked my copy** only after you verify the download.
+
+## Does a number I enter replace the reviewed result?
+
+No. A number you enter in **My value** remains unverified. **Details** keeps the original source, counting rule, check result, and approval status.
+
+## Can I hide a KPI to keep it private?
+
+No. The saved file still contains hidden items. Share it only with people who have permission to see all the data in the file.
 
 ## Can I exclude public searches?
 

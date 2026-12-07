@@ -3,9 +3,9 @@
 | 📖 New to Web KPI System? | ☕ Buy me a coffee |
 | :--- | :--- |
 | Try a review with fictional records. You can follow the example without opening an app or connecting to your data. | If this skill helped you find a counting error, you can support my work on Venmo. |
-| **[See the worked example](docs/EXAMPLE.md)** | **[Open Venmo](https://venmo.com/u/BeastISNT)** |
+| **[Try the editable dashboard](docs/DASHBOARD.md#try-the-example)** | **[Open Venmo](https://venmo.com/u/BeastISNT)** |
 
-Web KPI System helps you check what each key performance indicator (KPI) on your website or app measures. It documents the rules you already use. It recommends what to track by category and shows how each choice affects your dashboard.
+Web KPI System helps you check what each key performance indicator (KPI) on your website or app measures. It documents existing rules and recommends what to track by category. You can ask for a dashboard that you can edit without writing code.
 
 <p align="center"><img src="docs/assets/hero.svg" alt="The website counts 6 event rows. These rows represent 5 button presses. The app counts 2 saved requests." width="1040"></p>
 
@@ -17,11 +17,30 @@ Both reports match their queries. Only the app counts the requests that the serv
 
 Use the skill with Codex, Claude Code, or an assistant that can read project files. You choose the task, the evidence, and the rules.
 
+## Create a dashboard you can keep
+
+Give the assistant a short list of measures or use the results of a review. Ask for the file in plain language.
+
+> Create an editable dashboard from my KPIs.
+
+1. Open the file in your browser.
+2. Select **Edit dashboard**.
+3. Change the title, layout, labels, order, or notes.
+4. Select **Apply changes**.
+5. Select **Save a copy**.
+6. Open the download to check your changes.
+7. If your edits are correct, select **I checked my copy** in the original window.
+
+The file works offline. **Details** shows the original rule, value, and source. A number you enter yourself stays **Unverified**.
+
+Hidden measures remain in the file. Keep it private. For new totals, [ask the assistant to refresh the dashboard](docs/DASHBOARD.md#update-the-dashboard).
+
 ## Find the help you need
 
 | I want to… | Open this guide |
 | --- | --- |
 | Install the skill or update an earlier copy | [Installation](docs/INSTALL.md) |
+| Create, change, or save a dashboard | [Dashboard guide](docs/DASHBOARD.md) |
 | Start a review and answer each question | [Owner’s guide](docs/BEGINNERS-GUIDE.md) |
 | Review code or screens with optional sign-in | [Access and inspection](docs/BEGINNERS-GUIDE.md#choose-how-to-inspect-the-application) |
 | Choose measures for my type of app | [15 starting rules by category](skills/web-kpi-system/references/selection.md) |
@@ -41,7 +60,7 @@ In **Codex**, try this request.
 >
 > Show what the website and app already measure. Propose a dashboard for the shipping team. Ask me about 1 decision at a time.
 
-In **Claude Code**, start the request with `/web-kpi-system`. For another assistant, give it the [skill instructions](skills/web-kpi-system/SKILL.md) and the [reference files](skills/web-kpi-system/references/).
+In **Claude Code**, start the request with `/web-kpi-system`. For another assistant, give it the [complete skill folder](skills/web-kpi-system/).
 
 ## How the skill selects KPIs
 
@@ -73,6 +92,7 @@ For a shorter review, say **audit only**, **propose only**, or **verify**. These
 | `KPI-REGISTER.md` | Current and proposed rules by category, source evidence, checks, and gaps |
 | `DASHBOARD-PLAN.md` | Labels, charts, actions for each role, rule comparisons, and decision history |
 | `STATUS.md` | Review mode, version, open decisions, approved scope, and next task |
+| `KPI-dashboard.html` | Optional dashboard that you can edit and save in your browser |
 
 The assistant can also keep the review in the conversation. Keep private reports outside the skill folder and out of Git.
 
@@ -88,11 +108,12 @@ The [language guide](skills/web-kpi-system/references/language.md) applies ASD-S
 
 ## Developer checks
 
-The [skill folder](skills/web-kpi-system/) contains instructions and references. It has no runtime dependencies.
+The assistant uses Python 3 to create the optional file. Viewing and editing the dashboard require only a browser.
 
 1. Give the assistant the [fictional repair case](tests/repairs/review.md) and its 2 data files.
 2. Compare its answer with the [expected results and decision checks](tests/review.md).
 3. Use the [selection tests](tests/discovery.md) to check other tasks and access limits.
+4. Use the [dashboard checks](tests/dashboard.md) to test file creation, editing, saving, and privacy.
 
 Keep the expected results out of the assistant’s test session. [Report a problem safely](docs/HELP.md#how-do-i-report-a-problem-safely).
 

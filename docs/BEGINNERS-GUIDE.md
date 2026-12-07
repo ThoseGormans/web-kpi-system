@@ -1,8 +1,10 @@
 # Owner’s guide
 
-[Overview](../README.md) · [Installation](INSTALL.md) · [Worked example](EXAMPLE.md)
+[Overview](../README.md) · [Installation](INSTALL.md) · [Worked example](EXAMPLE.md) · [Dashboard guide](DASHBOARD.md)
 
 **Start with a decision you need to make.** A key performance indicator (KPI) measures progress toward a goal. The skill helps you check whether a dashboard value supports that decision.
+
+If you already have a list of KPIs, you can [create an editable dashboard](#create-an-editable-dashboard) without a review.
 
 ## Start the guided review
 
@@ -72,6 +74,16 @@ Use the decision number, rule version, and scope from the proposal. These replie
 You can keep a label if its formula is unknown. The formula remains unapproved. Asking to see another calculation leaves an approved rule in effect.
 
 At the end, the assistant repeats the affected checks and shows the revised plan. You decide separately whether to approve that version and scope. Approval does not authorize new tracking, code changes, publication, or deployment.
+
+## Create an editable dashboard
+
+Use the KPIs from your review or supply a short list. Send this request.
+
+> Use $web-kpi-system. Create an editable dashboard from my KPIs.
+
+The dashboard is 1 file that works offline in your browser. You do not need to install software. Creating the file does not approve any KPI or start new tracking.
+
+Select **Edit dashboard** to change the layout, labels, or notes. [Save a copy](DASHBOARD.md#edit-and-save-a-copy) before you close or reload the page.
 
 ## Stop and resume
 

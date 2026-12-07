@@ -8,6 +8,8 @@ const asset = path.resolve(__dirname, '../skills/web-kpi-system/assets/dashboard
 const attack = '</script><script>window.injected=true</script><img src=x> & example';
 
 async function run() {
+  const license = await fs.readFile(path.join(__dirname, '../LICENSE'), 'utf8');
+  const notice = '<!--\n' + license.trim().replace(/\r\n/g, '\n') + '\n-->';
   const browser = await chromium.launch({
     executablePath: process.env.DASHBOARD_BROWSER,
     headless: true,
@@ -70,6 +72,8 @@ async function run() {
       const file = path.join(tmp, 'browser-copy-' + n + '.html');
       await download.saveAs(file);
       assert.equal(await download.failure(), null);
+      const copy = await fs.readFile(file, 'utf8');
+      assert.ok(copy.replace(/\r\n/g, '\n').includes(notice), 'Saved copy must keep the MIT notice');
       assert.ok(await page.locator('#unsaved').isVisible());
       await click('I checked my copy');
       assert.equal(await warnsOnClose(), false);

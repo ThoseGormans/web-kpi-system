@@ -1,5 +1,6 @@
 ---
 name: web-kpi-system
+license: MIT
 description: Define and audit key performance indicators (KPIs) for a website or app. Recommend measures by app type and page. Guide the owner through approval, implementation, validation, a test release, and an optional editable dashboard.
 ---
 

@@ -30,6 +30,14 @@ SOURCES = dict(scope="Front desk", audience="Manager", period="Monday", asOf="Tu
 
 
 class DashboardTests(unittest.TestCase):
+    def test_distributed_dashboards_keep_the_license(self):
+        license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
+        notice = f"<!--\n{license_text}\n-->"
+        for path in (builder.TEMPLATE, *(ROOT / "examples").glob("*.html")):
+            with self.subTest(page=path.name):
+                head = path.read_text(encoding="utf-8").partition("</head>")[0]
+                self.assertIn(notice, head)
+
     def test_script_policy(self):
         html = builder.TEMPLATE.read_text(encoding="utf-8")
         scripts = re.findall(r"<script>(.*?)</script>", html, re.S)

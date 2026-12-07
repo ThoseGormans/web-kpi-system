@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use or adapt Web KPI System, please cite this project."
+title: "Web KPI System"
+type: software
+authors:
+  - given-names: David
+    family-names: Gorman
+    website: "https://www.linkedin.com/in/davidlgorman/"
+repository-code: "https://github.com/ThoseGormans/web-kpi-system"
+url: "https://github.com/ThoseGormans/web-kpi-system"
+license: MIT
+abstract: >-
+  An assistant skill for solo app owners. Find the key performance indicators
+  an app already tracks. Choose what to add, test the changes, and build an
+  optional dashboard from the findings.
+keywords:
+  - key performance indicators
+  - dashboards
+  - agent skills
+  - Codex
+  - Claude

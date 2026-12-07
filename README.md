@@ -30,16 +30,22 @@ Open the findings report in Portable Document Format (PDF). Each entry tells you
 ## Start a review
 
 1. [Install the skill](docs/INSTALL.md).
-2. Open your project in Codex.
-3. Send this request.
+2. Open your project in Codex or Claude Code.
+3. Choose the request for your assistant.
 
-> Use $web-kpi-system for phase 1. Ask what my app does. Use my local project files.
->
-> Show what my app tracks and what I should add. Give me the PDF and the steps for each page.
+**Codex**
+
+> Use $web-kpi-system for phase 1. Show what my app tracks and what I should add. Give me the findings in a PDF.
+
+**Claude Code**
+
+```text
+/web-kpi-system Run phase 1. Show what my app tracks and what I should add. Give me the findings in a PDF.
+```
 
 If you already described the app, the assistant uses your answer. It can start with permitted notes or screenshots when code is unavailable. It marks any unconfirmed pages, rules, or data sources.
 
-In Claude Code, use `/web-kpi-system`. For another assistant, supply the [complete skill folder](skills/web-kpi-system/).
+For Claude on the web, upload the skill ZIP. [Download the skill](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip) · [Setup instructions](docs/INSTALL.md)
 
 ## How the skill selects KPIs
 
@@ -134,7 +140,15 @@ The bundled builders use Python 3. The PDF builder also uses ReportLab. You can 
 
 ## Credits
 
-[David Gorman](https://www.linkedin.com/in/davidlgorman/) created Web KPI System and [Web Style System](https://github.com/ThoseGormans/web-style-system). The [asset license](docs/assets/LICENSE) covers the original repair illustration and the Venmo image.
+David Gorman created Web KPI System. Its review process builds on his work on Web Style System. [Author](https://www.linkedin.com/in/davidlgorman/) · [Web Style System](https://github.com/ThoseGormans/web-style-system)
+
+## License and citation
+
+You can use, change, and share this skill under the MIT License. Keep the copyright and license notices with copies or substantial portions of the work. [MIT License](LICENSE)
+
+To credit the project, select **Cite this repository** on GitHub. Citation is optional. [Citation file](CITATION.cff) · [How to cite a specific copy](docs/LICENSING.md)
+
+To suggest a change or report a private issue, use the [contribution guide](CONTRIBUTING.md) or the [security policy](SECURITY.md).
 
 ## Buy me a coffee
 

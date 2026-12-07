@@ -2,9 +2,9 @@
 
 [Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
 
-To use the skill in your own project, download the ZIP file. Copy the `web-kpi-system` folder to the location for your assistant.
+For Codex or Claude Code, [download the skill ZIP](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip). Extract it. Copy the whole `web-kpi-system` folder to the [location for your assistant](#choose-where-to-install-the-skill).
 
-To see a sample first, open the [findings report](../examples/booking-findings.pdf). To try an example dashboard, download the ZIP and follow [Get the files](#get-the-files).
+For Claude in a web browser, use the [upload steps](#use-claude-in-a-web-browser). For examples, open the [findings report](../examples/booking-findings.pdf) or [get the full project](#get-the-files).
 
 ## What the assistant needs
 
@@ -15,6 +15,8 @@ The assistant needs a tool to open and inspect each page. You receive the report
 In phase 6, the assistant uses Python 3 to build the optional dashboard. You can open the finished file in your browser.
 
 ## Get the files
+
+Use the full project ZIP for the examples, tests, and guides.
 
 1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system).
 2. Select **Code → Download ZIP** on `main`.
@@ -27,7 +29,7 @@ For a household inventory, open `examples/inventory.html`. The [sample guide](..
 
 ## Choose where to install the skill
 
-To use the skill in several projects, choose the personal folder. To use it in 1 project, choose the folder in that project.
+To use the skill in several projects on your computer, choose the personal folder. To use it in 1 project, choose the folder in that project.
 
 | Assistant | Personal folder | Folder in the project |
 | --- | --- | --- |
@@ -38,31 +40,47 @@ The symbol `~` means your home folder. On Windows, enter `%USERPROFILE%` in the 
 
 1. If the destination already contains this skill, use the [update procedure](#update-an-existing-installation).
 2. If the destination folder does not exist, create it.
-3. Copy `web-kpi-system` from the extracted `skills` folder into the destination.
-4. Look in `web-kpi-system` for `SKILL.md`, `agents`, `assets`, `references`, and `scripts`.
-5. Open a new session in your assistant.
+3. Copy the complete `web-kpi-system` folder into the destination. Keep `LICENSE` and `CITATION.cff` with the skill.
+4. Open the copied folder. Make sure that `SKILL.md`, `agents`, `assets`, `references`, and `scripts` are inside it.
+5. Open your project in a new session.
 
-For example, a personal Codex installation contains `~/.agents/skills/web-kpi-system/SKILL.md`.
+For a project installation, the instruction file has one of these paths.
+
+- Codex uses `.agents/skills/web-kpi-system/SKILL.md`.
+- Claude Code uses `.claude/skills/web-kpi-system/SKILL.md`.
+
+If you use both assistants, copy the same skill folder to each assistant’s destination.
 
 <a id="check-the-installation"></a>
 
 ## Test the installation
 
-In **Codex**, send this request.
+In **Codex**, type `$` to find the skill. Select `web-kpi-system` or send this request.
 
 > Use $web-kpi-system to suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 
-In **Claude Code**, enter this command.
+In **Claude Code**, type this command in the chat.
 
-```text
-/web-kpi-system Suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
-```
+> /web-kpi-system Suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 
 A key performance indicator (KPI) measures progress toward a goal. The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
 
 When you are ready to examine a project, start with the [app description and phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review).
 
 If the assistant cannot find the skill, look for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
+
+## Use Claude in a web browser
+
+1. [Download the skill ZIP](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip). Keep it as a ZIP file.
+2. In Claude, open **Customize → Skills**.
+3. Select **+ → Create skill → Upload a skill**.
+4. Upload `web-kpi-system.zip`.
+5. Turn on the skill.
+6. In a new chat, ask **Use Web KPI System. Suggest 1 KPI for a fictional booking app. Explain what to count.**
+
+For a project review in a web chat, share only the files or notes you may upload. To examine files on your computer, open the local project in Codex or Claude Code.
+
+If the upload option is missing, review the settings for skills and file creation. [Claude Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ## Use another assistant
 

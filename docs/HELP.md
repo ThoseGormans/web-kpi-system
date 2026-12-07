@@ -176,4 +176,4 @@ Keep project reports and screenshots private. Use fictional records to show the 
 4. Remove credentials, private links, and personal data.
 5. Send the example to the project maintainer through an approved channel.
 
-If you suspect a security issue, contact the maintainer privately. Do not post sensitive details in a public issue.
+For a security issue, use the [private reporting instructions](../SECURITY.md).

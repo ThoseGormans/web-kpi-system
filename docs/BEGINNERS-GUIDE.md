@@ -9,10 +9,18 @@ A key performance indicator (KPI) measures progress toward a goal. The assistant
 ## Start the guided review
 
 1. [Install the skill](INSTALL.md).
-2. Open your project in Codex.
-3. Send this request.
+2. Open your project in Codex or Claude Code.
+3. Send the request for your assistant.
 
-> Use $web-kpi-system for phase 1. Help me choose my first KPIs. Use my local project and fictional test records.
+**Codex**
+
+> $web-kpi-system Start phase 1. Help me choose my first KPIs. Use my local project and fictional test records.
+
+**Claude Code**
+
+> /web-kpi-system Start phase 1. Help me choose my first KPIs. Use my local project and fictional test records.
+
+Use the same skill name at the start of a new chat. In the current review, you can send the requests below as written.
 
 If you have not described the app, the assistant starts with this question.
 
@@ -69,14 +77,14 @@ You can also [follow a store review](STORE-WALKTHROUGH.md) for carts, orders, an
 
 ## Choose a shorter review
 
-| Your goal | Request to copy into Codex |
+| Your goal | What to ask |
 | --- | --- |
-| Get the findings only | Use $web-kpi-system for phase 1 only. Use local code to recommend high-level KPIs. Stop after the PDF and register. |
-| Learn how the skill works | Explain $web-kpi-system with a fictional example. Do not open an application. |
-| Review existing reports | Use $web-kpi-system to audit the reports in this local project. Stop after the findings. |
-| Review code only | Use $web-kpi-system to trace the daily count through this project’s code. Do not sign in. |
-| Get ideas first | Use $web-kpi-system to suggest what I should measure from these notes. Stop after the proposal. |
-| Test 1 approved rule | Use $web-kpi-system to verify the approved daily request count against the attached fictional records. |
+| Get the findings only | Use local code to recommend high-level KPIs. Stop after the phase 1 PDF and register. |
+| Learn how the skill works | Explain the skill with a fictional example. Use the example only. |
+| Review existing reports | Audit the reports in this local project. Stop after the findings. |
+| Review code only | Trace the daily count through this project’s code. Use code only. |
+| Get ideas first | Suggest what I should measure from these notes. Stop after the proposal. |
+| Test 1 approved rule | Compare the approved daily request count with the attached fictional records. |
 
 If you already have a KPI list, go to [Create an editable dashboard](#create-an-editable-dashboard). For a local plan or draft, say which phases you want. The assistant records pending decisions and skips unrequested changes.
 
@@ -84,7 +92,7 @@ If you already have a KPI list, go to [Create an editable dashboard](#create-an-
 
 You can share local code, screenshots, or notes. If you want the assistant to inspect a signed-in page, name the test session it can use.
 
-> Use $web-kpi-system to audit the local test app in this project. Compare the manager’s dashboard with the code for the same version. Use only the authorized test session.
+> Audit the local test app in this project. Compare the manager’s dashboard with the code for the same version. Use only the authorized test session.
 
 If you must sign in, use the project’s secure browser procedure. Keep passwords, codes, and session data out of chat. Remove personal information from images and files.
 
@@ -132,7 +140,7 @@ In phase 6, the assistant asks whether you want a sample dashboard based on the 
 
 You can also request a draft directly from a saved plan or list. The assistant can build the sample without changing your app.
 
-> Use $web-kpi-system. Create an editable dashboard from my KPIs. Use suggested settings.
+> Create an editable dashboard from my KPIs. Use suggested settings.
 
 **Use suggested settings** lets the assistant choose a name, measures, and a display from the findings. It confirms who may see private totals. To choose settings yourself, leave that sentence out of your request.
 
@@ -157,4 +165,4 @@ Keep the review files together in your private folder. If you cannot save files,
 
 To continue in a new chat, provide the private review folder or the saved status from the conversation. For earlier versions, see [how the phase numbers changed](HELP.md#my-saved-instructions-use-the-earlier-phase-numbers).
 
-> Use $web-kpi-system to resume this review from the saved status. Compare the current evidence with the saved version. Continue with the next unfinished task in the same mode.
+> Resume this review from the saved status. Compare the current evidence with the saved version. Continue with the next unfinished task in the same mode.

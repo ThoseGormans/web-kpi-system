@@ -96,6 +96,55 @@ Use opening and closing totals for the same account scope. Net growth is closing
 
 Confirm what completed deletion means in this app. Count distinct requests by request time and completed deletions by completion time. A disabled account can still exist. Current accounts alone cannot reconstruct completed deletions or historical account totals. Seek permitted aggregate snapshots or lifecycle records with sufficient coverage. If history is unavailable, show **Unknown** for those periods. Respect deletion and retention rules when proposing future aggregates.
 
+## Application health dashboard
+
+Check these areas alongside the app's main business tasks. Use the [existing alerts and dashboards](investigation.md#inventory-application-alerts-and-dashboards) to find current coverage.
+
+| Area | What to investigate |
+| --- | --- |
+| Use and access | New and active accounts, returning accounts, successful sign-ins, distinct accounts signing in, and failed sign-ins. |
+| Important tasks | Completed tasks, failed attempts, and time until the user can use the result. Keep the client and app release visible. |
+| Application errors | Check [null reference errors and high-severity events](#application-errors) in the browser, application service, or iOS client. |
+| iOS use and stability | Sessions, active devices, release adoption, crashes, hangs, and launch time. Check [iOS measurement limits](performance.md#check-the-ios-app). |
+
+For an application that uses HTTP or HTTPS, offer the following 2 recommendations. Give each its own card, even if data is missing. For an application without HTTP, record **Does not apply** and explain why.
+
+| Candidate | What counts | Decision |
+| --- | --- | --- |
+| 5xx server errors | One eligible application request with a final status from 500 through 599. Status 503 is part of that total. | Which app operation needs investigation after a server error? |
+| 403 access denials | One eligible application request with a final status of 403. Check intended permissions before labeling a denial unexpected. | Did a permission change block people who should have access? |
+
+Use one observation point for each count. Check the [status and coverage rules](phase-1.md#example--does-the-app-record-http-503-responses). Review other status codes as evidence for existing alerts or an explicitly requested investigation. Keep the default HTTP recommendations to these two cards.
+
+If an existing rule already matches a card, link it as **Existing**. Ask **Do you want to define this KPI?** for each card. An owner can decline an existing or proposed measure. A silent owner has made no decision.
+
+### Application errors
+
+Consider two questions when reviewing an app release. Offer a card for each measure that supports a distinct decision. The owner can decline either measure. If an existing card answers the same question, offer a breakdown on that card.
+
+| Candidate | What counts | Decision |
+| --- | --- | --- |
+| Null reference errors | Each confirmed occurrence where app code tried to use a missing object or value. Check the recorded error type or runtime diagnostic. | Which screen or operation needs a fix? |
+| High-severity application events | Each distinct application event at a level included in the rule, whether or not it has an exception. | Which events need investigation after a release? |
+
+For null pointer errors, look for the runtime's specific evidence. Examples include a Java `NullPointerException` or a Swift diagnostic that confirms a forced unwrap of `nil`. An empty field, a general crash code, or the word “null” alone leaves the cause **Unknown**.
+
+For severity, check the app's logging configuration and the provider's mapping. Read the severity field to find the original level. Record the exact levels included, such as `FATAL`, `SEVERE`, or `CRITICAL`.
+
+If a mapping is missing, report the original label and its observed count. For example, “The source recorded one SEVERE entry. Its effect on checkout is unknown.” Keep its contribution to a combined severity total **Unknown**.
+
+Use a permitted event identifier or another verified link to count repeated copies once. Count separate occurrences of the same problem separately. A group of similar errors can contain many occurrences. If the sources cannot be matched, give separate counts and mark the combined total **Unknown**.
+
+Mark the error as handled, unhandled, or **Unknown** according to the evidence. Check unhandled exceptions and iOS crash reports even when they have no severity field.
+
+Use a task record to confirm a failed attempt. Use a crash report or equivalent termination evidence to confirm a crash. A high-severity label alone cannot prove either outcome.
+
+A single occurrence can qualify as a null error and a high-severity event. It can also explain a 5xx reply. Keep these counts separate. For a rate of affected sessions, divide distinct affected sessions by eligible sessions with comparable coverage.
+
+Show permitted totals by app version, platform, or affected task. Record any sampling or missing reports. Keep raw exception messages, stack traces, identifiers, and private values in the authorized source.
+
+Sources checked December 7, 2026. [OpenTelemetry severity mapping](https://opentelemetry.io/docs/specs/otel/logs/data-model/#mapping-of-severitynumber) · [Java logging levels](https://docs.oracle.com/en/java/javase/21/docs/api/java.logging/java/util/logging/Level.html#SEVERE) · [Apple Swift runtime errors](https://developer.apple.com/documentation/xcode/addressing-crashes-from-swift-runtime-errors)
+
 ## Online store
 
 Start with the questions the owner needs to answer. For example, how many orders came in, and how long have open carts been waiting?

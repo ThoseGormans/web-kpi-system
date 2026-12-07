@@ -19,7 +19,7 @@ Include the full rule and test, or reference the exact register path, review ver
 3. Specify the collection point, calculation, unit, time zone, period, exclusions, and treatment of retries.
 4. Specify the display label, permitted action, freshness information, and handling of missing data.
 5. Use the selected feed plan. Test that the expected history is readable, repeated updates keep the same counts, and missing periods appear as unknown. Distinguish simulated checks from observed history.
-6. Give a small acceptance example and a failed read or access check. Name applicable project checks, boundaries, and infrastructure decisions that still need permission.
+6. Give a small acceptance example and a failed read or access check. Name applicable project checks. Record any external data dependency that prevents the app from showing a reliable result.
 
 For an existing KPI, the prompt can direct the assistant to keep and check the current calculation. If the source is unknown, specify how to find it before writing code. Use verified storage locations and restrict private measurements to authorized readers.
 

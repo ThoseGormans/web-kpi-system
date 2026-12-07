@@ -32,6 +32,20 @@ For **Interaction responsiveness**, measure the delay from input to visible feed
 
 For **Task reliability**, count eligible attempts by outcome for each important journey. Keep network, server, and rendering times as diagnostics unless a separate decision needs one of them.
 
+## Check the iOS app
+
+When the app has an iOS client, review its existing application reports. Check permitted App Store Connect, Xcode Organizer, or app records. Record the app version, iOS version, reporting period, source, and population covered.
+
+- For acquisition, compare first-time downloads with recorded first opens when both sources permit it. Identify what each source counts.
+- Use sessions and active devices to check use. For retention, name the starting group and the return period. For release adoption, define what counts as using the release and which devices qualify.
+- Check crashes and hangs separately. Record each source's unit. A crash-free session rate needs eligible sessions and evidence identifying sessions with a crash.
+- Check launch time and time until the first important screen is usable. Apple's launch measurement ends at the first frame. An app that resumes may already have a running process.
+- Check whether a task succeeded after offline use or a retry. A request can fail before any HTTP response arrives.
+
+App Store downloads, devices, sessions, and customer accounts count different things. Identify opt-in limits, reporting delays, and missing releases. Mark unavailable values **Unknown**. Compare versions only when their populations and measurement rules are comparable.
+
+Apple describes the available usage measures and their coverage. Recheck the applicable definitions for the review. Sources checked on December 7, 2026. [App usage](https://developer.apple.com/help/app-store-connect-analytics/engagement/app-usage/) · [Launch time](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time) · [Xcode Organizer performance reports](https://developer.apple.com/documentation/Xcode/analyzing-the-performance-of-your-shipping-app)
+
 ## Define and audit each candidate
 
 Record the decision, reader, display location, and action a poor result would trigger. Specify the unit, eligible attempts, start, finish, clock, reporting period, and exclusions. Propose these settings during discovery. Use the [Phase 1 interview](phase-1.md#present-one-recommendation) to settle them one at a time after **Yes**.

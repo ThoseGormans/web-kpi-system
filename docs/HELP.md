@@ -26,7 +26,7 @@ Open `KPI-FINDINGS.pdf` in your private review folder. This report shows what yo
 
 You can review the files after you decide on each recommendation and finish the definitions you chose. Both files use the same report version. A card number such as **dc01** identifies the same choice in both.
 
-If you decline every recommendation, both files show those exclusions. You can still approve the report.
+If you decline every recommendation, both files show those exclusions. They also list the existing application dashboards and alerts found during the review. You can still approve the report.
 
 Phase 1 stays open until you approve the exact version the assistant presents. To change a definition, tell the assistant what to correct. You receive a revised PDF and register to review.
 

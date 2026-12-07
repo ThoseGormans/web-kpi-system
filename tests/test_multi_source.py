@@ -89,6 +89,41 @@ class MultiSourceTests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(phase_one.Invalid):
                 phase_one.render_register(incomplete)
 
+    def test_application_inventory_survives_declining_all_recommendations(self):
+        packet = read_json(ROOT / "tests/app-monitoring.json")
+        entries = packet["discovery"]["appMonitoring"]
+        pages = pdf_pages(io.BytesIO(phase_one.render(packet)))
+        report_section = " ".join(page for page in pages if "Application alerts and dashboards" in page)
+        register = phase_one.render_register(packet).decode("utf-8")
+        register_section = register.split("## Application alerts and dashboards (3)", 1)[1].split("\n## ", 1)[0]
+        for entry in entries:
+            for field, value in entry.items():
+                with self.subTest(title=entry["title"], field=field):
+                    self.assertIn(value, report_section)
+                    self.assertIn(phase_one.markdown_text(value), register_section)
+        self.assertIn("Selected definitions (0)", register)
+        self.assertIn("Excluded recommendations (2)", register)
+        self.assertNotIn("Draft implementation prompt", register)
+
+    def test_current_report_requires_a_monitoring_inventory_even_when_access_is_unknown(self):
+        self.packet["reportFormat"] = "dashboard-feed-v3"
+        discovery = self.packet["discovery"]
+        with self.assertRaises(phase_one.Invalid):
+            phase_one.report_sheets(self.packet)
+        check = dict(title="iOS dashboard list", kind="Source check", scope="iOS app", rule="Unknown",
+                     source="Owner confirmed the list was restricted.", audience="Unknown", response="Ask the mobile lead.",
+                     coverage="Contents unverified.")
+        for value in ([], "Unknown", [None], [dict(check, kind="Server hardware")], [dict(check, coverage="")]):
+            discovery["appMonitoring"] = value
+            with self.subTest(value=value), self.assertRaises(phase_one.Invalid):
+                phase_one.report_sheets(self.packet)
+        discovery["appMonitoring"] = [check]
+        report = " ".join(pdf_pages(io.BytesIO(phase_one.render(self.packet))))
+        self.assertIn("iOS dashboard list", report)
+        self.assertIn("Contents unverified.", report)
+        self.assertIn("Dashboard data sources", report)
+        self.assertIn(self.rules["O1"]["dashboardFeed"]["resultStore"], report)
+
     def test_dashboard_and_private_guide_reproduce_the_source_handoff(self):
         data = read_json(SAMPLES / "dashboard.json")
         sources = read_json(SAMPLES / "sources.json")

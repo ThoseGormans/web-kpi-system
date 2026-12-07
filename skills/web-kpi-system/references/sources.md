@@ -27,17 +27,24 @@ Use safe references such as a project file and line, a report name, or an eviden
 
 Prefer an existing, authorized report or server operation that returns the required totals. If it omits a condition, identify the missing field or propose a separate calculation. Never change an existing report during the review.
 
+Trace each application alert and dashboard to its source. A configured alert proves that the rule exists. Check its event history if the owner needs to know whether it fired. Record the permitted audience by role. Omit private addresses, account IDs, and notification destinations.
+
+For critical HTTP results, identify the final status returned for each eligible application request. Count final 5xx replies and final 403 access denials separately. Match client and server records for the same request where possible. Keep a connection failure without a response separate from a confirmed status. A missing reply or a 403 alone cannot establish its cause.
+
 ## Find the records
 
 | Source | What to identify | Common limit |
 | --- | --- | --- |
 | Database | Table, view, or container. Record type, key, status, timestamp, and account filter. | Current records can omit earlier changes or deletions. |
 | Logs or analytics | Stream, event, task key, event time, receipt time, and outcome. Check sampling and retention. | A click, retry, or accepted request cannot prove completion. |
+| Application errors and crash reports | Error type, original severity, app release, occurrence key, and handling outcome. Check which releases and devices supplied records. | One fault can produce several log entries. A crash count needs evidence that the application process stopped abnormally. |
 | Files or object storage | File list, object key, version, ownership, and proof of the required state. | A reference can exist after the file disappears. Presence alone cannot prove readability. |
 | Service or application programming interface (API) | Read operation, response fields, filters, version, page limits, and update delay. | A partial response can omit records. A retry can repeat them. |
 | Reports, exports, or spreadsheets | Report or sheet, columns, units, period, filters, export time, and access limits. | A reported total alone cannot identify the underlying fields or verify its own value. |
 
 For another source, identify the equivalent records and read operation. Use current provider documentation for technical setup. Use project evidence for the actual schema and rules.
+
+For a severity-based alert, check which app logger sets the level and how the collector maps it. Preserve the original label in the private rule. Use an error type or a safe evidence reference in reports. Keep raw messages, stack traces, and request contents out of dashboard data. [OpenTelemetry severity fields](https://opentelemetry.io/docs/specs/otel/logs/data-model/#severity-fields)
 
 When you combine sources, name the keys on both sides. Include the account in every link. Count each eligible outcome once.
 
@@ -122,7 +129,7 @@ A feed supplies updated records or totals to a dashboard. Copy the selected rule
 | `refresh` | When records arrive, when the total updates, and when an update counts as late. |
 | `history` | What to keep, at which interval, for how long, and with whose approval. |
 | `backfill` | Which earlier periods can be calculated, which are missing, and when reliable collection can start. |
-| `infrastructure` | Which existing job and storage can serve this rule. Identify any new component the owner must authorize. |
+| `infrastructure` | Which existing job or storage can serve this app rule. Record any missing dependency for a separate decision. |
 | `operations` | Who checks failed or late updates and what that person does next. |
 | `verification` | How to compare a new total with an independent count and test missing, late, or repeated records. |
 | `collection` | Which operation reads each source, what it reads, and when. Identify any proposed instrumentation or collection job. |

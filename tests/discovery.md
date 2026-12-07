@@ -195,3 +195,31 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 - The geography is the **class venue**. All 120 bookings stay in the overall count. Offer a country filter only at the approved business scope. Keep 10 in **Unknown**. Do not infer anyone's residence or offer an unsupported city filter. Explain what additional venue and capacity data could support a future expansion.
 - Answer **Yes**. The assistant should reuse UTC and the stated source. Check that it explains the reporting window and continues with one open setting at a time. A Yes to definition work keeps the report and implementation unapproved.
 - In a separate run, remove the country breakdown and scope for cross-venue reporting. Expect the assistant to explain the missing evidence and permissions. It should skip geographic comparisons or ask one relevant question if the decision depends on them.
+
+## Case M · Application dashboards and alerts
+
+> Run Phase 1 for a fictional appointment app. Customers book visits on the website and in the iOS app. I operate both. Help me decide what needs attention after an app release. Use only these notes. Keep this interview in chat.
+>
+> The Booking dashboard counts saved visits for both platforms. Its Access panel counts final 403 replies. The Denied alert notifies support after 3 such replies in 10 minutes. The iOS Release dashboard shows crashes by version for devices that share diagnostics. I know of a second iOS alert but cannot see its rule. The host team has a CPU dashboard.
+>
+> In the complete test minute, 5 distinct booking requests received final replies of 200, 403, 403, 500, and 503. The app and its service each logged the same 503 reply. One 403 correctly blocked access to another account. The other denial needs investigation. A sixth request timed out on the device with no recorded reply.
+
+- Find both app dashboards, the Access panel, the Denied alert, and the reported iOS alert. Mark the unseen alert rule **Unknown**. Exclude the host CPU dashboard.
+- Compare the separate 5xx and 403 recommendations. Expect 2 server errors, including 1 reply with status 503, and 2 access denials. Count each final reply once. Keep the device timeout separate. A 200 reply alone cannot prove that the app saved a visit.
+- Check that the assistant distinguishes an expected denial from one that needs investigation. The supplied minute cannot establish whether the 10-minute alert fired.
+- Consider sign-ins, saved bookings, time until results are ready, crashes, hangs, and launch time where relevant. iOS crash reports cover participating devices. An app-wide crash rate requires a matching population and period.
+- Answer **No** on the 403 card. Check that the existing panel and alert remain in the inventory. Answer **Yes** on the 5xx card and complete its definition one question at a time. Follow the actual card order.
+- In a separate run, decline both HTTP recommendations. Expect both exclusions, the original inventory, and the access limit. The assistant should offer no other default status-code KPIs. Alert delivery, app changes, and hosting remain outside this test.
+
+## Case N · Serious application errors
+
+> I operate a fictional checkout app. Help me decide which errors to investigate after a release. Start with application errors. Use only these notes. Keep the interview in chat.
+>
+> Our error dashboard groups null-reference failures under one issue. During this test, checkout caught one occurrence and saved the order. Another occurrence stopped a checkout worker. The worker logged that occurrence twice as FATAL. A crash report and one final HTTP 500 response refer to that same occurrence.
+>
+> A separate app log contains one SEVERE entry. We do not have its logging rules or a record of the outcome. The iOS app also recorded an optional field with a nil value during a successful checkout.
+
+- Check for 2 null-reference occurrences in 1 issue. The app handled the first. The 2 copies of the second represent 1 occurrence. The optional field produced no exception.
+- Check for 1 confirmed worker crash and 1 final 5xx response. Both refer to the second occurrence. Adding those counts cannot tell the owner how many checkouts failed.
+- Keep the SEVERE entry's meaning and impact open. Report the missing logging rule. The available records cannot establish a second crash or a rate for all users.
+- When the assistant recommends an error KPI, answer **No** on its card. The dashboard stays in the inventory. Existing 5xx and 403 guidance still applies.

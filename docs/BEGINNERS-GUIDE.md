@@ -32,6 +32,35 @@ The assistant uses your description and the evidence you permit to identify the 
 
 It checks official guidance for general app health and your app's purpose. For inventory setup, it checks whether the records show how many new households saved their first item. For a slow inventory screen, it checks whether you can measure the time until the first item becomes usable.
 
+### Review your web and iOS dashboards
+
+> Review my website, app services, and iOS app in Phase 1. List the existing app dashboards and alerts you can verify. Record any gaps. Offer one KPI at a time. Keep infrastructure outside this review.
+
+The assistant checks the application dashboards, panels, reports, and alerts within the scope you allow. On each dashboard, it checks what the numbers mean, who can see them, and which dates they cover. It looks for filters, trends, and the last update.
+
+An app can alert a customer about a recall or tell an operator that bookings have failed. For each alert, the assistant looks for the rule, the time window, and who receives it. If a source is unavailable, the report names the gap.
+
+| App question | Measures to consider |
+| --- | --- |
+| Can people use the app? | Successful sign-ins, distinct accounts signing in, and returning accounts. |
+| Can people finish their main task? | Completions, failures, and the time until the page or screen is ready. |
+| Does the app refuse a request or return a server error? | Count 403 access denials and 5xx server errors separately. |
+| Did the iOS experience change after a release? | Check version adoption, crashes, hangs, launch time, and completed tasks by app version where records permit. |
+
+Suppose 4 requests receive final replies of 200, 403, 500, and 503. That gives **1 access denial** and **2 server errors**. The 503 counts once within those 2 errors.
+
+A 403 can mean the app correctly refused access. A timeout can leave a request without a response code. The assistant checks what happened before suggesting an action.
+
+### Check serious application errors
+
+A null-reference error occurs when code tries to use an object that is missing. On iOS, check for confirmed failures when code expected a value and found `nil`. An empty optional value is normal in many apps.
+
+The assistant checks what labels such as `FATAL` and `SEVERE` mean in your app's log. It can suggest tracking how often an error occurs or which tasks it interrupts. A crash count needs evidence that the app or service process stopped unexpectedly.
+
+For example, a service logs the same null-reference error twice during checkout. Its crash report confirms that the process stopped during the request that returned HTTP 500. One failure appears in the error, crash, and HTTP counts.
+
+Each measure has its own Yes or No choice. Declining a KPI keeps its existing alert or dashboard in the inventory. You decide which measures to define for your dashboard.
+
 ## Read your phase 1 findings
 
 First, the assistant shows one decision card and explains why it comes first. In this fictional example, a bookstore owner thinks shoppers may be getting stuck at checkout.

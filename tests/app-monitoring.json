@@ -1,0 +1,109 @@
+{
+  "project": "Harbor Books",
+  "version": "1",
+  "reportFormat": "dashboard-feed-v3",
+  "appType": "Web and iOS book catalog",
+  "fictional": true,
+  "scope": "Customer catalog requests on December 1, 2026, from 12:00 to 12:10 Coordinated Universal Time (UTC).",
+  "summary": "The owner wants to see which catalog problems the team already tracks. The owner declined both proposed KPIs.",
+  "coverage": "This fictional review covers supplied application records and settings. The web alert list was unavailable.",
+  "tasks": [{
+    "title": "Open a book in the catalog",
+    "action": "A reader opens a book in the web or iOS app.",
+    "saved": "E1 contains 5 distinct catalog requests. Their final replies were 200, 503, 500, 403, and 200.",
+    "reported": "The app team has an error alert and a mobile access panel.",
+    "rule": "The alert counts final 5xx replies in 10 minutes. The panel counts reported iOS 403 replies each day.",
+    "check": "The supplied requests give 2 server errors and 1 access denial. The 503 is one of the 2 server errors.",
+    "gap": "The records cannot show why the request was denied. Notification delivery is unknown.",
+    "next": "The owner kept the current alert and panel. The web alert inventory is incomplete."
+  }],
+  "recommendations": [],
+  "excluded": [
+    {"id":"H1", "title":"Catalog server errors", "reason":"Owner wants to keep the existing alert."},
+    {"id":"H2", "title":"Catalog access denials", "reason":"Owner deferred a count across both apps."}
+  ],
+  "decisionCards": [
+    {
+      "decisionId":"dc01", "id":"H1", "version":"1",
+      "meaning":"Start here because errors can stop readers from opening books.",
+      "track":"Count each eligible catalog request that ends with status 500 through 599.",
+      "example":"Of 5 replies, one 503 and one 500 give 2 server errors.",
+      "filters":"App and reporting period.", "expansions":"Compare book list and book detail requests.",
+      "audience":"App operator.", "source":"Final catalog response records.",
+      "gap":"Only 10 minutes of replies were checked."
+    },
+    {
+      "decisionId":"dc02", "id":"H2", "version":"1",
+      "meaning":"Review a change in access denials when readers report that they cannot open a book.",
+      "track":"Count each eligible catalog request that ends with status 403.",
+      "example":"One 403 among 5 final replies gives 1 denial.",
+      "filters":"App and reporting period.", "expansions":"Compare releases with enough records.",
+      "audience":"App operator.", "source":"Final catalog response records.",
+      "gap":"The status alone cannot show whether the access rule worked as intended."
+    }
+  ],
+  "discovery": {
+    "appMonitoring":[
+      {
+        "title":"Catalog error alert", "kind":"Alert", "scope":"Catalog application programming interface (API), web and iOS.",
+        "rule":"More than 5 final 5xx replies in 10 minutes.",
+        "source":"E2. Catalog alert settings.", "audience":"App operator.", "response":"Check failed customer tasks.",
+        "coverage":"The rule is enabled. Notification delivery is unknown."
+      },
+      {
+        "title":"Mobile access panel", "kind":"Dashboard", "scope":"iOS catalog, release 3.",
+        "rule":"Count final 403 replies reported by the iOS app each day.",
+        "source":"E3. Mobile access dashboard.", "audience":"Mobile team.", "response":"Review access denials on the book detail page.",
+        "coverage":"The panel covers customers who shared diagnostics. A complete daily count is unknown."
+      },
+      {
+        "title":"Web alert list", "kind":"Source check", "scope":"Catalog website.",
+        "rule":"Unknown.", "source":"E4. The owner could share only dashboard settings.",
+        "audience":"Unknown.", "response":"Ask the web app owner.",
+        "coverage":"The reviewer could not open the alert list."
+      }
+    ],
+    "journeys":[{
+      "title":"Read a book description", "actors":"A catalog reader.", "goal":"View the selected book.",
+      "start":"The reader opens the book detail page.", "ready":"The correct description becomes visible.",
+      "evidence":"E1 records final responses. It cannot prove when the description became visible."
+    }],
+    "research":[{
+      "title":"HTTP response status codes", "url":"https://www.rfc-editor.org/rfc/rfc9110.html#section-15",
+      "checked":"2026-12-07", "fit":"Separate service errors from requests the app refused.",
+      "definition":"5xx identifies server errors. A 403 response means the server refused the request.",
+      "kpis":["H1","H2"]
+    }],
+    "candidates":[
+      {
+        "id":"H1", "title":"Catalog server errors", "status":"Existing", "priority":"Core",
+        "question":"How many catalog requests ended in server errors?", "outcome":"The catalog returns a final 5xx status.",
+        "rule":"The existing alert counts distinct final 5xx replies in 10 minutes.",
+        "source":"E1 and E2. Request key, completion time, app, and final status.",
+        "coverage":"The sample covers 10 minutes. The alert settings use the same event.",
+        "gap":"The sample cannot verify a full day.", "decision":"Check whether catalog requests are failing.",
+        "risk":"Counting a client copy of the same response would count one request twice."
+      },
+      {
+        "id":"H2", "title":"Catalog access denials", "status":"Different rule", "priority":"Core",
+        "question":"How many catalog requests did the app refuse?", "outcome":"The catalog returns a final 403 status.",
+        "rule":"The existing panel counts only participating iOS clients. The proposed count covers both apps.",
+        "source":"E1 and E3. Request key, completion time, app, and final status.",
+        "coverage":"Only the 10-minute catalog sample covers both apps.", "gap":"No full day was checked.",
+        "decision":"Review whether a change in denials warrants an access check.",
+        "risk":"An expected denial can protect a restricted book."
+      }
+    ],
+    "story":[{
+      "title":"Five catalog replies", "comparison":"Five distinct requests in 10 minutes had 2 server errors and 1 access denial.",
+      "observation":"The 503 was one of the 2 server errors.", "interpretation":"The team can review the two types separately.",
+      "breakdown":"The mobile panel covers a subset of iOS clients.", "decision":"The owner retained the existing tracking.",
+      "limits":"Longer trends, the cause of the denial, and web alert coverage are unknown."
+    }],
+    "pageMap":[{
+      "title":"Catalog details", "sourcePage":"Book detail page in the web and iOS apps.", "displayPage":"Operator alert and mobile access panel.",
+      "audience":"App operator and mobile team within their permitted scope.", "kpis":["H1","H2"]
+    }],
+    "performance":[]
+  }
+}

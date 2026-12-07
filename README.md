@@ -53,6 +53,10 @@ For Claude on the web, upload the skill ZIP. On GitHub, open the file and select
 
 The assistant checks what people came to do and how your app records success. It researches general app health and your main tasks, including useful measures your dashboards do not show. It checks the findings against the screens, code, and records you share.
 
+Phase 1 lists the existing dashboards and alerts it finds for your website, app services, and iOS app. It checks common measures such as sign-ins, completed tasks, and iOS crashes. For apps that use HTTP, it offers **5xx server errors** and **403 access denials** as separate choices.
+
+You can decline either measure. The review stays at the application layer. It also checks null-reference errors and events labeled `FATAL` or `SEVERE`. [Review your web and iOS dashboards](docs/BEGINNERS-GUIDE.md#review-your-web-and-ios-dashboards)
+
 For example, a search can receive a successful server response while the user still sees a loading screen. The skill looks for evidence that the right results became usable. It reports gaps and recommends measures that support a decision. [Performance and reliability guide](skills/web-kpi-system/references/performance.md)
 
 | App type | Examples to investigate |

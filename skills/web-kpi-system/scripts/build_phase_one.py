@@ -52,6 +52,11 @@ DISCOVERY = {
                                             "coverage": "Source and coverage", "outcomes": "Attempt outcomes",
                                             "conditions": "Conditions", "response": "Decision and action"}),
 }
+APP_MONITORING = ("Application alerts and dashboards", {
+    "kind": "Record type", "scope": "Application and scope", "rule": "Rule and period",
+    "source": "Evidence checked", "audience": "Owner and readers", "response": "Action",
+    "coverage": "Coverage and limits",
+})
 AUDIT_QUESTIONS = {"question": "Business question", "outcome": "Qualifying outcome", "risk": "What could mislead"}
 STATUSES = {"Existing", "Different rule", "Can calculate", "Data missing", "Unknown", "Does not apply"}
 PRIORITIES = {"Core", "Supporting", "Not recommended"}
@@ -342,11 +347,18 @@ def selected_kpi_sheets(data, title, rule, coverage, subtitle, metrics):
     return [(title, overview, subtitle), *continuation]
 
 
+def discovery_sections(data):
+    if data.get("reportFormat") == "dashboard-feed-v3":
+        return {"appMonitoring": APP_MONITORING, **DISCOVERY}
+    return DISCOVERY
+
+
 def discovery_sheets(data, choices, metrics):
     discovery = data["discovery"]
     with_cards = "decisionCards" in data
     has_limit = with_cards and isinstance(discovery, dict) and "researchLimit" in discovery
-    check_fields(discovery, ("researchLimit",) if has_limit else (), DISCOVERY)
+    sections = discovery_sections(data)
+    check_fields(discovery, ("researchLimit",) if has_limit else (), sections)
     if with_cards and (not discovery["journeys"] or not discovery["story"]):
         raise Invalid("Describe at least one user journey and one business story. Record unknowns and limits.")
     if with_cards and not discovery["research"] and not has_limit:
@@ -362,9 +374,12 @@ def discovery_sheets(data, choices, metrics):
     selected_versions = {entry["id"]: entry["version"] for entry in data["recommendations"]} if with_cards else {}
     # Research comes before the audit on paper. Its links can be checked after the audit.
     research_ids = []
-    for section, (label, fields) in DISCOVERY.items():
+    for section, (label, fields) in sections.items():
         entries = discovery[section]
-        if not isinstance(entries, list) or len(entries) > 100:
+        if section == "appMonitoring":
+            if not isinstance(entries, list) or not entries:
+                raise Invalid("List the application alerts and dashboards. Include a source check when coverage is unknown.")
+        elif not isinstance(entries, list) or len(entries) > 100:
             raise Invalid(f"Use up to 100 entries for {section}.")
         groups = []
         for entry in entries:
@@ -390,6 +405,8 @@ def discovery_sheets(data, choices, metrics):
                     raise Invalid("Set offered to true or false.")
             else:
                 check_fields(entry, ("title", *labels))
+            if section == "appMonitoring" and entry["kind"] not in ("Alert", "Dashboard", "Source check"):
+                raise Invalid("Use Alert, Dashboard, or Source check for an application monitoring record.")
             if section == "research":
                 check_citation(entry)
             elif section == "candidates":
@@ -492,7 +509,7 @@ def report_sheets(data, metrics=None):
     other_fields = ("fictional", "tasks")
     with_feed = isinstance(data, dict) and "reportFormat" in data
     if with_feed:
-        if data["reportFormat"] not in ("dashboard-feed-v1", "dashboard-feed-v2") or not with_cards:
+        if data["reportFormat"] not in ("dashboard-feed-v1", "dashboard-feed-v2", "dashboard-feed-v3") or not with_cards:
             raise Invalid("Use a supported dashboard feed format with a complete decision-card report.")
         text_fields += ("reportFormat",)
     if has_recommendations:
@@ -537,7 +554,7 @@ def report_sheets(data, metrics=None):
                 raise Invalid("Include dashboardFeed for every selected KPI in this report format.")
             check_fields(kpi, fields, ("dashboardFeed",) if with_feed else ())
             if with_feed:
-                labels = FEED_LABELS_V2 if data["reportFormat"] == "dashboard-feed-v2" else FEED_LABELS
+                labels = FEED_LABELS if data["reportFormat"] == "dashboard-feed-v1" else FEED_LABELS_V2
                 check_dashboard_feed(kpi["dashboardFeed"], labels)
             check_label_spacing(kpi["version"])
             subtitle = f"Selected for definition   /   Rule version {kpi['version']}"
@@ -567,7 +584,7 @@ def report_sheets(data, metrics=None):
         discovery = discovery_sheets(data, choices, metrics)
         if with_cards:
             sheets.extend(decision_sheets(data, choices, metrics))
-        if data.get("reportFormat") == "dashboard-feed-v2" and len(recommendations) > 1:
+        if data.get("reportFormat") in ("dashboard-feed-v2", "dashboard-feed-v3") and len(recommendations) > 1:
             source_map = [(f"{kpi['id']} · {kpi['title']} · Rule {kpi['version']}", kpi["dashboardFeed"],
                            {"source": "Source to use", "collection": "Collection method"})
                           for kpi in recommendations]
@@ -647,7 +664,7 @@ def render_register(data, register_name="KPI-REGISTER.md"):
     selected = {entry["id"]: entry for entry in data["recommendations"]}
     declined = {entry["id"]: entry for entry in data["excluded"]}
 
-    for section, (label, fields) in DISCOVERY.items():
+    for section, (label, fields) in discovery_sections(data).items():
         entries = discovery[section]
         heading(label, len(entries))
         for entry in entries:

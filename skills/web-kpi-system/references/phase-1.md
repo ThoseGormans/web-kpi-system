@@ -6,8 +6,11 @@
 2. Map the main journeys, operators, records, and relationships. For each journey, identify the goal, starting action, and evidence of a usable result or completed task.
 3. [Research suitable measures](selection.md#research-suitable-measures) for general app health, domain outcomes, and [performance and reliability](performance.md). Open authoritative sources. Record the source, public link, date checked, suggested definition, affected KPI IDs, and reason it fits this decision. Keep private project details out of searches. Record restricted or unavailable research.
 4. Audit existing reports and tracking for each candidate, including journeys with no dashboard. Record how it works today. Check the current rule, fields, timestamps, access, history, and coverage. Describe what the source can prove and how someone could misread the result.
+   [Inventory the existing alerts and dashboards](investigation.md#inventory-application-alerts-and-dashboards) across the application clients and services in scope.
 5. Assign **Existing**, **Different rule**, **Can calculate**, **Data missing**, **Unknown**, or **Does not apply** under the [coverage rules](selection.md#compare-expected-measures-with-current-kpis). If a search finds no matching measure, write **not found in the sources checked** and name those sources. Use project evidence to establish whether the proposed rule can be calculated.
 6. Give each candidate a permanent KPI ID. Recommend a small core set by business value. Identify the reader, question, decision, and action. Keep useful candidates with missing data. Explain each important omission and keep diagnostic timings with the outcome they help explain.
+
+Use the [application health checklist](selection.md#application-health-dashboard) for standard web and iOS measures. For an HTTP application, offer **5xx server errors** and **403 access denials** as separate cards. The owner can decline either card.
 
 Consider which comparisons would explain growth, first useful results, continued use, task quality, or failure. Compare like periods, populations, definitions, and operating conditions. Label observations, interpretations, and evidence gaps. A trend alone cannot establish a cause.
 
@@ -91,7 +94,7 @@ A feed supplies the numbers the dashboard reads. Give every selected KPI a **Dat
 
 Compare one period with independent records for the same scope and rule. Record the result or the check still needed.
 
-Recommend an infrastructure change when the current system cannot meet the need. Name the component, explain why it must change, and describe the simpler option you examined. Explain how the change affects access, deletion, retention, and cost.
+For an application review, name any missing service the selected KPI needs. Record its effect on the result or history. Keep infrastructure monitoring and provisioning outside this review. A separate, authorized infrastructure review can evaluate changes to that service.
 
 The dashboard and its raw logs can have different retention periods. A private daily summary can meet the chart's needs with fewer stored details. Keep only permitted group labels and counts.
 
@@ -99,9 +102,21 @@ List the filters or calculations the summary cannot support. For example, one us
 
 ### Example · Does the app record HTTP 503 responses?
 
-HTTP 503 means a service is temporarily unavailable. Find the log or counter that records the final response at the layer the owner wants to measure. A gateway can return 503 before the app sees the request. An app exception alone cannot establish which response reached the gateway. Verify the status field, timestamp, route scope, sampling, and source coverage. Use permitted records or existing test evidence. [HTTP 503 definition](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4) · [OpenTelemetry HTTP status field](https://opentelemetry.io/docs/specs/semconv/registry/attributes/http/)
+HTTP 503 means a service is temporarily unavailable. Use the recorded final HTTP response for the reviewed application operation. Identify whether the source observes the response at the client or the service. An app exception alone cannot establish the final status. [HTTP 503 definition](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4) · [OpenTelemetry HTTP status field](https://opentelemetry.io/docs/specs/semconv/registry/attributes/http/)
+
+A gateway can return 503 before an application service sees the request. Use gateway evidence only if you can isolate the app's traffic. State which boundary produced or observed each response. Leave the cause **Unknown** when the source cannot identify it.
+
+Check the final status, timestamp, route scope, sampling, and coverage. Exclude unrelated traffic. Count each qualifying response once across client, service, and gateway copies.
 
 For a 503 rate, count only final responses with status 503 in the numerator. A rate for all server errors counts final responses with status 500 through 599. Keep these rules separate. Both can use all eligible final responses from the same layer as their denominator. Count each request attempt once. Document how client retries and internal retries differ. A request with no known response is a separate outcome. A complete day with no eligible responses has no rate. [HTTP server error class](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6)
+
+For **403 access denials**, count final responses with status 403. Keep 401 responses and failed sign-in events outside this count. An expected refusal can enforce the correct access rule. Confirm a permission defect only with evidence of the intended access. [HTTP 403 definition](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4)
+
+For a 403 rate, divide the 403 count by eligible final responses for the same routes, period, and observation point.
+
+**Fictional example.** One app returned 200, 403, 500, and 503 for 4 requests. That gives 2 server errors and 1 access denial.
+
+The 503 is already in the server error count. A second log entry for the same reply adds nothing.
 
 For a longer reporting period, first check that every requested day is complete. If a day is missing, show **Unknown** for the full period and identify the gap. For a complete period, add the daily counts before calculating the percentage. Test the oldest required date, a missing day, a repeated import, and a failed update. A provider can have different rules for accessible and archived logs. Verify the actual settings for this project. [Azure Monitor retention example](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure)
 
@@ -119,6 +134,8 @@ Choose an example that fits the owner's decision. Check which records the projec
 Prepare the final Phase 1 report after you finish each definition or record its exclusion. If the owner selected none, report the audit and the exclusions. If you made no recommendations, explain why.
 
 Use the same version, scope, and evidence in the PDF and [register](register.md).
+
+Include the application alerts and dashboards you found, even if the owner declined every KPI. List unavailable sources and the checks needed. A selection or decline leaves an existing dashboard or alert as you found it.
 
 When there are several selected KPIs, open the PDF with a source map. Show each KPI, its source and its collection method. Mark proposed sources and methods. Give the update schedule in the assessment for that KPI.
 
@@ -165,21 +182,25 @@ Run the command from the skill folder. Use absolute paths to the private files. 
 | `project`, `appType` | Safe project name and confirmed or provisional application type |
 | `scope` | Task or role, environment, period, and time zone where known |
 | `version`, `fictional` | Review version and a Boolean that identifies fictional data |
-| `reportFormat` | Set to `dashboard-feed-v2` for every new report. Use the original format to reproduce an archived report. |
+| `reportFormat` | Set to `dashboard-feed-v3` for every new report. Use the original format to reproduce an archived report. |
 | `coverage`, `summary` | Sources examined, dates, coverage limits, and main finding |
 | `tasks` | List of 1 to 100 audit sheets. Split conflicting rules across sheets if necessary. |
 | `decisionCards` | Every offered card in interview order, including declines. Use an empty list if nothing was offered. |
 | `recommendations` | Selected KPIs with completed definitions. Use an empty list if none were selected. |
 | `excluded` | Each declined KPI's `id`, `title`, and `reason`. Use **Owner declined. Reason not given.** if no reason was supplied. Use an empty list if none were declined. |
-| `discovery` | The 6 lists below. |
+| `discovery` | The 7 lists below. |
 
-Use unique KPI IDs across selections and exclusions, with up to 100 offered cards. For IDs and versions, use single spaces between words and leave no spaces at either end. Archived `dashboard-feed-v1` inputs use their original nine feed fields. Earlier decision-card inputs also keep their original format. Older PDF-only inputs use the earlier two-path command. For new reviews, include the v2 marker, all selected assessments, and both output paths.
+Use unique KPI IDs across selections and exclusions, with up to 100 offered cards. For IDs and versions, use single spaces between words and leave no spaces at either end.
+
+Archived `dashboard-feed-v1` inputs use their original nine feed fields. Archived `dashboard-feed-v2` inputs use 12 feed fields and the original 6 discovery lists. Earlier decision-card inputs also keep their original format. Older PDF-only inputs use the earlier two-path command.
+
+For new reviews, include the v3 marker, the application monitoring inventory, all selected assessments, and both output paths.
 
 Each `decisionCards` entry has 3 identifiers and 8 short text fields. Set `decisionId` to the stable card ID, `id` to the permanent KPI ID, and `version` to its rule version. The candidate with that KPI ID supplies the name and coverage status. Use `meaning` for the business meaning and reason, `track` for what it could track, and `example` for a fictional example. Set `filters`, `expansions`, `audience`, `source`, and `gap` to the proposed options, intended reader, known data, and limits. Preserve what the owner saw and the linked outcome for each card.
 
 ### Discovery input for the approval package
 
-Give each entry a short `title`. Each list can hold up to 100 entries. Include at least 1 journey and 1 business story. If evidence is insufficient, describe the intended journey and explain what remains **Unknown**. Record blocked or limited research in `discovery.researchLimit`. This text is required when `research` is empty.
+Give each entry a short `title`. The 100-entry limit for the other lists does not apply to `appMonitoring`. Include at least 1 journey and 1 business story. If evidence is insufficient, describe the intended journey and explain what remains **Unknown**. Record blocked or limited research in `discovery.researchLimit`. This text is required when `research` is empty.
 
 | List | Other fields | What to record |
 | --- | --- | --- |
@@ -189,6 +210,15 @@ Give each entry a short `title`. Each list can hold up to 100 entries. Include a
 | `story` | `comparison`, `observation`, `interpretation`, `breakdown`, `decision`, `limits` | Give comparable counts, periods, groups, and rules. Explain the action and the limits of the comparison. |
 | `pageMap` | `sourcePage`, `displayPage`, `audience`, `kpis`, optional `prompt` | Map each selected ID at least once. Use a list of audited IDs in `kpis`. For a draft change, use selected IDs only. Reference the full versioned prompt in the register. |
 | `performance` | `id`, `boundaries`, `eligibility`, `calculation`, `coverage`, `outcomes`, `conditions`, `response` | For a selected journey measure, give both endpoints, unit, period, source, sample, conditions, and outcome rules. State the decision and action. |
+| `appMonitoring` | `kind`, `scope`, `rule`, `source`, `audience`, `response`, `coverage` | Record existing alerts, dashboards, and source checks. Include at least 1 entry. |
+
+Use `Alert`, `Dashboard`, or `Source check` for `kind`. Name each item in `title`. Identify the app, platform, and release in `scope`. Describe the measure, window, and any alert threshold in `rule`.
+
+Identify the checked source and safe evidence. Name the receiving role, expected response, period examined, and any missing coverage.
+
+Give each observed alert or dashboard its own row. Add named panel rows if one dashboard contains different rules that need separate entries.
+
+Use a source check when access is blocked or a search finds no items. Describe what you could check. Keep these rows when the owner declines a KPI.
 
 Use the same titles and IDs in the audit, selected definitions, exclusions, and page map. Give the builder the full source links and evidence references. Keep owner-facing descriptions concise. Use the technical fields for calculation details and draft change instructions.
 
@@ -224,7 +254,7 @@ Give each selected KPI these text fields.
 | Optional `notes` | Relevant earlier choices the owner confirmed and their scope. |
 | `revisedFrom` for a changed version | Keep the card as offered. Set this field to the offered version when the final definition uses a different version. Include the owner's change in `notes`. Preserve intermediate versions in the private history. |
 
-For a v2 `dashboardFeed`, supply all 12 fields below. The three fields added in v2 are `collection`, `resultStore`, and `retrieval`. Use one printable paragraph of up to 300 characters per field. Describe the records in the owner's words for the PDF. Keep exact field names in the register's technical `source` entry. Use safe evidence references. A missing source still needs an assessment.
+For a v3 or v2 `dashboardFeed`, supply all 12 fields below. The three fields added in v2 are `collection`, `resultStore`, and `retrieval`. Use one printable paragraph of up to 300 characters per field. Describe the records in the owner's words for the PDF. Keep exact field names in the register's technical `source` entry. Use safe evidence references. A missing source still needs an assessment.
 
 | Fields | What to record |
 | --- | --- |
@@ -233,7 +263,7 @@ For a v2 `dashboardFeed`, supply all 12 fields below. The three fields added in 
 | `refresh` | Give the update schedule, cutoff, expected delay, and rule for a stale result. |
 | `resultStore`, `retrieval` | Name the location of historical KPI results and what one saved row represents. Explain how the authorized dashboard gets results for its scope, rule and period. Identify proposed stores or reads. |
 | `history`, `backfill` | Current retention, verified coverage, and requested window. Identify recoverable dates, permanent gaps, and the first complete period. |
-| `infrastructure` | What can be reused, any proposed changes, costs, access limits, and pending decisions. |
+| `infrastructure` | Name the existing service the app feed can reuse, or the dependency that blocks it. Record limits and any decision needed outside the application review. |
 | `operations`, `verification` | Who monitors and repairs the feed. How to detect stale data, replay safely, and reconcile results with independent evidence. |
 
 Use the same KPI identifiers and rule versions in the register, PDF, and draft implementation prompts. Record report approval separately so the owner can identify the exact files they approved.

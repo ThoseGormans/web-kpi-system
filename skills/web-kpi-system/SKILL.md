@@ -39,7 +39,12 @@ If the owner says **stop** or **quit**, save the current phase, scope, decisions
 
 1. Map the business goals, users, operators, important records, and main journeys. Identify the decisions the owner needs to make. Use the [project evidence procedure](references/investigation.md) and ask only about gaps.
 2. [Research suitable measures](references/selection.md#research-suitable-measures) for general app health, domain outcomes, and [journey performance and reliability](references/performance.md). For each source, record the link, date checked, definition, relevant KPIs, and why it fits. Use generic terms in public searches.
+   Check the [standard application measures](references/selection.md#application-health-dashboard) for the web app, its services, and any iOS app in scope.
 3. Audit each candidate against permitted project evidence. Assign a [coverage status](references/selection.md#compare-expected-measures-with-current-kpis) and explain the evidence. Keep important candidates when tracking is missing. Rank recommendations by the business decisions they serve.
+   [Inventory existing application alerts and dashboards](references/investigation.md#inventory-application-alerts-and-dashboards), including those the owner declines to use.
+   For an app that uses HTTP, offer separate cards for **5xx server errors** and **403 access denials**. The owner can decline either.
+   Check [application errors](references/selection.md#application-errors), including null reference errors and events the app marks as fatal or severe.
+   Keep infrastructure monitoring outside the application review.
 4. Follow the [one-card interview](references/phase-1.md#present-one-recommendation). On the first card, explain in one sentence why this measure helps with the owner's next decision. Give each card a stable ID linked to its permanent KPI ID and rule version. Include a fictional example, possible filters or expansions, intended reader, sources, and gaps.
 5. Ask exactly **Do you want to define this KPI?** Offer **Yes** or **No**, then wait. For **No**, save the card, linked IDs, and reason if given. Move to the next card. **Yes** permits definition work for the current card.
 6. After **Yes**, settle the rule, population, period, time zone, filters, exclusions, source, audience, and display page. Explain each unresolved choice before asking one question. Reuse earlier answers. Finish this definition before presenting another card.

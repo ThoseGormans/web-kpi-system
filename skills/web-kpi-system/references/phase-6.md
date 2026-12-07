@@ -13,6 +13,10 @@ For a direct dashboard request, use the Phase 1 findings, the owner's measures, 
 
 For a draft with suggested settings, skip optional questions. Mark undecided rules **Pending**. Mark missing information **Unknown**.
 
+Use the Phase 1 inventory to find existing application views the owner can reuse. Carry forward only the measures the owner selected. If the owner declined every measure, keep the inventory in the report. Resume dashboard work when the owner selects a measure.
+
+For a web or iOS dashboard, show the reporting period and the last complete update. Label each result with its platform and unit. Offer release or app version filters when the records support them. Keep an alert's configured trigger separate from its last known state and the measured result.
+
 Before you calculate a result, confirm the approved source, calculation, and collection method for its rule. For a draft, show which decisions are pending. Identify how the dashboard will read the result and who may see it.
 
 Before you write any file, confirm permission to export the rules, results, and history. Identify who may receive the source details. If export is restricted, keep protected data out of all files, including temporary inputs.
@@ -65,7 +69,7 @@ Keep subscription and ad payments separate. If the findings cover ad spending on
 
 The owner can open the dashboard file directly. The repository ZIP contains the skill and examples. Keep the guide and private review files out of the website.
 
-For each version 2 plan, include **Data Source & Implementation Assessment** in the private guide. Keep its collection, result storage, and retrieval instructions with the matching KPI. Verify each input's cutoff before you combine results.
+For each plan with a **Data Source & Implementation Assessment**, include that assessment in the private guide. Keep its collection, result storage, and retrieval instructions with the matching KPI. Verify each input's cutoff before you combine results.
 
 Tell the owner the earliest date the dashboard can show. A plan to keep 365 days cannot recover missing past records. Use the agreed retention period and the date collection began.
 

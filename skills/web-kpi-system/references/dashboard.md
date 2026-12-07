@@ -41,7 +41,7 @@ Keep the technical feed plan in the private guide. The top-level `asOf` gives th
 
 In each item's `source` text, give its permitted coverage, actual cutoff or last successful update, and time zone. Readers see this text in **Details** under **Source and check**. Use **Unknown** for missing evidence or **Late data** when a scheduled update is overdue.
 
-Match each version 2 **Data Source & Implementation Assessment** to its rule before building the file. Verify the source, calculation, collection method, stored result, and permitted read. Show a missing or overdue source only on results that depend on it.
+Match each **Data Source & Implementation Assessment** to its rule before building the file. Verify the source, calculation, collection method, stored result, and permitted read. Show a missing or overdue source only on results that depend on it.
 
 If you cannot run the builder safely, give the owner the selected measures in the conversation. Explain that you could not create the file. Do not deliver the fictional dashboard as a real result.
 

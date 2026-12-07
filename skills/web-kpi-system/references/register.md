@@ -18,6 +18,7 @@ Complete the register after the owner answers the last recommendation.
 | --- | --- |
 | Journeys and page map | Give the user, operator, record type, starting action, and usable or saved outcome. Map the source and display pages to the selected rule version and draft prompt. |
 | Research | Give each public source a title, link, date checked, suggested definition, affected KPI IDs, and reason it fits this business. Record any research limit. |
+| Application alerts and dashboards | List each existing application alert and dashboard you could inspect. Include web, application programming interface (API), and iOS sources in scope. Record any source you could not check. |
 | Candidate audit | Give each KPI's permanent ID, name, business question, qualifying outcome, coverage classification, and current rule. Record the fields, timestamps, history, access, verification, gaps, and risk of misinterpretation. For an unsuccessful search, write **not found in the sources checked** and identify them. |
 | Existing tracking | Keep the observed rules and verification results. Link the selected definition if there is one. |
 | Decision cards | Preserve the cards in interview order. Link each stable card ID to a permanent KPI ID and rule version, including every **No**. Keep the offered meaning, example, filters, expansions, audience, sources, and gaps with the decision. |
@@ -28,6 +29,10 @@ Complete the register after the owner answers the last recommendation.
 | Other important candidates | Explain why a candidate was screened out or retained only for diagnosis. Record unoffered options separately from owner decisions. |
 
 State the selected and excluded counts, including zero. A choice to exclude an existing KPI applies to this review. Keep the observed KPI in the audit. Include draft implementation prompts for selected definitions only.
+
+For each alert or dashboard, give its name, platform, audience, source, and current rule. Record the period, filters, and configured threshold when applicable. State who uses the result and what they can do. Identify any limit on access, coverage, or verification.
+
+Use a **Source check** entry for an empty or restricted source. For example, “The owner shared the iOS dashboard list. Alert settings were inaccessible.” Document the evidence even when the owner declines every KPI. Include only application measures from a dashboard that also shows infrastructure.
 
 ## Group the register by goal
 

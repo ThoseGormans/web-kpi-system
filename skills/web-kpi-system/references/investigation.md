@@ -28,6 +28,26 @@ Use the permitted sources. A review can use the graphical user interface (GUI), 
 | Source code | Rules, data sources, and access checks in a specific version | Whether the application runs that version and uses that rule |
 | Supplied notes or images | What the material shows | Current behavior and the origin of any unexplained value |
 
+## Inventory application alerts and dashboards
+
+Find every application alert, dashboard, report, and relevant panel in the permitted sources. Check the web client, application services, and iOS client in scope. Look for saved definitions in the project and views in the tools the owner permits you to inspect.
+
+Include operator dashboards, in-app reports, error alerts, and existing iOS analytics or diagnostics reports. Look for alerts that customers receive, such as a product recall. Record what triggered an alert and who should act on it.
+
+Include disabled or muted rules. A rule in source code needs separate evidence that it runs in the reviewed environment. A notification, an alert delivery, and the user's response can have separate records.
+
+For each item, record the following details when available.
+
+- Name, type, environment, client or release, and affected task.
+- Measure, source, filters, counting unit, time window, and last update.
+- For an alert, its trigger, threshold, window, active state, receiving role, and expected action.
+- For a dashboard, its audience and the measures each panel shows. Link repeated measures to the same rule.
+- Evidence checked, exact scope, and gaps. Use a safe reference and role names.
+
+Mark restricted or unseen items **Blocked** or **Unexamined**. Give the number examined and the number identified, when known. If no item was found, name the sources checked and the limits of the search.
+
+Keep each existing item in the audit, even if its KPI is declined or outside the recommended set. Use only the application panels from a mixed dashboard. Omit host, cluster, database capacity, and network monitoring.
+
 ## Inspect signed-in screens when authorized
 
 1. Confirm the selected site, environment, and permitted role.

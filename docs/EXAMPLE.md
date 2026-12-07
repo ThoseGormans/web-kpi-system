@@ -34,6 +34,28 @@ The records end at 00:10 UTC on May 5.
 
 The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had no saved request. By May 5 at 00:10, **4 − 3 = 1 task** still had no saved request.
 
+## From the recommendation to the app
+
+The app handles repair requests. Phase 1 recommends W2 for the manager’s daily staffing count and documents W1 as the current website rule.
+
+**Draft implementation prompt for W2**
+
+> After approval, update the manager’s daily count at `/reports/requests`. Use the saved requests for the manager’s workspace and selected day.
+>
+> Apply the workspace filter on the server. Count each stored request once by its creation time. Use the approved time zone.
+>
+> Expect 2 on May 4 for the supplied records. Check the mobile report for the same day. Keep the press count available for the submission review.
+
+| Phase | Handoff for this example |
+| --- | --- |
+| 2. Review | Review [decision D-01](#pending-decision-d-01) for W2, version 1. The decision remains pending. |
+| 3. Implement | With authorization, apply the W2 prompt to the named manager page. Preserve any separate support measure. |
+| 4. Validate | Recalculate the expected 2 from saved records. Test the time boundary, retries, and another workspace. Record differences and retest fixes. |
+| 5. Release | Ask which environment the owner authorizes for user testing. Record the tested version and the manager’s expected result. |
+| 6. Offer | Ask whether the owner wants a sample dashboard and a private guide to the data sources. |
+
+This packet contains fictional evidence. It supplies no deployed app or owner acceptance.
+
 ## Proposed dashboard
 
 | Who reviews it | What to show | Next action |
@@ -51,9 +73,11 @@ For a future app report, refresh both counts when the user opens it. Show the wo
 
 The example shows W2 (2 saved requests), W1 (6 event rows for comparison), and S1 (1 task). Approval remains pending for all 3 measures. The file contains only fictional data and does not refresh the counts.
 
-### Phase 5 · Build the dashboard
+<a id="phase-5--build-the-dashboard"></a>
 
-After phase 4, choose **Build now** or **Finish with the plan**. You can also request a local draft while decision D-01 remains open.
+### Phase 6 · Build the sample dashboard
+
+After user testing, choose **Build now** or **Finish**. You can also request a direct local draft while decision D-01 remains open.
 
 > Build a local draft called Daily staffing review for the manager. Show W2 first, then W1 and S1. Use Numbers.
 >

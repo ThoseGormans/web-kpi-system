@@ -1,4 +1,4 @@
-"""Draw one private Phase 1 evidence sheet per task. Requires ReportLab."""
+"""Draw a private Phase 1 audit and proposed KPI definitions. Requires ReportLab."""
 
 import io
 import sys
@@ -9,7 +9,10 @@ from build_dashboard import Invalid, read_json, write_outputs
 CONTEXT = {"scope": "Scope", "coverage": "Coverage", "summary": "Summary"}
 TRAIL = {"action": "Action", "saved": "Saved outcome", "reported": "Report"}
 FINDINGS = {"rule": "Current rule", "check": "Verification", "gap": "Gap", "next": "Next check"}
-LIMITS = {"project": 100, "title": 100, "version": 24}
+PROPOSAL = {"scope": "Scope", "category": "Category", "status": "Current evidence"}
+DEFINITION = {"definition": "Definition", "page": "Page and reader", "source": "Data source"}
+PLAN = {"implementation": "Implementation", "test": "Validation test", "action": "Owner action"}
+LIMITS = {"project": 100, "title": 100, "version": 24, "appType": 80, "id": 32, "category": 80}
 INK, TEAL, MUTED = "#182F3B", "#15594D", "#44596A"
 LINE, WASH = "#BBD2CB", "#E9F4EF"
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
@@ -46,7 +49,7 @@ def wrap(pdf, text, field, width, font, size):
     return lines + [line]
 
 
-def draw_page(pdf, data, task, number):
+def draw_page(pdf, data, title, groups, number, total, subtitle=""):
     def text(x, y, value, font=BOLD, size=11, color=TEAL):
         pdf.setFont(font, size)
         pdf.setFillColor(color)
@@ -61,25 +64,31 @@ def draw_page(pdf, data, task, number):
     line(LEFT, 736, RIGHT, 736)
 
     y = 723
-    for key, value, size, color in (("project", data["project"], 13, TEAL),
-                                    ("title", task["title"], 22, INK)):
+    project = data["project"]
+    if "appType" in data:
+        project += "  /  " + data["appType"]
+    for key, value, size, color in (("project", project, 13, TEAL), ("title", title, 22, INK)):
         for part in wrap(pdf, value, key, RIGHT - LEFT, BOLD, size):
             y -= size + 4
             text(LEFT, y, part, size=size, color=color)
+    if subtitle:
+        for part in wrap(pdf, subtitle, "version", RIGHT - LEFT, BOLD, 11):
+            y -= 18
+            text(LEFT, y, part)
     y -= 15
 
     rows = {key: wrap(pdf, obj[key], key, RIGHT - BODY - 12, REGULAR, 11)
-            for obj, group in ((data, CONTEXT), (task, TRAIL), (task, FINDINGS))
+            for _, obj, group in groups
             for key in group}
     # Reserve the footer, both section headings, and room for the numbered path.
     leading = 14
-    heights = {key: max(28 if key in TRAIL else 14, leading * len(parts))
-               for key, parts in rows.items()}
+    heights = {key: max(28 if group is TRAIL else 14, leading * len(rows[key]))
+               for _, _, group in groups for key in group}
     padding = (y - 68 - 2 * 39 - sum(heights.values())) / len(rows)
     if padding < 9:
-        raise Invalid(f"Shorten the text on task sheet {number} or split it into 2 sheets.")
+        raise Invalid(f"Shorten the text on sheet {number}. Keep details in the matching register.")
 
-    for caption, group in (("", CONTEXT), ("Evidence trail", TRAIL), ("Findings", FINDINGS)):
+    for caption, _, group in groups:
         if caption:
             text(LEFT, y - 27, caption, size=15, color=INK)
             line(BODY, y - 22, RIGHT, y - 22)
@@ -87,10 +96,10 @@ def draw_page(pdf, data, task, number):
         for i, (key, label) in enumerate(group.items(), 1):
             height = heights[key] + padding
             center = y - height / 2
-            if key in ("summary", "next"):
+            if key in ("summary", "next", "definition") or (group is PLAN and key == "action"):
                 pdf.setFillColor(WASH)
                 pdf.roundRect(LEFT, y - height, RIGHT - LEFT, height, 6, stroke=0, fill=1)
-            if key in TRAIL:
+            if group is TRAIL:
                 x = LEFT + 12
                 if i > 1:
                     line(x, y, x, center + 11)
@@ -99,7 +108,7 @@ def draw_page(pdf, data, task, number):
                 pdf.setFillColor(TEAL)
                 pdf.circle(x, center, 11, stroke=0, fill=1)
                 text(x - 3, center - 4, str(i), color="#FFFFFF")
-            text(LEFT + (33 if key in TRAIL else 10), center - 4, label)
+            text(LEFT + (33 if group is TRAIL else 10), center - 4, label)
             baseline = center + (len(rows[key]) - 1) * leading / 2 - 4
             for part in rows[key]:
                 text(BODY, baseline, part, REGULAR, 11, INK)
@@ -108,25 +117,48 @@ def draw_page(pdf, data, task, number):
 
     line(LEFT, 52, RIGHT, 52)
     text(LEFT, 34, "Version " + data["version"], REGULAR, 10, MUTED)
-    pdf.drawRightString(RIGHT, 34, f"Sheet {number} of {len(data['tasks'])}")
+    pdf.drawRightString(RIGHT, 34, f"Sheet {number} of {total}")
     pdf.showPage()
 
 
 def render(data):
     from reportlab.pdfgen.canvas import Canvas
 
-    check_fields(data, ("project", "version", *CONTEXT), ("fictional", "tasks"))
+    current_format = isinstance(data, dict) and ("recommendations" in data or "appType" in data)
+    text_fields = ("project", "version", *CONTEXT)
+    other_fields = ("fictional", "tasks")
+    if current_format:
+        text_fields += ("appType",)
+        other_fields += ("recommendations",)
+    check_fields(data, text_fields, other_fields)
     if not isinstance(data["fictional"], bool):
         raise Invalid("Set fictional to true or false.")
     if not isinstance(data["tasks"], list) or not 1 <= len(data["tasks"]) <= 100:
         raise Invalid("Supply 1 to 100 task sheets.")
+    recommendations = data.get("recommendations", [])
+    if not isinstance(recommendations, list) or len(recommendations) > 100:
+        raise Invalid("Use a list of up to 100 recommendations in priority order.")
+    total = len(data["tasks"]) + len(recommendations)
     output = io.BytesIO()
     pdf = Canvas(output, pagesize=(612, 792), invariant=1, pageCompression=1)
     pdf.setTitle("Web KPI System - Phase 1")
     pdf.setAuthor("Web KPI System")
     for number, task in enumerate(data["tasks"], 1):
         check_fields(task, ("title", *TRAIL, *FINDINGS))
-        draw_page(pdf, data, task, number)
+        groups = (("", data, CONTEXT), ("Evidence trail", task, TRAIL), ("Findings", task, FINDINGS))
+        draw_page(pdf, data, task["title"], groups, number, total)
+    identifiers = set()
+    for priority, kpi in enumerate(recommendations, 1):
+        check_fields(kpi, ("id", "title", "version", "category", "status", *DEFINITION, *PLAN))
+        pair = (kpi["id"], kpi["version"])
+        if pair in identifiers:
+            raise Invalid("Use one recommendation per KPI identifier and version.")
+        identifiers.add(pair)
+        title = kpi["id"] + " · " + kpi["title"]
+        subtitle = f"Priority {priority}   /   Rule version {kpi['version']}   /   Pending review"
+        groups = (("", dict(kpi, scope=data["scope"]), PROPOSAL),
+                  ("Proposed KPI", kpi, DEFINITION), ("Work plan", kpi, PLAN))
+        draw_page(pdf, data, title, groups, len(data["tasks"]) + priority, total, subtitle)
     pdf.save()
     return output.getvalue()
 

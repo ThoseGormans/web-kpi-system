@@ -1,30 +1,31 @@
-# Guided review
+# Phase 2 · Review and approve
 
 ## Prepare the proposal
 
-1. Read the current project decisions and any saved review.
-2. Give the review a version and a scope.
-3. Show the complete register and dashboard plan for the requested scope.
-4. For a guided review only, explain the first open decision in the same message.
+1. Read the Phase 1 findings, current project decisions, and any saved review.
+2. Identify the register version and proposed scope.
+3. Show the recommended KPIs, page changes, and implementation prompts together.
+4. Explain the first open decision when the owner asks to review or approve.
 
 For a proposal alone, stop after you show the plan. Leave all new choices pending. Do not ask for approval.
 
-For a full draft without decisions, show the comparisons and check the rules. Skip all approval questions. Proceed to the requested build with open decisions marked **Pending**.
+For a draft without decisions, show the comparisons and leave the rules pending. Give the owner the requested planning materials. Build an optional sample only if requested.
 
 Use the project's review format if available. Otherwise, use these files in a private review folder.
 
 | File | Contents |
 | --- | --- |
-| `KPI-FINDINGS.pdf` | Illustrated phase 1 findings for the version and scope examined |
-| `KPI-REGISTER.md` | Task types, candidate comparison, definitions by category, coverage, evidence, checks, gaps, and glossary |
-| `DASHBOARD-PLAN.md` | Proposed dashboard, comparison cards, and decision history |
+| `KPI-FINDINGS.pdf` | Illustrated Phase 1 audit and recommended high-level measures |
+| `KPI-REGISTER.md` | Existing and proposed definitions, affected pages, implementation steps, checks, evidence, and decision history |
+| `KPI-IMPLEMENTATION-PROMPTS.md` | Copy-ready changes for each proposed rule and page. The register can also contain these prompts. |
+| `DASHBOARD-PLAN.md` | Optional plan for a sample dashboard, when requested |
 | `STATUS.md` | Mode, step, version, scope, evidence version, completed checks, open decisions, and next task |
 
 For an audit, provide the register. For a short check, a table in the conversation can be sufficient.
 
 Save earlier versions. Keep 1 current status file. Do not replace an unrelated project file.
 
-Use the [Phase 1 report](phase-1.md) as the record of the initial findings. Preserve that report and its matching register when you add proposals or decisions. Link later changes to the initial findings.
+Use the [Phase 1 report](phase-1.md) as the record of the initial findings and proposals. Preserve that report and register when recording decisions in a new version.
 
 ## Plan the dashboard
 
@@ -44,15 +45,13 @@ List missing data separately. Propose the minimum event or record fields needed 
 
 Identify the source, trigger, duplicate rule, access limits, and test. Exclude personal data from proposed events and logs.
 
-Show a labeled sketch. Identify synthetic values. Use the approved site styles when available.
-
-A sketch does not prove that the application displays a result.
-
-In a guided review, explain that [phase 5](phase-5.md) can turn the plan into an editable dashboard. Offer the build after the final review only if the owner has not chosen.
+Use this section for an optional [Phase 6 dashboard](phase-6.md) or a requested dashboard plan. Label any sketch and fictional values. Use the approved site styles when available.
 
 ## Show 1 decision in a guided review
 
-Give the choice a stable decision ID. Identify the related KPI versions, scope, and affected dashboard items. Attach the relevant sanitized screen and evidence references when available.
+Give the choice a stable decision ID. Show the KPI name, definition, version, source page, display page, role, and scope. Explain the proposed change and how to test it.
+
+Attach permitted evidence and the matching draft prompt. If the owner asks for more detail on a page, [expand that page](selection.md#expand-one-page-on-request).
 
 Use the same set of source data and the same access scope. Show which records each rule selects. Keep the filters and period unchanged unless the decision changes them.
 
@@ -87,12 +86,14 @@ Show several choices together only if the owner requests it. Record a separate a
 | Answer | Action |
 | --- | --- |
 | Keep | Retain the specified current rule for the stated scope. |
-| Approve | Select the displayed version of the proposed rule for the stated scope. |
+| Approve | Select the displayed rule version, page changes, role, and scope covered by the answer. |
 | Revise | Show the revised rule and calculation. Leave the choice open. |
 | Defer | Record the reason if known. Leave the rule out of the approved scope. |
 | Reject | Exclude the proposed change. Preserve the current evidence. |
 
-Record each answer once in the decision history. Link the register and status file to that decision. Include the date, version, scope, and dependent choices.
+Record each answer once in the decision history. Link the register, prompt, and status file to that decision. Include the date, version, pages, role, scope, and dependent choices.
+
+Record exactly what the owner authorized. A definition can have approval while its proposed page change still needs a decision.
 
 A question, silence, or an ambiguous answer leaves the choice open.
 
@@ -102,12 +103,12 @@ If the owner stops, save the checkpoint without asking the next question. On res
 
 ## Complete the review of the rules
 
-1. Repeat the affected checks.
-2. Rebuild the register and plan from the decision history.
-3. Show the revised version, scope, selected rules, exclusions, and remaining gaps.
-4. For a guided review, ask for approval of that version and scope.
-5. Record any answer separately from the individual choices.
-6. If the customer wants to continue, follow [phase 5](phase-5.md). Respect any request to stop with the plan.
+1. Repeat the checks affected by the decisions.
+2. Update the register and prompts from the decision history.
+3. Show the exact rule versions, pages, data sources, and acceptance tests selected for the next phase.
+4. Record any remaining decisions and excluded changes.
+5. Confirm the scope of local implementation if existing authorization leaves it unclear.
+6. Use [Phase 3](delivery.md) for authorized local app changes. For a planning request, deliver the reviewed prompts.
 
 Use a **Findings review** section. List confirmed issues by severity. Give the source, practical effect, status, recommended action, and retest result.
 

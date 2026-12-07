@@ -2,7 +2,9 @@
 
 ## Establish the scope
 
-Read the project instructions, approved definitions, and available reports. Identify the environment, source version, clients, user roles, and tasks. Use the available evidence before you ask for missing information.
+Start with the owner's description of the application. If it is missing, ask what type of application it is and what people do there. Use the answer to choose the [starting measures](selection.md).
+
+Read the project instructions, approved definitions, and available reports. Identify the environment, source version, clients, user roles, and tasks.
 
 Prefer the local application and synthetic test data. Disable external effects before you test an action. If you cannot isolate the action, examine the available evidence without submitting the request.
 
@@ -85,7 +87,7 @@ Use the [source procedure](sources.md) for each existing calculation. Include th
 
 Report the number examined and the total discovered. State when the total is unknown.
 
-Use these findings to prepare the [Phase 1 report](phase-1.md) before you propose new KPIs.
+Use these findings in the [Phase 1 report](phase-1.md). Include the existing measures and recommended high-level KPIs for this app. Link each recommendation to the page, source, proposed change, and expected test result.
 
 With only a public URL, report visible actions and labels. Leave hidden calculations, saved outcomes, and private dashboards unverified.
 

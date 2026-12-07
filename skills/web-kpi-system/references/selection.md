@@ -1,10 +1,10 @@
 # Select key performance indicators (KPIs)
 
-Identify the task first. Use the applicable starting list to find possible measures. A list does not establish a requirement, a target, or evidence of use.
+In Phase 1, identify the app type and the tasks people use it for. Use the applicable lists to propose high-level measures. Keep each recommendation linked to a decision the owner can make.
 
 ## Identify the task type
 
-1. Identify the person who needs to act and the decision that person needs to make.
+1. Use the owner's description, or ask **What type of app is this, and what do people use it to do?**
 2. Trace the task from the first action to the result.
 3. Record the evidence for the task type and the source that confirms the result.
 4. Mark the task type as **Confirmed**, **Inferred**, or **Unknown**.
@@ -25,12 +25,14 @@ If the owner or direct evidence identifies the task, use **Confirmed**. If only 
 
 For example, a business can sell parts and book repairs. A paid order cannot confirm a completed repair. If the business only invoices repairs, skip retail checkout measures.
 
+If the owner has no specific decision yet, suggest one from the main task. Offer the smallest useful set of measures. Add further detail when the owner asks to expand a page.
+
 ## Compare expected measures with current KPIs
 
 1. List project requirements and candidates that fit the task and decision.
 2. Search the project for each measure by name, alternate labels, fields, queries, and counting rule.
 3. Compare the population, unit, filters, period, and rule with each related register entry.
-4. Record the comparison in the register.
+4. Describe each recommendation in the [register](register.md#describe-each-recommendation). Include the page, rule, source, proposed implementation, and test.
 5. Recommend the first measure the person can use to make the decision.
 
 For each candidate, show the task, category, rule source, related KPI identifiers, comparison result, and reason. Identify the supporting project evidence. Keep project requirements, list suggestions, and external examples distinct.
@@ -55,6 +57,48 @@ Prioritize by decision value, risk, and data availability. State what to track n
 Keep existing KPIs visible even if they do not fit a list. Record important exclusions together. Avoid a dashboard item for every candidate.
 
 ## Online store
+
+Start with the questions the owner needs to answer. For example, how many orders came in, and how long have open carts been waiting?
+
+| Category | Possible high-level KPI | Definition and implementation |
+| --- | --- | --- |
+| Sales | Orders placed | Count distinct orders when the server first accepts the order during the period. Group by store and order key. |
+| Cart | Open carts | Count distinct eligible carts with items at the cutoff. Exclude converted, expired, and deleted carts. |
+| Cart | Median open cart age | For each eligible open cart, subtract its creation time from the cutoff. Show the median in hours. |
+| Cart | Median time since last cart activity | For each eligible open cart, subtract the latest qualifying customer action time from the cutoff. Show the median in hours. |
+
+Match order states to the actual app. State how proposals treat cancellations, tests, and repeat attempts. **Paid orders** needs a separate payment rule.
+
+Get creation time, last customer activity, and cart state from the cart service when available. Define which actions qualify. For a newly created cart, use creation time only if creation qualifies as an action.
+
+An automatic refresh can update a general modification timestamp. Check the event owner and meaning before using that timestamp as customer activity. Mark missing timestamps and their coverage.
+
+Cart age and idle time answer different questions. For example, a 48-hour-old cart can have an item added 1 hour ago. It has 48 hours of age and 1 hour of idle time.
+
+An idle cart can still convert. To propose **abandoned cart rate**, define the eligible cart group and a complete observation window. Specify the required terminal state or the proposed inactivity rule.
+
+Label any idle threshold **Proposed** until the owner selects it. Exclude incomplete observation windows from a final rate. Preserve unknown results when state history or activity records are incomplete.
+
+Use cart actions and checkout outcomes as collection points. Suggest an authorized store operations page for store-wide results. Keep each customer's cart page scoped to their own cart.
+
+### Example · How long have open carts been idle?
+
+This fictional store has a customer cart page and a private store operations page. The owner wants to investigate carts that stop changing.
+
+| Phase 1 entry | Proposed value |
+| --- | --- |
+| Name and category | C1 v1 · Median open cart idle time · Cart |
+| Definition | At the cutoff, take the median hours since the last customer change across open, nonempty carts for 1 store. |
+| Source and gap | The cart service keeps state and creation time. It currently lacks a reliable time for the last customer change. |
+| Page change | Save the last qualifying change after a successful customer add, removal, or quantity update. Show the aggregate on the operations page. |
+| Coverage | For carts with missing history, show the result as **Unknown**. Record when complete tracking begins. |
+| Check | At noon, open carts last changed at 08:00 and 10:00 have idle times of 4 and 2 hours. Expect a median of 3 hours. |
+
+In the draft prompt for C1, require a local check with a converted cart and another store's cart. Adding either record must leave the expected median at 3 hours. Propose an idle-time alert only if the owner needs one.
+
+### Other store measures
+
+Use the following measures when relevant to the owner's decision.
 
 | Category | Candidate and rule | Decision |
 | --- | --- | --- |
@@ -84,6 +128,33 @@ Keep currencies separate unless the project defines a conversion rule. An unpaid
 For a household view, use only that household's records. Count each item once at the selected time. Keep archived items separate.
 
 Use a separate authorized scope for measures across households. Photo coverage cannot prove that the inventory includes every possession. An estimated item value is not a sale.
+
+## Active and inactive users
+
+Consider these measures when repeat use matters for the app. Identify the eligible account population, observation window, time zone, and qualifying action before counting.
+
+| Category | Possible KPI | Counting rule |
+| --- | --- | --- |
+| Engagement | Active users | Count each eligible user once if a qualifying action occurred in the window. Repeated actions count once per user. |
+| Engagement | Inactive users | Count eligible users with zero qualifying actions in the same window when the complete activity history is available. |
+
+For a store, the qualifying action might be a signed-in customer adding an item or placing an order. Use the project’s rule if one exists. Mark any new window and action as proposed.
+
+Define when a user becomes eligible. Decide how the rule treats new, guest, test, disabled, and deleted accounts. Use the same account scope and identity key across permitted web and app activity.
+
+Use the eligible account list as the starting population. Match qualifying activity to that list. An event stream alone omits people who took no action.
+
+Subtract active users from eligible users only when both counts cover the same complete population and window. If tracking started mid-window, show **Unknown** for the affected inactive count. Record the earliest complete window.
+
+As a fictional check, take 4 eligible users with complete records. If 1 user performs 3 qualifying actions, expect 1 active and 3 inactive users.
+
+## Expand one page on request
+
+For **Expand the cart page**, identify the page, role, parent KPI, and decision. Use the page the owner names. Keep the initial review at the app level by default.
+
+Show useful detail such as time since the last item change, cart size, or checkout completion for those carts. Explain which source records establish each result. Mark missing sources and any new tracking as proposed.
+
+Add related entries under the parent identifier. Give each new definition its own identifier and proposed version. Record any effect on the parent rule and submit changes for Phase 2 review.
 
 ## Service
 

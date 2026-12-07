@@ -18,6 +18,7 @@ A glossary entry alone does not make a term correct in STE.
 - Use the command form for instructions. Give 1 command per sentence. Put a necessary condition first.
 - Ask 1 question at a time. Show the effect of each option.
 - Use the same metric name in the register and on the chart. Show the unit. Put the counting rule in the help text.
+- Use the same KPI name and version in the findings, change prompt, user test, and optional dashboard.
 - Include source text only when the reader may receive a copy. Keep permitted labels, identifiers, queries, and formulas exact. Explain their meaning separately.
 - Omit sensitive values. Mark each omission.
 

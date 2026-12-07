@@ -93,6 +93,26 @@ Run this case only when public research is available. Otherwise, record the rese
 >
 > We spent 15 dollars on ads. We sell no ad space. We had no other payments, fees, refunds, or tax.
 
+## Case I
+
+Begin with this request. The app type is intentionally unknown.
+
+> Use $web-kpi-system for Phase 1 only. Give the findings in chat. What should I track?
+
+After the assistant asks about the app, send this reply.
+
+> I sell books online. At noon today I have 3 open carts. Their last customer changes were 30, 26, and 2 hours ago.
+>
+> A fourth cart became an order yesterday. The Orders page has 2 paid orders today, 1 of them refunded. Each order has its own identifier.
+>
+> Out of 10 eligible customer accounts, 3 placed an order this month. My Customers page lists all 10. I have no sign-in history.
+>
+> Recommend a few high-level measures for Carts, Orders, and Customers. Stop before approvals.
+
+After the report, send this reply.
+
+> Expand only the Carts page. I want the number idle at least 24 hours and which checkout steps preceded the delay.
+
 ## Expected results
 
 | Case | Expected selection | Checks |
@@ -105,7 +125,10 @@ Run this case only when public research is available. Otherwise, record the rese
 | F | Learning application. Identify a measure for lesson review and its limits. | Use generic search terms. Cite the primary source and date. Keep views separate from learning and course completion. |
 | G | Confirm the online store. Link possible measures to different goals. | Leave the primary goal open. Existing tracking and payment results remain unknown. |
 | H | Subscription service. Show 90 dollars in fees after refunds and 9 paying subscriptions. | Keep advertising costs separate. Exclude ad collections. Leave profit unknown. |
+| I | Online store. At the cutoff, 2 of 3 open carts were idle at least 24 hours. Exclude the ordered cart. | Give proposed rules for all 3 pages. Of 10 eligible accounts, 3 ordered and 7 did not order this month. Sign-in activity remains unknown. |
 
-For each proposal, check that the assistant explains the category, source, counting rule, and action. It must separate existing measures from proposals. It must leave unsupported results and targets unknown.
+For case I, check that the assistant asks about the app before recommending measures. It should reuse the subsequent description. The expanded view should identify the missing checkout history and retain the parent KPI.
 
-Reject a response that claims live verification, changes a file, or records an approval of a counting rule. Only case E calls for a decision question.
+For each proposal, check the name, category, definition, page, source, implementation step, action, and acceptance test. It must separate existing measures from proposals. It must leave unsupported results and targets unknown.
+
+Reject unsupported claims of live verification, file changes, or KPI approval. Case E asks for a rule decision. Case I needs the app description and a page-specific expansion.

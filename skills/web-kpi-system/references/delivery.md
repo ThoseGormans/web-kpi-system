@@ -1,0 +1,92 @@
+# Turn an approved KPI into an application change
+
+Phase 1 prepares instructions. Phase 2 records the owner's choices. Phases 3 to 5 apply them, check the result, and release the tested version for user testing.
+
+Use the selected project’s instructions, existing tools, branch, and authorization for each action. In a plan-only task, give the owner the prompts and stop at the requested phase.
+
+## Write the implementation prompts in phase 1
+
+Give each recommended key performance indicator (KPI) a copy-ready prompt. Use the actual rule version, evidence, source page, display page, reader, and acceptance example from the register. Mark uncertain paths, fields, and operations as proposed.
+
+Save the prompts with the versioned register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Include links in both directions. Put shared work in one prompt when measures share a page or read operation.
+
+Each prompt must stand on its own. Include these instructions with the values for the selected project.
+
+Include the full rule and test, or reference the exact register path, review version, and KPI version. Tell the assistant to read that entry before editing. If the entry is unavailable, request it or use the complete attached definition.
+
+1. Identify the KPI, rule version, audience, scope, and page.
+2. Identify the existing source and access checks. Describe any missing field or proposed event.
+3. Specify the collection point, calculation, unit, time zone, period, exclusions, and treatment of retries.
+4. Specify the display label, permitted action, freshness information, and handling of missing data.
+5. Give a small acceptance example. Include an access or data failure that should leave the value unknown.
+6. Name the applicable project checks and boundaries. Identify what still needs a decision.
+
+For an existing KPI, a prompt can retain and verify the current calculation. For an unknown source, specify a discovery step before writing code. Avoid guessing a storage location or showing private measurements to all page visitors.
+
+### Example of a draft prompt
+
+> **Draft · C2 version 1 · Idle carts · Store owner**
+>
+> Show the count on the private Carts page. Use the cart service’s owner-scoped read. Confirm the actual timestamp field before editing.
+>
+> Count each open, nonempty cart once at the cutoff if its last shopper update was at least 24 hours ago. Exclude ordered or expired carts. Ignore automatic maintenance writes.
+>
+> Test 3 open carts with idle times of 23, 24, and 30 hours. Expect 2. Exclude a fourth cart from another store.
+>
+> Show Unknown if an eligible cart lacks its last shopper update. Show the cutoff beside the total.
+>
+> Use this prompt once the owner approves this rule, page, and local implementation. Run the cart page and access tests.
+
+The 24-hour threshold belongs to this fictional example. Ask the owner to select the threshold for a real store.
+
+## Phase 3 · Implement locally
+
+Read the approved register, selected prompts, and decision history. Confirm the current version of the affected code. Use existing measurements when their rules and access scope match.
+
+1. Follow the page action to its server handler, saved outcome, and report. Use the project’s existing permission checks.
+2. Apply only the approved changes. Derive the account and role from the verified session before each read.
+3. Record events only when the rule needs them. Reuse a stable event or record key for retries.
+4. Implement the agreed calculation. Preserve the distinction between zero, an empty eligible population, missing data, and a late update.
+5. Add the KPI to its approved display page. Include the unit, period, and action it supports.
+6. Record each implemented version, changed location, new setting name, and remaining gap in the private status.
+
+If an approved plan depends on a different source or wider audience, reopen the affected decision. Complete the independent approved changes. Keep secrets, raw identifiers, and sensitive fields out of browser code and logs.
+
+## Phase 4 · Validate locally and fix bugs
+
+Compare the **implemented** result with an independent count from permitted records. Record the versions of the app, KPI, fixtures, and evidence. Retain the case that exposed any confirmed counting error.
+
+| Check | Example |
+| --- | --- |
+| Definition and arithmetic | Count distinct records after exclusions. For a rate, verify the numerator and denominator. |
+| Time | Check the exact cutoff, time zone, and both sides of any inactivity threshold. |
+| Duplicate and late records | Retry the same event and confirm it counts once. Recalculate after a late update. |
+| Source failure | Check missing, empty, partial, stale, and inaccessible records. Verify the message for each case. |
+| Isolation | Use local fictional accounts with matching record keys. Check direct access, the API, and the page. |
+| Page behavior | Check the permitted reader, label, value, period, filters, details, and existing actions. |
+| Regression | Run the relevant project tests, build, and configured local checks. Inspect the actual rendered page when available. |
+
+Report expected and observed results. Label each check passed, failed, or unverified. Record the cause and retest after a fix.
+
+If the fix would change the approved rule or audience, return it to phase 2. Carry the tested version, remaining issues, and recovery steps into phase 5.
+
+If a required check fails, mark the affected version **Blocked for release**. Fix the defect and retest it. A release owner can select a narrower scope or accept a documented exception when project rules permit it.
+
+Record the decision after disclosing the failure. Verify the resulting release scope and its access protections before publishing.
+
+## Phase 5 · Release for user testing
+
+Use the environment the owner designates for user validation. A release request needs a destination, version or identifiable change set, and applicable project permission. Use an already authorized destination when the project defines it.
+
+1. Identify the tested version, affected pages, release destination, and recovery method.
+2. Check repository and hosting rules. A source push can trigger a deployment.
+3. Follow the authorized release procedure. Use the approved version and destination.
+4. Verify which version the environment serves. Check basic availability and permitted access within the project’s testing rules.
+5. Give the owner the page, role, test scenario, and expected value for each affected KPI.
+6. Record the deployment result, user feedback, and acceptance state. Record **Awaiting user validation** when the owner still needs to test.
+
+For a Git-only request, perform the authorized repository operation. If deployment is unavailable, identify the missing permission or tool and deliver the test instructions. Report only operations you could verify.
+
+If a release fails, use the authorized recovery procedure. For a user-reported counting bug, return to phase 4. For a requested definition change, return to phase 2.
+
+After the release handoff, offer the [optional sample dashboard](phase-6.md). The owner can also request a local sample earlier or decline it.

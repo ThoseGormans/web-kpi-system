@@ -2,9 +2,11 @@
 
 **The owner wants to check for missing photos and confirm that the export file is readable.**
 
-This example follows all 5 phases with [fictional records](snapshot.json). It covers June 2026 in Coordinated Universal Time (UTC). The June results exclude July 1 at 00:00 UTC and all later activity.
+This example shows the six phases for a household inventory app with [fictional records](snapshot.json). It covers June 2026 in Coordinated Universal Time (UTC). The June results exclude July 1 at 00:00 UTC and all later activity.
 
-## 1. Examine what the app already counts
+<a id="1-examine-what-the-app-already-counts"></a>
+
+## 1. Define and audit
 
 The household report shows 2 results. The example includes 4 sources.
 
@@ -17,9 +19,11 @@ The household report shows 2 results. The example includes 4 sources.
 
 The check covers all 4 supplied sources. It cannot confirm the original report code, screens, permissions, or cloud connections. There is no web activity history.
 
-Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and the [initial register](../../examples/inventory-register.md). They show the evidence available before the owner considers new rules.
+Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and the [initial register](../../examples/inventory-register.md). They show existing tracking, recommended KPIs by category, and how to add each measure to the app.
 
-## 2. Select measures by category
+<a id="2-select-measures-by-category"></a>
+
+### Select measures by category
 
 A key performance indicator (KPI) helps the owner make a decision. This draft includes 2 existing report measures and 1 proposed measure.
 
@@ -31,7 +35,9 @@ A key performance indicator (KPI) helps the owner make a decision. This draft in
 
 The report supplies totals only. The draft rules for I1 and I2 reproduce those totals. The original counting rules remain unknown.
 
-## 3. Compare the rules
+<a id="3-compare-the-rules"></a>
+
+## 2. Review and approve
 
 All 3 active items have photo links. Only 2 have a matching object in the same household.
 
@@ -46,7 +52,19 @@ The draft uses the second rule. Neither rule confirms image quality. In a guided
 
 No owner answered in this example. All 3 rules remain **Pending** at version 1.
 
-## 4. Check the results
+## 3. Implement the approved change
+
+For a real implementation, first confirm the affected page and the approved rule version. The following prompt illustrates a local change for I2. This draft case has no implementation approval.
+
+> On the approved owner’s inventory summary, show the percentage of active items with a stored photo in the same household.
+>
+> Calculate each item once on the server. Use the verified household scope and one cutoff for inventory and storage. If the storage list is incomplete, show Unknown.
+>
+> Check the display against 2 of 3 active items. Keep photo keys and source records private.
+
+<a id="4-check-the-results"></a>
+
+## 4. Validate and check for bugs
 
 | Measure | Result | Reason |
 | --- | --- | --- |
@@ -64,14 +82,23 @@ A complete storage list can confirm that a linked photo is missing. If the list 
 - **Open** · The owner needs to check the missing photo. The same object name in another household cannot satisfy the rule.
 - **Needs validation** · The report owner needs to confirm the original rules before anyone compares periods. Only 1 period is available.
 
-## 5. Build and try the dashboard
+## 5. Release for user testing
 
-The suggested name is **Inventory check**. The draft uses **Numbers** because June is the only available period. The household owner receives a private offline file and a separate guide.
+This example supplies data files only. No app release was requested or tested.
+
+For a project release, identify the approved version and user-test environment. Give the owner a test using the authorized household account. Expect 3 active items, 66.7% photo coverage, and unknown export success for this packet.
+
+Record the owner’s actual result and any issues. A successful deployment alone cannot confirm user acceptance.
+
+<a id="5-build-and-try-the-dashboard"></a>
+
+## 6. Offer a sample dashboard
+
+If the owner chooses a sample, the suggested name is **Inventory check**. The draft uses **Numbers** because June is the only available period. The household owner receives a private offline file and a separate guide.
 
 1. In the extracted repository, open `examples/inventory.html` in your browser.
 2. Select **Details** for each result.
 3. Read the [example implementation guide](../../examples/inventory-guide.md) to see which sources support each result.
-
 4. Select **Edit dashboard** to change the title or layout.
 5. Select **Apply changes**.
 6. Select **Save a copy**.

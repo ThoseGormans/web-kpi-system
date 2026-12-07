@@ -2,6 +2,8 @@
 
 Use this procedure after the customer chooses a private website or live data. First prepare the implementation guide. Execute only the operations the customer authorizes.
 
+Use the [Phase 5 release procedure](delivery.md) for the app changes. A later Phase 6 request to host the sample needs its own destination and authority.
+
 The offline file has no network connection. Its **Save a copy** button downloads a file. It cannot publish a site or write secrets.
 
 ## Tailor the implementation guide

@@ -1,7 +1,8 @@
 {
   "project": "Maple Home",
   "scope": "Household owner · Local records for June 2026. Exclude July 1 at 00:00 Coordinated Universal Time (UTC) and later.",
-  "version": "P1.1",
+  "version": "P1.2",
+  "appType": "Household inventory",
   "fictional": true,
   "coverage": "3 of 3 tasks and 4 of 4 supplied sources. App version, screens, code, and access controls remain unverified.",
   "summary": "Both reported values match independent calculations. The original rules are unknown. The records cannot confirm a readable export.",
@@ -35,6 +36,47 @@
       "check": "E4 has 3 June events for 1 request. Exclude the July 1 submission and the other household.",
       "gap": "The log cannot confirm that the service accepted the request or produced a readable file.",
       "next": "Find the accepted job for this household and request. Check that the job finished and the owner can read its file."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "I1",
+      "title": "Active items",
+      "version": "1",
+      "category": "Inventory",
+      "status": "Existing label. The report shows 3. Its original rule is unknown.",
+      "definition": "Count each saved item in this household once just before the cutoff. Exclude archived items.",
+      "page": "Proposed household overview for the signed-in owner. Confirm the route and its access check.",
+      "source": "E2 has saved items, household scope, item key, archive state, and cutoff. E1 gives a comparison total.",
+      "implementation": "Derive the household on the server. Read its complete inventory snapshot. Count distinct active items and display the count and cutoff.",
+      "test": "E2 has 4 household items including 1 archived item. Expect 3. A matching item key in another household must have no effect.",
+      "action": "Check whether the inventory includes every item the owner still owns."
+    },
+    {
+      "id": "I2",
+      "title": "Photo coverage",
+      "version": "1",
+      "category": "Data quality",
+      "status": "Existing label. The report shows 66.7%. Its original rule is unknown.",
+      "definition": "Divide active items with a linked photo in household storage by all active items at the same cutoff. Multiply by 100. Round to 1 decimal place, with ties rounded up.",
+      "page": "Proposed household overview for the owner. The item detail page can show which link needs review.",
+      "source": "E2 holds active items and photo links. E3 lists stored objects for the same household and cutoff.",
+      "implementation": "Match links to the complete household storage list on the server. Count each covered item once. Show the percentage and both counts.",
+      "test": "Expect 2 of 3 or 66.7%. Repeated links and other households cannot raise coverage. With no storage list, expect Unknown.",
+      "action": "Inspect the item with a missing stored photo."
+    },
+    {
+      "id": "I3",
+      "title": "Export success",
+      "version": "1",
+      "category": "Reliability",
+      "status": "Data missing. E4 shows a submitted request, retry, and success entry. Job acceptance and output readability remain unknown.",
+      "definition": "Count each household export accepted in June once. Show the percentage with a completed, readable file before the cutoff.",
+      "page": "Proposed owner export history. Verify the actual page and the export service before implementation.",
+      "source": "Find accepted jobs, completed outputs, and successful read checks. Link by household and request. E4 supplies only request events.",
+      "implementation": "After approval, record missing job or read outcomes. Return an owner-scoped rate only when the accepted and readable counts are complete.",
+      "test": "E4 alone must show Unknown. With 2 accepted requests and 1 readable file, expect 50%. Exclude the July 1 request.",
+      "action": "Check the failed job or inaccessible file before the owner relies on the export."
     }
   ]
 }

@@ -4,6 +4,8 @@ The register is the list of existing and proposed key performance indicators (KP
 
 Copy only evidence that the readers may receive. Mark restricted details as omitted. A fictional example cannot establish the current rule.
 
+Record the app description, type, audience, and scope at the top. In Phase 1, show the existing measures and a short list of high-level recommendations. Include useful recommendations even when required data is missing.
+
 ## Group the register by goal
 
 Use the project's categories when available. For proposed KPIs, use the [selection procedure](selection.md). Add a category when the goal requires it.
@@ -36,6 +38,26 @@ Below the table, give each entry the applicable details. Use **Unknown** for mis
 | Evidence | Evidence IDs for collection, calculation, and display by layer |
 | Source | [Source status and instructions](sources.md) for this rule, scope, and audience. Include the read method, update time, test, and next check. |
 | Decision | Link to the decision ID and rule version |
+
+## Describe each recommendation
+
+Use 1 entry per KPI. Give the owner a plain explanation and a concrete way to implement it in this application.
+
+| Include | What to write |
+| --- | --- |
+| Name and purpose | Identifier, rule version, category, name, decision, role, and suggested priority. |
+| Definition | Unit, entity, population, calculation, time window, exclusions, duplicate rule, and treatment of missing records. |
+| Existing coverage | Current result and current definition when known. State whether the measure exists, differs, can be calculated, or needs data. |
+| Pages | Page or operation that records the outcome. Name the page that should display the result and who may see it. |
+| Implementation | Existing records and fields, or proposed additions. Explain what to collect, where to calculate the result, and what to display. |
+| Verification | Local test inputs, expected result, independent source check, and an access or missing-data case. |
+| Next action | What the owner can do with the result. Identify the open decision or missing fact. |
+
+Link each source and page to evidence. Mark a suggested page, route, field, or operation as **Proposed** when its existence is unconfirmed.
+
+Write the draft app-change prompt for this entry in the register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Include the identifier, page, rule, source, change steps, and acceptance test. Use the [delivery procedure](delivery.md) after review.
+
+If the owner requests a [page expansion](selection.md#expand-one-page-on-request), retain the high-level definition. Link detail measures to that definition by identifier and version.
 
 For a percentage, define the numerator and denominator.
 

@@ -6,7 +6,7 @@ You built your site or app on your own. How will you know if people can finish w
 
 **Start with the project you have.** You can use this skill without a dashboard, an analytics service, or a list of things to measure.
 
-A key performance indicator (KPI) measures progress toward a goal. The assistant suggests a goal, a measure, and an action you can take. You choose what belongs on your first dashboard.
+A key performance indicator (KPI) measures progress toward a goal. The assistant helps you choose measures, add them to your app, and test what users see.
 
 ## Start the guided review
 
@@ -14,61 +14,76 @@ A key performance indicator (KPI) measures progress toward a goal. The assistant
 2. Open your project in Codex.
 3. Send this request.
 
-> Use $web-kpi-system for a full review and build. I built this app myself. I do not know what to measure yet.
->
-> Use only the local code and any fictional test records in this project. Suggest what I should track first and why.
->
-> Ask me about 1 decision at a time. Build a private offline dashboard for me. Leave my app unchanged.
+> Use $web-kpi-system for Phase 1. Help me decide what my app should track. Use the local project and fictional test records.
 
-If you have only a description or screen images, say **Use only the material I provide**. Remove personal data and secrets before you share anything.
+If you have not described the app, the assistant starts with this question.
+
+> What type of app did you build, and what do people use it to do?
+
+You can answer in 1 sentence. For example, “I run a store that sells books online and takes paid orders for collection.”
+
+The assistant uses your answer to select the types of KPIs to investigate. It then checks the pages, code, and sources you permit. If you already described the app, it uses that answer.
 
 ## Read your phase 1 findings
 
-Start with **Phase 1 only** if you want to learn what your app already records. Full and guided reviews also include this step, even for a draft.
-
-Phase 1 requires 2 private files. You receive them before the assistant proposes rules, asks for approval, or builds a dashboard.
+**Phase 1 defines what the app should track and audits what it tracks today.** You can request this phase on its own.
 
 | File | What you learn |
 | --- | --- |
-| `KPI-FINDINGS.pdf` | An illustrated report in Portable Document Format (PDF) shows what users do, what confirms success, and what evidence is missing. |
-| `KPI-REGISTER.md` | The register lists the current measures, counting rules, and sources the assistant found. |
+| `KPI-FINDINGS.pdf` | The illustrated report in Portable Document Format (PDF) shows existing tracking and the first measures recommended for your app. |
+| `KPI-REGISTER.md` | The register records each KPI by category, its counting rule, relevant pages, source, coverage, and implementation steps. |
 
-The report can show what your app records even if you have no KPIs. Open the [fictional booking report](../examples/booking-findings.pdf) in your browser to see an example.
+The findings identify which recommendations already work, which need a change, and which need more evidence. Each recommendation states its name, purpose, definition, unit, period, audience, source, planned page change, and a test.
 
-If export is restricted, the assistant shares only permitted findings. If it cannot create or inspect the report, it explains [what remains incomplete](HELP.md#where-are-my-phase-1-findings).
+Start with the high-level results. For example, a store might need these measures.
+
+| Measure | Suggested definition | Page and implementation idea |
+| --- | --- | --- |
+| Paid orders | Count distinct orders with confirmed payment during the selected week. | Show the total on the owner’s Orders page. Use settled payments linked to order identifiers. |
+| Time since a cart changed | For each open cart, measure hours since its last customer change at the cutoff. | On the owner’s Carts page, group carts by idle time. Exclude ordered, cancelled, and expired carts. |
+| Active and inactive customers | Within eligible customer accounts, count each account once. Active accounts performed a qualifying action during the period. Inactive accounts performed none. | Show both counts on the owner’s Customers page. Use eligible accounts and complete activity history for the same period. |
+
+These pages and rules are examples. The assistant checks your actual screens and roles before it names an implementation target. If a page or field is missing, it marks the change as proposed.
+
+For a focused review, ask **Expand cart inactivity on my Carts page. Compare idle time by item count and checkout state.** You choose which detailed measures to add under the original KPI.
+
+You receive page-specific draft prompts to use after approval. Find them in the register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Each prompt names the KPI version, page, role, calculation, source, changes, and expected test result.
+
+Open the [fictional booking report](../examples/booking-findings.pdf) for an example. If export is restricted, the assistant shows only permitted information. See [help with incomplete reports](HELP.md#where-are-my-phase-1-findings).
 
 ## From a feature to your first KPI
 
-Suppose you built an online store. You also pack the orders yourself. A useful first question is **How many paid orders still need to ship?**
+Suppose you built an online store and pack the orders yourself. Your question is **How many paid orders still need to ship?**
 
 | Phase | What you and the assistant do |
 | --- | --- |
-| 1. Examine | The assistant checks how your store records payments, cancellations, and shipments. You receive the illustrated findings and the current register. |
-| 2. Define | It proposes **Paid orders awaiting shipment**. Count each paid order once if it still has goods to ship. Exclude cancelled orders. |
-| 3. Decide | You decide whether to include orders you shipped in part. The assistant shows how each choice affects the count. |
-| 4. Verify | The assistant checks the count against the available order records. If shipment status is missing, the result is **Unknown**. |
-| 5. Build | You choose a dashboard name and display. The assistant prepares the dashboard and a private guide to update the count. |
+| 1. Define and audit | Locate payment, cancellation, and shipment records. Propose **Paid orders awaiting shipment** on the owner’s Orders page. Show the existing coverage and how to calculate it. |
+| 2. Review and approve | Choose whether to include partially shipped orders. Approve the exact rule, affected page, and permitted audience. |
+| 3. Implement | With permission to edit the app, use the approved prompt. Add the server calculation and show the total on Orders. |
+| 4. Validate | Check the total against an independent count. Test partial shipments, missing records, and access from another account. Fix and retest confirmed defects. |
+| 5. Release for user testing | Authorize the tested version and destination. Verify the release there. Open Orders as the permitted user and compare the result with the expected count. |
+| 6. Offer a sample dashboard | Choose whether you want an editable sample. If you do, select a name and display. The guide explains how to connect your data. |
 
 Suppose 5 fictional customers paid for 1 order each. You shipped 2 orders in full and cancelled 1. Of the remaining 2 orders, you shipped 1 in part.
 
-If you include partial shipments, the dashboard shows **2 orders awaiting shipment**. If you exclude them, it shows **1**.
+If you include partial shipments, the expected count is **2 orders awaiting shipment**. If you exclude them, it is **1**.
 
-To find all the goods you still need to pack, include partial shipments. Open your store’s order list to find those 2 orders. The dashboard can show the count without customer names or addresses.
+To find all the goods you still need to pack, include partial shipments. Check those 2 orders in the order list. If shipment status is unknown, label the result **Unknown** until the records support a count.
 
-If you have no records yet, ask for a draft. Use **Unknown** for missing results. You can also request a separate example with fictional values.
+You can also [follow a store review](STORE-WALKTHROUGH.md) for carts, orders, and customer activity.
 
 ## Choose a shorter review
 
 | Your goal | Request to copy into Codex |
 | --- | --- |
-| Get the findings only | Use $web-kpi-system for phase 1 only. Examine the local code. Stop after the illustrated report and current register. |
+| Get the findings only | Use $web-kpi-system for phase 1 only. Use local code to recommend high-level KPIs. Stop after the PDF and register. |
 | Learn how the skill works | Explain $web-kpi-system with a fictional example. Do not open an application. |
 | Check existing reports | Use $web-kpi-system to audit the reports in this local project. Stop after the findings. |
 | Review code only | Use $web-kpi-system to trace the daily count through this project’s code. Do not sign in. |
 | Get ideas first | Use $web-kpi-system to suggest what I should measure from these notes. Stop after the proposal. |
 | Check 1 approved rule | Use $web-kpi-system to verify the approved daily request count against the attached fictional records. |
 
-If you already have a KPI list, go to [Create an editable dashboard](#create-an-editable-dashboard). Only a guided review asks for rule approval. Naming an app as an example does not authorize the assistant to open it.
+If you already have a KPI list, go to [Create an editable dashboard](#create-an-editable-dashboard). For a local plan or draft, say which phases you want. The assistant records pending decisions and skips unrequested changes.
 
 ## Choose how to inspect the application
 
@@ -82,7 +97,7 @@ An existing session or a simulated sign-in cannot verify a new sign-in with the 
 
 ## Read the proposal
 
-In phase 2, the assistant adds proposed rules to the **KPI register** by category. The **dashboard plan** shows when to check each result and what you can do. You can start with 1 measure.
+Review the proposed rules from phase 1 in phase 2. Compare the current and proposed result for each affected page. You can start with 1 measure.
 
 The assistant records each KPI's source as it examines the project. It looks for evidence in databases, file storage, logs, and reports. It marks the source **Traced**, **Partial**, or **Unknown**.
 
@@ -114,13 +129,15 @@ Use the decision number, rule version, and scope from the proposal. These replie
 
 You can keep a label if its formula is unknown. The formula remains unapproved. Asking to see another calculation leaves an approved rule in effect.
 
-In phase 4, the assistant repeats the affected checks and shows the revised plan. You decide separately whether to approve that version and scope. Approval does not authorize new tracking, code changes, publication, or deployment.
+In phase 2, the assistant records each decision against the rule version, page, audience, and scope.
+
+To proceed, say **Implement the approved Orders change locally and run the phase 4 checks**. To stop, say **Save my approved plan**. In phase 5, authorize the exact release and user-test destination.
 
 ## Create an editable dashboard
 
-With a **full review and build**, the assistant continues to **Phase 5 · Build the dashboard** after phase 4. If you left the choice open, select **Build now** or **Finish with the plan**.
+In phase 6, the assistant asks whether you want a sample dashboard based on the phase 1 findings. Choose **Build now** or **Finish**. If you already asked for a local sample, it uses that choice.
 
-You can start phase 5 directly with a saved plan or a short list.
+You can also request a draft directly from a saved plan or list. The direct route requires no app change or release.
 
 > Use $web-kpi-system. Create an editable dashboard from my KPIs. Use suggested settings.
 
@@ -130,7 +147,7 @@ The assistant suggests a name, measures, and a display. It skips questions you a
 
 Choose **Numbers**, **Charts**, or **Both**. Start with **Numbers** if you have only 1 period. A chart shows results for 2 to 12 comparable periods.
 
-Phase 5 gives you 2 private files.
+If you choose the phase 6 sample, you receive 2 private files.
 
 | File | How to use it |
 | --- | --- |
@@ -147,8 +164,8 @@ To try **Numbers**, **Charts**, and **Both**, open the [store or service example
 
 Say **stop** or **quit** to pause any review. The assistant records the mode, step, version, scope, and next task.
 
-Keep the phase 1 findings, register, `DASHBOARD-PLAN.md`, and `STATUS.md` in your private review folder. If you cannot save files, ask the assistant to record only permitted findings and the next step in chat.
+Keep the findings, register, prompts, decisions, tests, release record, and `STATUS.md` in your private review folder. If you cannot save files, ask the assistant to record only permitted findings and the next step in chat.
 
-To continue in a new chat, provide the private review folder or the saved status from the conversation.
+To continue in a new chat, provide the private review folder or the saved status from the conversation. For earlier versions, see [how the phase numbers changed](HELP.md#my-saved-instructions-use-the-earlier-phase-numbers).
 
 > Use $web-kpi-system to resume this review from the saved status. Check whether the evidence changed. Continue with the next unfinished task in the same mode.

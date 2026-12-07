@@ -4,16 +4,26 @@
 
 If you built your site or app alone, start by checking 1 result. You can do this offline before you decide whether to set up automatic updates.
 
-If you have no dashboard yet, [start your first review](BEGINNERS-GUIDE.md#start-the-guided-review). In phase 5, the assistant prepares 2 private files.
+If you have no dashboard yet, [start your first review](BEGINNERS-GUIDE.md#start-the-guided-review). In phase 6, you can request a sample dashboard. The assistant then prepares 2 private files.
 
 - `KPI-dashboard.html` shows your key performance indicators (KPIs). Open **Details** for a short description of each source.
 - `IMPLEMENTATION.md` explains how to obtain, check, and update each result.
 
 Check your permission to export the contents of each file before you make a copy. If export is restricted, ask for a fictional sample and a plan for a protected app screen.
 
+## Add the approved KPI to an app page
+
+Use the implementation prompt prepared in phase 1. In phase 2, approve its KPI rule, page, and users. Identify the exact scope the assistant may implement locally.
+
+In phase 3, implement the approved calculation and display on the specified page. In phase 4, check the result against an independent count and test permissions. Fix and retest confirmed defects within scope.
+
+For phase 5, name the authorized test environment and version. After release, inspect the expected result there using the agreed account. Record your acceptance or the changes still needed.
+
+If you choose a sample dashboard in phase 6, use the source instructions below. You can also request the file directly from a saved review.
+
 ## Find the source of a KPI
 
-Start with the [phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings) and the matching `KPI-REGISTER.md`. In phase 5, your guide uses the source evidence for the selected KPIs, rule versions, and audience.
+Start with the [phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings) and the matching `KPI-REGISTER.md`. In phase 6, your guide uses the source evidence for the selected KPIs, rule versions, and audience.
 
 Sources can include database records, stored files, logs, and reports. An application programming interface (API) can give the server access to these records.
 

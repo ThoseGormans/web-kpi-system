@@ -1,7 +1,8 @@
 {
   "project": "Cedar Classes",
   "scope": "Owner · Class bookings · June 1 to 7, 2026 · Coordinated Universal Time (UTC)",
-  "version": "1",
+  "version": "2",
+  "appType": "Class booking service",
   "fictional": true,
   "coverage": "1 task and 2 supplied sources examined (E1 and E2). No screens, code, or live records were available.",
   "summary": "The site saved 3 confirmed bookings. The records cannot show how often people finish a booking.",
@@ -15,6 +16,34 @@
       "check": "E2 contains 1 confirmation on June 2 and 2 on June 5. That gives 3. There is no reported total to verify.",
       "gap": "The number of attempts is unknown. A booking completion rate needs all attempts and their outcomes.",
       "next": "Check whether the booking service keeps a record of each attempt and links it to a confirmation."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "B1",
+      "title": "Weekly confirmed bookings",
+      "version": "1",
+      "category": "Bookings",
+      "status": "New KPI. E2 supports 3 confirmed bookings this week.",
+      "definition": "Count distinct bookings first confirmed in the UTC week from Monday through Sunday. Count each booking once, even after a retry.",
+      "page": "Proposed owner booking summary. Identify its actual route and confirm access before implementation.",
+      "source": "Use the complete owner-scoped confirmation list. E2 supplies bookingKey and confirmedAt. Verify the first confirmation time in the actual app.",
+      "implementation": "On the server, filter confirmations by owner and first confirmation time. Count distinct booking keys. Show the weekly count and dates.",
+      "test": "Expect 3 for E2. Add a repeated row, a booking from another owner, and a June 8 booking. The count must stay 3.",
+      "action": "Check which classes need more sessions when weekly demand rises."
+    },
+    {
+      "id": "B2",
+      "title": "Booking completion rate",
+      "version": "1",
+      "category": "Conversion",
+      "status": "Data missing. E1 and E2 have no count of attempts or link from an attempt to a booking.",
+      "definition": "Percent of distinct attempts started in the UTC week with a confirmation within 24 hours of starting. Allow 24 hours after the week ends.",
+      "page": "Proposed owner booking summary. If approved, record starts on the public booking form. Keep the results private to the owner.",
+      "source": "Find an existing attempt key and start time. If missing, propose a new attempt record and a link on the confirmation.",
+      "implementation": "After approval, keep one key across retries. Link each confirmation to its attempt. Divide completed attempts by eligible attempts.",
+      "test": "With 4 eligible starts and 2 linked confirmations, expect 50%. With missing starts, expect Unknown. An empty eligible group has no rate.",
+      "action": "Investigate the form when completion falls. Compare only weeks with complete attempt and confirmation records."
     }
   ]
 }

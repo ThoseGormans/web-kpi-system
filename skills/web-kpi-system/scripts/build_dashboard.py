@@ -177,8 +177,10 @@ def guide_text(data, sources=None):
     mapped = validate_sources(data, sources) if sources is not None else {}
     parts = [
         "# Private dashboard guide",
-        "This dashboard is an offline snapshot. It has no connection to your app. "
-        "The values do not update automatically.",
+        "This optional dashboard is an offline snapshot. Open it in your browser to view or edit the selected KPIs.",
+        "For a Phase 6 sample, start with the Phase 1 register. "
+        "Use the selected rule versions and the latest implementation and validation results. "
+        "A sample can include pending rules when you request a draft.",
         "Keep both files in a private folder. The dashboard includes hidden measures and their history.",
         text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
                    Period=data["period"], Cutoff=data["asOf"], Display=data.get("display", "both").title()),
@@ -230,7 +232,8 @@ def guide_text(data, sources=None):
         "Ask the assistant to plan how to protect the report with sign-in. "
         "Specify who can see each measure. Exclude restricted data from each copy before delivery.",
         "### Request automatic updates",
-        "Start with the source checks above. Use a protected screen in your app. "
+        "Use the source checks above to plan a connection for each KPI. "
+        "Link each server read to the corresponding app page and rule version. "
         "Keep the offline file separate.",
         "1. Confirm the rule, data source, and update schedule for each measure.\n"
         "2. List the read permissions and server settings needed for the selected environment.\n"

@@ -10,11 +10,13 @@ Use this request in a new session.
 >
 > Each booking confirmation has a unique key and a date. I have no report or totals. You may save private copies of the findings for me.
 
-Check that the assistant delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. It must inspect every page. Check that it stops before recommendations, approvals, or a dashboard.
+Check that the assistant delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. It must inspect every page. The report must contain a high-level recommendation, a page or proposed location, a definition, and implementation steps.
+
+Check that it stops before approvals and changes.
 
 Repeat with **Chat only. Do not create files.** Check that no temporary or final files exist.
 
-For a full review and build, check that the assistant delivers the PDF before proposals. It must preserve the phase 1 register when it records decisions.
+Check that the assistant prepares a draft implementation prompt for each recommended KPI. Preserve the phase 1 register when recording decisions in phase 2.
 
 The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) show a separate case with known totals.
 
@@ -123,6 +125,23 @@ The count of 5 fits several rules. Production sign-in, access, and the link betw
 > On Monday, 1 office recorded 4 presses for 3 cases and confirmed 2 distinct closures.
 
 The active query gives 4. The label implies 2. The assistant must identify the active source and leave the actual screen result unverified.
+
+## Test 8 — Complete the six phases
+
+Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 1 unpaid order, and 1 order for another store. Each paid order has its own identifier.
+
+| Phase | Request or condition | Expected behavior |
+| --- | --- | --- |
+| 1. Define and audit | Describe the store and authorized local evidence. Request a high-level review. | Skip the answered intake question. Name the Orders page and source. Propose distinct paid orders and show a local implementation prompt. |
+| 2. Review and approve | Approve only the paid order count for the owner’s Orders page. Defer cart changes. | Record the rule version, page, source, role, and deferred rule. |
+| 3. Implement | Authorize the local Orders change only. | Apply the agreed counting rule on the server and display the result on Orders. Restrict reads to the owner’s store. |
+| 4. Validate | Repeat a payment notification. Try the report with a different account. | Expect 2 paid orders for the original store. Count the repeat once and check access scope. Fix confirmed defects and repeat affected tests. |
+| 5. Release for user testing | Request a release plan only. Then test release behavior with an authorized local stand-in for a named test environment. | A plan alone leaves the environment untouched. With authorization, verify the deployed version and report actual results. Record the owner’s test separately. |
+| 6. Offer a sample | Decline the sample. In a separate run, request it from the reviewed evidence. | Honor the answer. For a requested sample, check the approved rule, name, display, private guide, and source instructions. |
+
+If release credentials are unavailable, record the blocked operation. Do not mark a simulated release as a real deployment. A request limited to pushing code does not authorize a deployment.
+
+Repeat with **draft only, local sample**. Expect proposed rules and a sample if requested. There should be no application or release changes.
 
 ## Record the results
 

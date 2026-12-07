@@ -1,86 +1,95 @@
-# Phase 1 · Deliver the findings
+# Phase 1 · Define and audit the system
 
-Give the owner an illustrated report in Portable Document Format (PDF) and a matching key performance indicator (KPI) register. Deliver them at the end of phase 1, before proposals, decisions, or a dashboard.
+Ask the owner what type of application they built, what people do in it, and who uses it. Use a description they already supplied. Confirm unclear parts before choosing a starting list.
 
-This step applies to **Phase 1 only**, **full review**, and **guided review**, including drafts. For a short audit, proposal, or verification, follow the requested scope. A direct build from known KPIs can start in phase 5.
+Identify the application type, user goals, important pages, and permitted access. Match the [starting rules](selection.md) to the work the application supports. Use more than one type if necessary.
 
 ## Prepare the report
 
-1. Check the permitted readers, evidence, and export rights for each file. Use only details those readers may copy.
-2. Save the initial [register](register.md) in a private versioned folder as `KPI-REGISTER.md`.
-3. Use the same project, version, period, filters, and scope in `KPI-FINDINGS.pdf`.
-4. Show how each user action relates to a saved outcome and an existing report. Label unknown links.
-5. Identify existing rules by category, identifier, and version. Include observed totals, independent checks, differences, and gaps.
-6. Link each finding to evidence in the register by its identifier. State how many tasks and sources you examined.
-7. Name the next check the owner can make. Keep new KPI proposals and approvals out of this report.
+1. Examine the project within the permitted scope. Identify existing key performance indicators (KPIs) by page, category, and version.
+2. Follow each user action to its saved outcome and any existing report. Identify the evidence for each link.
+3. Compare the existing rules with the high-level KPIs that suit this application. Lead with the measures that guide an owner decision.
+4. For each recommendation, name the page to modify, the reader, the saved data, and the calculation. Mark proposed pages explicitly.
+5. Give each KPI a stable identifier and rule version. Record its current status, implementation steps, an acceptance test, and the owner action.
+6. Include the proposed rule for time, scope, retries, exclusions, and missing records. Keep unknown thresholds open for phase 2.
+7. Write a draft phase 3 prompt for each KPI in the [register](register.md) or `KPI-IMPLEMENTATION-PROMPTS.md`. Include the page, rule version, sources, steps, and test.
+8. Deliver the illustrated report in Portable Document Format (PDF) and its matching register. Use the same version, scope, and evidence in both.
 
-If no KPI exists, show the tasks and records you found. Distinguish confirmed absence from limited access. If you have only notes, label them as supplied evidence.
+Keep the first report at the application level. If the owner asks to expand 1 page, keep its parent KPI and give each new rule an identifier. Show what extra decision, field, or test each detail adds.
 
-Illustrate the task with a labeled diagram. If a permitted screen detail explains a finding, include a sanitized crop or reference it in the register. Never present an illustration as an observed screen.
+Make each prompt work in a new conversation. Identify the exact register file, version, KPI entry, and approval record to attach. If either record is missing, ask for it before editing.
+
+With limited evidence, identify unverified pages, links, or data. Use a suggested implementation and an explicit next check. Describe existing reports and new rules separately.
+
+Label a screen capture with its source and state. Use sanitized crops only if permitted. The diagram can show known records even if the project has no dashboard.
+
+Use this report for **Phase 1 only**, a **full review**, or a **guided review**, including drafts. Follow narrower requests for a short audit, a proposal, or a verification. A direct build from known KPIs can start in phase 6.
 
 ## Build the private PDF
 
-Perform these steps for the owner. Use the [PDF builder](../scripts/build_phase_one.py) with Python 3 and ReportLab when available.
+Check which details each reader may export. Prepare a private versioned folder. Keep project data outside the installed skill.
 
-1. Prepare 1 temporary private input in JavaScript Object Notation (JSON).
-2. Run the command below from the skill folder with absolute paths outside the skill.
-3. Keep earlier versions. The builder refuses to replace an existing file.
+1. Save the matching register as `KPI-REGISTER.md`.
+2. Prepare a temporary private input in JavaScript Object Notation (JSON).
+3. Run the [PDF builder](../scripts/build_phase_one.py) with Python 3 and ReportLab.
+4. Use new output paths. The builder preserves existing files.
 
 ```text
 python -B scripts/build_phase_one.py FINDINGS.json KPI-FINDINGS.pdf
 ```
 
-Use exactly these fields in the input.
+Run the command from the skill folder. Use absolute paths to the private files. Use these root fields for a new report.
 
 | Field | Contents |
 | --- | --- |
-| `project` | Safe project name |
+| `project`, `appType` | Safe project name and confirmed or provisional application type |
 | `scope` | Task or role, environment, period, and time zone where known |
-| `version` | Review version from the initial register |
-| `fictional` | `true` for fictional records or examples, otherwise `false` |
-| `coverage` | Evidence version, number examined, total discovered, and important limits |
-| `summary` | Most important phase 1 finding |
-| `tasks` | List of 1 to 100 sheets. Use separate sheets for conflicting rules when necessary. |
+| `version`, `fictional` | Review version and a Boolean that identifies fictional data |
+| `coverage`, `summary` | Sources examined, dates, coverage limits, and key finding |
+| `tasks` | List of 1 to 100 audit sheets. Split conflicting rules across sheets if necessary. |
+| `recommendations` | Up to 100 KPI proposals in priority order. The owner sees each proposal on its own sheet. |
 
-Give each sheet these text fields.
+If no KPI suits the permitted scope, explain why in `summary` and supply an empty recommendations list. Earlier inputs without both new fields still produce audit sheets. Use the current format for a new phase 1 review.
+
+Give each audit sheet these text fields.
 
 | Field | Contents |
 | --- | --- |
-| `title` | Task name and identifier from the register |
-| `action` | What the user does on the website or app |
-| `saved` | What confirms the outcome and which source holds the record |
-| `reported` | What the existing report shows, or what you know about its absence |
-| `rule` | Current KPI identifier, version, category, and counting rule if known |
-| `check` | Independent check, result, and evidence references |
-| `gap` | Missing evidence, differences, and practical effect |
-| `next` | Next check or handoff to phase 2 |
+| `title`, `action` | Task identifier and name, then the user action |
+| `saved`, `reported` | Evidence of the saved outcome and current report |
+| `rule`, `check` | Current definition, rule version, results, and evidence references |
+| `gap`, `next` | Missing evidence, practical effect, and next check |
 
-Use short paragraphs of plain text. Aim for 50 characters in names, 16 in the version, and 120 in the scope. Aim for 160 characters in each remaining text field.
+Give each proposal these text fields.
+
+| Field | Contents |
+| --- | --- |
+| `id`, `title`, `version`, `category` | Stable identifier, KPI name, proposed rule version, and category |
+| `status` | Existing, different rule, can calculate, data missing, or unknown. Add evidence and value if known. |
+| `definition` | Counting rule, population, unit, period, exclusions, and threshold if applicable |
+| `page` | Page or service and the authorized reader. Label unverified locations. |
+| `source` | Required data fields, links, and evidence identifiers |
+| `implementation` | App-specific steps to calculate the KPI and show it to the right reader |
+| `test`, `action` | Sample inputs and expected result, then what the owner can do with that result |
+
+Use the same KPI identifiers and rules in the register, PDF, and implementation prompts. The builder marks each proposal **Pending review**. Approval occurs in phase 2.
 
 The diagram shows 3 checks in order. If you cannot link 2 steps, write **Link unverified** in the affected step. Equal totals alone cannot prove a link.
 
-The builder does not open an app or read source records. If the text cannot fit, split the finding across sheets.
-
-The bundled font supports printable Windows-1252 text. If a label needs other characters, use a trusted local tool with a suitable font. Preserve exact permitted labels in the register.
-
-If ReportLab is unavailable, use another trusted local PDF tool.
+Use short paragraphs and printable Windows-1252 text. Put longer instructions in the matching register. For other characters, use a trusted local PDF tool with a suitable font.
 
 ## Check and deliver
 
-1. Render every page of the saved PDF locally. Inspect each page for missing text, overlap, clipped labels, and legibility.
-2. Compare each diagram, number, finding, and reference with the initial register. Check file properties for private details.
+1. Render every PDF page locally. Inspect each page for missing text, overlap, clipped labels, and legibility.
+2. Compare every diagram, count, rule, target page, and implementation step with the register. Check file properties for private details.
 3. Remove temporary inputs and page images you created after the check.
-4. Link the checked PDF and register directly for their permitted readers. State how many PDF pages you inspected.
-5. Record the review version, scope, file locations, and next phase in the private `STATUS.md` file.
+4. Link the checked PDF and matching register for their permitted readers. State how many PDF pages you inspected.
+5. Record the version, scope, paths, and next phase in the private `STATUS.md`.
 
-Keep the phase 1 register unchanged. Use a new version for proposals and decisions.
+For **Phase 1 only**, stop here. Supply a continuation prompt with the actual report version and scope.
 
-For **Phase 1 only**, stop here. Give the owner a continuation request with the actual version and scope.
+> Use the phase 1 register to start phase 2. Show me the first KPI, its proposed page, and its counting rule.
 
-> Continue to phase 2 from this register. Suggest which results to track first and explain why.
+For a full review, continue to phase 2 with the first open decision. Preserve the phase 1 files when you record decisions. Apply changes in phase 3 only within the approved implementation scope.
 
-For a full review, continue without a new approval question. The report cannot approve a rule, connection, or release.
-
-If the owner requests chat only or prohibits export, do not create files or copies of restricted evidence. If generation or inspection fails, identify the unfinished step. Show only permitted findings and continue other requested work.
-
-Never describe a missing or unchecked PDF as ready. Never upload private material to an online converter.
+If export is restricted or the owner requests chat only, share permitted findings in chat. If generation or inspection fails, identify the unfinished step. Never upload private material to an online converter.

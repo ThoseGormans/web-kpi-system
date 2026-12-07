@@ -35,17 +35,17 @@ Open **Details** for a measure. Check the original rule, value, source, approval
 
 ## Create your own dashboard
 
-If you have no KPI list, request a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review). Try this request for a booking site.
+If you have no KPI list, start with a [phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review). If you want a sample alongside your review, request both.
 
-> I built a booking site on my own. I want to know if visitors can finish a booking. Use only the local code and test records for a full review and build.
+> I built a booking site on my own. I want to know if visitors can finish a booking. Use only the local code and test records.
 >
-> Suggest what to measure first. Ask me 1 question at a time. Build a private dashboard for me.
+> Give me the phase 1 findings and suggested KPIs. Build a private sample from them and keep app changes as drafts.
 
-[Phase 1](BEGINNERS-GUIDE.md#read-your-phase-1-findings) gives you a private illustrated report, `KPI-FINDINGS.pdf`, and the current `KPI-REGISTER.md`. You receive these findings before proposals, approvals, or the dashboard. See the [fictional booking report](../examples/booking-findings.pdf).
+[Phase 1](BEGINNERS-GUIDE.md#read-your-phase-1-findings) gives you a private illustrated report, `KPI-FINDINGS.pdf`, and the current `KPI-REGISTER.md`. These files include current tracking and proposed KPIs by page, with definitions, sources, and implementation steps. See the [fictional booking report](../examples/booking-findings.pdf).
 
 Your site might save confirmed bookings without recording booking attempts. With complete booking records, you can count each confirmed booking once. Without a reliable count of attempts, the percentage that succeed stays **Unknown**.
 
-If you already chose your KPIs, start at **Phase 5 · Build the dashboard**. You can build from your list without a phase 1 report.
+Phase 6 asks whether you want a sample dashboard. You can also request this sample directly from a saved review or KPI list.
 
 > Create an editable dashboard from my KPIs.
 

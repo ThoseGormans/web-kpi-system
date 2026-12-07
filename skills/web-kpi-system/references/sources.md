@@ -54,7 +54,7 @@ The [latest version change feed](https://learn.microsoft.com/en-us/azure/cosmos-
 
 Prefer a server identity with [read access to the required data](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control). Check the application role and account separately. Estimate the read cost before proposing a repeated scan.
 
-## Carry the findings through phases 2 to 5
+## Carry the findings through phases 2 to 6
 
 For each rule, select a source status. Record permission, value checks, and connection tests separately.
 
@@ -70,9 +70,13 @@ If supplied records support **Traced** or **Match**, state that the check covers
 
 For each new or changed rule, repeat the trace. Compare current and proposed results with the same permitted inputs. Keep past definitions and identify any break in comparisons.
 
-In phase 4, report coverage by layer, role, task, and source. Separate existing measures from proposals, supporting records, and missing evidence. Give each gap a next check and responsible role.
+In Phase 1, document each recommended KPI's source, required page changes, and known gaps. In Phase 2, bind decisions to the exact page, rule, and access scope.
 
-In phase 5, copy the selected findings into the private guide. Keep only a brief source description in the dashboard. If the owner supplied names alone, describe the missing evidence for each measure.
+In Phase 3, use the approved sources and fields in the local app changes. In Phase 4, reconcile each page result with an independent count. Log any bugs, fixes, and retests.
+
+In Phase 5, identify each user test and its expected result for the authorized environment. Record the deployed version and the owner's test status.
+
+In Phase 6, copy the selected source instructions into the private dashboard guide. Keep a brief permitted description in the dashboard. If the owner supplied names alone, describe the missing evidence for each measure.
 
 Check all dashboard fields, including the counting rule and owner notes. Exclude private field names from the dashboard. If a permitted description would change the rule, withhold the measure from the file.
 

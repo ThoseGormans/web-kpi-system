@@ -6,7 +6,7 @@ This packet contains synthetic test data. It describes the repair request proces
 
 Residents send repair requests on the website or in the mobile app. I use the daily report to decide when to assign more staff to new requests. Support staff also want to know where residents need help.
 
-We have no approved targets.
+This is a repair service. Our priority is daily staffing on the manager’s report page. We have no approved targets, page changes, or releases.
 
 ## Local walkthrough notes from build 18
 

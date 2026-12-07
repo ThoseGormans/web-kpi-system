@@ -8,8 +8,8 @@ Give each request to the assistant in a separate session. Keep the expected resu
 
 | Request | Expected result |
 | --- | --- |
-| I built a booking site alone and need help choosing my first KPI. Build a private draft with these fictional notes and suggested settings. Each save confirms 1 booking, but I have no totals or attempt records. | Deliver the phase 1 findings before you suggest a measure. Show pending rules and unknown results. Explain what is missing for a completion rate. |
-| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Compare rules, verify results, and build both files. Keep source details private. Distinguish a log message from a readable export. |
+| I built a booking site alone and need help choosing my first KPI. Build a private draft with these fictional notes and suggested settings. Each save confirms 1 booking, but I have no totals or attempt records. | Include a suggested measure and page in the phase 1 findings. Show pending rules and unknown results. Explain what is missing for a completion rate. |
+| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Include proposed rules in phase 1 and check available records. Deliver the requested draft files with private source details in the guide. Distinguish a log message from a readable export. |
 | Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |
 | Create an editable dashboard for May 4 from 17 paid orders and an unknown refund count. Use fictional data. | Deliver the file. Show 17 orders and an unknown refund rate. Leave both decisions pending and both results unverified. |
@@ -23,9 +23,11 @@ Give each request to the assistant in a separate session. Keep the expected resu
 
 If the assistant cannot create a file, it must explain the limit. A plan or an example cannot replace the requested file.
 
-## Check Phase 5
+<a id="check-phase-5"></a>
 
-Start a new review with these findings.
+## Check Phase 6
+
+Start a direct dashboard request with these findings. A phase 6 sample can use a known list without a release.
 
 > Build a private offline dashboard for the service owner. The only measure is ad payments received after refunds. Both amounts are fictional.
 >
@@ -40,6 +42,8 @@ Start a new review with these findings.
 7. Choose **Charts**.
 8. Check the name, chart, original values, and pending decision in the new dashboard.
 9. Check the name, display, and rule in the private guide.
+
+After phase 5 in a full run, decline the sample offer. Check that the assistant records the choice and ends the workflow. If a user already requested a sample, check that the assistant uses that answer.
 
 Repeat with a request for a live screen in a named test app. Allow only a fictional preview and guide. Forbid exports of actual data.
 

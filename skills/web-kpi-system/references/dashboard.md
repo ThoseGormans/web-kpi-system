@@ -1,6 +1,6 @@
 # Create an editable dashboard
 
-Use the answers from [Phase 5](phase-5.md) to deliver an offline dashboard and a private implementation guide. Use the [bundled dashboard](../assets/dashboard.html) for its controls and design.
+Use the answers from [Phase 6](phase-6.md) to deliver an editable sample and a private implementation guide. Use the [bundled dashboard](../assets/dashboard.html) for its controls and design.
 
 ## Start with the owner's measures
 

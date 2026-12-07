@@ -2,12 +2,14 @@
 
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from statistics import median
 
 from pypdf import PdfReader
 
@@ -28,10 +30,10 @@ class PhaseOneTests(unittest.TestCase):
 
     def test_example_includes_all_findings(self):
         pdf = PdfReader(ROOT / "examples" / "booking-findings.pdf")
-        self.assertEqual(len(pdf.pages), 1)
+        self.assertEqual(len(pdf.pages), 1 + len(self.data["recommendations"]))
         text = page_text(pdf.pages[0])
         generated = PdfReader(io.BytesIO(builder.render(self.data)))
-        self.assertEqual(text, page_text(generated.pages[0]))
+        self.assertEqual([page_text(p) for p in pdf.pages], [page_text(p) for p in generated.pages])
         for field in ("project", "scope", "summary", "coverage"):
             self.assertIn(self.data[field], text)
         for value in self.data["tasks"][0].values():
@@ -44,8 +46,29 @@ class PhaseOneTests(unittest.TestCase):
         for key in bookings:
             self.assertNotIn(key, text)
         self.assertIn("number of attempts is unknown", text)
+        self.check_recommendations(pdf, self.data, "booking-register.md")
 
-    def test_separate_sheets_keep_scope_and_version(self):
+    def check_recommendations(self, pdf, data, register_name):
+        register = (ROOT / "examples" / register_name).read_text(encoding="utf-8")
+        start = len(data["tasks"])
+        self.assertEqual(len(pdf.pages), start + len(data["recommendations"]))
+        for priority, kpi in enumerate(data["recommendations"], 1):
+            text = page_text(pdf.pages[start + priority - 1])
+            for field in ("title", "definition", "category", "page", "status", "source",
+                          "implementation", "test", "action"):
+                self.assertIn(kpi[field], text)
+                self.assertIn(kpi[field], register)
+            self.assertIn(f"Priority {priority}", text)
+            self.assertIn("Rule version " + kpi["version"], text)
+            self.assertIn("Pending review", text)
+            self.assertIn(data["appType"], text)
+            self.assertIn(data["scope"], text)
+            self.assertIn(f"Implement {kpi['id']} version {kpi['version']}", register)
+
+    def test_legacy_audit_sheets_keep_scope_and_version(self):
+        self.data.pop("recommendations")
+        self.data.pop("appType")
+        self.data["version"] = "1"
         second = dict(self.data["tasks"][0], title="T2 · Check a different rule")
         self.data["tasks"].append(second)
         pdf = PdfReader(io.BytesIO(builder.render(self.data)))
@@ -71,17 +94,78 @@ class PhaseOneTests(unittest.TestCase):
             self.assertIn("Fictional example", text)
             for value in task.values():
                 self.assertIn(value, text)
+        self.check_recommendations(pdf, data, "inventory-register.md")
+        dashboard = (ROOT / "examples" / "inventory.html").read_text(encoding="utf-8")
+        payload = re.search(r'<script id="dashboard-data" type="application/json">(.*?)</script>',
+                            dashboard, re.DOTALL)
+        self.assertIsNotNone(payload)
+        dashboard_rules = {(item["id"], item["version"]): item["rule"]
+                           for item in json.loads(payload.group(1))["items"]}
+        self.assertEqual(dashboard_rules, {(kpi["id"], kpi["version"]): kpi["definition"]
+                                         for kpi in data["recommendations"]})
 
     def test_markup_is_plain_text(self):
         hostile = '<img src="private.png"> (test) /OpenAction'
         self.data["fictional"] = False
         self.data["tasks"][0]["action"] = hostile
+        self.data["recommendations"][0]["implementation"] = hostile
         pdf = PdfReader(io.BytesIO(builder.render(self.data)))
         self.assertIn(hostile, page_text(pdf.pages[0]))
         self.assertNotIn("Fictional example", page_text(pdf.pages[0]))
         self.assertNotIn("/Annots", pdf.pages[0])
         self.assertNotIn("/OpenAction", pdf.trailer["/Root"])
         self.assertNotIn(hostile, str(pdf.metadata))
+        recommendation = pdf.pages[len(self.data["tasks"])]
+        self.assertIn(hostile, page_text(recommendation))
+        self.assertNotIn("/Annots", recommendation)
+
+    def test_store_report_matches_walkthrough_rules_and_checks(self):
+        data = json.loads((ROOT / "tests/store-findings.json").read_text(encoding="utf-8"))
+        guide = (ROOT / "docs/STORE-WALKTHROUGH.md").read_text(encoding="utf-8").replace("**", "")
+        pdf = PdfReader(ROOT / "examples/store-findings.pdf")
+        pages = [page_text(page) for page in pdf.pages]
+        rebuilt = PdfReader(io.BytesIO(builder.render(data)))
+        self.assertEqual(pages, [page_text(page) for page in rebuilt.pages])
+        cart_ages = [48, 72]
+        shopper_idle_hours = [5, 30]
+        paid_orders = ["order-a", "order-a", "order-b"]
+        eligible_customers = set("abcde")
+        active_customers = {"a", "b"}
+        expected = {
+            "C1": f"{len(cart_ages)} carts",
+            "C2": f"{sum(hours >= 24 for hours in shopper_idle_hours)} idle cart",
+            "C3": f"{median(cart_ages):g} hours",
+            "O1": f"{len(set(paid_orders))} orders",
+            "U1": f"{len(active_customers)} active customers",
+            "U2": f"{len(eligible_customers - active_customers)} inactive customers",
+        }
+        self.assertEqual([kpi["id"] for kpi in data["recommendations"]], list(expected))
+        self.assertEqual(len(pages), 1 + len(expected))
+        for index, kpi in enumerate(data["recommendations"], 1):
+            with self.subTest(kpi=kpi["id"]):
+                self.assertIn(kpi["definition"], pages[index])
+                self.assertIn(kpi["implementation"], pages[index])
+                self.assertIn(f'| {kpi["id"]} · {kpi["category"]} | {kpi["title"]}. {kpi["definition"]} |', guide)
+                matching_rows = [line for line in guide.splitlines()
+                                 if line.startswith(f'| {kpi["id"]} |')]
+                self.assertTrue(any(kpi["source"] in line and kpi["implementation"] in line
+                                    for line in matching_rows))
+                self.assertIn(expected[kpi["id"]], pages[index])
+                self.assertIn(f'| {kpi["id"]} | {expected[kpi["id"]]} |', guide)
+
+    def test_incomplete_or_duplicate_proposals_raise(self):
+        kpi = self.data["recommendations"][0]
+        incomplete = dict(kpi)
+        del incomplete["page"]
+        for changes in (dict(recommendations={}), dict(recommendations=[incomplete]),
+                        dict(recommendations=[kpi, dict(kpi)])):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                builder.render(dict(self.data, **changes))
+        for key in ("appType", "recommendations"):
+            incomplete = dict(self.data)
+            del incomplete[key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                builder.render(incomplete)
 
     def test_invalid_or_clipped_content_is_rejected(self):
         for change in (dict(tasks=[]), dict(coverage=""), dict(project="水"),

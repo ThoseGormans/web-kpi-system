@@ -100,7 +100,7 @@ In both examples, refunds occur in the same month as the original payment. The a
 
 ## Ask for your own charts
 
-Start **Phase 5 · Build the dashboard** directly with your own monthly totals.
+Start **Phase 6 · Sample dashboard** with your reviewed measures or monthly totals. The sample uses your selected periods and counting rules.
 
 > Use $web-kpi-system to create a local dashboard called Monthly sales for the store owner. Use only the attached monthly totals. Choose Both.
 >

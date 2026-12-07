@@ -4,11 +4,11 @@
 
 ## I built my app alone. What should I measure first?
 
-Start with 1 thing people use your app to do. If you are unsure, ask the assistant to examine the project and suggest where to start.
+Describe the type of app and what people use it to do. If you already supplied that information, the assistant starts with your description. It suggests high-level measures and checks what the app already records.
 
-> Use $web-kpi-system for a full review and build. I have no dashboard. Use only this project’s local code.
+> Use $web-kpi-system for Phase 1. I have no dashboard. Use only this project’s local code.
 >
-> Suggest 1 result worth tracking. Explain what I could do if it changes. Help me build a private dashboard for it.
+> Suggest 1 result worth tracking. Show its definition, source, page, and implementation plan. Explain what I could do if it changes.
 
 For example, if you run a store, you might track **Paid orders awaiting shipment**. That count helps you plan what to pack today. See [how to choose the counting rule](BEGINNERS-GUIDE.md#from-a-feature-to-your-first-kpi).
 
@@ -22,15 +22,27 @@ If a field is missing, the assistant explains what it would help you measure. Yo
 
 Check your private review folder for `KPI-FINDINGS.pdf` and the current `KPI-REGISTER.md`. The illustrated report in Portable Document Format (PDF) shows what the assistant found, even if you have no measures yet.
 
-**Phase 1 only**, **full review**, and **guided review** require both files, even for a draft. You receive them before proposals, approvals, or dashboard creation.
+**Phase 1 only**, **full review**, and **guided review** include both files, even for a draft. The findings include recommended measures, definitions, page locations, and implementation instructions. Each new rule starts as **Pending**.
 
 An audit, verification, proposal, or dashboard from a known list does not require the PDF. To request the findings separately, say **Run phase 1 only**.
 
 If export is restricted, the assistant must explain the limit and keep restricted details out of files and chat. If it cannot create or inspect every page, the PDF is **not ready**. Ask which check or [local tool](INSTALL.md#what-the-assistant-needs) is missing.
 
+## Can I ask for more detail on one page?
+
+Name the page and the KPI. For example, ask **Expand idle carts on the owner’s Carts page. Show time bands, item counts, and checkout state.**
+
+The assistant checks which fields exist. It links the detailed rules to the main KPI and names the required app changes. You can review these choices in phase 2.
+
+## When does my application change?
+
+In phase 3, the assistant implements the changes you approved and authorized for the named pages. It uses the implementation prompts from phase 1. Phase 4 tests the changed behavior and records defects and retests.
+
+In phase 5, you choose the environment for user testing and authorize the release. You receive the deployed version, the page to open, expected results, and the rollback steps. You record the outcome after you test the app.
+
 ## Can I make a dashboard before anyone uses my app?
 
-Yes. Ask for a draft with **Unknown** for missing results. The private guide explains which records you need to check when they become available.
+Yes. Ask for a private phase 6 draft with **Unknown** for missing results. Its guide explains which records to check when they become available.
 
 > Use suggested settings. Leave all new rules pending. Show Unknown where I have no data.
 
@@ -76,13 +88,21 @@ If no list fits, describe what a user should be able to finish. Ask the assistan
 
 ## Why did I receive a plan without a dashboard file?
 
-A [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review) includes all 5 phases. If you finished with a plan, you can [start phase 5](BEGINNERS-GUIDE.md#create-an-editable-dashboard) now.
+The six-phase workflow ends with a choice about a sample dashboard. A plan-only request stops with the plan. To build a local sample now, use the [dashboard request](BEGINNERS-GUIDE.md#create-an-editable-dashboard).
 
 > Create an editable dashboard from my KPIs. Use suggested settings.
 
 The assistant can build a local copy from your plan or KPI list. You receive `KPI-dashboard.html` and `IMPLEMENTATION.md`. Keep both files private.
 
 If the assistant cannot create the file, it must say so. Ask for the KPI list in the conversation. If permitted, give the list to an assistant that can create files.
+
+## My saved instructions use the earlier phase numbers
+
+Describe the work you want to resume. The dashboard called **phase 5** in the earlier five-phase process is now **phase 6**. The current phase 5 releases app changes to a named environment for user testing.
+
+> Resume my earlier dashboard draft. Use the saved rules and display choices. Build the private sample only.
+
+For a saved review, provide its version, decisions, and completed work. The assistant can use those records to find the matching phase. Permission for an earlier dashboard draft covers that draft only.
 
 ## Does Traced mean my dashboard reads live data?
 
@@ -92,7 +112,7 @@ If the source is **Partial** or **Unknown**, open your private `IMPLEMENTATION.m
 
 ## Can I see the dashboard questions before I build?
 
-Yes. Ask for the [phase 5 questions](../skills/web-kpi-system/references/phase-5.md#ask-1-question-at-a-time) only.
+Yes. Ask for the [phase 6 questions](../skills/web-kpi-system/references/phase-6.md#ask-1-question-at-a-time) only.
 
 > Show me the dashboard questions for my plan. Skip the choices I already made. Do not create files.
 

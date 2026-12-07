@@ -12,9 +12,11 @@ You can read the [illustrated findings](../examples/booking-findings.pdf) and ed
 
 For phase 1, the assistant prepares a private report in Portable Document Format (PDF). The included builder uses Python 3 and ReportLab. The assistant can also use another trusted local PDF tool.
 
-The assistant needs a tool to render each page for inspection. It delivers `KPI-FINDINGS.pdf` with the current `KPI-REGISTER.md` before any proposal. See [what happens if export or inspection is unavailable](HELP.md#where-are-my-phase-1-findings).
+The assistant needs a tool to render each page for inspection. It delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. Both cover current tracking and recommendations.
 
-For phase 5, the assistant needs Python 3 to build your dashboard file.
+See [what happens if export or inspection is unavailable](HELP.md#where-are-my-phase-1-findings).
+
+For phase 6, the assistant uses Python 3 to build the optional dashboard file.
 
 ## Get the files
 
@@ -60,7 +62,7 @@ In **Claude Code**, enter this command.
 
 The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
 
-When you are ready to examine a project, try the [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review).
+When you are ready to examine a project, start with the [app description and phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review).
 
 If the assistant cannot find the skill, check for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
 
@@ -68,11 +70,12 @@ If the assistant cannot find the skill, check for an extra `web-kpi-system` fold
 
 Give the assistant access to the whole skill folder. Ask it to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
 
-The [references folder](../skills/web-kpi-system/references/) contains 10 files. These 5 explain how to use project evidence in your report and dashboard.
+The [references folder](../skills/web-kpi-system/references/) contains instructions for each part of the review. Start with the relevant procedure below.
 
 - [Phase 1](../skills/web-kpi-system/references/phase-1.md) explains how to prepare and inspect the private findings report.
 - [Sources](../skills/web-kpi-system/references/sources.md) explains how to trace each measure to its records.
-- [Phase 5](../skills/web-kpi-system/references/phase-5.md) explains how to use the findings and ask about your choices.
+- [Delivery](../skills/web-kpi-system/references/delivery.md) covers local implementation, validation, and release for user testing.
+- [Phase 6](../skills/web-kpi-system/references/phase-6.md) explains how to use the findings to build an optional sample dashboard.
 - [Dashboard](../skills/web-kpi-system/references/dashboard.md) explains how to prepare and check the file.
 - [Hosting](../skills/web-kpi-system/references/hosting.md) explains how to prepare instructions for your environment.
 

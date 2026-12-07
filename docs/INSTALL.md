@@ -2,25 +2,21 @@
 
 [Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
 
-Install the skill to choose your first key performance indicators (KPIs) and build a dashboard. You can start with the code for your site or app.
+To use the skill in your own project, download the ZIP file. Copy the `web-kpi-system` folder to the location for your assistant.
 
-Copy the complete [web-kpi-system folder](../skills/web-kpi-system/) from the repository ZIP.
-
-You can read the [illustrated findings](../examples/booking-findings.pdf) and edit a [dashboard file](DASHBOARD.md) in your browser. You do not need to install anything to open these files.
+To see a sample first, open the [findings report](../examples/booking-findings.pdf). To try an example dashboard, download the ZIP and follow [Get the files](#get-the-files).
 
 ## What the assistant needs
 
-For phase 1, the assistant prepares a private report in Portable Document Format (PDF). The included builder uses Python 3 and ReportLab. The assistant can also use another trusted local PDF tool.
+In phase 1, the assistant creates a private report in Portable Document Format (PDF). The supplied tool requires Python 3 and ReportLab. The assistant can use another trusted local PDF tool.
 
-The assistant needs a tool to render each page for inspection. It delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. Both cover current tracking and recommendations.
+The assistant needs a tool to open and inspect each page. You receive the report (`KPI-FINDINGS.pdf`) and the list of measures (`KPI-REGISTER.md`). See [help with missing files](HELP.md#where-are-my-phase-1-findings).
 
-See [what happens if export or inspection is unavailable](HELP.md#where-are-my-phase-1-findings).
-
-For phase 6, the assistant uses Python 3 to build the optional dashboard file.
+In phase 6, the assistant uses Python 3 to build the optional dashboard. You can open the finished file in your browser.
 
 ## Get the files
 
-1. Open the [repository](https://github.com/ThoseGormans/web-kpi-system) with a GitHub account that has access.
+1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system).
 2. Select **Code → Download ZIP** on `main`.
 3. Extract the archive.
 4. If you want to install the skill, open the `skills` folder in the extracted repository.
@@ -31,7 +27,7 @@ For a household inventory, open `examples/inventory.html`. The [sample guide](..
 
 ## Choose where to install the skill
 
-If you work alone, consider a personal installation. You can use the skill across projects without adding its files to each project. Choose only 1 destination.
+To use the skill in several projects, choose the personal folder. To use it in 1 project, choose the folder in that project.
 
 | Assistant | Personal folder | Folder in the project |
 | --- | --- | --- |
@@ -43,43 +39,36 @@ The symbol `~` means your home folder. On Windows, enter `%USERPROFILE%` in the 
 1. If the destination already contains this skill, use the [update procedure](#update-an-existing-installation).
 2. If the destination folder does not exist, create it.
 3. Copy `web-kpi-system` from the extracted `skills` folder into the destination.
-4. Check that `web-kpi-system` contains `SKILL.md`, `agents`, `assets`, `references`, and `scripts`.
+4. Look in `web-kpi-system` for `SKILL.md`, `agents`, `assets`, `references`, and `scripts`.
 5. Open a new session in your assistant.
 
 For example, a personal Codex installation contains `~/.agents/skills/web-kpi-system/SKILL.md`.
 
-## Check the installation
+<a id="check-the-installation"></a>
+
+## Test the installation
 
 In **Codex**, send this request.
 
-> I built a booking app with no dashboard. Use $web-kpi-system to explain how to choose my first KPI with a fictional example. Do not open an app.
+> Use $web-kpi-system to suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 
 In **Claude Code**, enter this command.
 
 ```text
-/web-kpi-system I built a booking app with no dashboard. Explain how to choose my first KPI with a fictional example. Do not open an app.
+/web-kpi-system Suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 ```
 
-The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
+A key performance indicator (KPI) measures progress toward a goal. The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
 
 When you are ready to examine a project, start with the [app description and phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review).
 
-If the assistant cannot find the skill, check for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
+If the assistant cannot find the skill, look for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
 
 ## Use another assistant
 
 Give the assistant access to the whole skill folder. Ask it to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
 
-The [references folder](../skills/web-kpi-system/references/) contains instructions for each part of the review. Start with the relevant procedure below.
-
-- [Phase 1](../skills/web-kpi-system/references/phase-1.md) explains how to prepare and inspect the private findings report.
-- [Sources](../skills/web-kpi-system/references/sources.md) explains how to trace each measure to its records.
-- [Delivery](../skills/web-kpi-system/references/delivery.md) covers local implementation, validation, and release for user testing.
-- [Phase 6](../skills/web-kpi-system/references/phase-6.md) explains how to use the findings to build an optional sample dashboard.
-- [Dashboard](../skills/web-kpi-system/references/dashboard.md) explains how to prepare and check the file.
-- [Hosting](../skills/web-kpi-system/references/hosting.md) explains how to prepare instructions for your environment.
-
-Available checks depend on the assistant’s access to files, screens, and tools. You can start with the [fictional example](EXAMPLE.md).
+The assistant uses the [reference guides](../skills/web-kpi-system/references/) for the steps you request. Its checks depend on the files, screens, and tools it can use. You can start with a [fictional example](EXAMPLE.md).
 
 ## Update an existing installation
 
@@ -88,7 +77,7 @@ Use the location your assistant already reads. For example, an earlier Codex ins
 1. Save your current review status in a private location outside the skill folder.
 2. Move the old skill folder to a backup location outside all skill directories.
 3. Copy the new `web-kpi-system` folder into the original location.
-4. Repeat the [installation check](#check-the-installation).
+4. Repeat the [installation test](#test-the-installation).
 
 If the check fails, move the new copy out of the skill directory. Restore the old folder from your backup.
 

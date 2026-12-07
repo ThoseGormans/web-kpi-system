@@ -4,7 +4,7 @@ In Phase 1, identify the app type and the tasks people use it for. Use the appli
 
 ## Identify the task type
 
-1. Use the owner's description, or ask **What type of app is this, and what do people use it to do?**
+1. Use the owner's description. If you need one, ask **What do people use your app to do?**
 2. Trace the task from the first action to the result.
 3. Record the evidence for the task type and the source that confirms the result.
 4. Mark the task type as **Confirmed**, **Inferred**, or **Unknown**.

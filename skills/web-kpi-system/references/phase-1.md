@@ -1,10 +1,14 @@
 # Phase 1 · Define and audit the system
 
-Ask the owner what type of application they built, what people do in it, and who uses it. Use a description they already supplied. Confirm unclear parts before choosing a starting list.
+Start with the owner's description of the app. If it is missing, ask what people use the app to do. Ask who uses it if that affects the measures or the pages they can see.
 
 Identify the application type, user goals, important pages, and permitted access. Match the [starting rules](selection.md) to the work the application supports. Use more than one type if necessary.
 
 ## Prepare the report
+
+Write the first finding for someone who runs the app alone. Name the page. Say what it shows today, what the number means, and what to do next.
+
+For each proposed KPI, give the counting rule in words. Give a short example if it helps explain the rule. Put code, exact fields, and longer tests in the matching register.
 
 1. Examine the project within the permitted scope. Identify existing key performance indicators (KPIs) by page, category, and version.
 2. Follow each user action to its saved outcome and any existing report. Identify the evidence for each link.
@@ -80,8 +84,8 @@ Use short paragraphs and printable Windows-1252 text. Put longer instructions in
 
 ## Check and deliver
 
-1. Render every PDF page locally. Inspect each page for missing text, overlap, clipped labels, and legibility.
-2. Compare every diagram, count, rule, target page, and implementation step with the register. Check file properties for private details.
+1. Render every PDF page locally. Read the headings, body text, diagram labels, and footer. Make sure that all text fits and uses the [language guide](language.md).
+2. Compare each diagram, count, rule, page, and implementation step with the register. Examine the file properties for private details.
 3. Remove temporary inputs and page images you created after the check.
 4. Link the checked PDF and matching register for their permitted readers. State how many PDF pages you inspected.
 5. Record the version, scope, paths, and next phase in the private `STATUS.md`.

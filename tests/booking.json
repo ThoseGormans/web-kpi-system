@@ -4,18 +4,18 @@
   "version": "2",
   "appType": "Class booking service",
   "fictional": true,
-  "coverage": "1 task and 2 supplied sources examined (E1 and E2). No screens, code, or live records were available.",
+  "coverage": "We read the owner's notes (E1) and booking list (E2). We had no access to screens, code, or live bookings.",
   "summary": "The site saved 3 confirmed bookings. The records cannot show how often people finish a booking.",
   "tasks": [
     {
       "title": "T1 · Book a class",
       "action": "A visitor selects a class and submits the booking form. The owner describes this step in E1.",
-      "saved": "E2 lists each booking key and confirmation time. Link unverified. E2 does not identify the original attempt.",
+      "saved": "Link unverified. The list (E2) gives each booking's identifier and confirmation time. We cannot trace it to the original form entry.",
       "reported": "The owner reports no dashboard or booking totals (E1).",
-      "rule": "The owner has no existing key performance indicator (KPI) for bookings.",
-      "check": "E2 contains 1 confirmation on June 2 and 2 on June 5. That gives 3. There is no reported total to verify.",
+      "rule": "The owner has no rule for counting bookings.",
+      "check": "E2 shows 1 confirmation on June 2 and 2 on June 5. That gives 3 confirmed bookings.",
       "gap": "The number of attempts is unknown. A booking completion rate needs all attempts and their outcomes.",
-      "next": "Check whether the booking service keeps a record of each attempt and links it to a confirmation."
+      "next": "Look for a record of each booking attempt. See if each confirmation points to the attempt."
     }
   ],
   "recommendations": [
@@ -24,26 +24,26 @@
       "title": "Weekly confirmed bookings",
       "version": "1",
       "category": "Bookings",
-      "status": "New KPI. E2 supports 3 confirmed bookings this week.",
-      "definition": "Count distinct bookings first confirmed in the UTC week from Monday through Sunday. Count each booking once, even after a retry.",
-      "page": "Proposed owner booking summary. Identify its actual route and confirm access before implementation.",
-      "source": "Use the complete owner-scoped confirmation list. E2 supplies bookingKey and confirmedAt. Verify the first confirmation time in the actual app.",
-      "implementation": "On the server, filter confirmations by owner and first confirmation time. Count distinct booking keys. Show the weekly count and dates.",
-      "test": "Expect 3 for E2. Add a repeated row, a booking from another owner, and a June 8 booking. The count must stay 3.",
-      "action": "Check which classes need more sessions when weekly demand rises."
+      "status": "New measure. The booking list (E2) shows 3 confirmed bookings this week.",
+      "definition": "Count each booking once in the week of its first confirmation. Use Monday to Sunday in Coordinated Universal Time (UTC).",
+      "page": "Proposed page for the owner. Find the private booking summary and see who can open it.",
+      "source": "Use the owner's full booking list. In E2, bookingKey identifies a booking and confirmedAt gives the confirmation time. Verify the first confirmation time in the app.",
+      "implementation": "On the server, select this owner's bookings by first confirmation time. Count each booking identifier once. Show the total and the week.",
+      "test": "Expect 3 for E2. Add a repeated booking, another owner's booking, and a June 8 booking. The count must stay 3.",
+      "action": "Use the count to decide which classes need more sessions."
     },
     {
       "id": "B2",
       "title": "Booking completion rate",
       "version": "1",
       "category": "Conversion",
-      "status": "Data missing. E1 and E2 have no count of attempts or link from an attempt to a booking.",
-      "definition": "Percent of distinct attempts started in the UTC week with a confirmation within 24 hours of starting. Allow 24 hours after the week ends.",
-      "page": "Proposed owner booking summary. If approved, record starts on the public booking form. Keep the results private to the owner.",
-      "source": "Find an existing attempt key and start time. If missing, propose a new attempt record and a link on the confirmation.",
-      "implementation": "After approval, keep one key across retries. Link each confirmation to its attempt. Divide completed attempts by eligible attempts.",
-      "test": "With 4 eligible starts and 2 linked confirmations, expect 50%. With missing starts, expect Unknown. An empty eligible group has no rate.",
-      "action": "Investigate the form when completion falls. Compare only weeks with complete attempt and confirmation records."
+      "status": "Missing data. We cannot count attempts or match them to confirmed bookings.",
+      "definition": "Count each attempt once in its start week in Coordinated Universal Time (UTC). What percentage had a confirmation within 24 hours of starting? Wait 24 hours after the week ends.",
+      "page": "Proposed page for the owner. Show results on the private booking summary. With approval, record when people start the public booking form.",
+      "source": "Look for a saved attempt identifier and start time. If either is missing, propose recording it and linking the confirmation to that attempt.",
+      "implementation": "After approval, keep the same attempt identifier for retries. Match confirmations to attempts. Divide completed attempts by all eligible attempts and multiply by 100.",
+      "test": "With 4 attempts and 2 timely confirmations, expect 50%. If records are missing, show Unknown. If nobody started a booking, there is no rate.",
+      "action": "Test the form if the rate falls. Compare weeks only when both have complete records."
     }
   ]
 }

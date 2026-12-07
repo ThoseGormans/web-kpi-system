@@ -1,85 +1,66 @@
 # Phase 6 · Offer a sample dashboard
 
-Use the customer's key performance indicators (KPIs) to build a dashboard and an implementation guide. Run the questionnaire in the conversation. The customer does not need to install software or write code.
+After the Phase 5 handoff, ask **Would you like an editable sample dashboard for these measures?** Use the owner's answer if they already gave one.
 
 ## Start from the findings
 
-After the Phase 5 handoff, ask **Would you like an editable sample dashboard for these KPIs?** Wait for the answer. Use a previous clear answer.
+Start here for a direct dashboard request. Use the Phase 1 findings, the owner's measures, or a saved plan. If the owner needs help choosing what to track, [start with the task](../SKILL.md#select-the-task).
 
-The owner can also request a sample directly from the Phase 1 findings, supplied measures, or a saved plan. Use the latest recorded decisions, checks, and data access limits. Label a sample that uses pending definitions as a draft.
+1. Match the selected rules to the latest decisions and checks for this owner and audience.
+2. Confirm which findings the owner may see before discussing private data.
+3. Explain which measures the records support and which need more evidence. [Source checks](sources.md)
+4. Ask the first unanswered question below.
 
-A request to build from known measures starts here. If the owner needs help choosing what to track, [start with the task](../SKILL.md#select-the-task). Use only the owner's description or permitted evidence.
+For a draft with suggested settings, skip optional questions. Mark undecided rules **Pending**. Mark missing information **Unknown**.
 
-A request to see the questionnaire alone stops before file creation. An audit, proposal, or verification alone stops in its own mode.
+Before you write any file, confirm permission to export the rules, results, and history. Identify who may receive the source details. If export is restricted, keep protected data out of all files, including temporary inputs.
 
-1. Read the Phase 1 register and source details, or the supplied list. Reconcile the selected rules with later decisions and test results.
-2. Identify the goal, audience, permitted scope, selected rules, and available periods. Resolve unclear access before discussing private findings.
-3. Summarize the results and their [sources](sources.md). Explain which measures have a repeatable calculation and which need more evidence.
-4. If the customer wants to choose the settings, ask the first unanswered question below. Wait for the answer.
-
-If the customer requests a draft with suggested settings, skip optional questions. Mark missing information **Unknown**. If access is unclear, exclude protected data and use only permitted material.
-
-Do not repeat an answer from the review. Use the exact rule version and selection for each audience. If there are no decisions, offer a draft with pending rules.
-
-Before writing files, check export permission for the measures, rules, and history. Check who can receive the private source details separately. Permission to view data alone does not authorize a copy.
-
-If exports are restricted, exclude protected content from all files, including temporary input. Offer a fictional sample and a protected app plan if permitted.
+Offer a fictional sample or a protected app plan when permitted. For a questionnaire alone, show the questions and stop. A request for a review alone ends with that review.
 
 ## Ask 1 question at a time
 
-If the audience, goal, or measures are missing, ask about them first. Then suggest a name and display from the findings. Explain each suggestion in 1 short sentence.
+Ask about the audience, goal, and measures first if they are unclear. Use the findings to suggest an answer. Wait for the owner before you ask the next question.
 
-| Ask when | Question | How to suggest an answer |
+| Choice | Ask only if the answer is missing | Suggestion |
 | --- | --- | --- |
-| No name was chosen | What would you like to call this dashboard? | Suggest a short name based on the decision. |
-| No display was chosen | Would you like numbers, charts, or both? | Suggest **Both** for comparable periods or **Numbers** for a single total. |
-| Audience or scope is unclear | Who should see this dashboard? | Suggest a role from the plan. Resolve any access limits before you use private data. |
-| The goal is unclear | What decision should this dashboard help you make? | Name a decision supported by the selected measures. |
-| More than 1 selection is possible | Which measures should appear first? | Suggest relevant measures in order. Mark any pending rules. |
-| Time range is unclear | Which dates should the dashboard cover? | Suggest the latest complete period or an available series. State the time zone. |
-| Intended use is unclear | Would you like a private file, a private website, or a dashboard with live data? | Suggest a private file. The other choices add setup instructions. |
+| Audience | Who should see these results? | Suggest a role from the findings. Confirm what that role may see. |
+| Goal | What decision will you make with these numbers? | Name a decision the measures support. |
+| Measures | Which measures would you like to see? | Suggest measures with the most useful one first. Mark pending rules. |
+| Name | What would you like to call the dashboard? | Suggest a short name related to the goal. |
+| Display | Would you like numbers, charts, or both? | Suggest **Numbers** for 1 period. Suggest **Both** for comparable periods. |
+| Dates | Which dates should it cover? | Use the latest complete period or available history. State the time zone. |
+| Use | Would you like a file on your computer, a private website, or live results in your app? | Suggest a private file. For online use, confirm the environment for the guide. |
 
-**Numbers** shows the latest results. **Charts** shows trends with exact values in **Details**. **Both** shows results and trends together.
+**Numbers** shows the latest values. **Charts** shows trends with exact values in **Details**. **Both** shows values and trends together.
 
-If a requested chart lacks comparable periods, explain which periods are missing. Offer a current value or a visible gap. Never invent history.
+If comparable periods are missing, offer the current value or a gap in the chart. Use cards and the suggested chart type unless the owner chooses another layout.
 
-Use cards and suggested chart types unless the customer requests another layout. The customer can change these choices in the browser.
+**Use suggested settings** accepts display choices only. Keep the requested project and intended use. If the owner gives no preference, use a private file.
 
-**Use suggested settings** accepts the proposed display choices. Preserve the requested project and intended use. If the customer has no preference, use a private file.
-
-This answer does not grant access, approve a rule, or authorize a release. If the scope remains unclear, ask before including private totals.
-
-For **edit** or **refresh**, reuse the saved choices and ask only about changes. Stop when the customer says **stop** or **quit**. Save answered questions and the next question with the review version in the private status.
-
-On **resume**, recheck scope and evidence. Continue at the first unanswered question. Do not reuse a previous release authorization.
+For an edit or update, reuse the saved choices. On **stop** or **quit**, save the review version, answers, and next question in the private status. On **resume**, confirm current access and evidence before you continue at that question.
 
 ## Example for a subscription service
 
-Suppose the findings include 6 months of subscription fees, ad payments, and paying subscriptions. The service owner wants to know why total collections stayed flat. The owner already selected all 3 measures.
+The owner selected subscription fees, ad payments, and paying subscriptions. The findings include 6 months of totals. Ask for the name first if the audience and goal are clear.
 
-Start with this message.
+> I suggest **Monthly collections** because it includes fees and ad payments. What would you like to call the dashboard?
 
-> You selected 3 measures for the service owner. I suggest **Monthly collections** because it covers both payment sources.
->
-> What would you like to call the dashboard?
+After the owner answers, ask the next question.
 
-After the customer gives the name, ask the next question.
+> You have 6 months of totals. **Both** shows the latest amounts and the trend. Would you like **Numbers**, **Charts**, or **Both**?
 
-> You have 6 months of totals. I suggest **Both** so you can see the latest amounts and the trend.
->
-> Would you like **Numbers**, **Charts**, or **Both**?
-
-Do not ask again about the role or selection. Keep the 2 payment sources separate. If the finding concerns ad spending only, exclude ad collections.
+Keep subscription and ad payments separate. If the findings cover ad spending only, exclude ad collections.
 
 ## Build and deliver
 
-1. Summarize the name, display, audience, selected measures, dates, and intended use.
-2. Use the [file builder](dashboard.md) to create `KPI-dashboard.html` and `IMPLEMENTATION.md`. Include the source instructions for every selected rule in the guide.
-3. For requested connections, tailor the guide to the discovered databases, logs, storage, and other sources. Use the [connection procedure](hosting.md).
-4. Check the chosen display, exact values, and saved copy. Identify checks you could not complete.
-5. Deliver each file to its permitted audience. Explain how to open, edit, and save the dashboard.
-6. Record the version, scope, period, file locations, and remaining decisions in the private status.
+1. Summarize the name, display, audience, measures, dates, and intended use.
+2. Use the [file builder](dashboard.md) to create `KPI-dashboard.html` and the private guide, `IMPLEMENTATION.md`.
+3. In the guide, identify the records and next check for every selected rule.
+4. For requested connections, use the databases, logs, storage, or other sources the review found. [Connection instructions](hosting.md)
+5. Compare the display and values with the agreed settings and source records. Open the saved copy.
+6. Give each file to its permitted readers with instructions to open, edit, and save it.
+7. Record the version, scope, period, file locations, remaining decisions, and incomplete checks in the private status.
 
-The ZIP archive contains the skill, instructions, and examples. The customer can open the dashboard without the archive. Keep the guide and any private review material out of the deployed website.
+The owner can open the dashboard file directly. The repository ZIP contains the skill and examples. Keep the guide and private review files out of the website.
 
-A build request authorizes the local files only. A draft leaves rule approvals pending. Preparing a guide does not authorize changes to the app, connections, access, or hosting.
+A build request covers local files only. Get separate permission for app changes, connections, access changes, or release. Each release needs its own authorization.

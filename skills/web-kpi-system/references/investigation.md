@@ -2,7 +2,7 @@
 
 ## Establish the scope
 
-Start with the owner's description of the application. If it is missing, ask what type of application it is and what people do there. Use the answer to choose the [starting measures](selection.md).
+Start with the owner's description of the app. If it is missing, ask what people use the app to do. Use the answer to choose the [starting measures](selection.md).
 
 Read the project instructions, approved definitions, and available reports. Identify the environment, source version, clients, user roles, and tasks.
 

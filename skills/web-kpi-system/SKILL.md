@@ -7,13 +7,13 @@ description: Define and audit key performance indicators (KPIs) for a website or
 
 Help the owner decide what to track and where it belongs in the app. Start with the type of app, its users, and the tasks they need to complete. A key performance indicator (KPI) measures progress toward a goal.
 
-Use [ASD-STE100 Simplified Technical English](references/language.md) for all output. Read the language guide before the first message. Keep exact source labels and formulas when readers may receive them.
+Use [ASD-STE100 Simplified Technical English](references/language.md) for all output, including the PDF and dashboard guide. Read the language guide before the first message. Tell the owner what you found and what they can do next.
 
 ## Select the task
 
-For a new review, ask **What type of app did you build, and what do people use it to do?** Wait for the answer. If the owner already described the app, summarize that description and begin the review.
+For a new review, ask **What do people use your app to do?** Use the answer to identify the app type. If the owner already described the app, use that description.
 
-Accept a description in the owner's own words. A project can include several task types, such as sales and repairs. Confirm uncertain inferences before using them to select measures.
+Accept a description in the owner's own words. A project can include several tasks, such as sales and repairs. If the app type is still unclear, ask which type best describes it before you select measures.
 
 Identify the selected project, permitted evidence, and environment before access. If the owner names an example, use it only as an example. For a skill review, use the skill files and fictional cases.
 

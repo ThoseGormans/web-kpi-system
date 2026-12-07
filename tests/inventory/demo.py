@@ -93,10 +93,10 @@ def example():
         evidence="See inventory and report.activeItems in tests/inventory/snapshot.json.",
         records="inventory represents an Azure Cosmos DB for NoSQL container. Its partition key is /household.",
         calculation="Count distinct id values in the household partition where archived is false.",
-        read="On the server, derive the household from verified membership. Read only that partition.",
-        refresh="At month end, use the complete snapshot for the cutoff. Otherwise show Unknown.",
+        read="On the server, verify which household the user belongs to. Read only that household's partition.",
+        refresh="At month end, use the full list saved for the cutoff. If the list is incomplete, show Unknown.",
         test="Expect 3 active items. Exclude the archived item and the other household.",
-        next="Confirm the container, partition key, and archive rule before you use real records.")
+        next="Before you use real records, confirm the container, partition key, and rule for archived items.")
     add("I2", "Photo coverage", "Data quality", "%", coverage,
         "Divide active items with a linked photo in household storage by all active items at the same cutoff. "
         "Multiply by 100. Round to 1 decimal place, with ties rounded up.",
@@ -104,12 +104,12 @@ def example():
         "Check the photo links for items without a stored photo.",
         expected=report.get("photoCoverage"), status="Traced",
         evidence="See inventory, photos, and report.photoCoverage in tests/inventory/snapshot.json.",
-        records="Match inventory.rows.photoRefs to photos.rows.object within the same household. "
-                "photos lists confirmed objects in storage.",
+        records="Match inventory.rows.photoRefs to photos.rows.object for the same household. "
+                "The photos list shows which files exist in storage.",
         calculation="Count each active item with a matching link once. "
                     "Divide by I1 and multiply by 100. If I1 is 0, show No eligible records.",
-        read="Use the authorized inventory partition and its household storage manifest. Do not read image contents.",
-        refresh="Require complete lists with the same asOf cutoff. A missing manifest makes coverage Unknown.",
+        read="Read only the signed-in user's permitted household records and file list. The check needs no image contents.",
+        refresh="Use complete lists with the same asOf cutoff. If the file list is missing, show Unknown.",
         test="Expect 2 of 3 items, or 66.7%. A repeated link counts once. A match in another household cannot qualify.",
         next="Confirm that the storage list includes all objects for the household at the cutoff.")
     add("I3", "Export success", "Reliability", "%", "Unknown",
@@ -119,12 +119,12 @@ def example():
         "The log cannot confirm acceptance, completion, or readability.",
         "Check for a completed export and a successful file read.",
         status="Partial",
-        evidence="See requestLog in tests/inventory/snapshot.json. The packet has no job or file records.",
+        evidence="See requestLog in tests/inventory/snapshot.json. Job and file records are missing.",
         records="requestLog uses household, request, time, and event. Group retries by household and request.",
-        calculation="Divide accepted requests with confirmed readable output by all accepted requests. Multiply by 100. "
-                    "The log cannot establish either count.",
+        calculation="Divide accepted requests with a readable file by all accepted requests. Multiply by 100. "
+                    "The log alone cannot give either count.",
         read="Use only this household's log. Request matching job and file checks through an authorized server.",
         refresh="Include June 1 at midnight UTC. Exclude July 1 at midnight UTC. Recheck when job and file evidence arrives.",
-        test="Expect Unknown and Unverified even with a success entry. A retry cannot prove completion.",
+        test="Expect Unknown and Unverified even when the log says success. A second attempt cannot prove the file opens.",
         next="Identify the accepted job record and a successful file read for the same household and request.")
     return data, sources

@@ -16,8 +16,9 @@ ITEM_TEXT = ("id", "version", "category", "name", "unit", "rule", "source", "act
 STATUSES = ("Unknown", "No eligible records", "Late data")
 SOURCE_CONTEXT = ("scope", "audience", "period", "asOf")
 SOURCE_MEASURE = ("id", "version", "period", "unit", "rule")
-SOURCE_LABELS = {"evidence": "Evidence", "records": "Records and fields", "calculation": "Calculation",
-                 "read": "Read access", "refresh": "When to update", "test": "How to test", "next": "Next check"}
+SOURCE_LABELS = {"test": "How to test", "next": "Next check", "evidence": "Evidence",
+                 "records": "Records and fields", "calculation": "Calculation", "read": "Read access",
+                 "refresh": "When to update"}
 LIMITS = dict.fromkeys(("title", "label", "name", "category", "unit", "id", "version"), 100)
 LIMITS["note"] = 300
 LIMITS.update(dict.fromkeys(SOURCE_LABELS, 1500))
@@ -177,36 +178,33 @@ def guide_text(data, sources=None):
     mapped = validate_sources(data, sources) if sources is not None else {}
     parts = [
         "# Private dashboard guide",
-        "This optional dashboard is an offline snapshot. Open it in your browser to view or edit the selected KPIs.",
-        "For a Phase 6 sample, start with the Phase 1 register. "
-        "Use the selected rule versions and the latest implementation and validation results. "
-        "A sample can include pending rules when you request a draft.",
-        "Keep both files in a private folder. If you hide a measure, the file keeps its data.",
+        "Open the dashboard file in your browser. Start with 1 result.",
+        "Keep both files private. The dashboard keeps the data for hidden measures.",
         text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
                    Period=data["period"], Cutoff=data["asOf"], Display=data.get("display", "both").title()),
     ]
     if data["fictional"]:
-        parts.append("This dashboard uses fictional data. Do not use it for business decisions.")
+        parts.append("This example uses fictional data. Use it for practice.")
     parts.extend([
-        "## Check your dashboard",
-        "1. Open the dashboard file in your browser.\n"
-        "2. Select **Details** for each measure.\n"
-        "3. Check the original result with an independent calculation for the same period and scope.\n"
-        "4. If evidence is missing, follow **Next check** below. Resolve differences before you rely on a result.\n"
-        "5. If you own the decision, review each pending rule. Otherwise, ask the owner to review it.",
+        "## Compare a result with your records",
+        "1. Select **Details** for 1 measure in the dashboard.\n"
+        "2. Find the same measure and rule version below.\n"
+        "3. If you have the records, repeat the calculation for the same period and group.\n"
+        "4. Compare your result with the original result in **Details**.\n"
+        "5. If records are missing or the results differ, follow **Next check**.",
         "## Measures",
-        "The check applies to the original result. Any number you enter remains unverified. "
-        "This guide describes the initial dashboard.",
+        "**Pending** means the owner still needs to choose a rule. **Check** applies to the original result. "
+        "If you enter a different value, it stays **Unverified**.",
     ])
     if mapped:
         parts.extend([
-            "**Traced** means the evidence identifies the records, fields, read method, and calculation. "
-            "It does not confirm a working connection.",
-            "**Partial** means part of the plan is incomplete. **Unknown** means the source is unclear. "
-            "Share this guide only with people who may see the source details.",
+            "**Source status** tells you what the review found.",
+            "- **Traced** means the guide identifies the records, fields, access method, and calculation. Test the connection separately.\n"
+            "- **Partial** means the review found a possible source. A field or step is missing.\n"
+            "- **Unknown** means the source is unclear.",
         ])
     else:
-        parts.append("The source is unmapped for each measure. A matching total cannot identify the source fields.")
+        parts.append("The source is **Unknown** for each measure. Follow **Next check** to find the records.")
     for item in data["items"]:
         if mapped:
             entry = mapped[(item["id"], item["version"])]
@@ -216,38 +214,34 @@ def guide_text(data, sources=None):
             details = {"Source status": "Unknown",
                        "Next check": "Ask the assistant to find the records and fields for this rule."}
         parts.append(text_block(
-            Measure=item["name"], Identifier=item["id"], Version=item["version"],
-            Category=item["category"], Unit=item["unit"], Period=item["period"],
-            Visibility="Hidden" if item.get("hidden") else "Shown", Approval=item["approval"],
-            Check=item["check"], Result=item["value"] if item["value"] in STATUSES else "Available",
-            Rule=item["rule"], **details,
+            Measure=item["name"], Rule=item["rule"], Unit=item["unit"], Period=item["period"],
+            **{"Result status": item["value"] if item["value"] in STATUSES else "Available"},
+            Check=item["check"], Approval=item["approval"], **details,
+            Identifier=item["id"], Version=item["version"], Category=item["category"],
+            Visibility="Hidden" if item.get("hidden") else "Shown",
         ))
     parts.extend([
-        "## Choose how to use the dashboard",
-        "### Keep an offline copy",
-        "Choose **Edit dashboard** to change the display. Select **Apply changes**. "
-        "Select **Save a copy** to keep your edits.",
-        "Open the download to check your edits. Ask the assistant to refresh the dashboard when you have new totals.",
-        "### Request a private website",
-        "Ask the assistant to plan how to protect the report with sign-in. "
-        "Specify who can see each measure. Exclude restricted data from each copy before delivery.",
-        "### Request automatic updates",
-        "Use the source checks above to plan a connection for each KPI. "
-        "Link each server read to the corresponding app page and rule version. "
-        "Keep the offline file separate.",
-        "1. Confirm the rule, data source, and update schedule for each measure.\n"
-        "2. List the read permissions and server settings needed for the selected environment.\n"
-        "3. After authorization, use the server to check each user's role and account before each read.\n"
-        "4. Return only the permitted totals, their status, and the time of the last successful update.\n"
-        "5. Test each calculation with local records, including a missing source and a second account.\n"
-        "6. Decide how you will check late or failed updates. Never show zero for a failed read.",
-        "Use server settings for the connection. If it needs a secret, use a protected store such as Azure Key Vault. "
-        "The browser must never receive that secret.",
-        "### Before release",
-        "Name the exact app and environment. Agree on how to restore the earlier version if a check fails.",
-        "Before release, test access and compare the results with an independent calculation. "
-        "Publishing, connecting a source, and storing or changing secrets each require separate approval. "
-        "Keep passwords and access keys out of files and chat.",
+        "## Save an offline copy",
+        "1. Select **Edit dashboard**.\n"
+        "2. Make your changes.\n"
+        "3. Select **Apply changes**.\n"
+        "4. Select **Save a copy**.\n"
+        "5. Open the download to see your edits.",
+        "The file shows fixed results. Ask the assistant to update it when you have new totals.",
+        "## Share a report or show live results",
+        "For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. "
+        "Protect that copy with sign-in and access checks.",
+        "For **live results**, ask the assistant to use the source details above to plan updates for each app page.",
+        "1. Confirm the rule version and update time for each measure.\n"
+        "2. List the server settings and read permissions for the chosen environment.\n"
+        "3. After you authorize the connection, verify the user's role and account on the server before each read.\n"
+        "4. Send only the permitted totals, their status, and the time of the last successful update.\n"
+        "5. Test with local records from 2 accounts.\n"
+        "6. Test the display for a failed read (**Unknown**) and a late update (**Late data**).",
+        "If the connection needs a secret, give the server access through a protected store such as Azure Key Vault. "
+        "Keep the secret out of the browser, files, and chat.",
+        "**Before release**, test access and totals for the exact version and environment. Record how to restore the previous version. "
+        "Get separate approval to publish, connect a source, or change a secret.",
     ])
     return "\n\n".join(parts) + "\n"
 

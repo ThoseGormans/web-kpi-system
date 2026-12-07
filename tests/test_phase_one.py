@@ -36,6 +36,8 @@ class PhaseOneTests(unittest.TestCase):
         self.assertEqual([page_text(p) for p in pdf.pages], [page_text(p) for p in generated.pages])
         for field in ("project", "scope", "summary", "coverage"):
             self.assertIn(self.data[field], text)
+        self.assertIn("Key performance indicators (KPIs)", text)
+        self.assertLess(text.index(self.data["summary"]), text.index(self.data["coverage"]))
         for value in self.data["tasks"][0].values():
             self.assertIn(value, text)
         evidence = json.loads(INPUT.with_name("booking-evidence.json").read_text(encoding="utf-8"))
@@ -47,6 +49,7 @@ class PhaseOneTests(unittest.TestCase):
             self.assertNotIn(key, text)
         self.assertIn("number of attempts is unknown", text)
         self.check_recommendations(pdf, self.data, "booking-register.md")
+        self.assertIn("Count each attempt once", self.data["recommendations"][1]["definition"])
 
     def check_recommendations(self, pdf, data, register_name):
         register = (ROOT / "examples" / register_name).read_text(encoding="utf-8")
@@ -61,6 +64,8 @@ class PhaseOneTests(unittest.TestCase):
             self.assertIn(f"Priority {priority}", text)
             self.assertIn("Rule version " + kpi["version"], text)
             self.assertIn("Pending review", text)
+            self.assertLess(text.index(kpi["definition"]), text.index(kpi["action"]))
+            self.assertLess(text.index(kpi["action"]), text.index(kpi["source"]))
             self.assertIn(data["appType"], text)
             self.assertIn(data["scope"], text)
             self.assertIn(f"Implement {kpi['id']} version {kpi['version']}", register)
@@ -152,6 +157,19 @@ class PhaseOneTests(unittest.TestCase):
                                     for line in matching_rows))
                 self.assertIn(expected[kpi["id"]], pages[index])
                 self.assertIn(f'| {kpi["id"]} | {expected[kpi["id"]]} |', guide)
+        self.assertIn("If a missing time could change the count, show Unknown", pages[2])
+        self.assertIn("If C1 has no carts, show No eligible records", pages[3])
+
+    def test_example_sentences_use_at_most_twenty_words(self):
+        # The project limit applies to our sample prose. Customer inputs can contain exact source text.
+        for path in (INPUT, INPUT.parent / "store-findings.json", INPUT.parent / "inventory/findings.json"):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for row in (data, *data["tasks"], *data["recommendations"]):
+                for field in ("summary", "coverage", "action", "saved", "reported", "rule", "check", "gap",
+                              "next", "status", "definition", "page", "source", "implementation", "test"):
+                    for sentence in re.split(r"(?<=[.!?])\s+", row.get(field, "")):
+                        with self.subTest(sample=path.name, field=field, sentence=sentence):
+                            self.assertLessEqual(len(sentence.split()), 20)
 
     def test_incomplete_or_duplicate_proposals_raise(self):
         kpi = self.data["recommendations"][0]

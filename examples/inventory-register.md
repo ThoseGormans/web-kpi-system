@@ -37,7 +37,7 @@ E2 lists 4 distinct item identifiers in the household. Exclude the 1 archived it
 
 **Source status · Partial.** The records support this calculation. The original report filters remain unknown.
 
-Check the household and archive filters in the report calculation. A count cannot show whether the owner recorded every item.
+Find how the report selects the household and excludes archived items. A count cannot show whether the owner recorded every item.
 
 ## T2 · Data quality
 
@@ -51,7 +51,7 @@ Count each item once, even with a repeated link. Exclude unlinked objects and ar
 
 **Source status · Partial.** The original formula is unknown. An incomplete storage list would leave this check unverified.
 
-Check the missing photo. Confirm whether the report checks storage or only counts links.
+Find the missing photo. See if the report uses stored photos or only counts links.
 
 ## T3 · Export evidence
 
@@ -73,14 +73,14 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 | Field | Proposed rule version 1 |
 | --- | --- |
+| What it measures | Count each saved item in this household once just before the cutoff. Exclude archived items. |
+| How to use it | Compare this count with the items the owner still owns. |
+| What we found | The report shows 3 active items. Its counting rule is unknown. |
 | Category | Inventory |
-| Audit result | Existing label. The report shows 3. Its original rule is unknown. |
-| Definition | Count each saved item in this household once just before the cutoff. Exclude archived items. |
-| Page and reader | Proposed household overview for the signed-in owner. Confirm the route and its access check. |
-| Source | E2 has saved items, household scope, item key, archive state, and cutoff. E1 gives a comparison total. |
-| Implementation | Derive the household on the server. Read its complete inventory snapshot. Count distinct active items and display the count and cutoff. |
-| Validation | E2 has 4 household items including 1 archived item. Expect 3. A matching item key in another household must have no effect. |
-| Owner action | Check whether the inventory includes every item the owner still owns. |
+| Where to show it | Proposed page for the owner. Find the household overview and see who can open it. |
+| Where to get data | E2 lists the household, item identifier, archive state, and cutoff for each saved item. Compare the total with E1. |
+| What to change | On the server, identify the owner's household. Read all its saved items at the cutoff. Count each active item once and show the count and cutoff. |
+| How to test it | E2 has 4 items. Exclude 1 archived item and expect 3. Ignore a matching item identifier from another household. |
 
 **Draft phase 3 prompt**
 
@@ -94,14 +94,14 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 | Field | Proposed rule version 1 |
 | --- | --- |
+| What it measures | Divide active items with a linked photo in household storage by all active items at the same cutoff. Multiply by 100. Round to 1 decimal place, with ties rounded up. |
+| How to use it | Find the item that has no stored photo. |
+| What we found | The report shows 66.7% photo coverage. Its counting rule is unknown. |
 | Category | Data quality |
-| Audit result | Existing label. The report shows 66.7%. Its original rule is unknown. |
-| Definition | Divide active items with a linked photo in household storage by all active items at the same cutoff. Multiply by 100. Round to 1 decimal place, with ties rounded up. |
-| Page and reader | Proposed household overview for the owner. The item detail page can show which link needs review. |
-| Source | E2 holds active items and photo links. E3 lists stored objects for the same household and cutoff. |
-| Implementation | Match links to the complete household storage list on the server. Count each covered item once. Show the percentage and both counts. |
-| Validation | Expect 2 of 3 or 66.7%. Repeated links and other households cannot raise coverage. With no storage list, expect Unknown. |
-| Owner action | Inspect the item with a missing stored photo. |
+| Where to show it | Proposed page for the owner. Show the rate on the household overview. Identify the missing photo on the item detail page. |
+| Where to get data | E2 lists active items and photo links. E3 lists all stored photos for this household at the same cutoff. |
+| What to change | On the server, match each item's links to stored photos for this household. Count each matched item once. Show the percentage and both counts. |
+| How to test it | Expect 2 of 3, or 66.7%. Ignore repeated links and photos in other households. If the storage list is missing, show Unknown. |
 
 **Draft phase 3 prompt**
 
@@ -115,14 +115,14 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 | Field | Proposed rule version 1 |
 | --- | --- |
+| What it measures | Count each household export accepted in June once. Show the percentage with a completed, readable file before the cutoff. |
+| How to use it | Examine any failed job or file that the owner cannot open. |
+| What we found | Missing data. E4 shows a request, a retry, and a success message. We found no accepted job or readable file. |
 | Category | Reliability |
-| Audit result | Data missing. E4 shows a submitted request, retry, and success entry. Job acceptance and output readability remain unknown. |
-| Definition | Count each household export accepted in June once. Show the percentage with a completed, readable file before the cutoff. |
-| Page and reader | Proposed owner export history. Verify the actual page and the export service before implementation. |
-| Source | Find accepted jobs, completed outputs, and successful read checks. Link by household and request. E4 supplies only request events. |
-| Implementation | After approval, record missing job or read outcomes. Return an owner-scoped rate only when the accepted and readable counts are complete. |
-| Validation | E4 alone must show Unknown. With 2 accepted requests and 1 readable file, expect 50%. Exclude the July 1 request. |
-| Owner action | Check the failed job or inaccessible file before the owner relies on the export. |
+| Where to show it | Proposed page for the owner. Find the export history and the service that creates the file. |
+| Where to get data | E4 lists requests. Match each request to an accepted job, its output file, and a successful read. Use the same household for each match. |
+| What to change | With approval, record whether each job finished and the owner could open its file. Show the rate only for this household when both counts are complete. |
+| How to test it | With only E4, show Unknown. With 2 accepted requests and 1 readable file, expect 50%. Exclude the July 1 request. |
 
 **Draft phase 3 prompt**
 

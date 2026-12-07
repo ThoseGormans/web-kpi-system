@@ -42,14 +42,14 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 | Field | Proposed rule version 1 |
 | --- | --- |
+| What it measures | Count each booking once in the week of its first confirmation. Use Monday to Sunday in Coordinated Universal Time (UTC). |
+| How to use it | Use the count to decide which classes need more sessions. |
+| What we found | New measure. The booking list (E2) shows 3 confirmed bookings this week. |
 | Category | Bookings |
-| Audit result | New KPI. E2 supports 3 confirmed bookings this week. |
-| Definition | Count distinct bookings first confirmed in the UTC week from Monday through Sunday. Count each booking once, even after a retry. |
-| Page and reader | Proposed owner booking summary. Identify its actual route and confirm access before implementation. |
-| Source | Use the complete owner-scoped confirmation list. E2 supplies bookingKey and confirmedAt. Verify the first confirmation time in the actual app. |
-| Implementation | On the server, filter confirmations by owner and first confirmation time. Count distinct booking keys. Show the weekly count and dates. |
-| Validation | Expect 3 for E2. Add a repeated row, a booking from another owner, and a June 8 booking. The count must stay 3. |
-| Owner action | Check which classes need more sessions when weekly demand rises. |
+| Where to show it | Proposed page for the owner. Find the private booking summary and see who can open it. |
+| Where to get data | Use the owner's full booking list. In E2, bookingKey identifies a booking and confirmedAt gives the confirmation time. Verify the first confirmation time in the app. |
+| What to change | On the server, select this owner's bookings by first confirmation time. Count each booking identifier once. Show the total and the week. |
+| How to test it | Expect 3 for E2. Add a repeated booking, another owner's booking, and a June 8 booking. The count must stay 3. |
 
 **Draft phase 3 prompt**
 
@@ -63,14 +63,14 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 | Field | Proposed rule version 1 |
 | --- | --- |
+| What it measures | Count each attempt once in its start week in Coordinated Universal Time (UTC). What percentage had a confirmation within 24 hours of starting? Wait 24 hours after the week ends. |
+| How to use it | Test the form if the rate falls. Compare weeks only when both have complete records. |
+| What we found | Missing data. We cannot count attempts or match them to confirmed bookings. |
 | Category | Conversion |
-| Audit result | Data missing. E1 and E2 have no count of attempts or link from an attempt to a booking. |
-| Definition | Percent of distinct attempts started in the UTC week with a confirmation within 24 hours of starting. Allow 24 hours after the week ends. |
-| Page and reader | Proposed owner booking summary. If approved, record starts on the public booking form. Keep the results private to the owner. |
-| Source | Find an existing attempt key and start time. If missing, propose a new attempt record and a link on the confirmation. |
-| Implementation | After approval, keep one key across retries. Link each confirmation to its attempt. Divide completed attempts by eligible attempts. |
-| Validation | With 4 eligible starts and 2 linked confirmations, expect 50%. With missing starts, expect Unknown. An empty eligible group has no rate. |
-| Owner action | Investigate the form when completion falls. Compare only weeks with complete attempt and confirmation records. |
+| Where to show it | Proposed page for the owner. Show results on the private booking summary. With approval, record when people start the public booking form. |
+| Where to get data | Look for a saved attempt identifier and start time. If either is missing, propose recording it and linking the confirmation to that attempt. |
+| What to change | After approval, keep the same attempt identifier for retries. Match confirmations to attempts. Divide completed attempts by all eligible attempts and multiply by 100. |
+| How to test it | With 4 attempts and 2 timely confirmations, expect 50%. If records are missing, show Unknown. If nobody started a booking, there is no rate. |
 
 **Draft phase 3 prompt**
 

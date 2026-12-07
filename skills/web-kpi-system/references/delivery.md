@@ -66,7 +66,7 @@ Compare the **implemented** result with an independent count from permitted reco
 | Page behavior | Check the permitted reader, label, value, period, filters, details, and existing actions. |
 | Regression | Run the relevant project tests, build, and configured local checks. Inspect the actual rendered page when available. |
 
-Report expected and observed results. Label each check passed, failed, or unverified. Record the cause and retest after a fix.
+Tell the owner which count you expected and which count the page showed. Label each check passed, failed, or unverified. Record the cause when known, then repeat the check after a fix.
 
 If the fix would change the approved rule or audience, return it to phase 2. Carry the tested version, remaining issues, and recovery steps into phase 5.
 
@@ -82,7 +82,7 @@ Use the environment the owner designates for user validation. A release request 
 2. Check repository and hosting rules. A source push can trigger a deployment.
 3. Follow the authorized release procedure. Use the approved version and destination.
 4. Verify which version the environment serves. Check basic availability and permitted access within the project’s testing rules.
-5. Give the owner the page, role, test scenario, and expected value for each affected KPI.
+5. Give the owner a short test for each changed KPI. Name the account role, the page to open, the action to take, and the expected result.
 6. Record the deployment result, user feedback, and acceptance state. Record **Awaiting user validation** when the owner still needs to test.
 
 For a Git-only request, perform the authorized repository operation. If deployment is unavailable, identify the missing permission or tool and deliver the test instructions. Report only operations you could verify.

@@ -41,7 +41,7 @@ Below the table, give each entry the applicable details. Use **Unknown** for mis
 
 ## Describe each recommendation
 
-Use 1 entry per KPI. Give the owner a plain explanation and a concrete way to implement it in this application.
+Use 1 entry per KPI. Start with what it counts, where the owner will see it, and what the owner can do. Give the source, calculation, and tests below that explanation.
 
 | Include | What to write |
 | --- | --- |

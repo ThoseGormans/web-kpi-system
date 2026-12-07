@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
   short_description: "Define, approve, add, and test KPIs for your app"
-  default_prompt: "Use $web-kpi-system. Ask what my app does. Audit it and suggest high-level KPIs by page. Show me the Phase 1 report before we review the rules."
+  default_prompt: "Use $web-kpi-system. Ask what my app does. Show me what it tracks and what else I should measure. Give me the findings in a PDF."

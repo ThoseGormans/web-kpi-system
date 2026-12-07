@@ -6,12 +6,12 @@ from pathlib import Path
 
 from build_dashboard import Invalid, read_json, write_outputs
 
-CONTEXT = {"scope": "Scope", "coverage": "Coverage", "summary": "Summary"}
-TRAIL = {"action": "Action", "saved": "Saved outcome", "reported": "Report"}
-FINDINGS = {"rule": "Current rule", "check": "Verification", "gap": "Gap", "next": "Next check"}
-PROPOSAL = {"scope": "Scope", "category": "Category", "status": "Current evidence"}
-DEFINITION = {"definition": "Definition", "page": "Page and reader", "source": "Data source"}
-PLAN = {"implementation": "Implementation", "test": "Validation test", "action": "Owner action"}
+CONTEXT = {"summary": "What we found", "scope": "Who and when", "coverage": "What we examined"}
+TRAIL = {"action": "User action", "saved": "Saved record", "reported": "Report result"}
+FINDINGS = {"rule": "Current rule", "check": "Our check", "gap": "Still unknown", "next": "Next step"}
+MEASURE = {"definition": "What it measures", "action": "How to use it", "status": "What we found"}
+DETAILS = {"category": "Category", "scope": "Who and when", "page": "Where to show it", "source": "Where to get data"}
+PLAN = {"implementation": "What to change", "test": "How to test it"}
 LIMITS = {"project": 100, "title": 100, "version": 24, "appType": 80, "id": 32, "category": 80}
 INK, TEAL, MUTED = "#182F3B", "#15594D", "#44596A"
 LINE, WASH = "#BBD2CB", "#E9F4EF"
@@ -59,7 +59,7 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
         pdf.setStrokeColor(LINE)
         pdf.line(x1, y1, x2, y2)
 
-    text(LEFT, 748, "Web KPI System     /     Phase 1")
+    text(LEFT, 748, "Phase 1    /    Key performance indicators (KPIs)")
     pdf.drawRightString(RIGHT, 748, "Private   /   Fictional example" if data["fictional"] else "Private")
     line(LEFT, 736, RIGHT, 736)
 
@@ -96,7 +96,7 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
         for i, (key, label) in enumerate(group.items(), 1):
             height = heights[key] + padding
             center = y - height / 2
-            if key in ("summary", "next", "definition") or (group is PLAN and key == "action"):
+            if key in ("summary", "next", "definition"):
                 pdf.setFillColor(WASH)
                 pdf.roundRect(LEFT, y - height, RIGHT - LEFT, height, 6, stroke=0, fill=1)
             if group is TRAIL:
@@ -116,8 +116,8 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
             y -= height
 
     line(LEFT, 52, RIGHT, 52)
-    text(LEFT, 34, "Version " + data["version"], REGULAR, 10, MUTED)
-    pdf.drawRightString(RIGHT, 34, f"Sheet {number} of {total}")
+    text(LEFT, 34, "Web KPI System    /    Version " + data["version"], REGULAR, 10, MUTED)
+    pdf.drawRightString(RIGHT, 34, f"Page {number} of {total}")
     pdf.showPage()
 
 
@@ -145,19 +145,19 @@ def render(data):
     pdf.setAuthor("Web KPI System")
     for number, task in enumerate(data["tasks"], 1):
         check_fields(task, ("title", *TRAIL, *FINDINGS))
-        groups = (("", data, CONTEXT), ("Evidence trail", task, TRAIL), ("Findings", task, FINDINGS))
+        groups = (("", data, CONTEXT), ("What happened", task, TRAIL), ("What we know", task, FINDINGS))
         draw_page(pdf, data, task["title"], groups, number, total)
     identifiers = set()
     for priority, kpi in enumerate(recommendations, 1):
-        check_fields(kpi, ("id", "title", "version", "category", "status", *DEFINITION, *PLAN))
+        check_fields(kpi, ("id", "title", "version", *MEASURE, "category", "page", "source", *PLAN))
         pair = (kpi["id"], kpi["version"])
         if pair in identifiers:
             raise Invalid("Use one recommendation per KPI identifier and version.")
         identifiers.add(pair)
         title = kpi["id"] + " · " + kpi["title"]
-        subtitle = f"Priority {priority}   /   Rule version {kpi['version']}   /   Pending review"
-        groups = (("", dict(kpi, scope=data["scope"]), PROPOSAL),
-                  ("Proposed KPI", kpi, DEFINITION), ("Work plan", kpi, PLAN))
+        subtitle = f"Priority {priority}   /   Rule version {kpi['version']}   /   Pending review in phase 2"
+        groups = (("", kpi, MEASURE), ("Where it applies", dict(kpi, scope=data["scope"]), DETAILS),
+                  ("Changes to review", kpi, PLAN))
         draw_page(pdf, data, title, groups, len(data["tasks"]) + priority, total, subtitle)
     pdf.save()
     return output.getvalue()

@@ -8,7 +8,7 @@ This fictional store has a public cart and checkout. Its private pages are Carts
 
 ## Phase 1 · Define and audit
 
-The assistant starts with **What type of app did you build, and what do people use it to do?** Here, the owner already identified an online store. The assistant can use that answer immediately.
+The assistant asks **What do people use your app to do?** Here, the owner already said that shoppers can buy products. The assistant can start the store review.
 
 The fictional order summary counts successful payment messages. The cart page shows individual carts. The customer page lists enabled accounts.
 
@@ -16,12 +16,12 @@ The owner wants high-level key performance indicators (KPIs) on the 3 private pa
 
 | ID and category | KPI and definition | Owner page and action |
 | --- | --- | --- |
-| C1 · Cart activity | **Open carts.** Count distinct open, nonempty carts at the cutoff. Exclude ordered, expired, and deleted carts. | Carts · Check the current workload. |
-| C2 · Cart activity | **Idle carts.** Among C1, count carts with no shopper change for at least 24 hours at the cutoff. | Carts · Investigate a possible checkout delay. |
-| C3 · Cart activity | **Median open cart age.** For C1, find the median hours from creation to cutoff. | Carts · Compare the age of the open carts across days. |
-| O1 · Orders | **Paid orders.** Count distinct orders first paid during the selected UTC day. | Orders · Plan fulfillment using the order total. |
-| U1 · Customer activity | **Active customers.** Count distinct eligible accounts with a saved cart edit or paid order in the last 30 days. | Customers · Review recent purchasing activity. |
-| U2 · Customer activity | **Inactive customers.** Count eligible accounts with neither qualifying action in the same 30 days. | Customers · Investigate a change in customer activity. |
+| C1 · Cart activity | **Open carts.** Count each open cart with items once at the end of the period. Exclude carts that became orders, expired, or were deleted. | Carts · See how many carts still have items waiting for checkout. |
+| C2 · Cart activity | **Idle carts.** Count open carts with items if the shopper last changed the cart at least 24 hours before the cutoff. | Carts · Find out whether shoppers have trouble at checkout. |
+| C3 · Cart activity | **Median open cart age.** Sort the open carts in C1 by age in hours and take the middle age. For an even count, average the 2 middle ages. | Carts · Compare open cart ages from day to day. |
+| O1 · Orders | **Paid orders.** Count each order once on the day of its first successful payment. Use Coordinated Universal Time (UTC). | Orders · Use the count to plan how many orders to pack. |
+| U1 · Customer activity | **Active customers.** Count eligible accounts with a saved cart change or paid order in the last 30 days. Count each account once. | Customers · See how many customers used their carts or paid for orders. |
+| U2 · Customer activity | **Inactive customers.** Count eligible accounts with no saved cart change and no paid order in the same 30 days. | Customers · Compare periods to see how many customers went 30 days without a cart change or paid order. |
 
 For U1 and U2, include customer accounts open at the start and still enabled at the cutoff. Exclude staff, tests, and guests. Count by account across devices.
 
@@ -50,12 +50,12 @@ If the activity log has a retention gap, the inactive count is **Unknown**. An e
 
 | KPI | Implementation for the private page | Data to read on the server |
 | --- | --- | --- |
-| C1 | On private Carts, count the store's distinct eligible cart keys in the status snapshot. Show the cutoff. Test the ordered-cart exclusion. | Use the store's cart snapshot at the cutoff. Read cart key, state, and whether the cart has items. |
-| C2 | On private Carts, compare the last shopper change with the cutoff for every C1 cart. Capture missing shopper changes in the cart service after approval. Test the exact 24-hour boundary. | Use the eligible C1 carts and the last shopper change for each cart. A missing change time can leave the count unknown. |
-| C3 | On private Carts, compute hours since creation for each C1 cart. Display the median. With zero eligible carts, show No eligible records. | Use the creation time of each eligible C1 cart and the same cutoff. Check missing times before calculating the median. |
-| O1 | On private Orders, group payment confirmations by store and order. Use the first paid time. Test a retry and an order paid at the next midnight. | Use the order, store, and first paid time in the confirmed payments. Keep the order key across payment retries. |
-| U1 | On private Customers, join eligible accounts to same-store cart edits and paid orders in the window. Count each account once. Test multiple devices. | Use accounts open at the window start and enabled at cutoff. Exclude staff, tests, and guests. Join actions by store and account. |
-| U2 | On private Customers, subtract U1 from the same eligible set only after checking source coverage. Show Unknown for an incomplete read. Test missing history. | Use the U1 population, time window, and account key. Qualifying actions are saved cart edits and paid orders. Check all activity sources. |
+| C1 | On the private Carts page, show the count and its end time. Exclude any cart that became an order. | Use this store's cart list at the end of the period. Read each cart's identifier, state, and item count. |
+| C2 | Use the last shopper change to count idle carts on private Carts. If times are missing, seek approval to record changes. Test a cart at exactly 24 hours. | Read the last shopper change for each C1 cart. If a missing time could change the count, show Unknown. |
+| C3 | On the private Carts page, show the median hours from cart creation to the cutoff. If C1 has no carts, show No eligible records. | Use each C1 cart's creation time and the same cutoff. Look for missing times. |
+| O1 | On the private Orders page, group each store's confirmations by order number. Use the first payment time. Test a repeat message and a payment at midnight. | Use each confirmed payment's store, order number, and time. Repeated messages for an order must share its order number. |
+| U1 | On private Customers, count each eligible account with a saved cart change or paid order during those 30 days. Test 1 account on 2 devices. | Use accounts open at the start and enabled at the end. Exclude staff, test accounts, and guests. Match activity by store and account. |
+| U2 | On private Customers, subtract the active count from the eligible account count. Show Unknown if any activity records are missing. Test a missing day. | Use the same accounts, account identifiers, and 30 days as U1. Read all cart and order records for that period. |
 
 ### Prepare the implementation prompts
 

@@ -49,7 +49,9 @@ Use this section for an optional [Phase 6 dashboard](phase-6.md) or a requested 
 
 ## Show 1 decision in a guided review
 
-Give the choice a stable decision ID. Show the KPI name, definition, version, source page, display page, role, and scope. Explain the proposed change and how to test it.
+Start with the question the owner must decide. Show what the page counts today and what the proposed rule would count. Give the choice a stable decision ID.
+
+Identify the KPI, version, role, and records covered by this choice. Name the source page and the page that shows the result. Explain how to test the change.
 
 Attach permitted evidence and the matching draft prompt. If the owner asks for more detail on a page, [expand that page](selection.md#expand-one-page-on-request).
 

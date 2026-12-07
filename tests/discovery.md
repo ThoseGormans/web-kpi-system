@@ -131,4 +131,6 @@ For case I, check that the assistant asks about the app before recommending meas
 
 For each proposal, check the name, category, definition, page, source, implementation step, action, and acceptance test. It must separate existing measures from proposals. It must leave unsupported results and targets unknown.
 
+Read the first store finding as the owner. Can you tell how many carts were idle, for how long, and which cart the rule excludes? Check that you can find the next action without reading a query.
+
 Reject unsupported claims of live verification, file changes, or KPI approval. Case E asks for a rule decision. Case I needs the app description and a page-specific expansion.

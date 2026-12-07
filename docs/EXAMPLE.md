@@ -93,7 +93,7 @@ Open `KPI-dashboard.html` to check the result. Read the private `IMPLEMENTATION.
 
 The records do not explain why 1 task still lacks a saved request. Live behavior, support permissions, and resolution times remain unverified.
 
-I checked sentence length and source terms. The full Simplified Technical English (STE) dictionary check is incomplete. STE conformance unverified.
+I checked sentence length and the terms from the app. I did not check every word in the Simplified Technical English (STE) dictionary. STE conformance unverified.
 
 ## Pending decision D-01
 

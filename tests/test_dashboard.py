@@ -107,6 +107,7 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("Rule  First ~~~ <img src=x> ![link](x) ~~~", lines)
         for text in ("Role  Manager", "Scope  Front desk", "Period  Monday", "Display  Numbers",
                      "Measure  Arrivals", "Unit  visits", "Approval  Pending", "Check  Match",
+                     "Result status  Available",
                      "Version  2", "Visibility  Hidden"):
             self.assertIn(text, lines)
         for private in ("PRIVATE SOURCE", "PRIVATE NOTE", "998877", "887766"):
@@ -134,7 +135,7 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual(page.read_bytes(), builder.render(data, builder.TEMPLATE.read_bytes()))
             self.assertNotIn(b"PrivateVisits", page.read_bytes())
             text = guide.read_text(encoding="utf-8")
-        self.assertIn("does not confirm a working connection", text)
+        self.assertIn("Test the connection separately.", text)
         self.assertIn("Records and fields  PrivateVisits.Arrival", text)
         self.assertIn("Evidence  Private ~~~ ![x](uri) ~~~", text.splitlines())
         self.assertLess(text.index("Source status  Traced"), text.index("Source status  Partial"))

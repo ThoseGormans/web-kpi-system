@@ -1,21 +1,21 @@
 {
   "project": "Online store",
   "appType": "Ecommerce",
-  "scope": "Private store owner · June 30, 2026 · Cutoff on July 1 at 00:00 Coordinated Universal Time (UTC)",
+  "scope": "Store owner. For June 30, 2026, count records before the cutoff on July 1 at 00:00 Coordinated Universal Time (UTC).",
   "version": "1",
   "fictional": true,
-  "coverage": "The owner describes 3 private pages in the store walkthrough. Evidence comes from its section named Audit the current results.",
-  "summary": "The order total counts 3 messages for 2 orders. The owner also wants to track carts and customer activity during the last 30 days.",
+  "coverage": "We read the owner's notes about the Carts, Orders, and Customers pages in the store walkthrough.",
+  "summary": "The Orders page counts 3 payment messages. The store received 2 paid orders. A repeat message raised the count.",
   "tasks": [
     {
       "title": "Audit the Carts, Orders, and Customers pages",
-      "action": "A shopper can start a cart, finish checkout, and return to buy again. The owner uses the 3 private pages.",
-      "saved": "The walkthrough supplies cart states, payment confirmations, eligible accounts, and a complete 30-day event list.",
-      "reported": "The cart page lists carts. Orders shows 3 successful messages. Customers lists enabled accounts.",
-      "rule": "The existing order summary counts each successful payment message. Check each proposed KPI separately.",
-      "check": "Three messages refer to 2 distinct orders first paid on June 30. The 5 eligible customer accounts include 2 active customers.",
-      "gap": "An enabled account alone cannot confirm recent customer activity. Gaps in the event list would limit the inactivity check.",
-      "next": "Review the 6 proposed KPIs, pages, and windows with the owner. See the matching definitions and implementation prompts in the store walkthrough."
+      "action": "A shopper starts a cart, pays for the order, and can return to buy again.",
+      "saved": "The example lists carts, payment messages, customer accounts, and 30 days of customer activity.",
+      "reported": "Carts lists individual carts. Orders shows 3 payment messages. Customers lists accounts that can sign in.",
+      "rule": "Orders counts each successful payment message.",
+      "check": "We matched 3 messages to 2 orders first paid on June 30. We found activity for 2 of 5 customer accounts.",
+      "gap": "An account can stay open without recent activity. To find inactive customers, examine the full 30 days.",
+      "next": "Review the 6 measures on the next pages. Choose which ones to add to your store."
     }
   ],
   "recommendations": [
@@ -24,78 +24,78 @@
       "title": "Open carts",
       "version": "1",
       "category": "Cart activity",
-      "status": "Can calculate 2 carts. The Carts page shows individual carts.",
-      "definition": "Count distinct open, nonempty carts at the cutoff. Exclude ordered, expired, and deleted carts.",
+      "status": "The Carts page lists carts. The records show 2 open carts with items.",
+      "definition": "Count each open cart with items once at the end of the period. Exclude carts that became orders, expired, or were deleted.",
       "page": "Private Carts page for this store's owner.",
-      "source": "Use the store's cart snapshot at the cutoff. Read cart key, state, and whether the cart has items.",
-      "implementation": "On private Carts, count the store's distinct eligible cart keys in the status snapshot. Show the cutoff. Test the ordered-cart exclusion.",
+      "source": "Use this store's cart list at the end of the period. Read each cart's identifier, state, and item count.",
+      "implementation": "On the private Carts page, show the count and its end time. Exclude any cart that became an order.",
       "test": "Expect 2 carts. A third cart already became an order. Exclude it.",
-      "action": "Check the current workload."
+      "action": "See how many carts still have items waiting for checkout."
     },
     {
       "id": "C2",
       "title": "Idle carts",
       "version": "1",
       "category": "Cart activity",
-      "status": "Can calculate 1 idle cart from the shopper changes in the supplied example.",
-      "definition": "Among C1, count carts with no shopper change for at least 24 hours at the cutoff.",
+      "status": "The records show 1 idle cart.",
+      "definition": "Count open carts with items if the shopper last changed the cart at least 24 hours before the cutoff.",
       "page": "Private Carts page for this store's owner.",
-      "source": "Use the eligible C1 carts and the last shopper change for each cart. A missing change time can leave the count unknown.",
-      "implementation": "On private Carts, compare the last shopper change with the cutoff for every C1 cart. Capture missing shopper changes in the cart service after approval. Test the exact 24-hour boundary.",
-      "test": "The last changes were 5 and 30 hours ago. Expect 1 idle cart. A cleanup write cannot reset the shopper clock.",
-      "action": "Investigate a possible checkout delay."
+      "source": "Read the last shopper change for each C1 cart. If a missing time could change the count, show Unknown.",
+      "implementation": "Use the last shopper change to count idle carts on private Carts. If times are missing, seek approval to record changes. Test a cart at exactly 24 hours.",
+      "test": "The shoppers last changed their carts 5 and 30 hours ago. Expect 1 idle cart. Ignore automatic updates.",
+      "action": "Find out whether shoppers have trouble at checkout."
     },
     {
       "id": "C3",
       "title": "Median open cart age",
       "version": "1",
       "category": "Cart activity",
-      "status": "Can calculate 60 hours from the creation times in the supplied example.",
-      "definition": "For C1, find the median hours from creation to cutoff.",
+      "status": "The records show a median of 60 hours.",
+      "definition": "Sort the open carts in C1 by age in hours and take the middle age. For an even count, average the 2 middle ages.",
       "page": "Private Carts page for this store's owner.",
-      "source": "Use the creation time of each eligible C1 cart and the same cutoff. Check missing times before calculating the median.",
-      "implementation": "On private Carts, compute hours since creation for each C1 cart. Display the median. With zero eligible carts, show No eligible records.",
+      "source": "Use each C1 cart's creation time and the same cutoff. Look for missing times.",
+      "implementation": "On the private Carts page, show the median hours from cart creation to the cutoff. If C1 has no carts, show No eligible records.",
       "test": "The open carts are 48 and 72 hours old. Their midpoint is 60 hours.",
-      "action": "Compare the age of the open carts across days."
+      "action": "Compare open cart ages from day to day."
     },
     {
       "id": "O1",
       "title": "Paid orders",
       "version": "1",
       "category": "Orders",
-      "status": "Different rule. The current report shows 3 successful payment messages. The proposed rule gives 2 paid orders.",
-      "definition": "Count distinct orders first paid during the selected UTC day.",
+      "status": "The report counts 3 payment messages. They refer to 2 paid orders.",
+      "definition": "Count each order once on the day of its first successful payment. Use Coordinated Universal Time (UTC).",
       "page": "Private Orders page for this store's owner.",
-      "source": "Use the order, store, and first paid time in the confirmed payments. Keep the order key across payment retries.",
-      "implementation": "On private Orders, group payment confirmations by store and order. Use the first paid time. Test a retry and an order paid at the next midnight.",
+      "source": "Use each confirmed payment's store, order number, and time. Repeated messages for an order must share its order number.",
+      "implementation": "On the private Orders page, group each store's confirmations by order number. Use the first payment time. Test a repeat message and a payment at midnight.",
       "test": "Expect 2 orders from 3 successful messages. The June 30 period excludes payments at midnight on July 1.",
-      "action": "Plan fulfillment using the order total."
+      "action": "Use the count to plan how many orders to pack."
     },
     {
       "id": "U1",
       "title": "Active customers",
       "version": "1",
       "category": "Customer activity",
-      "status": "Can calculate 2 active customers. The customer page lists enabled accounts.",
-      "definition": "Count distinct eligible accounts with a saved cart edit or paid order in the last 30 days.",
+      "status": "The Customers page lists accounts that can sign in. The records show 2 active customers.",
+      "definition": "Count eligible accounts with a saved cart change or paid order in the last 30 days. Count each account once.",
       "page": "Private Customers page for this store's owner.",
-      "source": "Use accounts open at the window start and enabled at cutoff. Exclude staff, tests, and guests. Join actions by store and account.",
-      "implementation": "On private Customers, join eligible accounts to same-store cart edits and paid orders in the window. Count each account once. Test multiple devices.",
-      "test": "Expect 2 active customers from 5 eligible accounts. Count the same customer's qualifying actions across devices once.",
-      "action": "Review recent purchasing activity."
+      "source": "Use accounts open at the start and enabled at the end. Exclude staff, test accounts, and guests. Match activity by store and account.",
+      "implementation": "On private Customers, count each eligible account with a saved cart change or paid order during those 30 days. Test 1 account on 2 devices.",
+      "test": "Expect 2 active customers from 5 eligible accounts. Count each customer once across all devices.",
+      "action": "See how many customers used their carts or paid for orders."
     },
     {
       "id": "U2",
       "title": "Inactive customers",
       "version": "1",
       "category": "Customer activity",
-      "status": "Can calculate 3 inactive customers. The example has complete activity records for the 30-day window.",
-      "definition": "Count eligible accounts with neither qualifying action in the same 30 days.",
+      "status": "The records cover all 30 days. They show 3 inactive customers.",
+      "definition": "Count eligible accounts with no saved cart change and no paid order in the same 30 days.",
       "page": "Private Customers page for this store's owner.",
-      "source": "Use the U1 population, time window, and account key. Qualifying actions are saved cart edits and paid orders. Check all activity sources.",
-      "implementation": "On private Customers, subtract U1 from the same eligible set only after checking source coverage. Show Unknown for an incomplete read. Test missing history.",
-      "test": "Expect 3 inactive customers from 5 eligible accounts and 2 active customers. With a retention gap, expect Unknown.",
-      "action": "Investigate a change in customer activity."
+      "source": "Use the same accounts, account identifiers, and 30 days as U1. Read all cart and order records for that period.",
+      "implementation": "On private Customers, subtract the active count from the eligible account count. Show Unknown if any activity records are missing. Test a missing day.",
+      "test": "Expect 3 inactive customers from 5 eligible accounts and 2 active customers. If part of the history is missing, expect Unknown.",
+      "action": "Compare periods to see how many customers went 30 days without a cart change or paid order."
     }
   ]
 }

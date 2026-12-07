@@ -4,51 +4,53 @@
 
 ## I built my app alone. What should I measure first?
 
-Describe the type of app and what people use it to do. If you already supplied that information, the assistant starts with your description. It suggests high-level measures and checks what the app already records.
+Start with this question. **What do people use your app to do?** For example, customers can order books for collection.
+
+The assistant uses your description to suggest key performance indicators (KPIs). If the app type is unclear, it asks what type it is. It identifies the records your app already saves.
 
 > Use $web-kpi-system for Phase 1. I have no dashboard. Use only this project’s local code.
 >
-> Suggest 1 result worth tracking. Show its definition, source, page, and implementation plan. Explain what I could do if it changes.
+> Suggest 1 result to track. Show what to count, where to show it, and how to add it. Tell me when I would use it.
 
 For example, if you run a store, you might track **Paid orders awaiting shipment**. That count helps you plan what to pack today. See [how to choose the counting rule](BEGINNERS-GUIDE.md#from-a-feature-to-your-first-kpi).
 
 ## Do I need to add analytics first?
 
-No. A saved order, payment, or appointment may already contain what you need. The assistant checks what the project records and whether anyone already uses it in a report.
+No. A saved order, payment, or appointment may already contain what you need. The assistant looks for these records and reports that use them.
 
-If a field is missing, the assistant explains what it would help you measure. You decide whether to collect it. A review does not add tracking or change your code.
+If a field is missing, the assistant explains what it would help you measure. You decide whether to collect it when you review the findings in phase 2.
 
 ## Where are my phase 1 findings?
 
-Check your private review folder for `KPI-FINDINGS.pdf` and the current `KPI-REGISTER.md`. The illustrated report in Portable Document Format (PDF) shows what the assistant found, even if you have no measures yet.
+Open `KPI-FINDINGS.pdf` in your private review folder. This report shows what your app tracks, which KPIs to add, and where to show them. Use the matching `KPI-REGISTER.md` for each rule, change, and test.
 
-**Phase 1 only**, **full review**, and **guided review** include both files, even for a draft. The findings include recommended measures, definitions, page locations, and implementation instructions. Each new rule starts as **Pending**.
+Phase 1 includes both files, even for an app with no KPIs. A new rule starts as **Pending**. Your full or guided review includes phase 1.
 
-An audit, verification, proposal, or dashboard from a known list does not require the PDF. To request the findings separately, say **Run phase 1 only**.
+If you requested only an audit, check, plan, or dashboard, ask **Run phase 1 only** to get the report.
 
-If export is restricted, the assistant must explain the limit and keep restricted details out of files and chat. If it cannot create or inspect every page, the PDF is **not ready**. Ask which check or [local tool](INSTALL.md#what-the-assistant-needs) is missing.
+If export is restricted, the assistant explains which details it can share. If it cannot create and inspect every page, it marks the PDF **not ready**. Ask which check or [local tool](INSTALL.md#what-the-assistant-needs) is missing.
 
 ## Can I ask for more detail on one page?
 
 Name the page and the KPI. For example, ask **Expand idle carts on the owner’s Carts page. Show time bands, item counts, and checkout state.**
 
-The assistant checks which fields exist. It links the detailed rules to the main KPI and names the required app changes. You can review these choices in phase 2.
+The assistant identifies the fields your app already has. It links the detailed rules to the main KPI and names the required app changes. You can review these choices in phase 2.
 
 ## When does my application change?
 
-In phase 3, the assistant implements the changes you approved and authorized for the named pages. It uses the implementation prompts from phase 1. Phase 4 tests the changed behavior and records defects and retests.
+In phase 3, the assistant uses the approved prompts to change the pages you named. In phase 4, it tests the results, fixes errors, and tests again.
 
-In phase 5, you choose the environment for user testing and authorize the release. You receive the deployed version, the page to open, expected results, and the rollback steps. You record the outcome after you test the app.
+In phase 5, you choose the environment for user testing and authorize the release. You receive the version, page, expected result, and steps to restore the previous version. Record your result after you test the app.
 
 ## Can I make a dashboard before anyone uses my app?
 
-Yes. Ask for a private phase 6 draft with **Unknown** for missing results. Its guide explains which records to check when they become available.
+Yes. Ask for a private phase 6 draft with **Unknown** for missing results. Its guide explains which records to read when they become available.
 
 > Use suggested settings. Leave all new rules pending. Show Unknown where I have no data.
 
-To try the controls with fictional results, open a [sample dashboard](CHART-EXAMPLES.md). Keep fictional totals separate from your own results.
+To try the controls, open a [dashboard with fictional data](CHART-EXAMPLES.md).
 
-## Can I check a key performance indicator (KPI) without signing in?
+## Can I review a KPI without signing in?
 
 Yes. Use the code, reports, or screen images you have permission to share. The assistant marks unseen screens and results as **Unverified**.
 
@@ -60,21 +62,21 @@ An existing session shows what the current user can see. A simulated sign-in can
 
 ## Why does the report show Unknown instead of 0?
 
-A count of **0** means the records confirm that nothing met the counting rule. **Unknown** means the evidence does not establish the answer.
+A count of **0** means the records confirm that nothing met the counting rule. **Unknown** means the records cannot tell you how many.
 
 | What the records show | Photo coverage |
 | --- | --- |
 | 8 eligible items. None has a saved photo. | 0 of 8 items (0%) |
-| No eligible items. | No eligible items. The percentage is undefined. |
+| No eligible items. | No eligible items. There is no percentage to calculate. |
 | 8 eligible items. The photo records are unavailable. | Data unavailable. The percentage is unknown. |
 
-If a panel still shows **Loading**, bring it into view. Check it again after loading finishes.
+If a panel still shows **Loading**, bring it into view. Read the result after loading finishes.
 
 ## Why do the website and app show different totals?
 
 The reports can use the same label for different rules. For example, 2 presses of **Save** can produce 1 saved record.
 
-1. Check the selected account, role, filters, time zone, and reporting period.
+1. Compare the selected account, role, filters, time zone, and period on both reports.
 2. Compare the update times and application versions.
 3. Ask the assistant to calculate each result from the same source data.
 
@@ -88,13 +90,13 @@ If no list fits, describe what a user should be able to finish. Ask the assistan
 
 ## Why did I receive a plan without a dashboard file?
 
-The six-phase workflow ends with a choice about a sample dashboard. A plan-only request stops with the plan. To build a local sample now, use the [dashboard request](BEGINNERS-GUIDE.md#create-an-editable-dashboard).
+If you asked for a plan, you receive the plan. To build a [local dashboard](BEGINNERS-GUIDE.md#create-an-editable-dashboard), send this request.
 
 > Create an editable dashboard from my KPIs. Use suggested settings.
 
-The assistant can build a local copy from your plan or KPI list. You receive `KPI-dashboard.html` and `IMPLEMENTATION.md`. Keep both files private.
+Keep the dashboard and its guide private.
 
-If the assistant cannot create the file, it must say so. Ask for the KPI list in the conversation. If permitted, give the list to an assistant that can create files.
+If the assistant cannot create files, ask for the KPI list. If you may share it, use it with an assistant that can create files.
 
 ## My saved instructions use the earlier phase numbers
 
@@ -106,7 +108,7 @@ For a saved review, provide its version, decisions, and completed work. The assi
 
 ## Does Traced mean my dashboard reads live data?
 
-No. **Traced** describes the evidence for a KPI's source. Rule approval, the check of the number, and the live connection each have a separate status.
+No. **Traced** means the assistant found the records and how the KPI uses them. Read the guide to see whether a live connection exists.
 
 If the source is **Partial** or **Unknown**, open your private `IMPLEMENTATION.md`. Find the KPI's next check. See the [inventory example](../examples/inventory-guide.md) for a missing export result.
 
@@ -120,9 +122,7 @@ Yes. Ask for the [phase 6 questions](../skills/web-kpi-system/references/phase-6
 
 No. Open `KPI-dashboard.html` directly in your browser. Use the repository ZIP only if you want the complete skill and the examples.
 
-To prepare for another environment, give the assistant its name. The [implementation guide](IMPLEMENTATION.md) explains what to check. Publication or deployment requires separate authorization.
-
-You can open `IMPLEMENTATION.md` in a text editor. You can also ask the assistant to explain the guide in your private conversation.
+Read `IMPLEMENTATION.md` in a text editor or ask the assistant to explain it. To put the dashboard online, follow the [implementation guide](IMPLEMENTATION.md). You authorize that release separately.
 
 ## Why did my dashboard edits disappear?
 
@@ -138,9 +138,9 @@ No. A number you enter in **My value** remains unverified. **Details** keeps the
 
 ## Why is my chart missing?
 
-Open **Details** to check the periods. A chart needs 2 to 12 comparable periods. The [chart examples](CHART-EXAMPLES.md) show 6 months.
+Open **Details** to see the periods. A chart needs 2 to 12 comparable periods. The [chart examples](CHART-EXAMPLES.md) show 6 months.
 
-If the file has comparable results, check these settings.
+If the file has comparable results, use these steps.
 
 1. Select **Edit dashboard**.
 2. Under **Display**, select **Charts** or **Both**.
@@ -148,11 +148,7 @@ If the file has comparable results, check these settings.
 4. Under **Chart**, select **Bars** or **Line**.
 5. Select **Apply changes**.
 
-**Numbers** hides all charts. **None** hides 1 chart. Both settings keep the history.
-
-**Charts** shows the graph first. If a measure has no chart, you see its value or data status. Open **Details** to see every original value.
-
-**My value** hides the chart until you clear the field. A gap in the chart means the value is unavailable.
+Open **Details** to see the original values. A gap in a chart means the value is unavailable. See [how to compare periods](DASHBOARD.md#compare-periods-with-a-chart).
 
 ## Can I hide a KPI to keep it private?
 
@@ -166,9 +162,9 @@ When you permit public research, the assistant uses generic search terms. It rec
 
 ## Why does the report say “STE conformance unverified”?
 
-The [language guide](../skills/web-kpi-system/references/language.md) uses ASD-STE100 Simplified Technical English (STE), Issue 9. The message means that some language checks remain incomplete. It does not change the KPI verification result.
+The message means the assistant could not finish all the checks for ASD-STE100 Simplified Technical English (STE). For example, it may lack the dictionary needed to confirm the correct meaning of a word.
 
-Ask which checks remain open. Sentence length alone cannot confirm that the words have approved meanings.
+Read the review note to see which language checks remain. Read the KPI test result separately. See the [language guide](../skills/web-kpi-system/references/language.md).
 
 ## How do I report a problem safely?
 

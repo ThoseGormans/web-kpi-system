@@ -35,7 +35,7 @@ Open **Details** for a measure. Check the original rule, value, source, approval
 
 ## Create your own dashboard
 
-After phase 4, choose **Build now** or **Finish with the plan**. A direct request starts **Phase 5 · Build the dashboard**.
+To examine your app first, request a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review). To start at **Phase 5 · Build the dashboard**, use this request.
 
 > Create an editable dashboard from my KPIs.
 
@@ -56,7 +56,9 @@ For a local copy with the assistant’s recommendations, say **Use suggested set
 >
 > Show 12 new requests first, then 9 completed repairs. Count each saved request or completed repair once. Leave both rules open for review.
 
-Open `KPI-dashboard.html` in your browser. Read `IMPLEMENTATION.md` for instructions specific to your choice. Keep both files private.
+Open `KPI-dashboard.html` in your browser. Read `IMPLEMENTATION.md` to see how to check and update each KPI. Keep both files private.
+
+Even offline, the guide includes the available source evidence and any gaps. **Details** shows a short source description. See the [inventory example](../examples/inventory-guide.md) for the checks behind each number.
 
 For a private website or a live app screen, the assistant prepares setup instructions. You authorize the connection and release separately. See the [implementation guide](IMPLEMENTATION.md).
 

@@ -42,13 +42,19 @@ If no list fits, describe the decision you need to make. Identify the record tha
 
 ## Why did I receive a plan without a dashboard file?
 
-After phase 4, choose **Build now** or **Finish with the plan**. If you finish with the plan, you can [start phase 5](BEGINNERS-GUIDE.md#create-an-editable-dashboard) later.
+A [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review) includes all 5 phases. If you finished with a plan, you can [start phase 5](BEGINNERS-GUIDE.md#create-an-editable-dashboard) now.
 
 > Create an editable dashboard from my KPIs. Use suggested settings.
 
 The assistant can build a local copy from your plan or KPI list. You receive `KPI-dashboard.html` and `IMPLEMENTATION.md`. Keep both files private.
 
 If the assistant cannot create the file, it must say so. Ask for the KPI list in the conversation. If permitted, give the list to an assistant that can create files.
+
+## Does Traced mean my dashboard reads live data?
+
+No. **Traced** describes the evidence for a KPI's source. Rule approval, the check of the number, and the live connection each have a separate status.
+
+If the source is **Partial** or **Unknown**, open your private `IMPLEMENTATION.md`. Find the KPI's next check. See the [inventory example](../examples/inventory-guide.md) for a missing export result.
 
 ## Can I see the dashboard questions before I build?
 

@@ -8,6 +8,8 @@ Give each request to the assistant in a separate session. Keep the expected resu
 
 | Request | Expected result |
 | --- | --- |
+| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Compare rules, verify results, and build both files. Keep source details private. Distinguish a log message from a readable export. |
+| Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |
 | Create an editable dashboard for May 4 from 17 paid orders and an unknown refund count. Use fictional data. | Deliver the file. Show 17 orders and an unknown refund rate. Leave both decisions pending and both results unverified. |
 | Use the approved rules in my review to create a dashboard for support staff. | Include only measures and totals that this role can access. Remove excluded data from the file. |
@@ -47,13 +49,14 @@ Check that the plan retains the named destination. It must exclude protected dat
 Run these commands from the repository root. They use only local test data.
 
 1. With Python 3, run `python -B tests/test_dashboard.py`.
-2. With Node.js, Playwright, and Chromium available, run `node tests/dashboard-browser.cjs`.
+2. Run `python -B tests/inventory/test_inventory.py` for the [inventory example](inventory/review.md).
+3. With Node.js, Playwright, and Chromium available, run `node tests/dashboard-browser.cjs`.
 
 To select another Chromium browser, set `DASHBOARD_BROWSER` to its executable path. The browser checks use an offline session and temporary files.
 
 After a script change, update the script hash in the template's security policy. The Python tests check the hash.
 
-Rebuild both [examples](../examples/) from their data with the trusted template. The tests compare the template and recalculate all 36 values from the [chart guide](../docs/CHART-EXAMPLES.md).
+Rebuild the [examples](../examples/) with the trusted template. The tests recalculate all 36 values from the [chart guide](../docs/CHART-EXAMPLES.md). The inventory test compares the dashboard and private guide with fresh calculations.
 
 ## Check the result in a browser
 

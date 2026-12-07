@@ -283,8 +283,35 @@ async function run() {
     await display('both');
     assert.equal(await cards.locator('svg').count(), 3);
     assert.deepEqual(await numbers(), ['1200', '350', '120']);
+
+    await open(path.resolve(__dirname, '../examples/inventory.html'));
+    await overflow('inventory');
+    assert.match(await page.locator('#kind').innerText(), /Fictional/);
+    const items = await details('I1');
+    const photos = await details('I2', true);
+    const exportResult = await details('I3');
+    assert.equal(items['Original value · Match'], '3');
+    assert.equal(photos['Original value · Match'], '66.7');
+    assert.equal(photos.Unit, '%');
+    assert.match(photos['Source and check'], /2 of 3/);
+    assert.equal(exportResult['Original value · Unverified'], 'Unknown');
+    assert.match(exportResult['Counting rule'], /readable/i);
+    for (const info of [items, photos, exportResult]) assert.equal(info['Rule decision'], 'Pending');
+    async function checkInventory() {
+      assert.deepEqual(await numbers(), ['3', '66.7', 'Unknown']);
+      assert.equal(await cards.locator('svg').count(), 0);
+      // Check the embedded data too. Hiding a field does not remove it from a download.
+      const payload = JSON.parse(await page.locator('#dashboard-data').textContent());
+      assert.doesNotMatch(JSON.stringify(payload), /Cosmos DB|snapshot\.json|photoRefs|requestLog|\bpine\b/i);
+    }
+    await checkInventory();
+    await display('charts');
+    await saveAndReopen(9);
+    await checkInventory();
+    assert.match(await cards.first().innerText(), /2 comparable periods/);
+    assert.deepEqual(await details('I3'), exportResult);
     assert.deepEqual(errors, []);
-    console.log('Offline checks passed at 4 widths with 3 display choices and 8 saved copies.');
+    console.log('Offline checks passed at 4 widths with 3 display choices and 9 saved copies.');
     console.log('No network requests, console errors, or page errors detected.');
   } finally {
     if (errors.length) console.error(errors);

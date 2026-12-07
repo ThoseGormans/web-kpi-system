@@ -11,11 +11,11 @@ If you already have a list of KPIs, you can [create an editable dashboard](#crea
 1. Open the project you want to review in Codex.
 2. Choose a task and a user role.
 3. Specify which environment and records the assistant can examine.
-4. Send a request like this one.
+4. To complete all 5 phases, send a request like this one.
 
-> Use $web-kpi-system for a guided review of the local repair app in this project. I assign staff to new requests each morning. Use only the local code and fictional test records.
+> Use $web-kpi-system for a full review and build. I assign staff to new repair requests each morning. Use only the local code and fictional test records in this project.
 >
-> Show the existing KPIs and the dashboard plan. Start with the daily request count. Ask me about 1 decision at a time.
+> Show what the website and app already count. Ask me about 1 decision at a time. Build an offline dashboard with instructions to check and update each total.
 
 Replace the repair task with your own. If you need help choosing a task, use this request.
 
@@ -49,6 +49,10 @@ An existing session or a simulated sign-in cannot verify a new sign-in with the 
 
 The **KPI register** lists current and proposed rules by category. The **dashboard plan** shows who reviews each result, how often, and what action they can take.
 
+The assistant records each KPI's source as it examines the project. It looks for evidence in databases, file storage, logs, and reports. It marks the source **Traced**, **Partial**, or **Unknown**.
+
+The [inventory example](../examples/inventory-guide.md) shows how the assistant uses these findings. It can count 3 active items, but it cannot confirm successful exports.
+
 Check 3 things before you choose a rule.
 
 1. Check which records count, including retries and exclusions.
@@ -77,7 +81,7 @@ In phase 4, the assistant repeats the affected checks and shows the revised plan
 
 ## Create an editable dashboard
 
-After phase 4, choose **Build now** or **Finish with the plan**. If you choose to build, the assistant starts **Phase 5 · Build the dashboard**.
+With a **full review and build**, the assistant continues to **Phase 5 · Build the dashboard** after phase 4. If you left the choice open, select **Build now** or **Finish with the plan**.
 
 You can start phase 5 directly with a saved plan or a short list.
 
@@ -94,7 +98,7 @@ You receive 2 private files.
 | File | How to use it |
 | --- | --- |
 | `KPI-dashboard.html` | Open the dashboard offline in your browser. [Edit and save a copy](DASHBOARD.md#edit-and-save-a-copy). |
-| `IMPLEMENTATION.md` | Read the instructions for your chosen environment. See the [implementation guide](IMPLEMENTATION.md). |
+| `IMPLEMENTATION.md` | Find each KPI's source, checks, and next action, even for an offline copy. See the [implementation guide](IMPLEMENTATION.md). |
 
 Building the dashboard leaves rule decisions unchanged. Deployment needs separate authorization.
 

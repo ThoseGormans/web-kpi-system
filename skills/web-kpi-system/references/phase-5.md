@@ -10,12 +10,14 @@ A direct request to build starts here. A request to see the questionnaire alone 
 
 1. Read the current register, plan, decisions, and status, or the supplied list.
 2. Identify the goal, audience, permitted scope, selected rules, and available periods. Resolve unclear access before discussing private findings.
-3. Summarize what you found in plain language. Name any important gap.
-4. Ask the first unanswered question below. Wait for the answer.
+3. Summarize the results and their [sources](sources.md). Explain which measures have a repeatable calculation and which need more evidence.
+4. If the customer wants to choose the settings, ask the first unanswered question below. Wait for the answer.
+
+If the customer requests a draft with suggested settings, skip optional questions. Mark missing information **Unknown**. If access is unclear, exclude protected data and use only permitted material.
 
 Do not repeat an answer from the review. Use the exact rule version and selection for each audience. If there are no decisions, offer a draft with pending rules.
 
-Before writing any files, check permission to export the measures, rules, and history for that audience. Permission to view data alone does not authorize a copy.
+Before writing files, check export permission for the measures, rules, and history. Check who can receive the private source details separately. Permission to view data alone does not authorize a copy.
 
 If exports are restricted, exclude protected content from all files, including temporary input. Offer a fictional sample and a protected app plan if permitted.
 
@@ -68,10 +70,10 @@ Do not ask again about the role or selection. Keep the 2 payment sources separat
 ## Build and deliver
 
 1. Summarize the name, display, audience, selected measures, dates, and intended use.
-2. Use the [file builder](dashboard.md) to create `KPI-dashboard.html` and `IMPLEMENTATION.md` in a private folder.
+2. Use the [file builder](dashboard.md) to create `KPI-dashboard.html` and `IMPLEMENTATION.md`. Include the source instructions for every selected rule in the guide.
 3. If the customer wants hosting or live data, tailor the guide with the [implementation procedure](hosting.md).
 4. Check the chosen display, exact values, and saved copy. Identify checks you could not complete.
-5. Link both files separately. Explain how to open, edit, and save the dashboard.
+5. Deliver each file to its permitted audience. Explain how to open, edit, and save the dashboard.
 6. Record the version, scope, period, file locations, and remaining decisions in the private status.
 
 The ZIP archive contains the skill, instructions, and examples. The customer can open the dashboard without the archive. Keep the guide and any private review material out of the deployed website.

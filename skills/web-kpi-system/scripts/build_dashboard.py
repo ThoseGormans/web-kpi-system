@@ -1,4 +1,4 @@
-"""Build an offline dashboard from a JSON file."""
+"""Build an offline dashboard and an optional private guide."""
 
 import json
 import os
@@ -6,6 +6,7 @@ import re
 import sys
 from contextlib import ExitStack
 from pathlib import Path
+from textwrap import fill
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "dashboard.html"
 START = b'<script id="dashboard-data" type="application/json">'
@@ -13,8 +14,13 @@ END = b"</script>"
 ROOT_TEXT = ("title", "scope", "audience", "period", "asOf")
 ITEM_TEXT = ("id", "version", "category", "name", "unit", "rule", "source", "action", "period")
 STATUSES = ("Unknown", "No eligible records", "Late data")
+SOURCE_CONTEXT = ("scope", "audience", "period", "asOf")
+SOURCE_MEASURE = ("id", "version", "period", "unit", "rule")
+SOURCE_LABELS = {"evidence": "Evidence", "records": "Records and fields", "calculation": "Calculation",
+                 "read": "Read access", "refresh": "When to update", "test": "How to test", "next": "Next check"}
 LIMITS = dict.fromkeys(("title", "label", "name", "category", "unit", "id", "version"), 100)
 LIMITS["note"] = 300
+LIMITS.update(dict.fromkeys(SOURCE_LABELS, 1500))
 
 
 class Invalid(ValueError):
@@ -28,11 +34,18 @@ def unique_keys(pairs):
     return result
 
 
+def read_json(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+    if not isinstance(data, dict):
+        raise Invalid("Use a JSON object for each input file.")
+    return data
+
+
 def fields(obj, text, other, optional=()):
     if not isinstance(obj, dict):
-        raise Invalid("Use a JSON object for the dashboard, each item, and each chart point.")
+        raise Invalid("Use a JSON object for each item and each chart point.")
     if set(obj) - set(text + other + optional):
-        raise Invalid("Remove fields that the dashboard format does not define.")
+        raise Invalid("Remove fields that the input format does not define.")
     for key in text + other:
         if key not in obj:
             raise Invalid(f"Add the required {key} field.")
@@ -129,12 +142,39 @@ def render(data, template):
 
 
 def text_block(**entries):
-    # Trusted labels start every line. Input text cannot close the fence.
-    lines = [f"{key}  {' '.join(value.splitlines())}" for key, value in entries.items()]
+    # Labels and continuation marks prevent input from closing the Markdown fence.
+    lines = [fill(" ".join(value.splitlines()), width=86, initial_indent=f"{key}  ",
+                  subsequent_indent="    | ", break_long_words=False, break_on_hyphens=False)
+             for key, value in entries.items()]
     return "~~~text\n" + "\n".join(lines) + "\n~~~"
 
 
-def guide_text(data):
+def validate_sources(data, sources):
+    fields(sources, SOURCE_CONTEXT, ("fictional", "items"))
+    if (sources["fictional"] is not data["fictional"]
+            or any(sources[key] != data[key] for key in SOURCE_CONTEXT)):
+        raise Invalid("Check the role, scope, period, cutoff, and fictional status in both files.")
+    measures = {(item["id"], item["version"]): item for item in data["items"]}
+    entries = sources["items"]
+    if not isinstance(entries, list) or len(entries) != len(measures):
+        raise Invalid("Include every measure in the source file once. Include hidden measures.")
+    mapped = {}
+    for entry in entries:
+        fields(entry, SOURCE_MEASURE + tuple(SOURCE_LABELS), ("status",))
+        pair = (entry["id"], entry["version"])
+        if pair in mapped or pair not in measures:
+            raise Invalid("Supply 1 source entry for each measure and version.")
+        if any(entry[key] != measures[pair][key] for key in SOURCE_MEASURE):
+            raise Invalid("Match the period, unit, and counting rule in both files.")
+        if entry["status"] not in ("Traced", "Partial", "Unknown"):
+            raise Invalid("Use Traced, Partial, or Unknown for the source status.")
+        mapped[pair] = entry
+    return mapped
+
+
+def guide_text(data, sources=None):
+    validate(data)
+    mapped = validate_sources(data, sources) if sources is not None else {}
     parts = [
         "# Private dashboard guide",
         "This dashboard is an offline snapshot. It has no connection to your app. "
@@ -156,13 +196,29 @@ def guide_text(data):
         "The check applies to the original result. Any number you enter remains unverified. "
         "This guide describes the initial dashboard.",
     ])
+    if mapped:
+        parts.extend([
+            "**Traced** means the evidence identifies the records, fields, read method, and calculation. "
+            "It does not confirm a working connection.",
+            "**Partial** means part of the plan is incomplete. **Unknown** means the source is unclear. "
+            "Share this guide only with people who may see the source details.",
+        ])
+    else:
+        parts.append("The source is unmapped for each measure. A matching total cannot identify the source fields.")
     for item in data["items"]:
+        if mapped:
+            entry = mapped[(item["id"], item["version"])]
+            details = {"Source status": entry["status"]}
+            details.update({label: entry[key] for key, label in SOURCE_LABELS.items()})
+        else:
+            details = {"Source status": "Unknown",
+                       "Next check": "Ask the report owner which records and fields supply this measure."}
         parts.append(text_block(
             Measure=item["name"], Identifier=item["id"], Version=item["version"],
             Category=item["category"], Unit=item["unit"], Period=item["period"],
             Visibility="Hidden" if item.get("hidden") else "Shown", Approval=item["approval"],
             Check=item["check"], Result=item["value"] if item["value"] in STATUSES else "Available",
-            Rule=item["rule"],
+            Rule=item["rule"], **details,
         ))
     parts.extend([
         "## Choose how to use the dashboard",
@@ -174,8 +230,14 @@ def guide_text(data):
         "Ask your assistant or technical helper for a plan to put the report behind sign-in. "
         "Specify who can see each measure. Exclude restricted data from each copy before delivery.",
         "### Request automatic updates",
-        "Ask for a read-only connection plan for your app. "
-        "Specify the approved source and update schedule. Ask how to detect missing or late updates.",
+        "Ask your helper to use the source instructions above. Use a protected screen in your app. "
+        "Keep the offline file separate.",
+        "1. Confirm the rule, data source, and update schedule for each measure.\n"
+        "2. List the read permissions and server settings needed for the selected environment.\n"
+        "3. After authorization, use the server to check each user's role and account before each read.\n"
+        "4. Return only the permitted totals, their status, and the time of the last successful update.\n"
+        "5. Test each calculation with local records, including a missing source and a second account.\n"
+        "6. Assign someone to check late or failed updates. Never show zero for a failed read.",
         "Use server settings for the connection. If it needs a secret, use a protected store such as Azure Key Vault. "
         "The browser must never receive that secret.",
         "### Before release",
@@ -206,19 +268,19 @@ def write_outputs(outputs):
 
 
 def main(args):
-    if len(args) not in (2, 3):
-        print("Run python build_dashboard.py INPUT.json OUTPUT.html [GUIDE.md]")
+    if len(args) not in (2, 3, 4):
+        print("Run python build_dashboard.py INPUT.json OUTPUT.html [GUIDE.md [SOURCES.json]]")
         return 0 if args in (["-h"], ["--help"]) else 2
     try:
-        text = Path(args[0]).read_text(encoding="utf-8-sig")
-        data = json.loads(text, object_pairs_hook=unique_keys)
+        data = read_json(args[0])
         page = render(data, TEMPLATE.read_bytes())
         outputs = [(Path(args[1]), page)]
-        if len(args) == 3:
+        if len(args) >= 3:
             guide = Path(args[2])
             if guide.suffix.lower() != ".md":
                 raise Invalid("Use a file name that ends in .md for the guide.")
-            outputs.append((guide, guide_text(data).encode("utf-8")))
+            sources = read_json(args[3]) if len(args) == 4 else None
+            outputs.append((guide, guide_text(data, sources).encode("utf-8")))
         write_outputs(outputs)
     except Invalid as error:
         print(error, file=sys.stderr)

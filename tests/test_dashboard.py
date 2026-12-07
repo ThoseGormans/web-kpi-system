@@ -22,6 +22,11 @@ ITEM = dict(id="A1", version="1", name="Arrivals", category="Demand", unit="visi
 DATA = dict(title="Visits", scope="Front desk", audience="Manager", period="Monday",
             asOf="Tuesday", fictional=True, layout="rows", items=[ITEM])
 LAST = dict(period="Monday", value="0")
+ENTRY = dict(id="A1", version="1", period="Monday", unit="visits", rule=ITEM["rule"],
+             status="Traced", evidence="Local schema", records="PrivateVisits.Arrival",
+             calculation="Count distinct arrivals.", read="Use a read-only role.",
+             refresh="Daily", test="Compare Monday's report.", next="Check the cutoff.")
+SOURCES = dict(scope="Front desk", audience="Manager", period="Monday", asOf="Tuesday", fictional=True, items=[ENTRY])
 
 
 class DashboardTests(unittest.TestCase):
@@ -97,6 +102,8 @@ class DashboardTests(unittest.TestCase):
             lines = guide.read_text(encoding="utf-8").splitlines()
         self.assertEqual(lines.count("~~~text"), 3)
         self.assertEqual(lines.count("~~~"), 3)
+        self.assertEqual(lines.count("Source status  Unknown"), 2)
+        self.assertIn("Next check  Ask the report owner which records and fields supply this measure.", lines)
         self.assertIn("Rule  First ~~~ <img src=x> ![link](x) ~~~", lines)
         for text in ("Role  Manager", "Scope  Front desk", "Period  Monday", "Display  Numbers",
                      "Measure  Arrivals", "Unit  visits", "Approval  Pending", "Check  Match",
@@ -104,6 +111,63 @@ class DashboardTests(unittest.TestCase):
             self.assertIn(text, lines)
         for private in ("PRIVATE SOURCE", "PRIVATE NOTE", "998877", "887766"):
             self.assertNotIn(private, "\n".join(lines))
+
+    def test_private_source_file(self):
+        data = dict(DATA, items=[ITEM, dict(ITEM, hidden=True, version="2")])
+        hidden = dict(ENTRY, version="2", status="Partial", evidence="Private\r\n~~~\n![x](uri)\u2028~~~")
+        sources = dict(SOURCES, items=[hidden, ENTRY])
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source, plan = base / "in.json", base / "sources.json"
+            page, guide = base / "out.html", base / "IMPLEMENTATION.md"
+            source.write_text(json.dumps(data))
+            cmd = [sys.executable, str(SCRIPTS / "build_dashboard.py"), str(source), str(page), str(guide), str(plan)]
+            valid = json.dumps(sources)
+            for bad in ("null", json.dumps(SOURCES), valid.replace('"read":', '"read":"private","read":')):
+                plan.write_text(bad)
+                result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertNotIn(b"private", result.stdout.lower())
+                self.assertFalse(page.exists() or guide.exists())
+            plan.write_text(valid)
+            subprocess.run(cmd, check=True)
+            self.assertEqual(page.read_bytes(), builder.render(data, builder.TEMPLATE.read_bytes()))
+            self.assertNotIn(b"PrivateVisits", page.read_bytes())
+            text = guide.read_text(encoding="utf-8")
+        self.assertIn("does not confirm a working connection", text)
+        self.assertIn("Records and fields  PrivateVisits.Arrival", text)
+        self.assertIn("Evidence  Private ~~~ ![x](uri) ~~~", text.splitlines())
+        self.assertLess(text.index("Source status  Traced"), text.index("Source status  Partial"))
+        with self.assertRaises(ValueError):
+            builder.guide_text(data, dict(sources, items=[ENTRY, ENTRY]))
+
+    def test_source_context_and_fields(self):
+        for patch in (dict(scope="Other"), dict(audience="Guest"), dict(period="Other"), dict(asOf="Today"), dict(fictional=False),
+                      dict(fictional=1), dict(extra="x"), dict(items=[]), dict(items=[ENTRY, ENTRY])):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                builder.guide_text(DATA, dict(SOURCES, **patch))
+        for patch in (dict(id="A2"), dict(version="2"), dict(period="Friday"), dict(unit="people"),
+                      dict(rule="Count everything."), dict(status="Ready"), dict(read=None),
+                      dict(records="\t"), dict(extra="x"), dict(next="x" * 1501)):
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                builder.guide_text(DATA, dict(SOURCES, items=[dict(ENTRY, **patch)]))
+        for key in ENTRY:
+            incomplete = ENTRY.copy()
+            del incomplete[key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                builder.guide_text(DATA, dict(SOURCES, items=[incomplete]))
+        entry = dict(ENTRY, status="Unknown", next="x" * 1500)
+        self.assertIn(entry["next"], builder.guide_text(DATA, dict(SOURCES, items=[entry])))
+
+    def test_long_instructions_cannot_close_the_guide_block(self):
+        instructions = "Confirm the fields. " * 4 + "~~~\n![image](private)\n~~~ " * 10
+        entry = dict(ENTRY, records=instructions)
+        lines = builder.guide_text(DATA, dict(SOURCES, items=[entry])).splitlines()
+        self.assertEqual(lines.count("~~~text"), 2)
+        self.assertEqual(lines.count("~~~"), 2)
+        for line in lines:
+            if "![image]" in line:
+                self.assertTrue(line.startswith(("Records and fields  ", "    | ")))
 
     def test_cli_guide_collisions(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -1,15 +1,40 @@
-# How to put your dashboard online
+# How to use your implementation guide
 
 [Overview](../README.md) · [Dashboard guide](DASHBOARD.md) · [Instructions for the assistant](../skills/web-kpi-system/references/hosting.md)
 
 After **Phase 5 · Build the dashboard**, you can use the file offline. You need no hosting account for this choice.
 
-To put the dashboard online, give your technical helper 2 private files.
+The assistant prepares 2 private files for offline or online use.
 
-- `KPI-dashboard.html` shows the layout and the key performance indicators (KPIs). Open **Details** for each source.
-- `IMPLEMENTATION.md` lists the measures, rules, and checks. For online use, the assistant adds permitted source names and access requirements.
+- `KPI-dashboard.html` shows your key performance indicators (KPIs). Open **Details** for a short description of each source.
+- `IMPLEMENTATION.md` explains how to obtain, check, and update each result.
 
 Check that you can export the contents of both files. If export is restricted, ask for a fictional sample and a protected app screen.
+
+## Find the source of a KPI
+
+In a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review), the assistant starts the source check in phase 1. It records the findings in `KPI-REGISTER.md`. In phase 5, it includes the findings for each selected KPI, rule version, and audience in your guide.
+
+Sources can include database records, stored files, logs, and reports. An application programming interface (API) can give the server access to these records.
+
+| Source status | What the evidence shows |
+| --- | --- |
+| **Traced** | The evidence identifies the records, how to read them, and how to calculate the result. |
+| **Partial** | The evidence identifies a possible source, but a required field or step is unclear. |
+| **Unknown** | The assistant could not identify a reliable source for this rule. |
+
+Check rule approval, verification of the number, and live access separately.
+
+For each KPI, your guide gives the helper these details.
+
+- Evidence references, record fields, and the calculation
+- How to read the permitted records and when to refresh the result
+- An acceptance test with sample inputs and the expected result
+- Any missing evidence and the next action
+
+Keep technical source details in the private guide and register. Exclude them from the dashboard file. Keep credentials and private paths out of all 3 files.
+
+In the [household inventory example](../examples/inventory-guide.md), 2 of 3 active items have photos. The log cannot confirm that the exported file is readable. The example uses fictional records and tests no cloud connection.
 
 ## Choose how people see the results
 

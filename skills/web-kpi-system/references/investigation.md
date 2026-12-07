@@ -81,6 +81,8 @@ Give each source an evidence identifier (ID). Record the source type, version or
 
 Identify observations and inferences separately. For a screenshot, record the environment, version, browser, screen size, role, state, and test data.
 
+Use the [source procedure](sources.md) for each existing calculation. Include the sources you cannot examine. Mark a source from an unused configuration as unconfirmed.
+
 Report the number examined and the total discovered. State when the total is unknown.
 
 With only a public URL, report visible actions and labels. Leave hidden calculations, saved outcomes, and private dashboards unverified.

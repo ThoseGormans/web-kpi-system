@@ -12,7 +12,7 @@ Use the answers from [Phase 5](phase-5.md) to deliver an offline dashboard and a
 
 If you have no list, ask which measures the owner wants to see. If a detail is missing, use **Unknown** where possible. Ask 1 plain question at a time when the answer affects access or which measures to include.
 
-Do not start an application review, change decisions, or search for data to fill gaps. Use names alone to prepare a draft if necessary. Keep unknown rules and results unverified.
+For a direct build, do not start a separate review or search for new records without permission. Use names alone to prepare a draft if necessary. Keep unknown rules and results unverified.
 
 Use only permitted totals and brief, sanitized source descriptions. Omit raw records, private links, credentials, and personal data. Exclude rejected, deferred, and out-of-scope measures.
 
@@ -24,15 +24,18 @@ Perform these steps for the owner. Do not ask the owner to write code or prepare
 
 1. Choose a private folder outside the skill. If the folder is in a Git repository, verify that Git ignores it.
 2. Prepare a new JSON object with only the selected measures. Use the fields below.
-3. Write the object to a temporary private file in UTF-8.
-4. Use the [builder](../scripts/build_dashboard.py) with Python 3. Use the actual paths and a new output filename.
-5. Remove your temporary input file after the check. Preserve the original dashboard.
+3. Prepare the [private source file](sources.md#prepare-the-private-source-file) from the register or supplied evidence.
+4. Write both inputs in UTF-8 to new temporary files in the private folder.
+5. Run the [builder](../scripts/build_dashboard.py) with Python 3.
+6. After the check, remove only the temporary inputs you created. Preserve earlier outputs.
 
 ```text
-python -B scripts/build_dashboard.py INPUT.json KPI-dashboard.html IMPLEMENTATION.md
+python -B scripts/build_dashboard.py INPUT.json KPI-dashboard.html IMPLEMENTATION.md SOURCES.json
 ```
 
-The command starts in the skill folder. Use absolute paths for the private input and both outputs. The builder checks the fields and refuses to overwrite a file.
+The command starts in the skill folder. Use absolute paths for all 4 files. The builder checks the fields and refuses to overwrite a file.
+
+Older commands without `SOURCES.json` still work. Any guide they create shows **Unknown** for every source. For a new build, include the source file even if some details are unknown.
 
 If you cannot run the builder safely, give the owner the selected measures in the conversation. Explain that you could not create the file. Do not deliver the fictional dashboard as a real result.
 
@@ -127,12 +130,15 @@ Explain any edits you did not retain. A display label or manual number cannot ch
 
 Recheck historical values and access before you retain them. Rebuild each series for the new cutoff. Remove both chart fields when you cannot confirm comparable periods or permission.
 
+Recheck each private source entry against the current register, scope, and cutoff. Rebuild the guide with the dashboard. Do not infer private source fields from an edited dashboard.
+
 ## Check and deliver
 
 1. Compare all included measures with the permitted source, including hidden items. Check for leftover example values.
 2. When available, use a local browser to inspect the generated file and **Details**.
 3. Test an edit and **Save a copy** with a disposable copy. Reopen the download to confirm the change.
-4. Check the guide for private data and accuracy. Link both files directly. State the period, pending decisions, and incomplete checks.
+4. Check each source entry against the evidence. Confirm that the dashboard excludes private source details.
+5. Link each file directly for its permitted readers. State the period, pending decisions, and incomplete checks.
 
 Explain the controls in plain language.
 

@@ -1,0 +1,99 @@
+# Trace each result to its source
+
+For each key performance indicator (KPI), answer these questions.
+
+- Which record proves the outcome?
+- How can an authorized person repeat the count?
+- What would make the result wrong or incomplete?
+
+## Start in phase 1
+
+1. Record the evidence version, environment, client, role, and permitted scope.
+2. Follow the action through the server access check to the saved outcome.
+3. Trace each existing report back through its calculation to the records it reads.
+4. Identify the source that can confirm each part of the rule. Explain conflicts between sources.
+5. Add the source details to the private [register](register.md). Link them to the evidence and the rule version.
+6. Record what you examined, what the owner supplied, what you inferred, and what you propose.
+
+Use safe references such as a project file and line, a report name, or an evidence identifier. A product name or installed library alone cannot identify the records, fields, or active connection.
+
+Prefer an existing, authorized report or server operation that returns the required totals. If it omits a condition, identify the missing field or propose a separate calculation. Never change an existing report during the review.
+
+## Find the records
+
+| Source | What to identify | Common limit |
+| --- | --- | --- |
+| Database | Table, view, or container. Record type, key, status, timestamp, and account filter. | Current records can omit earlier changes or deletions. |
+| Logs or analytics | Stream, event, task key, event time, receipt time, and outcome. Check sampling and retention. | A click, retry, or accepted request cannot prove completion. |
+| Files or object storage | File list, object key, version, ownership, and proof of the required state. | A reference can exist after the file disappears. Presence alone cannot prove readability. |
+| Service or application programming interface (API) | Read operation, response fields, filters, version, page limits, and update delay. | A partial response can omit records. A retry can repeat them. |
+| Reports, exports, or spreadsheets | Report or sheet, columns, units, period, filters, export time, and access limits. | A reported total alone cannot identify the underlying fields or verify its own value. |
+
+For another source, identify the equivalent records and read operation. Use current provider documentation for technical setup. Use project evidence for the actual schema and rules.
+
+When you combine sources, name the keys on both sides. Include the account in every link. Count each eligible outcome once.
+
+State how you handle retries, missing links, duplicate rows, and corrections. Require compatible cutoffs and complete reads across all pages. Do not combine unrelated accounts, periods, currencies, or rule versions.
+
+A missing record in an incomplete list is **Unknown**. Use **Late data** when an expected update is overdue. Use **No eligible records** for a rate with a confirmed empty denominator.
+
+Show zero only when complete evidence confirms zero. If a source fails, identify the affected measures. Keep independently supported results.
+
+## Example for Azure Cosmos DB for NoSQL
+
+Confirm the project uses this API before you use these steps. A database name alone cannot confirm the API.
+
+1. Find the active server operation, container, document type, and [partition key](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning).
+2. Derive the permitted account from the verified session and membership. Enforce it even when several accounts share a partition.
+3. Identify each document by its full partition key and item identifier within the container.
+4. Use the narrowest supported read. Use [parameters](https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/query/parameterized-queries) for values and fixed field names for queries.
+5. Check the status, archive rule, receipt time, and links to other sources.
+6. Check whether the project retains a complete snapshot or history for each requested period.
+
+The [latest version change feed](https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes) can omit intermediate updates and deletes. Do not derive earlier balances from current documents without sufficient history.
+
+Prefer a server identity with [read access to the required data](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control). Check the application role and account separately. Estimate the read cost before proposing a repeated scan.
+
+## Carry the findings through phases 2 to 5
+
+For each rule, select a source status. Record permission, value checks, and connection tests separately.
+
+| Status | Evidence |
+| --- | --- |
+| **Traced** | Evidence identifies the required records, fields, read method, and calculation for this scope. |
+| **Partial** | Some sources are known. Identify the missing field, link, history, or proof of completion. |
+| **Unknown** | No reliable source is known for this rule. Name the first check and responsible role. |
+
+A traced source can be offline. The latest result can still be unknown. A proposed connection remains **Prepared only** until someone applies it.
+
+If supplied records support **Traced** or **Match**, state that the check covers those records only. Matching totals alone cannot confirm which rule or server operation produced the original report.
+
+For each new or changed rule, repeat the trace. Compare current and proposed results with the same permitted inputs. Keep past definitions and identify any break in comparisons.
+
+In phase 4, report coverage by layer, role, task, and source. Separate existing measures from proposals, supporting records, and missing evidence. Give each gap a next check and responsible role.
+
+In phase 5, copy the selected findings into the private guide. Keep only a brief source description in the dashboard. If the owner supplied names alone, describe the missing evidence for each measure.
+
+Check all dashboard fields, including the counting rule and owner notes. Exclude private field names from the dashboard. If a permitted description would change the rule, withhold the measure from the file.
+
+## Prepare the private source file
+
+Use a separate temporary file in JavaScript Object Notation (JSON). Use only permitted, sanitized metadata. Never include credentials, raw records, account identifiers, private addresses, or signed links.
+
+Copy `scope`, `audience`, `period`, `asOf`, and `fictional` from the dashboard input. Add an `items` list with 1 entry per measure, including hidden measures. Do not add other fields.
+
+For each entry, copy `id`, `version`, `period`, `unit`, and `rule` exactly. Add `status` and the 7 text fields below. Limit each text field to 1500 characters.
+
+| Field | What to put in the private guide |
+| --- | --- |
+| `evidence` | Evidence references, environment, and version. Distinguish observed, supplied, inferred, and proposed details. |
+| `records` | Safe source name, fields, keys, timestamp, record state, and links. Name the evidence that confirms completion. |
+| `calculation` | Steps or a named query. Specify filters, exclusions, duplicates, both counts for a rate, units, and rounding. |
+| `read` | Existing or proposed server operation, role, account limit, and minimum permission. Give setting names only where needed. |
+| `refresh` | Frequency, time zone, boundaries, cutoff, expected delay, and action when a read fails. |
+| `test` | Fictional inputs, independent expected result, and a failure or access test. Mark untested steps. |
+| `next` | Missing evidence or next check, responsible role, and any permission still needed. |
+
+For missing details, write **Unknown** and name the specific gap. Never guess a field or fabricate test results. Use the [builder](dashboard.md#prepare-the-file) to check that the 2 inputs correspond.
+
+The builder checks the required fields and matching labels. It cannot verify evidence, detect all sensitive content, or authorize a read. Review both files before delivery.

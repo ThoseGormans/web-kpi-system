@@ -1,0 +1,38 @@
+{
+  "inventory": {
+    "asOf": "2026-07-01T00:00:00Z",
+    "complete": true,
+    "rows": [
+      {"household": "maple", "id": "a", "archived": false, "photoRefs": ["red", "red"]},
+      {"household": "maple", "id": "b", "archived": false, "photoRefs": ["blue"]},
+      {"household": "maple", "id": "c", "archived": false, "photoRefs": ["green"]},
+      {"household": "maple", "id": "d", "archived": true, "photoRefs": ["gold"]},
+      {"household": "pine", "id": "c", "archived": false, "photoRefs": ["green"]}
+    ]
+  },
+  "photos": {
+    "asOf": "2026-07-01T00:00:00Z",
+    "complete": true,
+    "rows": [
+      {"household": "maple", "object": "red"},
+      {"household": "maple", "object": "blue"},
+      {"household": "maple", "object": "gold"},
+      {"household": "maple", "object": "spare"},
+      {"household": "pine", "object": "green"}
+    ]
+  },
+  "requestLog": [
+    {"household": "maple", "request": "x", "time": "2026-06-09T08:00:00Z", "event": "submitted"},
+    {"household": "maple", "request": "x", "time": "2026-06-09T08:01:00Z", "event": "retry"},
+    {"household": "maple", "request": "x", "time": "2026-06-09T08:02:00Z", "event": "success"},
+    {"household": "pine", "request": "x", "time": "2026-06-09T08:02:00Z", "event": "failed"},
+    {"household": "pine", "request": "z", "time": "2026-06-09T08:03:00Z", "event": "submitted"},
+    {"household": "maple", "request": "y", "time": "2026-07-01T00:00:00Z", "event": "submitted"}
+  ],
+  "report": {
+    "asOf": "2026-07-01T00:00:00Z",
+    "household": "maple",
+    "activeItems": "3",
+    "photoCoverage": "66.7"
+  }
+}

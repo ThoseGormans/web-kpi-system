@@ -2,6 +2,8 @@
 
 The register is the list of existing and proposed key performance indicators (KPIs). Keep 1 entry for each distinct definition. Give each entry a permanent identifier (ID).
 
+Copy only evidence that the readers may receive. Mark restricted details as omitted. A fictional example cannot establish the current rule.
+
 ## Group the register by goal
 
 Use the project's categories when available. For proposed KPIs, use the [selection procedure](selection.md). Add a category when the goal requires it.
@@ -32,6 +34,7 @@ Below the table, give each entry the applicable details. Use **Unknown** for mis
 | Comparison | Reference period, preferred direction if known, and impact of definition changes on past results |
 | Target | Value, source, decision date, and applicable period, or “No approved target” if the owner confirms there is none |
 | Evidence | Evidence IDs for collection, calculation, and display by layer |
+| Source | [Source status and instructions](sources.md) for this rule, scope, and audience. Include the read method, update time, test, and next check. |
 | Decision | Link to the decision ID and rule version |
 
 For a percentage, define the numerator and denominator.
@@ -56,5 +59,6 @@ Use the same ID and version in an [editable dashboard](dashboard.md). Keep displ
 | Display | Observed dashboard value and location, or evidence of a configured display only |
 | Verification | Observed and expected results, arithmetic check, meaning check, period, and limits |
 | Approval | Owner decision on the specified version and scope |
+| Connection | Planned access, any authorized operation, and evidence of a successful read by the intended server identity |
 
 A proposal can use data that already exists. A working calculation can have no approved definition. Approval alone does not verify the value.

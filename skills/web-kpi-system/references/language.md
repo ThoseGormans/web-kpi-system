@@ -18,7 +18,7 @@ A glossary entry alone does not make a term correct in STE.
 - Use the command form for instructions. Give 1 command per sentence. Put a necessary condition first.
 - Ask 1 question at a time. Show the effect of each option.
 - Use the same metric name in the register and on the chart. Show the unit. Put the counting rule in the help text.
-- Keep source labels, identifiers, queries, and formulas exact. Mark them as source text. Explain their meaning separately.
+- Include source text only when the reader may receive a copy. Keep permitted labels, identifiers, queries, and formulas exact. Explain their meaning separately.
 - Omit sensitive values. Mark each omission.
 
 For example, a source can contain the event name `save_clicked`. If the event records only a click, use “Clicks on Save” as the label. The event alone cannot show that the application saved the item.

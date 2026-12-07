@@ -17,6 +17,8 @@ Both reports match their queries. Only the app counts the requests that the serv
 
 Use the skill with Codex, Claude Code, or an assistant that can read project files. You choose the task, the evidence, and the rules.
 
+To go from your app to an editable dashboard, ask for a [full review and build](#start-a-review). The assistant traces each KPI to its source and records any gaps.
+
 ## Try a dashboard with charts
 
 The [illustrated examples](docs/CHART-EXAMPLES.md) use 6 months of fictional data. Download the [ZIP file](https://github.com/ThoseGormans/web-kpi-system/archive/refs/heads/main.zip). Extract it and open the **examples** folder.
@@ -27,6 +29,14 @@ The [illustrated examples](docs/CHART-EXAMPLES.md) use 6 months of fictional dat
 | **service.html** | How did more paying subscriptions offset lower advertising payments? |
 
 Double-click either file to open it in your browser. Select a chart to see the exact amounts for each month.
+
+## See where each number comes from
+
+Open `examples/inventory.html` in the extracted folder. Compare the results with the [inventory implementation guide](examples/inventory-guide.md).
+
+The fictional household has **3 active items**. **2 of 3** have a saved photo. Export success is **Unknown** because the log cannot confirm that the file is readable.
+
+Follow [all 5 phases of the inventory review](tests/inventory/review.md). See how the proposed app would use Azure Cosmos DB, file storage, and logs. The example uses no cloud connection.
 
 ## Create a dashboard you can keep
 
@@ -73,6 +83,7 @@ See the [service implementation example](docs/IMPLEMENTATION.md) for access chec
 | See the questions before I build | [Phase 5 questionnaire](skills/web-kpi-system/references/phase-5.md#ask-1-question-at-a-time) |
 | Host a report or connect it to my app | [Implementation guide](docs/IMPLEMENTATION.md) |
 | Start a review and answer each question | [Owner’s guide](docs/BEGINNERS-GUIDE.md) |
+| Find the source and next check for each KPI | [Inventory example](examples/inventory-guide.md) |
 | Review code or screens with optional sign-in | [Access and inspection](docs/BEGINNERS-GUIDE.md#choose-how-to-inspect-the-application) |
 | Choose measures for my type of app | [18 starting rules by category](skills/web-kpi-system/references/selection.md) |
 | Understand missing data or different totals | [Help and troubleshooting](docs/HELP.md) |
@@ -85,11 +96,11 @@ See the [service implementation example](docs/IMPLEMENTATION.md) for access chec
 2. Open the project you want to review.
 3. Tell the assistant which decision you need to make.
 
-In **Codex**, try this request.
+In **Codex**, use this request for all 5 phases.
 
-> Use $web-kpi-system for a guided review of this local project. I need to decide which orders to ship first. Use local evidence only.
+> Use $web-kpi-system for a full review and build. I need to decide which orders to ship first. Use only this project's local code and test records.
 >
-> Show what the website and app already measure. Propose a dashboard for the shipping team. Ask me about 1 decision at a time.
+> Show what the website and app already measure. Ask me about 1 decision at a time. Build an offline dashboard with a private guide to each KPI's source.
 
 In **Claude Code**, start the request with `/web-kpi-system`. For another assistant, give it the [complete skill folder](skills/web-kpi-system/).
 
@@ -110,11 +121,15 @@ For other tasks, the assistant can research public sources with generic search t
 
 ## The 5 phases of a guided review
 
-1. **Examine the evidence.** Trace each task through the available screens, code, saved records, and reports.
+1. **Examine the evidence.** Trace each task through screens and code. Link each KPI to the available records and reports.
 2. **Define.** Compare existing rules with possible measures by category. Identify missing data.
 3. **Decide.** Compare both rules on the same source data. Keep, approve, revise, defer, or reject 1 change at a time.
 4. **Verify.** Check the selected rules independently. Review the final plan before you approve its version and scope.
-5. **Build the dashboard.** Choose **Build now** or **Finish with the plan**. You can return to Phase 5 later.
+5. **Build the dashboard.** Use the findings and your choices to create the dashboard and its private implementation guide.
+
+A **full review and build** includes phase 5. If you leave the build decision open, choose **Build now** or **Finish with the plan** after phase 4.
+
+For a first draft, say **Use suggested settings and leave the rules pending**. You can review each rule later.
 
 For a shorter review, say **audit only**, **propose only**, or **verify**. These modes do not ask for approval. Say **stop** to pause or **resume** to continue.
 
@@ -126,7 +141,9 @@ For a shorter review, say **audit only**, **propose only**, or **verify**. These
 | `DASHBOARD-PLAN.md` | Labels, charts, actions for each role, rule comparisons, and decision history |
 | `STATUS.md` | Review mode, version, open decisions, approved scope, and next task |
 | `KPI-dashboard.html` | Optional dashboard that you can edit and save in your browser |
-| `IMPLEMENTATION.md` | Your dashboard choices, counting rules, checks, and steps to use the dashboard |
+| `IMPLEMENTATION.md` | Each selected KPI's source, calculation, update steps, tests, and next action, even for offline use |
+
+Each KPI has a [source status](docs/IMPLEMENTATION.md#find-the-source-of-a-kpi) in the register and guide. **Traced**, **Partial**, and **Unknown** describe the evidence. These labels do not confirm rule approval, a verified result, or a live connection.
 
 The assistant can also keep the review in the conversation. Keep private reports outside the skill folder and out of Git.
 
@@ -148,6 +165,7 @@ The assistant uses Python 3 to create the optional file. Viewing and editing the
 2. Compare its answer with the [expected results and decision checks](tests/review.md).
 3. Use the [selection tests](tests/discovery.md) to check other tasks and access limits.
 4. Use the [dashboard checks](tests/dashboard.md) to test file creation, editing, saving, and privacy.
+5. Use the [inventory case](tests/inventory/review.md) to compare the source records with the dashboard and implementation guide.
 
 Keep the expected results out of the assistant’s test session. [Report a problem safely](docs/HELP.md#how-do-i-report-a-problem-safely).
 

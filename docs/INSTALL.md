@@ -15,6 +15,8 @@ Use the repository ZIP only to get the complete skill and the examples. In phase
 
 To try the [chart examples](CHART-EXAMPLES.md), open `examples/store.html` or `examples/service.html` in your browser. Both files work offline. The `examples`, `tests`, and `docs` folders are outside the skill.
 
+For a household inventory, open `examples/inventory.html`. The [sample guide](../examples/inventory-guide.md) explains where the totals came from.
+
 ## Choose where to install the skill
 
 Choose 1 destination. A personal installation makes the skill available across projects. A project installation adds files to that project.
@@ -48,14 +50,17 @@ In **Claude Code**, enter this command.
 
 The assistant should explain how it checks an existing measure and when it asks for a decision. It should leave your application closed.
 
+When you are ready to examine a project, try the [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review).
+
 If the assistant cannot find the skill, check for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
 
 ## Use another assistant
 
 Give the assistant access to the whole skill folder. Ask it to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
 
-The [references folder](../skills/web-kpi-system/references/) contains 8 files. These 3 explain how to build your dashboard.
+The [references folder](../skills/web-kpi-system/references/) contains 9 files. These 4 explain how to use project evidence in your dashboard.
 
+- [Sources](../skills/web-kpi-system/references/sources.md) explains how to trace each measure to its records.
 - [Phase 5](../skills/web-kpi-system/references/phase-5.md) explains how to use the findings and ask about your choices.
 - [Dashboard](../skills/web-kpi-system/references/dashboard.md) explains how to prepare and check the file.
 - [Hosting](../skills/web-kpi-system/references/hosting.md) explains how to prepare instructions for your environment.

@@ -7,7 +7,9 @@
 3. Show the complete register and dashboard plan for the requested scope.
 4. For a guided review only, explain the first open decision in the same message.
 
-In proposal mode, stop after you show the plan. Leave all new choices pending. Do not ask for approval.
+For a proposal alone, stop after you show the plan. Leave all new choices pending. Do not ask for approval.
+
+For a full draft without decisions, show the comparisons and check the rules. Skip all approval questions. Proceed to the requested build with open decisions marked **Pending**.
 
 Use the project's review format if available. Otherwise, use these files in a private review folder.
 
@@ -21,7 +23,7 @@ For an audit, provide the register. For a short check, a table in the conversati
 
 Save earlier versions. Keep 1 current status file. Do not replace an unrelated project file.
 
-For a full guided review, provide an illustrated PDF if you can render and inspect it. Link the files directly. If the PDF or a screen image is unavailable, show the tables and explain the gap.
+For a full guided review, include an illustrated report in Portable Document Format (PDF) when export is permitted. Render and inspect it first. If this is impossible, show permitted tables and explain the gap.
 
 ## Plan the dashboard
 
@@ -45,7 +47,7 @@ Show a labeled sketch. Identify synthetic values. Use the approved site styles w
 
 A sketch does not prove that the application displays a result.
 
-In a guided review, explain that [phase 5](phase-5.md) can turn the plan into an editable dashboard. Wait until the final review to offer the build.
+In a guided review, explain that [phase 5](phase-5.md) can turn the plan into an editable dashboard. Offer the build after the final review only if the owner has not chosen.
 
 ## Show 1 decision in a guided review
 
@@ -102,11 +104,13 @@ If the owner stops, save the checkpoint without asking the next question. On res
 1. Repeat the affected checks.
 2. Rebuild the register and plan from the decision history.
 3. Show the revised version, scope, selected rules, exclusions, and remaining gaps.
-4. Ask for approval of that version and scope.
-5. Record the answer separately from the individual choices.
+4. For a guided review, ask for approval of that version and scope.
+5. Record any answer separately from the individual choices.
 6. If the customer wants to continue, follow [phase 5](phase-5.md). Respect any request to stop with the plan.
 
 Use a **Findings review** section. List confirmed issues by severity. Give the source, practical effect, status, recommended action, and retest result.
+
+Summarize [source coverage](sources.md) and the counts of existing, proposed, and selected rules by category. Explain which sources support current totals or history. List the access, records, or tests still needed for each connection.
 
 Identify unverified concerns separately. State when there are no confirmed findings.
 

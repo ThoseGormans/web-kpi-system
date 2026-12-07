@@ -8,6 +8,8 @@ The offline file has no network connection. Its **Save a copy** button downloads
 
 Use the project instructions and approved architecture. Ask 1 unanswered question at a time. Explain each choice in plain language.
 
+For a draft without questions, mark missing details **Unknown**. Prepare the plan only. Do not assume access or a destination.
+
 | Ask when needed | What to record in the private guide |
 | --- | --- |
 | Where should this dashboard run? | Project, host, exact application, account, and environment. Suggest the existing test environment if permitted. |
@@ -19,7 +21,11 @@ Use the project instructions and approved architecture. Ask 1 unanswered questio
 
 Add the project plan to the new `IMPLEMENTATION.md`. Remove generic suggestions that conflict with the customer's restrictions. Include the chosen path, responsible person, prerequisites, and next action.
 
-Mark planned operations **Prepared only**. Keep unknown fields open.
+Start with the [source instructions](sources.md) for each rule. Group measures that use the same protected read. Identify the server file, operation, and setting names from the inspected project version.
+
+Describe each step from the permitted source to the dashboard. Mark a new operation or setting as proposed. For an unknown source, name the missing evidence and who can check it.
+
+Mark planned operations **Prepared only**. Keep unknown fields open. A traced source does not confirm a working connection.
 
 Display untrusted names as plain text. Keep raw records, private addresses, and secret values out of the guide. Give a plain summary in chat if the customer cannot open the guide.
 
@@ -39,10 +45,14 @@ For the connected app, use the following steps.
 
 1. Check the current user's role and account on the server for every request.
 2. Apply that scope to every query, including earlier periods. Deny access when the scope is unknown.
-3. Return only the permitted aggregates and display fields. Keep source credentials and private records on the server.
-4. Show the time of the last successful update. Show a delay or missing result explicitly.
-5. Use the approved layout and display. Keep personal edits separate from shared definitions.
-6. Test with authorized local records. Compare the screen and calculations with the approved sample.
+3. Reuse the approved server read or implement the authorized calculation. Bind query values as parameters. Reject client requests for arbitrary queries.
+4. Return only the permitted aggregates and display fields. Include the rule version, period, cutoff, unit, and result status.
+5. Show the time of the last successful update. Label stale results. Never replace a failed read with zero.
+6. Use the approved layout and display. Keep personal edits separate from shared definitions.
+7. Run each acceptance test in the guide with local records. Include a failed read, incomplete history, and an account with the same record key.
+8. Compare each result on the screen with an independent calculation. Record the test and any unresolved difference.
+
+Record who checks failed updates, how to retry safely, and how to disable the new read. Keep credentials and private records on the server.
 
 Do not enable browser network access in the offline template to make a live connection. Build the connection in the app. Avoid shared caches for private reports.
 

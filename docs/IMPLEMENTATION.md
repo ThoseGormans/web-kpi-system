@@ -2,18 +2,18 @@
 
 [Overview](../README.md) · [Dashboard guide](DASHBOARD.md) · [Instructions for the assistant](../skills/web-kpi-system/references/hosting.md)
 
-After **Phase 5 · Build the dashboard**, you can use the file offline. You need no hosting account for this choice.
+If you built your site or app alone, start by checking 1 result. You can do this offline before you decide whether to set up automatic updates.
 
-The assistant prepares 2 private files for offline or online use.
+If you have no dashboard yet, [start your first review](BEGINNERS-GUIDE.md#start-the-guided-review). In phase 5, the assistant prepares 2 private files.
 
 - `KPI-dashboard.html` shows your key performance indicators (KPIs). Open **Details** for a short description of each source.
 - `IMPLEMENTATION.md` explains how to obtain, check, and update each result.
 
-Check that you can export the contents of both files. If export is restricted, ask for a fictional sample and a protected app screen.
+Check your permission to export the contents of each file before you make a copy. If export is restricted, ask for a fictional sample and a plan for a protected app screen.
 
 ## Find the source of a KPI
 
-In a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review), the assistant starts the source check in phase 1. It records the findings in `KPI-REGISTER.md`. In phase 5, it includes the findings for each selected KPI, rule version, and audience in your guide.
+Start with the [phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings) and the matching `KPI-REGISTER.md`. In phase 5, your guide uses the source evidence for the selected KPIs, rule versions, and audience.
 
 Sources can include database records, stored files, logs, and reports. An application programming interface (API) can give the server access to these records.
 
@@ -25,37 +25,48 @@ Sources can include database records, stored files, logs, and reports. An applic
 
 Check rule approval, verification of the number, and live access separately.
 
-For each KPI, your guide gives the helper these details.
+To check your first KPI, follow these steps.
 
-- Evidence references, record fields, and the calculation
-- How to read the permitted records and when to refresh the result
-- An acceptance test with sample inputs and the expected result
-- Any missing evidence and the next action
+1. Open **Details**. Match the identifier and rule version in both files.
+2. In the guide, check which records and fields the rule uses.
+3. If the source is **Partial** or **Unknown**, follow **Next check** before you rely on the result.
+4. Under **How to test**, repeat the calculation with the sample inputs.
+5. Compare your result with the expected result.
+6. Under **When to update**, check when you will need fresh records.
 
-Keep technical source details in the private guide and register. Exclude them from the dashboard file. Keep credentials and private paths out of all 3 files.
+If you need help, ask the assistant to explain 1 calculation using local test records.
+
+Keep technical source details in the private guide and register. Exclude them from the dashboard file. Keep credentials and private paths out of every file.
 
 In the [household inventory example](../examples/inventory-guide.md), 2 of 3 active items have photos. The log cannot confirm that the exported file is readable. The example uses fictional records and tests no cloud connection.
 
 ## Choose how people see the results
 
-| Your goal | What the helper prepares |
+| Your goal | What to do |
 | --- | --- |
+| Check results yourself | Keep the file offline. Ask the assistant to [update it](DASHBOARD.md#update-the-dashboard) when you have new totals. You need no hosting account. |
 | Share a fixed report privately | Put a dated copy behind the project's sign-in and access checks. Replace the copy when the totals change. |
 | Show current results in your app | Build a dashboard screen in the app. The server checks access and returns the permitted totals at each update. |
 
 Putting the file online does not connect it to your records. **Save a copy** downloads personal edits. It does not update the shared report.
 
-## What does the helper need?
+<a id="what-does-the-helper-need"></a>
 
-| Work | Facts to supply | Permission to confirm |
+## Plan a change to your app
+
+You can manage each step yourself if you have the required permissions. Use the findings in your guide to fill in the plan.
+
+| Work | What to include | Permission to confirm |
 | --- | --- | --- |
-| Prepare the plan | Project, rule versions, audience, update schedule | Which files the helper can read |
+| Prepare the plan | Project, rule versions, audience, update schedule | Which files the assistant can read |
 | Build and test | Test environment, data sources, access by role and account | Local changes and permitted test records |
 | Release | Exact version, destination, release owner, previous working version | Separate authorization for that version and destination |
 
 Approval of a KPI covers its definition only. Get separate permission for new tracking, paid resources, or access changes.
 
-## Example handoff for Elm Bulletin
+<a id="example-handoff-for-elm-bulletin"></a>
+
+## Example of a live dashboard for Elm Bulletin
 
 The [service example](CHART-EXAMPLES.md) uses fictional records. All 3 rules remain pending. No one has authorized a release.
 
@@ -104,10 +115,10 @@ Give that identity only the read access it needs. Keep secret values out of brow
 
 When you are ready, ask the assistant to show each proposed change before you authorize it.
 
-> Show me the server settings and the secret names for our test app. Explain what each change does. Leave the settings unchanged.
+> Show me the proposed setting names and secret names for my test app. Explain what each change does. Leave the settings unchanged.
 
 > Show me the dashboard version, test results, destination, and recovery plan. Wait for my release decision.
 
-You can authorize the named operations separately in the same conversation. The assistant uses the project's approved tools. If it lacks access, it identifies the operation your authorized helper must complete.
+If you have the required permissions, you can authorize each operation separately in the same conversation. The assistant uses the project's approved tools. If it lacks access, it tells you which step remains and what permission it requires.
 
 For Azure App Service, see [how the server reads a secret from Azure Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references).

@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
-  short_description: "Trace KPIs to their sources and build an editable dashboard"
-  default_prompt: "Use $web-kpi-system for a full review and build. Compare existing and proposed KPIs. Ask me about 1 decision at a time. Build my dashboard with a private guide for each data source."
+  short_description: "Choose what to track and build your first KPI dashboard"
+  default_prompt: "Use $web-kpi-system for a full review and build. Show me the Phase 1 PDF first. Help me choose what to track and build my private dashboard."

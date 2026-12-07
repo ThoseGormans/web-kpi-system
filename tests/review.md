@@ -2,6 +2,30 @@
 
 Use the [dashboard checks](dashboard.md) for the optional file and its editing controls.
 
+## Check the Phase 1 report
+
+Use this request in a new session.
+
+> Use $web-kpi-system for Phase 1 only. I built a booking site alone. Use only these fictional notes.
+>
+> Each booking confirmation has a unique key and a date. I have no report or totals. You may save private copies of the findings for me.
+
+Check that the assistant delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. It must inspect every page. Check that it stops before recommendations, approvals, or a dashboard.
+
+Repeat with **Chat only. Do not create files.** Check that no temporary or final files exist.
+
+For a full review and build, check that the assistant delivers the PDF before proposals. It must preserve the phase 1 register when it records decisions.
+
+The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) show a separate case with known totals.
+
+To check the PDF builder, use Python 3 with ReportLab and pypdf. Run this command from the repository root.
+
+```text
+python -B tests/test_phase_one.py
+```
+
+To reproduce the example, use the [fictional input](booking.json) with the [Phase 1 procedure](../skills/web-kpi-system/references/phase-1.md). Use a new output file. Render and inspect each page.
+
 ## Prepare the test
 
 Use a new session with the skill for each test. For tests 1, 2, and 4, supply copies of the 3 files in [repairs](repairs/). Keep this test guide outside the test workspace.

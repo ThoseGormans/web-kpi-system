@@ -1,10 +1,20 @@
 # Install or update Web KPI System
 
-[Overview](../README.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Help](HELP.md)
+[Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
 
-To install the skill, copy the complete [web-kpi-system folder](../skills/web-kpi-system/). If you already have a [dashboard file](DASHBOARD.md), open it in your browser. You can edit it without installing the skill.
+Install the skill to choose your first key performance indicators (KPIs) and build a dashboard. You can start with the code for your site or app.
 
-Use the repository ZIP only to get the complete skill and the examples. In phase 5, the assistant creates your private `KPI-dashboard.html` and `IMPLEMENTATION.md` separately.
+Copy the complete [web-kpi-system folder](../skills/web-kpi-system/) from the repository ZIP.
+
+You can read the [illustrated findings](../examples/booking-findings.pdf) and edit a [dashboard file](DASHBOARD.md) in your browser. You do not need to install anything to open these files.
+
+## What the assistant needs
+
+For phase 1, the assistant prepares a private report in Portable Document Format (PDF). The included builder uses Python 3 and ReportLab. The assistant can also use another trusted local PDF tool.
+
+The assistant needs a tool to render each page for inspection. It delivers `KPI-FINDINGS.pdf` with the current `KPI-REGISTER.md` before any proposal. See [what happens if export or inspection is unavailable](HELP.md#where-are-my-phase-1-findings).
+
+For phase 5, the assistant needs Python 3 to build your dashboard file.
 
 ## Get the files
 
@@ -19,7 +29,7 @@ For a household inventory, open `examples/inventory.html`. The [sample guide](..
 
 ## Choose where to install the skill
 
-Choose 1 destination. A personal installation makes the skill available across projects. A project installation adds files to that project.
+If you work alone, consider a personal installation. You can use the skill across projects without adding its files to each project. Choose only 1 destination.
 
 | Assistant | Personal folder | Folder in the project |
 | --- | --- | --- |
@@ -40,15 +50,15 @@ For example, a personal Codex installation contains `~/.agents/skills/web-kpi-sy
 
 In **Codex**, send this request.
 
-> Explain $web-kpi-system with a fictional example. Do not open an application.
+> I built a booking app with no dashboard. Use $web-kpi-system to explain how to choose my first KPI with a fictional example. Do not open an app.
 
 In **Claude Code**, enter this command.
 
 ```text
-/web-kpi-system Explain the review with a fictional example. Do not open an application.
+/web-kpi-system I built a booking app with no dashboard. Explain how to choose my first KPI with a fictional example. Do not open an app.
 ```
 
-The assistant should explain how it checks an existing measure and when it asks for a decision. It should leave your application closed.
+The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
 
 When you are ready to examine a project, try the [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review).
 
@@ -58,8 +68,9 @@ If the assistant cannot find the skill, check for an extra `web-kpi-system` fold
 
 Give the assistant access to the whole skill folder. Ask it to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
 
-The [references folder](../skills/web-kpi-system/references/) contains 9 files. These 4 explain how to use project evidence in your dashboard.
+The [references folder](../skills/web-kpi-system/references/) contains 10 files. These 5 explain how to use project evidence in your report and dashboard.
 
+- [Phase 1](../skills/web-kpi-system/references/phase-1.md) explains how to prepare and inspect the private findings report.
 - [Sources](../skills/web-kpi-system/references/sources.md) explains how to trace each measure to its records.
 - [Phase 5](../skills/web-kpi-system/references/phase-5.md) explains how to use the findings and ask about your choices.
 - [Dashboard](../skills/web-kpi-system/references/dashboard.md) explains how to prepare and check the file.

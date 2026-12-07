@@ -1,0 +1,20 @@
+{
+  "project": "Cedar Classes",
+  "scope": "Owner · Class bookings · June 1 to 7, 2026 · Coordinated Universal Time (UTC)",
+  "version": "1",
+  "fictional": true,
+  "coverage": "1 task and 2 supplied sources examined (E1 and E2). No screens, code, or live records were available.",
+  "summary": "The site saved 3 confirmed bookings. The records cannot show how often people finish a booking.",
+  "tasks": [
+    {
+      "title": "T1 · Book a class",
+      "action": "A visitor selects a class and submits the booking form. The owner describes this step in E1.",
+      "saved": "E2 lists each booking key and confirmation time. Link unverified. E2 does not identify the original attempt.",
+      "reported": "The owner reports no dashboard or booking totals (E1).",
+      "rule": "The owner has no existing key performance indicator (KPI) for bookings.",
+      "check": "E2 contains 1 confirmation on June 2 and 2 on June 5. That gives 3. There is no reported total to verify.",
+      "gap": "The number of attempts is unknown. A booking completion rate needs all attempts and their outcomes.",
+      "next": "Check whether the booking service keeps a record of each attempt and links it to a confirmation."
+    }
+  ]
+}

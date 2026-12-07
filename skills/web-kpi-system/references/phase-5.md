@@ -6,7 +6,9 @@ Use the customer's key performance indicators (KPIs) to build a dashboard and an
 
 After the final review in Phase 4, offer **Build now** or **Finish with the plan**. Wait for the answer. Skip this offer if the customer already chose.
 
-A direct request to build starts here. A request to see the questionnaire alone stops before file creation. An audit, proposal, or verification alone stops in its own mode.
+A request to build from known measures starts here. If the owner needs help choosing what to track, [start with the task](../SKILL.md#select-the-task). Use only the owner's description or permitted evidence.
+
+A request to see the questionnaire alone stops before file creation. An audit, proposal, or verification alone stops in its own mode.
 
 1. Read the current register, plan, decisions, and status, or the supplied list.
 2. Identify the goal, audience, permitted scope, selected rules, and available periods. Resolve unclear access before discussing private findings.

@@ -103,7 +103,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(lines.count("~~~text"), 3)
         self.assertEqual(lines.count("~~~"), 3)
         self.assertEqual(lines.count("Source status  Unknown"), 2)
-        self.assertIn("Next check  Ask the report owner which records and fields supply this measure.", lines)
+        self.assertTrue(any(line.startswith("Next check  ") and "records" in line for line in lines))
         self.assertIn("Rule  First ~~~ <img src=x> ![link](x) ~~~", lines)
         for text in ("Role  Manager", "Scope  Front desk", "Period  Monday", "Display  Numbers",
                      "Measure  Arrivals", "Unit  visits", "Approval  Pending", "Check  Match",

@@ -2,6 +2,40 @@
 
 [Web KPI System](../README.md) · [Installation](INSTALL.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Dashboard guide](DASHBOARD.md)
 
+## I built my app alone. What should I measure first?
+
+Start with 1 thing people use your app to do. If you are unsure, ask the assistant to examine the project and suggest where to start.
+
+> Use $web-kpi-system for a full review and build. I have no dashboard. Use only this project’s local code.
+>
+> Suggest 1 result worth tracking. Explain what I could do if it changes. Help me build a private dashboard for it.
+
+For example, if you run a store, you might track **Paid orders awaiting shipment**. That count helps you plan what to pack today. See [how to choose the counting rule](BEGINNERS-GUIDE.md#from-a-feature-to-your-first-kpi).
+
+## Do I need to add analytics first?
+
+No. A saved order, payment, or appointment may already contain what you need. The assistant checks what the project records and whether anyone already uses it in a report.
+
+If a field is missing, the assistant explains what it would help you measure. You decide whether to collect it. A review does not add tracking or change your code.
+
+## Where are my phase 1 findings?
+
+Check your private review folder for `KPI-FINDINGS.pdf` and the current `KPI-REGISTER.md`. The illustrated report in Portable Document Format (PDF) shows what the assistant found, even if you have no measures yet.
+
+**Phase 1 only**, **full review**, and **guided review** require both files, even for a draft. You receive them before proposals, approvals, or dashboard creation.
+
+An audit, verification, proposal, or dashboard from a known list does not require the PDF. To request the findings separately, say **Run phase 1 only**.
+
+If export is restricted, the assistant must explain the limit and keep restricted details out of files and chat. If it cannot create or inspect every page, the PDF is **not ready**. Ask which check or [local tool](INSTALL.md#what-the-assistant-needs) is missing.
+
+## Can I make a dashboard before anyone uses my app?
+
+Yes. Ask for a draft with **Unknown** for missing results. The private guide explains which records you need to check when they become available.
+
+> Use suggested settings. Leave all new rules pending. Show Unknown where I have no data.
+
+To try the controls with fictional results, open a [sample dashboard](CHART-EXAMPLES.md). Keep fictional totals separate from your own results.
+
 ## Can I check a key performance indicator (KPI) without signing in?
 
 Yes. Use the code, reports, or screen images you have permission to share. The assistant marks unseen screens and results as **Unverified**.
@@ -36,9 +70,9 @@ Keep both definitions visible until you know why the results differ. See the [wo
 
 ## What if my app supports several tasks?
 
-Use the [starting lists](../skills/web-kpi-system/references/selection.md) for the tasks that apply. A parts store can track paid orders and completed repair visits separately. Payment alone cannot confirm a completed repair.
+The assistant compares the tasks with [starting lists](../skills/web-kpi-system/references/selection.md) for different types of apps. A parts store can track paid orders and completed repair visits separately. Payment alone cannot confirm a completed repair.
 
-If no list fits, describe the decision you need to make. Identify the record that confirms the result, if you know it.
+If no list fits, describe what a user should be able to finish. Ask the assistant to suggest a measure and find a record that confirms success.
 
 ## Why did I receive a plan without a dashboard file?
 

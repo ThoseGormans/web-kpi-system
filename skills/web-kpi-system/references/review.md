@@ -15,6 +15,7 @@ Use the project's review format if available. Otherwise, use these files in a pr
 
 | File | Contents |
 | --- | --- |
+| `KPI-FINDINGS.pdf` | Illustrated phase 1 findings for the version and scope examined |
 | `KPI-REGISTER.md` | Task types, candidate comparison, definitions by category, coverage, evidence, checks, gaps, and glossary |
 | `DASHBOARD-PLAN.md` | Proposed dashboard, comparison cards, and decision history |
 | `STATUS.md` | Mode, step, version, scope, evidence version, completed checks, open decisions, and next task |
@@ -23,7 +24,7 @@ For an audit, provide the register. For a short check, a table in the conversati
 
 Save earlier versions. Keep 1 current status file. Do not replace an unrelated project file.
 
-For a full guided review, include an illustrated report in Portable Document Format (PDF) when export is permitted. Render and inspect it first. If this is impossible, show permitted tables and explain the gap.
+Use the [Phase 1 report](phase-1.md) as the record of the initial findings. Preserve that report and its matching register when you add proposals or decisions. Link later changes to the initial findings.
 
 ## Plan the dashboard
 

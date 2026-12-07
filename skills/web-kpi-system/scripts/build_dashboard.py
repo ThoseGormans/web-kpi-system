@@ -189,9 +189,9 @@ def guide_text(data, sources=None):
         "## Check your dashboard",
         "1. Open the dashboard file in your browser.\n"
         "2. Select **Details** for each measure.\n"
-        "3. Compare the original result with your report for the same period.\n"
-        "4. Resolve each difference before you use the result.\n"
-        "5. Review each pending rule with the person who makes the decision.",
+        "3. Check the original result with an independent calculation for the same period and scope.\n"
+        "4. If evidence is missing, follow **Next check** below. Resolve differences before you rely on a result.\n"
+        "5. If you own the decision, review each pending rule. Otherwise, ask the owner to review it.",
         "## Measures",
         "The check applies to the original result. Any number you enter remains unverified. "
         "This guide describes the initial dashboard.",
@@ -212,7 +212,7 @@ def guide_text(data, sources=None):
             details.update({label: entry[key] for key, label in SOURCE_LABELS.items()})
         else:
             details = {"Source status": "Unknown",
-                       "Next check": "Ask the report owner which records and fields supply this measure."}
+                       "Next check": "Ask the assistant to find the records and fields for this rule."}
         parts.append(text_block(
             Measure=item["name"], Identifier=item["id"], Version=item["version"],
             Category=item["category"], Unit=item["unit"], Period=item["period"],
@@ -227,22 +227,22 @@ def guide_text(data, sources=None):
         "Select **Save a copy** to keep your edits.",
         "Open the download to check your edits. Ask the assistant to refresh the dashboard when you have new totals.",
         "### Request a private website",
-        "Ask your assistant or technical helper for a plan to put the report behind sign-in. "
+        "Ask the assistant to plan how to protect the report with sign-in. "
         "Specify who can see each measure. Exclude restricted data from each copy before delivery.",
         "### Request automatic updates",
-        "Ask your helper to use the source instructions above. Use a protected screen in your app. "
+        "Start with the source checks above. Use a protected screen in your app. "
         "Keep the offline file separate.",
         "1. Confirm the rule, data source, and update schedule for each measure.\n"
         "2. List the read permissions and server settings needed for the selected environment.\n"
         "3. After authorization, use the server to check each user's role and account before each read.\n"
         "4. Return only the permitted totals, their status, and the time of the last successful update.\n"
         "5. Test each calculation with local records, including a missing source and a second account.\n"
-        "6. Assign someone to check late or failed updates. Never show zero for a failed read.",
+        "6. Decide how you will check late or failed updates. Never show zero for a failed read.",
         "Use server settings for the connection. If it needs a secret, use a protected store such as Azure Key Vault. "
         "The browser must never receive that secret.",
         "### Before release",
         "Name the exact app and environment. Agree on how to restore the earlier version if a check fails.",
-        "Ask for an access test and a comparison with your report before release. "
+        "Before release, test access and compare the results with an independent calculation. "
         "Publishing, connecting a source, and storing or changing secrets each require separate approval. "
         "Keep passwords and access keys out of files and chat.",
     ])

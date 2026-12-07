@@ -1,0 +1,40 @@
+{
+  "project": "Maple Home",
+  "scope": "Household owner · Local records for June 2026. Exclude July 1 at 00:00 Coordinated Universal Time (UTC) and later.",
+  "version": "P1.1",
+  "fictional": true,
+  "coverage": "3 of 3 tasks and 4 of 4 supplied sources. App version, screens, code, and access controls remain unverified.",
+  "summary": "Both reported values match independent calculations. The original rules are unknown. The records cannot confirm a readable export.",
+  "tasks": [
+    {
+      "title": "T1 · Check the item count",
+      "action": "The owner needs the active item count to check photo coverage. There is no record of the screen action.",
+      "saved": "Link unverified. The saved inventory (E2) lists 4 items for Maple Home. It marks 1 as archived.",
+      "reported": "Link unverified. The household report (E1) shows 3 active items.",
+      "rule": "I1 · Inventory · Active items. The report gives no counting rule or rule version.",
+      "check": "Count each saved item once in E2. Exclude the archived item. The result, 4 minus 1, matches the 3 in E1.",
+      "gap": "The count cannot confirm that the report excludes archived items or that the owner recorded every item.",
+      "next": "Check the household and archive filters in the report calculation."
+    },
+    {
+      "title": "T2 · Check for missing photos",
+      "action": "The owner wants to find items without a stored photo. There is no record of the screen action.",
+      "saved": "Link unverified. All 3 active items in E2 have photo links. Only 2 link to a stored photo in Maple Home (E3).",
+      "reported": "Link unverified. The household report (E1) shows 66.7% photo coverage.",
+      "rule": "I2 · Data quality · Photo coverage. The report gives no formula or rule version.",
+      "check": "Count each active item in E2 once if it has a match in E3. The result, 2 of 3 or 66.7%, matches E1.",
+      "gap": "1 item has no matching photo in this household. A match from another household cannot count.",
+      "next": "Check the missing photo. Confirm whether the report checks storage or only counts links."
+    },
+    {
+      "title": "T3 · Check an export",
+      "action": "The request log (E4) shows 1 export submission for Maple Home in June.",
+      "saved": "Link unverified. E4 records a retry and a success message. There is no job record or file to check.",
+      "reported": "Link unverified. The household report (E1) shows no export result.",
+      "rule": "The supplied report has no export measure. Use of an export measure elsewhere is unknown.",
+      "check": "E4 has 3 June events for 1 request. Exclude the July 1 submission and the other household.",
+      "gap": "The log cannot confirm that the service accepted the request or produced a readable file.",
+      "next": "Find the accepted job for this household and request. Check that the job finished and the owner can read its file."
+    }
+  ]
+}

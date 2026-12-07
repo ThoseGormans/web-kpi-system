@@ -1,0 +1,18 @@
+{
+  "fictional": true,
+  "E1": "Visitors select a class and submit a form. I have no booking report, dashboard, or KPI. E2 lists all confirmations from June 1 to 7, 2026, UTC.",
+  "E2": [
+    {
+      "bookingKey": "demo-a",
+      "confirmedAt": "2026-06-02T12:00:00Z"
+    },
+    {
+      "bookingKey": "demo-b",
+      "confirmedAt": "2026-06-05T08:10:00Z"
+    },
+    {
+      "bookingKey": "demo-c",
+      "confirmedAt": "2026-06-05T11:00:00Z"
+    }
+  ]
+}

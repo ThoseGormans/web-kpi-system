@@ -10,7 +10,7 @@ Use the answers from [Phase 5](phase-5.md) to deliver an offline dashboard and a
 4. If there are no decisions yet, make a draft with the selected rules marked **Pending**.
 5. Match each value to the exact rule, version, period, filters, and audience.
 
-If you have no list, ask which measures the owner wants to see. If a detail is missing, use **Unknown** where possible. Ask 1 plain question at a time when the answer affects access or which measures to include.
+If the owner has no measures, offer to [suggest a first KPI](../SKILL.md#select-the-task) from their description or permitted evidence. If a detail is missing, use **Unknown** where possible. Ask 1 question at a time when the answer affects access or selection.
 
 For a direct build, do not start a separate review or search for new records without permission. Use names alone to prepare a draft if necessary. Keep unknown rules and results unverified.
 

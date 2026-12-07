@@ -1,11 +1,11 @@
 ---
 name: web-kpi-system
-description: Review existing and proposed key performance indicators (KPIs) across websites and apps. Trace results to databases, logs, storage, and reports. Build or refresh an editable dashboard with a private guide to connect, test, and update each measure.
+description: Help solo developers choose key performance indicators (KPIs) for a website or app. Deliver an illustrated Phase 1 PDF of existing measures, sources, and gaps. Build or refresh an editable dashboard with a private guide to test and update each result.
 ---
 
 # Web KPI System
 
-A key performance indicator (KPI) measures progress toward a goal. Start with the KPIs that the project already uses. Show the owner what each KPI counts and what decision it supports.
+A key performance indicator (KPI) measures progress toward a goal. Start with what people use the site or app to do. Check which results the project already measures.
 
 Use [ASD-STE100 Simplified Technical English](references/language.md) for all text that you write. Read this guide before the first message. Keep exact source labels and formulas as evidence.
 
@@ -19,7 +19,9 @@ In every phase, check who may receive the evidence and which details they may co
 
 | Request | Work to do |
 | --- | --- |
+| Phase 1 only | Examine the permitted evidence. Deliver the [Phase 1 report](references/phase-1.md) and current register. Stop before proposals. |
 | Full review and build | Follow all 5 phases. Use the guided review unless the owner requests a draft without decisions. |
+| Choose what to track and build my first dashboard | Use the full review and build. Start with the permitted project evidence or the owner's description. |
 | Full or guided review | Complete phases 1 to 4. Offer phase 5 unless the customer wants only a plan. |
 | Audit, code review, or second check | Complete step 1 within the requested scope. Report findings and verification results. Stop before proposals and approvals. |
 | Suggest, define, or propose | Complete steps 1 and 2. Stop before decisions unless the owner also requests a guided review. |
@@ -34,7 +36,7 @@ For a graphical dashboard, use the [chart procedure](references/dashboard.md#add
 
 If the owner requests a review and a file, use the requested review mode first. Then prepare the file within that scope. Keep open decisions pending.
 
-For an audit alone, stop after the findings. In a full review, inspect the permitted screens or code as part of phase 1. A plan alone does not request a file.
+For an audit alone, stop after the findings. In a full review, inspect the permitted screens or code as part of phase 1. A plan alone does not request a dashboard file.
 
 For a full draft without decisions, compare the rules in phase 3. Verify available evidence in phase 4. Skip approval questions and keep undecided rules pending.
 
@@ -48,11 +50,17 @@ Read the project instructions and prior decisions. Use the [investigation and ve
 
 Identify what each user needs to do and what confirms success. Follow the task across the web and application layers. Compare the available screens, code, saved records, and reports.
 
+The owner may have no KPI list, dashboard, analytics service, or specific decision in mind. Use the evidence to suggest a task and goal. If you cannot identify a task, ask what people come to the site or app to do.
+
 Make 1 [KPI register](references/register.md) for the review. Include existing KPIs from reports, queries, and dashboards. Keep the current definitions, even if they disagree.
 
 [Trace each result to its source](references/sources.md). Record which fields confirm the outcome and how to repeat the calculation. Keep these findings with the rule through all 5 phases.
 
 Record what you could not examine. A recorded event alone does not show that a KPI exists.
+
+For Phase 1, full reviews, and guided reviews, deliver the [illustrated findings](references/phase-1.md) before phase 2. Include drafts. Link `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md` directly for permitted readers.
+
+Do this even if the project has no KPIs. Respect requests for chat only. If export or inspection is impossible, report the gap.
 
 ## 2. Define KPIs by category
 
@@ -62,11 +70,15 @@ Name each task type and the evidence for it in the proposal. Use the goal to sel
 
 Show the comparison result for each recommended KPI. Explain which KPIs to track first and which need more evidence. A page can have no separate KPI.
 
+For a first dashboard, lead with 1 useful measure and an action the owner can take. Explain what the existing records support. If evidence is missing, suggest the smallest additional check or record needed.
+
+If the owner works alone, suggest steps they can take with the assistant. Do not assume that they have other staff or unrestricted access.
+
 Prepare the register, the proposed changes, and the dashboard plan. Use the [review procedure](references/review.md) to show the complete proposal.
 
 ## 3. Review each decision
 
-Show the current rule and the proposed rule side by side. Use the same source data for both calculations. Show the effect on the result and on comparisons with earlier periods.
+If a current rule exists, compare it with the proposal on the same records. Explain any effect on earlier comparisons. For a first rule, show what counts and what you exclude.
 
 In a guided review, ask for 1 decision. Wait for the answer.
 

@@ -85,6 +85,8 @@ Use the [source procedure](sources.md) for each existing calculation. Include th
 
 Report the number examined and the total discovered. State when the total is unknown.
 
+Use these findings to prepare the [Phase 1 report](phase-1.md) before you propose new KPIs.
+
 With only a public URL, report visible actions and labels. Leave hidden calculations, saved outcomes, and private dashboards unverified.
 
 ## Check a KPI

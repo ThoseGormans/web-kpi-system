@@ -1,10 +1,10 @@
 # Create and edit a dashboard
 
-[Overview](../README.md) · [Owner’s guide](BEGINNERS-GUIDE.md) · [Worked example](EXAMPLE.md)
+[Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Worked example](EXAMPLE.md)
 
-You can keep your key performance indicators (KPIs) in 1 private dashboard file. Open it offline in your browser. You can view and edit it without installing the skill or signing in to your app.
+To [plan your first dashboard](#create-your-own-dashboard), ask the assistant to identify the main tasks in your site or app. It suggests key performance indicators (KPIs) for those tasks.
 
-The file shows results for the period you choose. You can add charts to compare periods. The values do not update automatically.
+Your dashboard is a private file that shows results for the period you choose. You can edit it offline in your browser without installing the skill or signing in to your app. The values do not update automatically.
 
 ![The Alder Repairs dashboard shows 3 measures, suggested actions, and the Edit dashboard and Save a copy buttons.](dashboard-preview.png)
 
@@ -35,7 +35,17 @@ Open **Details** for a measure. Check the original rule, value, source, approval
 
 ## Create your own dashboard
 
-To examine your app first, request a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review). To start at **Phase 5 · Build the dashboard**, use this request.
+If you have no KPI list, request a [full review and build](BEGINNERS-GUIDE.md#start-the-guided-review). Try this request for a booking site.
+
+> I built a booking site on my own. I want to know if visitors can finish a booking. Use only the local code and test records for a full review and build.
+>
+> Suggest what to measure first. Ask me 1 question at a time. Build a private dashboard for me.
+
+[Phase 1](BEGINNERS-GUIDE.md#read-your-phase-1-findings) gives you a private illustrated report, `KPI-FINDINGS.pdf`, and the current `KPI-REGISTER.md`. You receive these findings before proposals, approvals, or the dashboard. See the [fictional booking report](../examples/booking-findings.pdf).
+
+Your site might save confirmed bookings without recording booking attempts. With complete booking records, you can count each confirmed booking once. Without a reliable count of attempts, the percentage that succeed stays **Unknown**.
+
+If you already chose your KPIs, start at **Phase 5 · Build the dashboard**. You can build from your list without a phase 1 report.
 
 > Create an editable dashboard from my KPIs.
 
@@ -45,12 +55,12 @@ The assistant uses the findings to suggest settings. It skips the choices you al
 | --- | --- |
 | Name | Give the dashboard a title that describes the decision. |
 | Display | Choose **Numbers**, **Charts**, or **Both**. |
-| Role and goal | Say who can see the data and what decision they need to make. |
-| Measures | List the KPIs in the order you want. |
+| Role and goal | Say who can see the results. For example, “Only me. I need to decide whether to investigate booking failures.” |
+| Measures | Choose from the suggestions or list your own KPIs. Put the most useful one first. |
 | Periods | Specify the dates, time zone, and earlier periods to compare. |
 | Intended use | Choose a local copy, a private website, or a live app screen. For online use, name the environment. |
 
-For a local copy with the assistant’s recommendations, say **Use suggested settings**. You can start with a short list without a prior review. Share only permitted totals.
+For a local copy with the recommended display, say **Use suggested settings**. This choice does not approve any counting rule. Share only permitted totals.
 
 > Create a local dashboard called Daily repairs for the dispatcher. Choose Numbers. Use only my totals for May 4, 2026, UTC.
 >

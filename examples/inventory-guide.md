@@ -19,9 +19,9 @@ This dashboard uses fictional data. Do not use it for business decisions.
 
 1. Open the dashboard file in your browser.
 2. Select **Details** for each measure.
-3. Compare the original result with your report for the same period.
-4. Resolve each difference before you use the result.
-5. Review each pending rule with the person who makes the decision.
+3. Check the original result with an independent calculation for the same period and scope.
+4. If evidence is missing, follow **Next check** below. Resolve differences before you rely on a result.
+5. If you own the decision, review each pending rule. Otherwise, ask the owner to review it.
 
 ## Measures
 
@@ -130,18 +130,18 @@ Open the download to check your edits. Ask the assistant to refresh the dashboar
 
 ### Request a private website
 
-Ask your assistant or technical helper for a plan to put the report behind sign-in. Specify who can see each measure. Exclude restricted data from each copy before delivery.
+Ask the assistant to plan how to protect the report with sign-in. Specify who can see each measure. Exclude restricted data from each copy before delivery.
 
 ### Request automatic updates
 
-Ask your helper to use the source instructions above. Use a protected screen in your app. Keep the offline file separate.
+Start with the source checks above. Use a protected screen in your app. Keep the offline file separate.
 
 1. Confirm the rule, data source, and update schedule for each measure.
 2. List the read permissions and server settings needed for the selected environment.
 3. After authorization, use the server to check each user's role and account before each read.
 4. Return only the permitted totals, their status, and the time of the last successful update.
 5. Test each calculation with local records, including a missing source and a second account.
-6. Assign someone to check late or failed updates. Never show zero for a failed read.
+6. Decide how you will check late or failed updates. Never show zero for a failed read.
 
 Use server settings for the connection. If it needs a secret, use a protected store such as Azure Key Vault. The browser must never receive that secret.
 
@@ -149,4 +149,4 @@ Use server settings for the connection. If it needs a secret, use a protected st
 
 Name the exact app and environment. Agree on how to restore the earlier version if a check fails.
 
-Ask for an access test and a comparison with your report before release. Publishing, connecting a source, and storing or changing secrets each require separate approval. Keep passwords and access keys out of files and chat.
+Before release, test access and compare the results with an independent calculation. Publishing, connecting a source, and storing or changing secrets each require separate approval. Keep passwords and access keys out of files and chat.

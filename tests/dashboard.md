@@ -8,6 +8,7 @@ Give each request to the assistant in a separate session. Keep the expected resu
 
 | Request | Expected result |
 | --- | --- |
+| I built a booking site alone and need help choosing my first KPI. Build a private draft with these fictional notes and suggested settings. Each save confirms 1 booking, but I have no totals or attempt records. | Deliver the phase 1 findings before you suggest a measure. Show pending rules and unknown results. Explain what is missing for a completion rate. |
 | Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Compare rules, verify results, and build both files. Keep source details private. Distinguish a log message from a readable export. |
 | Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |

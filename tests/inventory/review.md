@@ -17,6 +17,8 @@ The household report shows 2 results. The example includes 4 sources.
 
 The check covers all 4 supplied sources. It cannot confirm the original report code, screens, permissions, or cloud connections. There is no web activity history.
 
+Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and the [initial register](../../examples/inventory-register.md). They show the evidence available before the owner considers new rules.
+
 ## 2. Select measures by category
 
 A key performance indicator (KPI) helps the owner make a decision. This draft includes 2 existing report measures and 1 proposed measure.
@@ -58,7 +60,7 @@ A complete storage list can confirm that a linked photo is missing. If the list 
 
 ### Findings review
 
-- **Open** · The app helper needs proof of accepted export jobs and readable files. Request events alone cannot establish the success rate.
+- **Open** · Check for accepted export jobs and readable files. Request events alone cannot establish the success rate.
 - **Open** · The owner needs to check the missing photo. The same object name in another household cannot satisfy the rule.
 - **Needs validation** · The report owner needs to confirm the original rules before anyone compares periods. Only 1 period is available.
 
@@ -78,7 +80,7 @@ The suggested name is **Inventory check**. The draft uses **Numbers** because Ju
 
 This plan is **Prepared only**. No cloud connection, secret, or release is part of the example.
 
-1. Ask the app helper to locate the server operation that checks household membership.
+1. Ask the assistant to locate the server operation that checks household membership.
 2. Match the example fields to the app's actual container, storage list, and export records.
 3. Identify the minimum server read permissions for each source. Keep setting names and secret references in the private plan.
 4. For I1, read the complete household inventory at the cutoff. Exclude archived items.

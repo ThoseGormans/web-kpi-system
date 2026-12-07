@@ -1,12 +1,12 @@
 # Turn an approved KPI into an application change
 
-Phase 1 prepares instructions. Phase 2 records the owner's choices. Phases 3 to 5 apply them, check the result, and release the tested version for user testing.
+Phase 1 defines the selected KPIs and ends when the owner approves the exact PDF and register version. Phase 2 uses these definitions to review the proposed changes. Phases 3 to 5 implement authorized changes, check the result, and release the tested version for user testing.
 
 Use the selected project’s instructions, existing tools, branch, and authorization for each action. In a plan-only task, give the owner the prompts and stop at the requested phase.
 
 ## Write the implementation prompts in phase 1
 
-Give each recommended key performance indicator (KPI) a copy-ready prompt. Use the actual rule version, evidence, source page, display page, reader, and acceptance example from the register. Mark uncertain paths, fields, and operations as proposed.
+Give each completed, selected key performance indicator (KPI) a draft prompt. Link it to the Phase 1 decision ID, permanent KPI ID, and rule version in the register. Use the evidence, source page, display page, reader, and acceptance example from that entry. Mark uncertain paths, fields, and operations as proposed. Keep excluded recommendations out of the implementation prompts.
 
 Save the prompts with the versioned register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Include links in both directions. Put shared work in one prompt when measures share a page or read operation.
 
@@ -37,11 +37,11 @@ For an existing KPI, a prompt can retain and verify the current calculation. For
 >
 > Use this prompt once the owner approves this rule, page, and local implementation. Run the cart page and access tests.
 
-The 24-hour threshold belongs to this fictional example. Ask the owner to select the threshold for a real store.
+The 24-hour threshold belongs to this fictional example. In Phase 1, explain and resolve the threshold for the store. Reuse the selected threshold in Phase 2.
 
 ## Phase 3 · Implement locally
 
-Read the approved register, selected prompts, and decision history. Confirm the current version of the affected code. Use existing measurements when their rules and access scope match.
+Read the approved register, selected prompts, and decision history. Check for separate permission to change the local app. Choosing a KPI or approving its report does not grant that permission. Confirm the current version of the affected code. Use existing measurements when their rules and access scope match.
 
 1. Follow the page action to its server handler, saved outcome, and report. Use the project’s existing permission checks.
 2. Apply only the approved changes. Derive the account and role from the verified session before each read.
@@ -68,7 +68,7 @@ Compare the **implemented** result with an independent count from permitted reco
 
 Tell the owner which count you expected and which count the page showed. Label each check passed, failed, or unverified. Record the cause when known, then repeat the check after a fix.
 
-If the fix would change the approved rule or audience, return it to phase 2. Carry the tested version, remaining issues, and recovery steps into phase 5.
+If the fix changes the approved definition or audience, revise the affected Phase 1 entry and obtain approval of the new report version. Then review the revised change in Phase 2. Carry the tested version, remaining issues, and recovery steps into phase 5.
 
 If a required check fails, mark the affected version **Blocked for release**. Fix the defect and retest it. A release owner can select a narrower scope or accept a documented exception when project rules permit it.
 
@@ -87,6 +87,6 @@ Use the environment the owner designates for user validation. A release request 
 
 For a Git-only request, perform the authorized repository operation. If deployment is unavailable, identify the missing permission or tool and deliver the test instructions. Report only operations you could verify.
 
-If a release fails, use the authorized recovery procedure. For a user-reported counting bug, return to phase 4. For a requested definition change, return to phase 2.
+If a release fails, use the authorized recovery procedure. For a user-reported counting bug, return to Phase 4. For a requested definition change, revise the affected Phase 1 entry and submit the new report version for approval.
 
 After the release handoff, offer the [optional sample dashboard](phase-6.md). The owner can also request a local sample earlier or decline it.

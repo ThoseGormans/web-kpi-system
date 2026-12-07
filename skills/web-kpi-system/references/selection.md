@@ -1,14 +1,15 @@
 # Select key performance indicators (KPIs)
 
-In Phase 1, identify the app type and the tasks people use it for. Use the applicable lists to propose high-level measures. Keep each recommendation linked to a decision the owner can make.
+In Phase 1, start with the work people do. Discover candidates from user journeys, general app health, research, and project evidence. An existing dashboard is one source of evidence.
 
 ## Identify the task type
 
-1. Use the owner's description. If you need one, ask **What do people use your app to do?**
-2. Trace the task from the first action to the result.
-3. Record the evidence for the task type and the source that confirms the result.
-4. Mark the task type as **Confirmed**, **Inferred**, or **Unknown**.
-5. Select a starting list for each supported task.
+1. Use the owner's description and permitted project evidence. Ask **What do people use your app to do?** only if it remains unclear.
+2. Identify who uses the app, who operates it, and the decisions each role can make.
+3. Map the important record types and their relationships. For example, a household can have several accounts, properties, and inventory items.
+4. For each main journey, name the user, goal, start, and evidence of a usable result. Trace the action to that result.
+5. Mark each task type as **Confirmed**, **Inferred**, or **Unknown**. Ask only about gaps that affect discovery.
+6. [Research suitable measures](#research-suitable-measures). Check [general app health](#general-website-and-app-health) and the outcomes for each supported task type.
 
 Use owner statements, task screens, source code, saved records, and report definitions. A name, a price field, or a payment button alone cannot establish the application type.
 
@@ -21,40 +22,75 @@ If the owner or direct evidence identifies the task, use **Confirmed**. If only 
 | People request, book, perform, or resolve work | Service |
 | Customers pay subscription fees or advertisers pay for ad space | Paid subscriptions and advertising |
 | The project supports several of these tasks | Use the applicable lists by task. Keep shared definitions in 1 entry. |
-| The evidence supports another task or leaves the outcome unclear | Use the research procedure below. |
+| The evidence supports another task or leaves the outcome unclear | Research that task. Ask about its intended outcome if it remains unclear. |
 
 For example, a business can sell parts and book repairs. A paid order cannot confirm a completed repair. If the business only invoices repairs, skip retail checkout measures.
 
-If the owner has no specific decision yet, suggest one from the main task. Offer the smallest useful set of measures. Add further detail when the owner asks to expand a page.
+If the owner has no specific decision yet, suggest one from the main task. Consider useful breakdowns during discovery. Offer page-level detail when it supports a decision. Present one recommendation at a time.
 
 ## Compare expected measures with current KPIs
 
-1. List project requirements and candidates that fit the task and decision.
-2. Search the project for each measure by name, alternate labels, fields, queries, and counting rule.
-3. Compare the population, unit, filters, period, and rule with each related register entry.
-4. Describe each recommendation in the [register](register.md#describe-each-recommendation). Include the page, rule, source, proposed implementation, and test.
-5. Recommend the first measure the person can use to make the decision.
+Keep a private record of every candidate, including ones that need new data.
 
-For each candidate, show the task, category, rule source, related KPI identifiers, comparison result, and reason. Identify the supporting project evidence. Keep project requirements, list suggestions, and external examples distinct.
+1. Write the business question and the decision the reader could make. Name the category, journey, counting unit, and confirmed outcome. Link research and project evidence separately.
+2. Search the permitted sources for the current rule and alternate labels. Check screens, code, saved records, reports, and fields.
+3. Trace the source, keys, timestamps, filters, and access limits. Check when collection began, which clients it covers, and how long records last.
+4. Compare the current and proposed rules for the same population and period. Record whether the source confirms a durable outcome.
+5. Record a coverage result below. Name one condition that could mislead the reader, its likely effect, and the next check. Record verification separately.
 
 | Comparison result | Evidence |
 | --- | --- |
 | Existing | The project uses the same rule. Link the entry, even if its label differs. |
 | Different rule | The same label or intended outcome has a different counting rule. Preserve both definitions. |
-| Can calculate | The required data exists. The review found no matching calculation in the examined sources. |
+| Can calculate | The permitted data supports the rule for this scope and period. The examined sources contain no matching calculation. |
 | Data missing | A known gap prevents calculation. Name the missing fields or links. |
 | Unknown | The review cannot establish the rule, coverage, or data availability. State the next check. |
 | Does not apply | The task or decision excludes this measure. Give the reason. |
 
 Give a result for each related report. For example, a rule can match the mobile report and differ from the website report.
 
-State separately whether the data supports the calculation. With partial evidence, you can report **Can calculate** and **Existing use unknown** together. A partial search cannot prove absence.
+State separately whether the data supports the calculation. With partial evidence, use **not found in the sources checked** for a missing match. Identify the sources and limits. Use **Can calculate** when available records support the rule. Use **Unknown** when their coverage is unclear.
 
 Keep verification and approval separate from this comparison.
 
-Prioritize by decision value, risk, and data availability. State what to track now, what needs more evidence, and what to leave out. Explain why.
+Recommend a small core set that answers the owner's main questions. Keep useful breakdowns and diagnostic measures as optional support. A core measure can have **Data missing**. Explain what the owner could decide once it can be measured.
 
-Keep existing KPIs visible even if they do not fit a list. Record important exclusions together. Avoid a dashboard item for every candidate.
+Start with the decision the owner faces next. For a household inventory app, improving setup calls for a count of new households that saved their first item. Improving exports calls for the share of eligible requests that produced a readable file. Both fit the same app. Choose the first card using the owner's goal. If you infer that goal, state the assumption so the owner can correct it.
+
+Check how often people need the task. A household may update its inventory after a purchase. A quiet month alone cannot explain why the household did not return. [NAIC guidance on maintaining a home inventory](https://content.naic.org/article/what-you-need-know-when-filing-homeowners-claim)
+
+Record each important omission and its reason. Distinguish an owner decline from a candidate outside scope or a diagnostic detail. If the owner gives no reason for a decline, record **Reason not given**. Preserve existing KPIs even when a different rule is recommended.
+
+Use the [Phase 1 interview](phase-1.md) for each recommendation. Present one at a time. Complete or exclude it before showing another. Write a [register entry](register.md#describe-each-recommendation) for each completed definition.
+
+## General website and app health
+
+Evaluate each family for the project. Define the unit before counting. A person may have several accounts. Several people can share a household. One account can start several sessions and produce many events.
+
+| Owner question | Candidate measures and evidence to check |
+| --- | --- |
+| How do visitors find us? | Count observed visitors under the permitted identity rule. Separate first acquisition source from the source of each session. Keep missing attribution visible. |
+| How many new accounts were created? | Separate registration attempts from confirmed account creation. Count distinct account IDs by creation time. State how guest, test, and merged accounts qualify. |
+| Can people sign in? | Count confirmed interactive sign-ins and distinct accounts signing in. Count failed attempts separately. Exclude silent authentication, token refreshes, and duplicate events from successful logins. |
+| Are people using the app again? | Compare active and inactive accounts using a [qualifying action](#active-and-inactive-users). For returning visitors, verify a prior visit under the same identity rule. |
+| Do new accounts continue using it? | Group accounts by start period. Define a later return window and meaningful action. Divide qualifying returning accounts by eligible accounts with complete follow-up. |
+| Are we gaining or losing accounts? | Count existing accounts at each cutoff, accounts created during the period, and accounts with a completed deletion. Report deletion requests separately. |
+| Which important tasks fail? | Count eligible attempts and their outcomes for each journey. Link failures to the affected task. Show errors, timeouts, cancellations, and unfinished attempts separately. |
+| Can we rely on this result? | Check the share of eligible records with missing or conflicting evidence. Report the denominator and which decision the gap affects. |
+
+For example, 3 interactive logins from 1 account and 4 token refreshes give 3 logins and 1 account signing in. This fictional example assumes complete records and distinct login attempts. A failed sign-in can have no confirmed account identity.
+
+Verify how the actual sign-in service identifies a successful customer action. Check for background renewals, retries, and duplicate records for the same sign-in. If the source cannot distinguish them, show **Unknown** for customer logins. Count distinct eligible accounts across those same qualifying sign-ins for **Accounts signing in**.
+
+Give “new users” a precise name. A first recorded visit, a newly created account, and a household's first saved item answer different questions. Select the milestone that supports the owner's decision.
+
+To measure visitor-to-registration conversion, start with eligible visitors in a defined period. Count those linked to confirmed registrations within the same follow-up window. If permitted linkage or coverage is missing, report registration volume where known and mark conversion **Unknown**.
+
+For retention, allow each cohort the full return window. Report immature cohorts separately. If collection is incomplete, identify the affected accounts or show **Unknown** for the cohort. Losing activity records can make retention appear to fall.
+
+Use opening and closing totals for the same account scope. Net growth is closing accounts minus opening accounts. Reconcile it with creations, completed deletions, and other changes such as restores, merges, or transfers. Report any unexplained difference.
+
+Confirm what completed deletion means in this app. Count distinct requests by request time and completed deletions by completion time. A disabled account can still exist. Current accounts alone cannot reconstruct completed deletions or historical account totals. Seek permitted aggregate snapshots or lifecycle records with sufficient coverage. If history is unavailable, show **Unknown** for those periods. Respect deletion and retention rules when proposing future aggregates.
 
 ## Online store
 
@@ -118,12 +154,23 @@ Keep currencies separate unless the project defines a conversion rule. An unpaid
 
 ## Household inventory
 
-| Category | Candidate and rule | Decision |
+For a household inventory app such as PocketShed, investigate these outcomes using permitted evidence. These examples make no claim about a particular app's records, features, or results.
+
+| Category | Candidate and proposed rule | Decision |
 | --- | --- | --- |
-| Activation | First saved item. Find the share of new households that save an item within the selected period after creation. | Improve the first entry process. |
-| Data quality | Photo coverage. Find the share of active items with at least 1 saved photo. | Show which items need photos. |
-| Data quality | Receipt coverage. Find the share of applicable active items with a saved receipt. | Show which records need receipts. |
-| Reliability | Export success. Find the share of eligible export requests that produce a readable file within the selected period. | Investigate failed or incomplete exports. |
+| Activation | Count new households whose first item was saved within the chosen window. Divide by eligible new households with complete follow-up. | Decide whether to improve first entry. |
+| Setup | Count distinct properties created and locations created during the period. Record the creation time and the household for each. | Investigate where users stop setting up their inventory. |
+| Inventory growth | Count distinct new item records first saved in the period. Check retries, imports, and copies. | Determine whether households are building their inventories. |
+| Continued use | Count distinct households with a confirmed item addition or qualifying update. Separate additions, updates, and households doing both. | Decide whether to improve repeat entry or editing. |
+| Documentation | Track items gaining a saved photo, receipt, or other required evidence. Define improvement, such as a missing receipt becoming readable. | Identify the documentation step that needs attention. |
+| Maintenance | Count distinct maintenance tasks marked complete in the period. Separately count distinct assets with qualifying completed work. | Decide where to improve maintenance reminders or scheduling. |
+| Recall checks | Count completed checks with a saved outcome for the intended products. A completed check can find no matches. | Investigate incomplete checks and gaps in product matching. |
+| Recall follow-up | Count distinct alerts with a confirmed review. Separately count alerts with a recorded resolution and resolution time. | Identify reviewed alerts still awaiting action. |
+| Reports and exports | Track completed reports and exports with usable output for the permitted reader. Link requests, jobs, and output checks. | Investigate missing, empty, or unreadable outputs against the requested contents. |
+
+Separate a button press, an attempt, a local acceptance, and a confirmed save. A pending offline edit becomes a saved outcome when the agreed source confirms it. Opening a recall page gives evidence of a visit. Confirm the check from its outcome, the review from its record, and the resolution from its separate record.
+
+Distinguish a total at a cutoff from activity during a period. Five properties owned today do not establish how many were created this month. Current photo coverage cannot establish which items gained a photo last month. Check permitted history for the change and its time.
 
 For a household view, use only that household's records. Count each item once at the selected time. Keep archived items separate.
 
@@ -148,13 +195,44 @@ Subtract active users from eligible users only when both counts cover the same c
 
 As a fictional check, take 4 eligible users with complete records. If 1 user performs 3 qualifying actions, expect 1 active and 3 inactive users.
 
+## Investigate breakdowns
+
+Check which group could change the owner's decision. Consider category, brand, model, property, entry method, and relevant user groups. Record the authorized audience, population, period or cutoff, numerator, denominator, and unit. Count item records or physical quantities consistently. A row can represent several physical items.
+
+**Fictional example.** At one cutoff, 10 eligible records have the category Refrigerator. Three have brand GE, 5 have another brand, and 2 have unknown brand. GE accounts for 3 of 10 recorded refrigerators (30%). The unknown brands remain in the denominator. Report records with missing category separately because their product type is unknown.
+
+Use consistent category and brand names. Document verified aliases and keep unresolved values visible. Label each share as a result for the recorded sample. It cannot establish market share. Use a property breakdown only within the reader's permitted scope.
+
+Business-wide results require an authorized audience and aggregation that protects households. Count contributing households as well as item records. Check whether totals or overlapping filters reveal a hidden group. Combine or withhold enough detail to protect the contributors.
+
+### Before offering a region filter
+
+Name the decision and what the region describes. A customer can supply an account region. A sign-in service can estimate the location of an event. Give each a separate label. An account can sign in from several regions in one period. State how this affects totals across regions.
+
+Verify the source, time, permitted audience, and level of detail. Keep unavailable locations in **Unknown**. If the source is unclear, leave the filter off the card. Use permitted regional totals. Keep addresses, coordinates, IP addresses, and private identifiers out of business reports.
+
+## Explain the results
+
+For each question, give the observation, interpretation, and decision separately. State the counts, units, periods, and definitions behind each comparison. Include both counts for a rate. Mark changes in coverage or rules. A trend alone cannot establish its cause.
+
+| Question | Measures to read together |
+| --- | --- |
+| Are we gaining or losing accounts? | Opening and closing totals, creations, completed deletions, and other changes. |
+| Are new households getting their first useful result? | Eligible new households and those with a first saved item after the same observation time. |
+| Are people continuing to use the app? | Comparable retention groups and active accounts under the same meaningful action rule. |
+| Are households building and maintaining their records? | Households with saved additions or edits, new items, and improved documentation. |
+| Are households maintaining assets and acting on recalls? | Completed maintenance tasks, distinct assets maintained, completed checks, reviewed alerts, and recorded resolutions. |
+| Which journeys need improvement? | Successful outcomes alongside failures, incomplete attempts, and ready times under comparable conditions. |
+
+If the evidence cannot answer a question, show **Unknown**, identify the missing evidence, and name the next check. If several explanations fit, describe them as possibilities.
+
 ## Expand one page on request
 
 For **Expand the cart page**, identify the page, role, parent KPI, and decision. Use the page the owner names. Keep the initial review at the app level by default.
 
 Show useful detail such as time since the last item change, cart size, or checkout completion for those carts. Explain which source records establish each result. Mark missing sources and any new tracking as proposed.
 
-Add related entries under the parent identifier. Give each new definition its own identifier and proposed version. Record any effect on the parent rule and submit changes for Phase 2 review.
+Link each new definition to the parent by ID and version. If an expansion adds or changes a definition after report approval, reopen that part of Phase 1. Use the selection question for each new KPI. For a changed KPI, ask only about the affected settings. Present the revised report and register for approval before Phase 2 uses them.
 
 ## Service
 
@@ -189,28 +267,30 @@ For paying subscriptions, check retained fees at the cutoff. Exclude free trials
 
 Keep cash collected, recurring revenue, and earned revenue separate. An annual subscription can stay active for months without another payment. Count subscriptions separately from people.
 
-## Other tasks and research
+<a id="other-tasks-and-research"></a>
 
-For any application, consider acquisition, activation, retention, reliability, and performance when they support a decision. Define meaningful use before you measure repeat use. A rare task can succeed without frequent visits.
+## Research suitable measures
 
-1. Search project goals, help text, approved reports, and task records for the intended outcome.
-2. If the task is unclear, ask which result matters or state the missing evidence.
-3. If the lists are insufficient, research the task in public primary sources when permitted.
-4. Record the source link, date, suggested rule, and reason it fits.
-5. Adapt the rule to the local evidence and compare it with the register.
+Research both general app health and the specific user journeys before selecting candidates. Use current official documentation, authoritative industry sources, and primary research. Open the source and check that it supports the proposed measure. A rare task can succeed without frequent visits.
 
-Use generic terms for the industry, task, and outcome in public searches. Exclude project names, private URLs, source code, identifiers, and records. Prefer official product documentation, industry bodies, and published research.
+Use generic terms for the industry, task, and outcome in public searches. Keep project names, private URLs, customer data, identifiers, record contents, queries, and source code out of searches. Use only permitted local evidence for project facts.
 
-Respect requests for local evidence only. If research is unavailable, derive provisional measures from the known task.
+In private notes, link the source to the candidate. Record the date checked and publication or update date when shown. Summarize the source's definition, explain why it fits the business question, and record how the local rule would differ. Treat external rules and targets as proposals. Check actual behavior against permitted project evidence.
 
-Keep each confirmed task type. If the goal is unclear, leave the outcome KPI open. If records are unavailable, leave its value unverified.
-
-External sources cannot prove project use or authorize a target. Preserve approved local rules. Show any proposed change separately.
+If the owner restricts public research, honor that limit. If a source is unavailable, mark the research gap. Continue with permitted evidence and proposals, and distinguish them from verified findings.
 
 ## Sources for the starting lists
 
-The lists contain proposed rules. These sources describe related tasks or calculations.
+These examples were checked on 2026-12-06. Recheck the applicable source for each review.
 
-- [Shopify analytics fields](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/analytics-fields) describes sales and order value.
-- [National Association of Insurance Commissioners](https://content.naic.org/consumer/home-inventory) describes item photos, room groups, and exports.
-- [Atlassian resolution clocks](https://support.atlassian.com/jira/kb/the-difference-between-resolution-time-and-time-to-resolution-in-jsm/) explains how clock rules change a result.
+- Start with the user's goal. Identify a result you can observe and a measure that supports the owner's decision. [Google's HEART research](https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/) · [GOV.UK guidance on choosing service measures](https://www.gov.uk/service-manual/measuring-success/how-to-set-performance-metrics-for-your-service)
+- For a task completion rate, identify when an eligible user starts and what counts as finishing. Check whether failures before the system accepts work are visible. [GOV.UK guidance on completion rates](https://www.gov.uk/service-manual/measuring-success/measuring-completion-rate)
+
+- Acquisition by visitor and acquisition by session answer different questions. Retention groups can help compare users with the same start date. [Google Analytics acquisition](https://support.google.com/analytics/answer/14731736?hl=en) · [Google Analytics retention](https://support.google.com/analytics/answer/11004084?hl=en)
+- Google's “new users” measure uses a first visit or first app open. A registration measure needs evidence of account creation. [Google Analytics user metrics](https://support.google.com/analytics/answer/12253918?hl=en)
+- Auth0 documents successful log entries from silent authentication. Check which evidence confirms a customer sign-in in the actual app. [Auth0 successful login records](https://support.auth0.com/center/s/article/empty-data-details-prompts-array-in-auth0-success-login-logs)
+- Network routing can affect a sign-in location estimate. Check the source before comparing regional counts. [Microsoft Entra sign-in details](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-in-log-activity-details)
+- Log retention can differ by report and configuration. Use the project's actual coverage when assessing historical results. [Microsoft Entra retention](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-reports-data-retention)
+- Sales fields and session-based checkout measures support different store decisions. Check whether the unit is an order or a session. [Shopify analytics fields](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/analytics-fields) · [Shopify behavior reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports)
+- Home inventory tasks include documenting belongings, grouping items, and exporting records. Public recall data can inform a product check. The app needs its own evidence of checks and resolutions. [NAIC home inventory](https://content.naic.org/consumer/home-inventory) · [CPSC recall data](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information)
+- Resolution clocks can use different rules for the same service task. [Atlassian resolution clocks](https://support.atlassian.com/jira/kb/the-difference-between-resolution-time-and-time-to-resolution-in-jsm/)

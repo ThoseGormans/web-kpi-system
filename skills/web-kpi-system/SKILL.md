@@ -1,18 +1,18 @@
 ---
 name: web-kpi-system
 license: MIT
-description: Define and audit key performance indicators (KPIs) for a website or app. Recommend measures by app type and page. Guide the owner through approval, implementation, validation, a test release, and an optional editable dashboard.
+description: Help a business owner choose website or app KPIs. Research useful measures, audit existing tracking, and define one KPI at a time. Prepare a private illustrated report and register, then guide approved changes through testing and an optional dashboard.
 ---
 
 # Web KPI System
 
-Help the owner decide what to track and where it belongs in the app. Start with the type of app, its users, and the tasks they need to complete. A key performance indicator (KPI) measures progress toward a goal.
+Help the owner decide what to track, what action a result could support, and where to show it. Start with the business, its users, and the outcomes they need. A key performance indicator (KPI) measures progress toward a goal.
 
 Use [ASD-STE100 Simplified Technical English](references/language.md) for all output, including the PDF and dashboard guide. Read the language guide before the first message. Tell the owner what you found and what they can do next.
 
 ## Select the task
 
-For a new review, ask **What do people use your app to do?** Use the answer to identify the app type. If the owner already described the app, use that description.
+Start with the owner's description and permitted project evidence. If the purpose is still unclear, ask **What do people use your app to do?**
 
 Accept a description in the owner's own words. A project can include several tasks, such as sales and repairs. If the app type is still unclear, ask which type best describes it before you select measures.
 
@@ -20,15 +20,16 @@ Identify the selected project, permitted evidence, and environment before access
 
 | Request | Work to do |
 | --- | --- |
-| Phase 1 only, define and audit | Deliver the findings, recommendations, page map, and draft implementation prompts. Stop before decisions. |
+| Discovery only or report deferred | Research candidates, check the evidence, and discuss the requested measures. Keep the interview position in the permitted private notes or chat. Keep Phase 1 open. |
+| Phase 1 only, define and audit | Work through the recommendations with the owner. Deliver the checked PDF and matching register, then ask for final approval of that version. |
 | Full or guided process | Start with phase 1. Use the decisions and permissions for each later phase. Ask the dashboard question in phase 6. |
 | Audit existing measures only | Inspect the permitted evidence. Report existing rules, verification results, and gaps within that scope. |
-| Propose only or draft | Deliver the requested recommendations with decisions pending. Respect chat-only and file limits. |
+| Propose only or draft | Give the requested planning material. A proposal or partial review leaves Phase 1 open. |
 | Expand a KPI on a page | Use the [page detail procedure](references/selection.md#expand-one-page-on-request). Show the requested details and any change to an existing rule. |
 | Check an existing number | Use the [verification procedure](references/investigation.md#check-a-kpi) for that number and period. |
 | Implement approved KPIs or test a release | Restore the approved scope. Start at the requested [delivery phase](references/delivery.md). |
 | Build, edit, or refresh a sample dashboard | Use [phase 6](references/phase-6.md) with the supplied list or review. Keep existing decisions. |
-| Review and build a dashboard only | Define the measures in phase 1. Review decisions if requested. Build the local sample in phase 6. |
+| Review and build a dashboard only | Complete Phase 1, including report approval. Use the selected definitions for the requested local sample in Phase 6. |
 
 Use the requested actions to interpret older instructions. Earlier versions called the dashboard build “phase 5”. For a saved review, restore the version, evidence, named action, and approvals before using the current phase numbers.
 
@@ -36,15 +37,14 @@ If the owner says **stop** or **quit**, save the current phase, scope, decisions
 
 ## 1. Define and audit the system
 
-1. Record the app description and task types. Identify the decisions a solo owner or another permitted role can make.
-2. [Inspect the website and app](references/investigation.md). List the relevant user pages, server actions, saved outcomes, reports, and access limits.
-3. Use [starting measures by app type](references/selection.md) to decide what to look for. Check whether each candidate already exists.
-4. Compare current and recommended rules. Prioritize a small set of high-level KPIs that the owner can act on.
-5. Write a [register entry](references/register.md) for each recommendation. Name its decision, category, definition, unit, period, and audience.
-6. Distinguish the page where the activity occurs from the page where a permitted reader sees the result.
-7. Describe how this app could implement each measure. Give the [source](references/sources.md), counting steps, proposed change, expected result, and gaps.
-8. Prepare [implementation prompts](references/delivery.md) for the recommended KPI versions and pages. Mark them **Draft**.
-9. Deliver the [illustrated PDF and matching register](references/phase-1.md). Include existing KPIs, recommendations, and the next decision.
+1. Map the business goals, users, operators, important records, and main journeys. Identify the decisions the owner needs to make. Use the [project evidence procedure](references/investigation.md) and ask only about gaps.
+2. [Research suitable measures](references/selection.md#research-suitable-measures) for general app health, domain outcomes, and [journey performance and reliability](references/performance.md). For each source, record the link, date checked, definition, relevant KPIs, and why it fits. Use generic terms in public searches.
+3. Audit each candidate against permitted project evidence. Assign a [coverage status](references/selection.md#compare-expected-measures-with-current-kpis) and explain the evidence. Keep important candidates when tracking is missing. Rank recommendations by the business decisions they serve.
+4. Follow the [one-card interview](references/phase-1.md#present-one-recommendation). On the first card, explain in one sentence why this measure helps with the owner's next decision. Give each card a stable ID linked to its permanent KPI ID and rule version. Include a fictional example, possible filters or expansions, intended reader, sources, and gaps.
+5. Ask exactly **Do you want to define this KPI?** Offer **Yes** or **No**, then wait. For **No**, save the card, linked IDs, and reason if given. Move to the next card. **Yes** permits definition work for the current card.
+6. After **Yes**, settle the rule, population, period, time zone, filters, exclusions, source, audience, and display page. Explain each unresolved choice before asking one question. Reuse earlier answers. Finish this definition before presenting another card.
+7. Complete discovery and the interviews before discussing or starting the PDF. Respect a request to defer it. Prepare the private [illustrated report and matching register](references/phase-1.md#prepare-the-report) outside Git. Include evidence, business stories, a page map, decisions, and [draft implementation prompts](references/delivery.md).
+8. Render and inspect every PDF page. Present both files and ask for explicit approval of that exact version. Keep Phase 1 open until approval. App edits, commits, pushes, and deployments require their own applicable authorization.
 
 If only a description is available, mark page and source names as proposed or unknown. Preserve a known zero, an empty eligible population, and a missing value as distinct results.
 
@@ -52,9 +52,9 @@ For an optional detail review, ask which KPI and page the owner wants to expand.
 
 ## 2. Review and approve
 
-Use the [decision procedure](references/review.md). Review 1 decision at a time unless the owner requests a batch. Show the rule, page, audience, source, example, and proposed implementation.
+Start Phase 2 only after explicit final approval of the exact Phase 1 PDF and matching register. Use the [decision procedure](references/review.md). Reuse the card decisions, rule versions, and settled answers. Ask only about open implementation decisions or a change the owner requests.
 
-Record **Keep**, **Approve**, **Revise**, **Defer**, or **Reject** for the exact version and scope. Distinguish approval of a counting rule from permission to change the app. If changes are authorized, activate the corresponding prompts and proceed.
+Record the selected action for each affected KPI version and page. Activate a draft prompt only when the owner authorizes that local change.
 
 ## 3. Implement the approved KPI changes
 

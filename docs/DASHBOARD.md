@@ -44,7 +44,7 @@ If you need help choosing measures, start with [Phase 1](BEGINNERS-GUIDE.md#star
 
 > I built a booking site. Which numbers would tell me if visitors can finish a booking? Use my local code and test records.
 
-The findings include a private PDF report and a KPI register. Each proposed KPI has a definition, a page, a source or a gap, and steps to add it. [Fictional booking report](../examples/booking-findings.pdf)
+The Phase 1 PDF and register describe each selected KPI, its page, and its data source or gap. Use the approved definitions for a dashboard from the guided review. [Fictional booking report](../examples/booking-findings.pdf)
 
 The assistant uses the answers you already gave. It asks 1 question at a time about the remaining choices.
 

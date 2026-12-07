@@ -1,6 +1,6 @@
 {
   "fictional": true,
-  "E1": "Visitors select a class and submit a form. I have no booking report, dashboard, or KPI. E2 lists all confirmations from June 1 to 7, 2026, UTC.",
+  "E1": "Visitors select a class and submit a form. I have no booking report, dashboard, or KPI. E2 lists every booking for my classes first confirmed from June 1 to 7, 2026, UTC. Each date is its first confirmation. Use Monday through Sunday in UTC for my weekly reports. Only I should see my totals.",
   "E2": [
     {
       "bookingKey": "demo-a",

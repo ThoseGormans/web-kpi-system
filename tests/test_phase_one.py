@@ -15,7 +15,7 @@ from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills" / "web-kpi-system" / "scripts"
-INPUT = ROOT / "tests" / "booking.json"
+INPUT = ROOT / "tests" / "booking-v3.json"
 sys.path.insert(0, str(SCRIPTS))
 import build_phase_one as builder
 
@@ -28,12 +28,9 @@ class PhaseOneTests(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(INPUT.read_text(encoding="utf-8"))
 
-    def test_example_includes_all_findings(self):
-        pdf = PdfReader(ROOT / "examples" / "booking-findings.pdf")
-        self.assertEqual(len(pdf.pages), 1 + len(self.data["recommendations"]))
+    def test_saved_booking_report_reproduces_the_supplied_evidence(self):
+        pdf = PdfReader(io.BytesIO(builder.render(self.data)))
         text = page_text(pdf.pages[0])
-        generated = PdfReader(io.BytesIO(builder.render(self.data)))
-        self.assertEqual([page_text(p) for p in pdf.pages], [page_text(p) for p in generated.pages])
         for field in ("project", "scope", "summary", "coverage"):
             self.assertIn(self.data[field], text)
         self.assertIn("Key performance indicators (KPIs)", text)
@@ -48,29 +45,44 @@ class PhaseOneTests(unittest.TestCase):
         for key in bookings:
             self.assertNotIn(key, text)
         self.assertIn("number of attempts is unknown", text)
-        self.check_recommendations(pdf, self.data, "booking-register.md")
+        for page, definition in zip(list(pdf.pages)[1:], self.data["recommendations"]):
+            self.assertIn(definition["definition"], page_text(page))
         self.assertIn("Count each attempt once", self.data["recommendations"][1]["definition"])
 
     def check_recommendations(self, pdf, data, register_name):
         register = (ROOT / "examples" / register_name).read_text(encoding="utf-8")
         start = len(data["tasks"])
-        self.assertEqual(len(pdf.pages), start + len(data["recommendations"]))
-        for priority, kpi in enumerate(data["recommendations"], 1):
-            text = page_text(pdf.pages[start + priority - 1])
+        end = start + len(data["recommendations"])
+        self.assertRegex(register, rf"(?i)report version {re.escape(data['version'])}\b")
+        self.assertIn(f"Selected for definition: {len(data['recommendations'])}", page_text(pdf.pages[0]))
+        self.assertIn(f"Excluded: {len(data['excluded'])}", page_text(pdf.pages[0]))
+        for index, kpi in enumerate(data["recommendations"], start):
+            text = page_text(pdf.pages[index])
             for field in ("title", "definition", "category", "page", "status", "source",
-                          "implementation", "test", "action"):
+                          "implementation", "test", "action", "example", "gap",
+                          "population", "period", "audience", "exclusions"):
                 self.assertIn(kpi[field], text)
                 self.assertIn(kpi[field], register)
-            self.assertIn(f"Priority {priority}", text)
+            self.assertIn("Selected for definition", text)
             self.assertIn("Rule version " + kpi["version"], text)
-            self.assertIn("Pending review", text)
-            self.assertLess(text.index(kpi["definition"]), text.index(kpi["action"]))
-            self.assertLess(text.index(kpi["action"]), text.index(kpi["source"]))
             self.assertIn(data["appType"], text)
-            self.assertIn(data["scope"], text)
+            self.assertIn("Version " + data["version"], text)
             self.assertIn(f"Implement {kpi['id']} version {kpi['version']}", register)
 
+        excluded_register = register.partition("## Excluded recommendations")[2].split("\n## ", 1)[0]
+        self.assertTrue(excluded_register.strip())
+        exclusion_text = " ".join(page_text(page) for page in list(pdf.pages)[end:])
+        self.assertEqual(bool(exclusion_text), bool(data["excluded"]))
+        for item in data["excluded"]:
+            self.assertIn("Excluded recommendations", exclusion_text)
+            self.assertIn("Owner chose No", exclusion_text)
+            for value in item.values():
+                self.assertIn(value, exclusion_text)
+                self.assertIn(value, excluded_register)
+            self.assertNotIn(f"Implement {item['id']} version", register)
+
     def test_legacy_audit_sheets_keep_scope_and_version(self):
+        self.data.pop("excluded")
         self.data.pop("recommendations")
         self.data.pop("appType")
         self.data["version"] = "1"
@@ -85,6 +97,36 @@ class PhaseOneTests(unittest.TestCase):
             self.assertIn("Version 1", content)
             self.assertIn(self.data["tasks"][n]["title"], content)
             self.assertNotIn(self.data["tasks"][1 - n]["title"], content)
+
+    def test_saved_legacy_proposal_is_not_counted_as_a_selection(self):
+        self.data.pop("excluded")
+        for kpi in self.data["recommendations"]:
+            for field in ("example", "gap", "population", "period", "audience", "exclusions"):
+                kpi.pop(field)
+        pdf = PdfReader(io.BytesIO(builder.render(self.data)))
+        self.assertEqual(len(pdf.pages), len(self.data["tasks"]) + len(self.data["recommendations"]))
+        for index, kpi in enumerate(self.data["recommendations"], len(self.data["tasks"])):
+            text = page_text(pdf.pages[index])
+            self.assertIn(kpi["definition"], text)
+            self.assertNotIn("Selected for definition", text)
+
+    def test_all_declined_recommendations_stay_separate(self):
+        self.data["recommendations"] = []
+        self.data["excluded"] = [{"id": f"E{n}", "title": f"Declined measure {n:02}"} for n in range(12)]
+        pdf = PdfReader(io.BytesIO(builder.render(self.data)))
+        pages = [page_text(page) for page in pdf.pages]
+        self.assertIn("Selected for definition: 0", pages[0])
+        self.assertIn("Excluded: 12", pages[0])
+        self.assertGreater(len(pages), len(self.data["tasks"]))
+        for index, text in enumerate(pages, 1):
+            self.assertIn(f"Page {index} of {len(pages)}", text)
+            self.assertIn("Version " + self.data["version"], text)
+        for item in self.data["excluded"]:
+            matching = [text for text in pages if item["title"] in text]
+            self.assertEqual(len(matching), 1)
+            self.assertIn("Excluded recommendations", matching[0])
+            self.assertNotIn("What to change", matching[0])
+        self.assertNotIn("Declined measure", pages[0])
 
     def test_inventory_example_matches_its_findings(self):
         packet = INPUT.parent / "inventory"
@@ -146,10 +188,14 @@ class PhaseOneTests(unittest.TestCase):
         }
         self.assertEqual([kpi["id"] for kpi in data["recommendations"]], list(expected))
         self.assertEqual(len(pages), 1 + len(expected))
+        self.assertIn("Excluded: 0", pages[0])
         for index, kpi in enumerate(data["recommendations"], 1):
             with self.subTest(kpi=kpi["id"]):
                 self.assertIn(kpi["definition"], pages[index])
                 self.assertIn(kpi["implementation"], pages[index])
+                for field in ("action", "population", "period", "exclusions", "audience", "gap", "example"):
+                    self.assertIn(kpi[field], pages[index])
+                    self.assertIn(kpi[field], guide)
                 self.assertIn(f'| {kpi["id"]} · {kpi["category"]} | {kpi["title"]}. {kpi["definition"]} |', guide)
                 matching_rows = [line for line in guide.splitlines()
                                  if line.startswith(f'| {kpi["id"]} |')]
@@ -162,24 +208,38 @@ class PhaseOneTests(unittest.TestCase):
 
     def test_example_sentences_use_at_most_twenty_words(self):
         # The project limit applies to our sample prose. Customer inputs can contain exact source text.
-        for path in (INPUT, INPUT.parent / "store-findings.json", INPUT.parent / "inventory/findings.json"):
+        for path in (INPUT, INPUT.with_name("booking.json"), INPUT.parent / "store-findings.json",
+                     INPUT.parent / "inventory/findings.json"):
             data = json.loads(path.read_text(encoding="utf-8"))
-            for row in (data, *data["tasks"], *data["recommendations"]):
+            discovery = data.get("discovery", {})
+            rows = (data, *data["tasks"], *data["recommendations"], *data["excluded"],
+                    *data.get("decisionCards", ()),
+                    *(row for group in discovery.values() if isinstance(group, list) for row in group))
+            for row in rows:
                 for field in ("summary", "coverage", "action", "saved", "reported", "rule", "check", "gap",
-                              "next", "status", "definition", "page", "source", "implementation", "test"):
+                              "next", "status", "definition", "page", "source", "implementation", "test",
+                              "population", "period", "audience", "exclusions", "example", "reason", "meaning",
+                              "track", "filters", "expansions", "timezone", "sourceSummary", "calculation",
+                              "notes", "fit", "question", "outcome", "risk", "comparison", "observation",
+                              "interpretation", "breakdown", "decision", "limits"):
                     for sentence in re.split(r"(?<=[.!?])\s+", row.get(field, "")):
                         with self.subTest(sample=path.name, field=field, sentence=sentence):
                             self.assertLessEqual(len(sentence.split()), 20)
 
     def test_incomplete_or_duplicate_proposals_raise(self):
         kpi = self.data["recommendations"][0]
-        incomplete = dict(kpi)
-        del incomplete["page"]
-        for changes in (dict(recommendations={}), dict(recommendations=[incomplete]),
-                        dict(recommendations=[kpi, dict(kpi)])):
+        for field in ("page", "source", "action", "gap", "example", "population", "period", "audience", "exclusions"):
+            incomplete = dict(kpi)
+            del incomplete[field]
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                builder.render(dict(self.data, recommendations=[incomplete]))
+        for changes in (dict(recommendations={}), dict(recommendations=[kpi, dict(kpi)]),
+                        dict(recommendations=[kpi, dict(kpi, version="2")]),
+                        dict(excluded=[{"id": kpi["id"], "title": kpi["title"]}]),
+                        dict(excluded=self.data["excluded"] * 2), dict(excluded=[{"id": "N1"}])):
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 builder.render(dict(self.data, **changes))
-        for key in ("appType", "recommendations"):
+        for key in ("appType", "recommendations", "excluded"):
             incomplete = dict(self.data)
             del incomplete[key]
             with self.subTest(key=key), self.assertRaises(ValueError):
@@ -198,6 +258,38 @@ class PhaseOneTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             builder.render(self.data)
 
+    def test_final_ids_reject_extra_spaces_in_both_lists(self):
+        selected = self.data["recommendations"][0]
+        excluded = {"id": "B3", "title": "Another recommendation"}
+        for padded in ("  B1", "B1 ", "B  1"):
+            for choices in (dict(recommendations=[dict(selected, id=padded)], excluded=[]),
+                            dict(recommendations=[selected], excluded=[dict(excluded, id=padded)])):
+                with self.subTest(padded=padded, choices=choices), self.assertRaisesRegex(ValueError, "spaces"):
+                    builder.render(dict(self.data, **choices))
+        report = builder.render(dict(self.data, recommendations=[dict(selected, id="B 1")], excluded=[]))
+        self.assertIn("B 1", page_text(PdfReader(io.BytesIO(report)).pages[-1]))
+
+    def test_final_report_and_rule_versions_have_visible_distinct_labels(self):
+        kpi = self.data["recommendations"][0]
+        for version in (" 3", "3 ", "Review  3"):
+            for changes in (dict(version=version), dict(recommendations=[dict(kpi, version=version)])):
+                with self.subTest(version=version, fields=list(changes)), self.assertRaisesRegex(ValueError, "spaces"):
+                    builder.render(dict(self.data, **changes))
+
+    def test_cli_layout_failure_keeps_excluded_content_private(self):
+        item = {"id": "PRIVATE-KPI", "title": "W" * 90}
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "input.json"
+            target = Path(folder) / "findings.pdf"
+            source.write_text(json.dumps(dict(self.data, excluded=[item])), encoding="utf-8")
+            result = subprocess.run([sys.executable, "-B", str(SCRIPTS / "build_phase_one.py"), str(source),
+                                     str(target)], capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("too wide", result.stderr)
+            for value in item.values():
+                self.assertNotIn(value, result.stdout + result.stderr)
+            self.assertFalse(target.exists())
+
     def test_cli_preserves_files_and_rejects_incomplete_reports(self):
         with tempfile.TemporaryDirectory() as folder:
             source = Path(folder) / "input.json"
@@ -213,7 +305,7 @@ class PhaseOneTests(unittest.TestCase):
             source.write_bytes(INPUT.read_bytes())
             subprocess.run(cmd, check=True)
             first = out.read_bytes()
-            source.write_text(json.dumps(dict(self.data, version="2")), encoding="utf-8")
+            source.write_text(json.dumps(dict(self.data, version="4")), encoding="utf-8")
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
             self.assertEqual(first, out.read_bytes())
 

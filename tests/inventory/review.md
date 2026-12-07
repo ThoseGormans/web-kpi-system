@@ -19,13 +19,13 @@ The household report shows 2 results. The example includes 4 sources.
 
 The check covers all 4 supplied sources. It cannot confirm the original report code, screens, permissions, or cloud connections. There is no web activity history.
 
-Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and the [initial register](../../examples/inventory-register.md). They show existing tracking, recommended KPIs by category, and how to add each measure to the app.
+Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and [matching register](../../examples/inventory-register.md). They show the definitions selected for this fictional household, their sources, and the measurement gaps.
 
 <a id="2-select-measures-by-category"></a>
 
 ### Select measures by category
 
-A key performance indicator (KPI) helps the owner make a decision. This draft includes 2 existing report measures and 1 proposed measure.
+A key performance indicator (KPI) helps the owner make a decision. In the fictional interview, the owner chose to define 2 existing measures and 1 new measure. The assistant presented each one separately.
 
 | Category | Measure | Use in the draft |
 | --- | --- | --- |
@@ -35,10 +35,6 @@ A key performance indicator (KPI) helps the owner make a decision. This draft in
 
 The report supplies totals only. The draft rules for I1 and I2 reproduce those totals. The original counting rules remain unknown.
 
-<a id="3-compare-the-rules"></a>
-
-## 2. Review and approve
-
 All 3 active items have photo links. Only 2 have a matching object in the same household.
 
 | Possible rule for I2 | June result | What the owner learns |
@@ -46,11 +42,15 @@ All 3 active items have photo links. Only 2 have a matching object in the same h
 | Count an item with any photo link. | 3 of 3 · 100% | Every active item has a link. |
 | Require a link to a stored photo in the same household. | 2 of 3 · 66.7% | The owner needs to check 1 item. |
 
-The draft uses the second rule. Neither rule confirms image quality. In a guided review, the assistant asks the owner about 1 rule at a time.
+For I2 the assistant first asks, **Do you want to define this KPI?** The owner chooses **Yes**. It explains the two counts before asking which rule to use. The fictional owner selects the stored photo rule. Image quality remains unknown. The rule covers the active items in this household at the June cutoff.
 
-> Should photo coverage require a matching photo in household storage?
+Report P1.3 contains all three completed definitions and no excluded recommendations. It awaits the owner's explicit approval. The following phases illustrate what could happen afterward.
 
-No owner answered in this example. All 3 rules remain **Pending** at version 1.
+<a id="3-compare-the-rules"></a>
+
+## 2. Review and approve
+
+After the owner approves report P1.3, carry its definitions into Phase 2. Use the existing count, audience, and page decisions for I2. Ask which selected change the owner wants to take forward. In this example, implementation decisions for all 3 KPIs remain **Pending**.
 
 ## 3. Implement the approved change
 

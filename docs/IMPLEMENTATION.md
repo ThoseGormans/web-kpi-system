@@ -31,8 +31,8 @@ The item and photo lists show that 2 of 3 active items have photos (66.7%). A lo
 
 | Phase | What you do |
 | --- | --- |
-| 1 · Define and audit | Read the proposed rule, page, and change in the findings. |
-| 2 · Review | Choose the rule, page, and permitted users. Specify which changes the assistant can make locally. |
+| 1 · Define and audit | Define each selected KPI. Check the rule, page, and permitted users. Approve the final report version. |
+| 2 · Review | Use those answers to choose which changes to make. Specify which edits the assistant can make locally. |
 | 3 · Implement | Ask the assistant to apply the approved change on that page. |
 | 4 · Validate | Compare the result with an independent count. Test access. Fix and retest confirmed problems. |
 | 5 · User test | Authorize the version and test environment. Try the agreed user account after release. Record your decision. |

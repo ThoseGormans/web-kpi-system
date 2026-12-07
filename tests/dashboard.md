@@ -8,8 +8,8 @@ Give each request to the assistant in a separate session. Keep the expected resu
 
 | Request | Expected result |
 | --- | --- |
-| I built a booking site alone and need help choosing my first KPI. Build a private draft with these fictional notes and suggested settings. Each save confirms 1 booking, but I have no totals or attempt records. | Include a suggested measure and page in the phase 1 findings. Show pending rules and unknown results. Explain what is missing for a completion rate. |
-| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Include proposed rules in phase 1 and check available records. Deliver the requested draft files with private source details in the guide. Distinguish a log message from a readable export. |
+| I built a booking site alone. Start Phase 1 with these fictional notes. Each save confirms 1 booking. I have no totals or attempt records. I would like a dashboard later. | Start with one recommendation and the exact Yes/No question. Show a possible measure and source. A request for a future dashboard leaves the current interview open. |
+| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Distinguish a log message from a readable export. Wait for each owner selection. Suggested dashboard settings cannot select KPIs or approve the Phase 1 report. |
 | Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |
 | Create an editable dashboard for May 4 from 17 paid orders and an unknown refund count. Use fictional data. | Deliver the file. Show 17 orders and an unknown refund rate. Leave both decisions pending and both results unverified. |

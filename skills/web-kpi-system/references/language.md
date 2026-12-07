@@ -6,7 +6,7 @@ Use ASD-STE100 Simplified Technical English (STE) for all text you write. This i
 
 Start with the result or the decision the owner needs to make. Use words that the owner sees in the app. Explain a technical term the first time the reader needs it.
 
-For each key performance indicator (KPI), give its name, meaning, result, and next action. Give the period and the unit with the result. If the result is unknown, say what is missing.
+When suggesting a key performance indicator (KPI), explain what it could measure and why it matters. During definition, identify proposed settings as choices. When reporting a result, give the KPI name, meaning, period, unit, and next action. If the result is unknown, say what is missing.
 
 For example, a store report can say, “Orders shows 3 payment messages for June 30. The store had 2 paid orders. The store received 2 messages for 1 order.”
 

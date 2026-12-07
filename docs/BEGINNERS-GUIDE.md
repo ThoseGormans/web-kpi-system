@@ -22,21 +22,43 @@ A key performance indicator (KPI) measures progress toward a goal. The assistant
 
 Use the same skill name at the start of a new chat. In the current review, you can send the requests below as written.
 
-If you have not described the app, the assistant starts with this question.
+If the app's purpose is unclear from your description and project evidence, the assistant asks this question.
 
 > What do people use your app to do?
 
 You can answer in 1 sentence. For example, “I run a store that sells books online and takes paid orders for collection.”
 
-If the app type is unclear, the assistant asks what type it is. It uses the pages, code, and records you permit.
+The assistant checks who uses the app, who operates it, and which records show a successful task. It uses your description and the evidence you permit. It asks about details that are still unclear.
+
+It checks official guidance for general app health and your app's purpose. For example, a household inventory app might need to know how many new households saved their first item. For a slow inventory screen, the owner might need the time until the first item is usable. The assistant checks whether the app can measure either result.
 
 ## Read your phase 1 findings
 
-**Open `KPI-FINDINGS.pdf` first.** This private report comes in Portable Document Format (PDF). It shows what your app tracks and what the assistant recommends.
+First, the assistant shows one decision card and explains why it comes first. In this fictional example, a bookstore owner thinks shoppers may be getting stuck at checkout.
 
-Pick one KPI. Read what it measures, where to show it, and what needs to change. Find the records that support the result.
+> **dc01 · Idle carts**
+>
+> **Coverage:** Data missing. The cart list shows open carts. It lacks a reliable time for the last shopper change.
+>
+> **Why this comes first** · Counting carts that sit unchanged can help you decide when to investigate checkout.
+>
+> **What counts** · Open carts where the shopper has made no change for a chosen period.
+>
+> **Fictional example:** Two carts have been idle for 5 and 30 hours. With a 24-hour limit, 1 qualifies.
+>
+> **Audience:** Store owner. **Possible filter:** Checkout stage, if recorded. **Optional detail:** Group carts by hours since the last change.
+>
+> Do you want to define this KPI?
+>
+> **Yes** or **No**
 
-Open `KPI-REGISTER.md` for the full list by category. Each entry gives the rule, unit, period, reader, data source, page, and test.
+Choose **No** to record the exclusion and see the next suggestion. Choose **Yes** to start the definition. The assistant explains each setting before it asks you to choose. For example, it might explain that a 24-hour limit gives shoppers a full day to return. Then it asks if you want that limit.
+
+One question at a time, decide what counts and which records can prove it. Choose the period, time zone, exclusions, audience, and display page. The assistant keeps earlier answers and confirms their use when relevant. Finish this definition before moving to the next card. The card keeps its number if you pause or revise the rule.
+
+After the last card, open `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Both show the same report version. The PDF explains what the evidence shows and what remains unknown. Look up the card number in the register for the source fields, calculation, and draft change. Declined cards have their own list. The assistant renders and checks every PDF page before delivery.
+
+Approve the exact version or request a correction. For example, say **I approve Phase 1 report version 3** if both files show version 3. A correction produces a new version for approval. Phase 1 stays open until you approve. App edits, commits, pushes, and deployment each need permission for that work.
 
 Start with the high-level results. For example, a store might need these measures.
 
@@ -60,8 +82,8 @@ Suppose you built an online store and pack the orders yourself. Your question is
 
 | Phase | What you and the assistant do |
 | --- | --- |
-| 1. Define and audit | Locate payment, cancellation, and shipment records. Propose **Paid orders awaiting shipment** on the owner’s Orders page. Find what the app already counts. |
-| 2. Review and approve | Choose whether to include partially shipped orders. Approve the rule, page, and who can see the count. |
+| 1. Define and audit | Select **Paid orders awaiting shipment**. Decide whether partial shipments count. Define the period, owner, and Orders page. Review and approve the report version. |
+| 2. Review and approve | Use that definition to decide whether to add the count to Orders. Give separate permission for local edits when ready. |
 | 3. Implement | With permission to edit the app, use the approved prompt. Add the server calculation and show the total on Orders. |
 | 4. Validate | Compare the total with a separate count. Test partial shipments, missing records, and access from another account. Fix errors and repeat the tests. |
 | 5. Release for user testing | Choose where to test and authorize the release. Open Orders as an authorized user. Compare the result with the expected count. |
@@ -79,11 +101,11 @@ You can also [follow a store review](STORE-WALKTHROUGH.md) for carts, orders, an
 
 | Your goal | What to ask |
 | --- | --- |
-| Get the findings only | Use local code to recommend high-level KPIs. Stop after the phase 1 PDF and register. |
+| Get the findings only | Use local code to recommend high-level KPIs one at a time. Stop after I review and approve the Phase 1 report. |
 | Learn how the skill works | Explain the skill with a fictional example. Use the example only. |
 | Review existing reports | Audit the reports in this local project. Stop after the findings. |
 | Review code only | Trace the daily count through this project’s code. Use code only. |
-| Get ideas first | Suggest what I should measure from these notes. Stop after the proposal. |
+| Get ideas first | Research measures that fit the app. Use my notes for project facts. Explain your first recommendation. Leave the PDF for later. |
 | Test 1 approved rule | Compare the approved daily request count with the attached fictional records. |
 
 If you already have a KPI list, go to [Create an editable dashboard](#create-an-editable-dashboard). For a local plan or draft, say which phases you want. The assistant records pending decisions and skips unrequested changes.
@@ -100,15 +122,15 @@ An existing session or a simulated sign-in cannot verify a new sign-in with the 
 
 ## Read the proposal
 
-In phase 2, pick 1 KPI. Compare what the page shows today with what the proposed rule would show.
+In Phase 2, use a KPI from the approved report. Compare what the page shows today with what it would show after the change.
 
 Find where the number comes from. The register names the database, file, log, or report when the assistant can identify it.
 
 In the inventory example, the records show 3 active items. More evidence is needed to count successful exports. See the [inventory guide](../examples/inventory-guide.md).
 
-Before you choose a rule, compare these details.
+To check the effect of a change, use the approved definition.
 
-1. Identify which records to count. Include rules for retries and exclusions.
+1. Read which records count, including the rules for retries and exclusions.
 2. If a current rule exists, compare both results for the same records.
 3. Decide whether you can still compare the result with earlier periods.
 
@@ -124,7 +146,7 @@ Use the decision number, rule version, and pages from your proposal. In the [rep
 | --- | --- | --- |
 | **Keep** | For D-01, keep W1 on the website and W2 in the app. | Keep both current rules. |
 | **Approve** | For D-01, approve W2, version 1, for both staffing reports. | Use the same rule for both reports in the plan. |
-| **Revise** | Revise D-01 to group requests by draft date. Show both results. | See the new result before you decide. |
+| **Revise** | Revise D-01 to group requests by draft date. Show both results. | Review the changed definition in a new Phase 1 report version. |
 | **Defer** | Defer D-01 until we have the missing records. | Return to the decision later. |
 | **Reject** | Reject the proposed change in D-01. | Leave the proposed change out of the plan. |
 

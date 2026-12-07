@@ -8,11 +8,11 @@ Start with this question. **What do people use your app to do?**
 
 Suppose you run an online store alone. How many carts have had no customer activity since yesterday? The skill uses your store records to suggest KPIs for questions like this.
 
-Open the findings report in Portable Document Format (PDF). Each entry tells you what to count, where to show it, and how to add it. You decide what to change.
+The assistant researches measures for your type of app and checks what your records can prove. You review one decision card at a time. You get an illustrated PDF and a matching register for the KPIs you choose. Phase 2 starts after you approve that version.
 
-[Start your review](#start-a-review) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md) · [See the store's Phase 1 PDF](examples/store-findings.pdf)
+[Start your review](#start-a-review) · [See a Phase 1 report](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
 
-<p align="center"><img src="docs/assets/six-phases.png" alt="Six phases. Define and audit, review and approve, implement, validate, release for user testing, then offer a sample dashboard." width="1040"></p>
+<p align="center"><img src="docs/assets/six-phases.png" alt="Define selected KPIs and approve the report. Choose which changes to make. Implement, validate, release for testing, then choose an optional dashboard." width="1040"></p>
 
 <a id="the-5-phases-of-a-guided-review"></a>
 
@@ -20,8 +20,8 @@ Open the findings report in Portable Document Format (PDF). Each entry tells you
 
 | Phase | What you receive or decide |
 | --- | --- |
-| **1 · Define and audit** | Read the PDF to see what your app tracks. Open the register for recommended KPIs by category, with a rule, source, page, prompt, and test for each. |
-| **2 · Review and approve** | Decide which rules to use, where to show each result, and who can see it. |
+| **1 · Define and audit** | Review one suggestion at a time. Define the KPIs you select. Check the final PDF and register, then approve the report version or request a correction. |
+| **2 · Review and approve** | Use the approved definitions to choose which changes to make. The assistant uses your earlier answers. |
 | **3 · Implement in the app** | The assistant makes the approved changes in your local app. |
 | **4 · Validate and fix bugs** | Compare each result with a separate count or calculation. Test who can see it and what happens with missing data. Fix errors and test again. |
 | **5 · Release for user testing** | Choose where users will test the app. Authorize the release. You receive the pages to open and the results to expect. |
@@ -35,12 +35,12 @@ Open the findings report in Portable Document Format (PDF). Each entry tells you
 
 **Codex**
 
-> Use $web-kpi-system for phase 1. Show what my app tracks and what I should add. Give me the findings in a PDF.
+> Use $web-kpi-system for phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
 
 **Claude Code**
 
 ```text
-/web-kpi-system Run phase 1. Show what my app tracks and what I should add. Give me the findings in a PDF.
+/web-kpi-system Run phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
 ```
 
 If you already described the app, the assistant uses your answer. It can start with permitted notes or screenshots when code is unavailable. It marks any unconfirmed pages, rules, or data sources.
@@ -49,7 +49,9 @@ For Claude on the web, upload the skill ZIP. On GitHub, open the file and select
 
 ## How the skill selects KPIs
 
-If the app type is unclear, the assistant asks what type it is. It suggests KPIs for that type. It looks for evidence in the screens, code, records, and reports you share.
+The assistant checks what people use your app to do and what a successful result looks like. It researches general app health and your main tasks, then checks the screens, code, and records you share. A useful measure can be missing from every dashboard.
+
+For example, a search can receive a successful server response while the user still sees a loading screen. The skill looks for evidence that the right results became usable. It reports gaps and recommends measures that support a decision. [Performance and reliability guide](skills/web-kpi-system/references/performance.md)
 
 | App type | Examples to investigate |
 | --- | --- |
@@ -60,20 +62,26 @@ If the app type is unclear, the assistant asks what type it is. It suggests KPIs
 
 A shopper created a cart 3 days ago. Their last change was to add a book 5 minutes ago. The cart is 3 days old and has been idle for 5 minutes.
 
+The first card explains why a measure matters for your next decision. If you want to improve inventory setup, it might recommend counting new households that saved their first item. If customers report missing exports, it might recommend checking how many export requests produced a readable file.
+
+Each card has a number such as **dc01**. It shows what counts, who needs the result, a fictional example, and any gaps in the records.
+
+The assistant asks **“Do you want to define this KPI?”** Choose **No** to set it aside. Choose **Yes** to define it one question at a time. [Sample conversation](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
+
 In the [store walkthrough](docs/STORE-WALKTHROUGH.md), 2 open carts have been idle for 5 and 30 hours. Under a proposed 24-hour rule, the owner sees **1 idle cart**. You choose the threshold that fits your store.
 
 ## What you receive
 
 | Phase | Output | How to use it |
 | --- | --- | --- |
-| 1 | `KPI-FINDINGS.pdf` | Read what the app already tracks and why each suggested KPI matters. |
-| 1 | `KPI-REGISTER.md` | Look up each KPI by name or category. Find the rule, version, page, source, steps, and test. |
+| 1 | `KPI-FINDINGS.pdf` | Read what the app tracks and how to measure each selected KPI. Check the examples and gaps. |
+| 1 | `KPI-REGISTER.md` | Use the card number to find the rule, source fields, checks, and draft prompt. See declined cards separately. |
 | 1 | Draft implementation prompts | Copy a prompt from the register or `KPI-IMPLEMENTATION-PROMPTS.md`. It identifies the exact page, rule, and work proposed. |
 | 2 | Decision history | See which rules and changes you approved or set aside. |
 | 3–5 | Change record, test results, and release details | Find what changed and which pages to test. |
 | 6 | `KPI-dashboard.html` and `IMPLEMENTATION.md` | Open the sample offline. Use the private guide to test results or plan a live connection. |
 
-Compare the [booking report](examples/booking-findings.pdf) with its [register and prompts](examples/booking-register.md). The booking site has confirmation records and no existing KPI dashboard.
+The fictional class owner wants to know how many bookings people finish. The report preserves an earlier interview. Its first card predates the explanation of why a KPI comes first. [Booking report](examples/booking-findings.pdf) · [Matching register and prompts](examples/booking-register.md) · [Current first-card example](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
 
 ### Expand a KPI on one page
 

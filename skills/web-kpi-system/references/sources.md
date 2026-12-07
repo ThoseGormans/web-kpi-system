@@ -12,8 +12,12 @@ For each key performance indicator (KPI), answer these questions.
 2. Follow the action through the server access check to the saved outcome.
 3. Trace each existing report back through its calculation to the records it reads.
 4. Identify the source that can confirm each part of the rule. Explain conflicts between sources.
-5. Add the source details to the private [register](register.md). Link them to the evidence and the rule version.
+5. Add source details and verification limits to the private [register](register.md). Link the evidence to the decision ID, KPI ID, and rule version. Use a plain source description on the owner's card.
 6. Record what you examined, what the owner supplied, what you inferred, and what you propose.
+
+For each candidate, record the active collection path, fields, timestamps, and readers. Check whether records persist across sessions. Check sampling, retention, late events, missing clients, and the observation window. A current snapshot can support a total today while leaving past activity unknown.
+
+For a visible result, check evidence from the client that shows when the requested result became usable. Record network and server durations separately. Describe missing evidence as a measurement gap. Keep raw search terms, private record contents, passwords, and tokens out of collection proposals and review files.
 
 Use safe references such as a project file and line, a report name, or an evidence identifier. A product name or installed library alone cannot identify the records, fields, or active connection.
 
@@ -70,7 +74,7 @@ If supplied records support **Traced** or **Match**, state that the check covers
 
 For each new or changed rule, repeat the trace. Compare current and proposed results with the same permitted inputs. Keep past definitions and identify any break in comparisons.
 
-In Phase 1, document each recommended KPI's source, required page changes, and known gaps. In Phase 2, bind decisions to the exact page, rule, and access scope.
+In Phase 1, explain each recommendation's possible source. For a selected KPI, record the source, proposed page changes, and measurement gaps in the final report and register. In Phase 2, reuse those approved definitions and sources. Review only open decisions about implementation.
 
 In Phase 3, use the approved sources and fields in the local app changes. In Phase 4, reconcile each page result with an independent count. Log any bugs, fixes, and retests.
 

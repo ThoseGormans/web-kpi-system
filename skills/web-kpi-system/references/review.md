@@ -1,23 +1,22 @@
 # Phase 2 · Review and approve
 
-## Prepare the proposal
+## Start with the approved report
 
-1. Read the Phase 1 findings, current project decisions, and any saved review.
-2. Identify the register version and proposed scope.
-3. Show the recommended KPIs, page changes, and implementation prompts together.
-4. Explain the first open decision when the owner asks to review or approve.
+1. Read the Phase 1 PDF, matching register, and approval record. Check the exact report version and scope. If approval is missing, ambiguous, or for a different version, return to the [Phase 1 report approval](phase-1.md#check-and-deliver). Keep Phase 2 closed until the owner approves the presented version.
+2. Restore each decision card ID, linked permanent KPI ID, rule version, and Yes/No decision from that package. For selected rules, reuse the definition, period, time zone, filters, audience, display page, source, example, and confirmed notes. Leave declined cards in the history.
+3. Identify the first open implementation decision. For example, a KPI can have a defined display page while the decision to add it there is still open.
 
-For a proposal alone, stop after you show the plan. Leave all new choices pending. Do not ask for approval.
+If the approved report contains no selected KPIs, record that there are no KPI changes to plan. End the guided review unless the owner requests other work.
 
-For a draft without decisions, show the comparisons and leave the rules pending. Give the owner the requested planning materials. Build an optional sample only if requested.
+For a planning request, show the requested comparisons or draft prompts and leave implementation decisions pending.
 
 Use the project's review format if available. Otherwise, use these files in a private review folder.
 
 | File | Contents |
 | --- | --- |
-| `KPI-FINDINGS.pdf` | Illustrated Phase 1 audit and recommended high-level measures |
-| `KPI-REGISTER.md` | Existing and proposed definitions, affected pages, implementation steps, checks, evidence, and decision history |
-| `KPI-IMPLEMENTATION-PROMPTS.md` | Copy-ready changes for each proposed rule and page. The register can also contain these prompts. |
+| `KPI-FINDINGS.pdf` | Approved Phase 1 audit, selected definitions, and separate exclusions |
+| `KPI-REGISTER.md` | The matching definitions, affected pages, implementation steps, checks, and evidence |
+| `KPI-IMPLEMENTATION-PROMPTS.md` | Draft changes for selected rules and pages. The register can also contain these prompts. |
 | `DASHBOARD-PLAN.md` | Optional plan for a sample dashboard, when requested |
 | `STATUS.md` | Mode, step, version, scope, evidence version, completed checks, open decisions, and next task |
 
@@ -25,7 +24,7 @@ For an audit, provide the register. For a short check, a table in the conversati
 
 Save earlier versions. Keep 1 current status file. Do not replace an unrelated project file.
 
-Use the [Phase 1 report](phase-1.md) as the record of the initial findings and proposals. Preserve that report and register when recording decisions in a new version.
+Keep the approved pair intact. Record later implementation decisions in the decision history. Link each to the exact report, original card, permanent KPI ID, and rule version.
 
 ## Plan the dashboard
 
@@ -49,7 +48,7 @@ Use this section for an optional [Phase 6 dashboard](phase-6.md) or a requested 
 
 ## Show 1 decision in a guided review
 
-Start with the question the owner must decide. Show what the page counts today and what the proposed rule would count. Give the choice a stable decision ID.
+Start with the open implementation choice. Record it against the original Phase 1 card. Give the new implementation decision its own identifier when needed. Explain the benefit, proposed change, test, and known limits using the approved definition. Use the owner's terms for each page and role.
 
 Identify the KPI, version, role, and records covered by this choice. Name the source page and the page that shows the result. Explain how to test the change.
 
@@ -59,54 +58,52 @@ Use the same set of source data and the same access scope. Show which records ea
 
 Show the arithmetic. If records are missing, mark the effect on the actual count as **Unknown**. You can use a separate fictional example to explain the change.
 
-If the current rule is unknown, label it **Unknown**. If no current rule exists, compare the proposed rule with a reasonable alternative when useful.
+If the current app rule is unknown, label it **Unknown**. Use the approved definition to explain the intended result.
 
-### Example decision D-01
+### Example implementation decision
 
-**Which items need a photo?** This example uses 10 fictional items. All 10 items are active.
+In this fictional example, the owner approved report version 3, including **dc02 · I2 · Photo coverage v1**. The open choice is whether to add it to the local Inventory page. The existing **Documented items** count also requires a receipt. The comparison uses 10 fictional active items.
 
-| | Current rule | Proposed rule |
+| | Current app rule | Approved Phase 1 rule |
 | --- | --- | --- |
 | Label | Documented items | Photo coverage |
 | Items to count | Items with a photo and a receipt | Items with a photo |
 | Result | 3 of 10 items (30%) | 8 of 10 items (80%) |
 
-Use **Photo coverage** to find items without photos. The dashboard action is **View the 2 items without photos**. The proposed rule does not measure receipt coverage.
+Use **Photo coverage** to find items without photos. The proposed page action is **View the 2 items without photos**.
 
 The increase of 50 percentage points comes from the change in the rule. No item changed. Keep earlier results separate unless you can calculate them again with the same rule.
 
-**Do you want to keep the current rule, approve the proposal, revise it, defer it, or reject it?**
+**May I add Photo coverage v1 to your local Inventory page?**
 
 ## Record the answer
 
-Wait for the owner. Offer **Keep** only for a known current rule. The owner can retain a label while its counting rule remains unknown.
-
-Offer **Approve** only for a defined rule with a version and scope. The owner can approve a definition before data is available. Leave its result unverified.
+Wait for the owner. Record which action the answer authorizes. Approval of the Phase 1 report permits reuse of its definitions. A local app change needs authorization for that change.
 
 Show several choices together only if the owner requests it. Record a separate answer for each choice.
 
 | Answer | Action |
 | --- | --- |
-| Keep | Retain the specified current rule for the stated scope. |
-| Approve | Select the displayed rule version, page changes, role, and scope covered by the answer. |
-| Revise | Show the revised rule and calculation. Leave the choice open. |
-| Defer | Record the reason if known. Leave the rule out of the approved scope. |
-| Reject | Exclude the proposed change. Preserve the current evidence. |
+| Keep | Retain the current app behavior for this scope. |
+| Approve | Record the exact action, KPI version, page, and scope that the owner authorized. |
+| Revise | Amend the implementation plan. If a definition changes, use the report revision procedure below. |
+| Defer | Leave this change for a later decision. |
+| Reject | Exclude the proposed implementation change. Preserve the Phase 1 record. |
 
-Record each answer once in the decision history. Link the register, prompt, and status file to that decision. Include the date, version, pages, role, scope, and dependent choices.
+Record each answer once in the decision history. Link to the exact approved register entry and the draft prompt. Update the status file with the date, version, pages, role, scope, and dependent choices.
 
 Record exactly what the owner authorized. A definition can have approval while its proposed page change still needs a decision.
 
 A question, silence, or an ambiguous answer leaves the choice open.
 
-If a rule changes, reopen the decisions that depend on it. Preserve other decisions. A request to compare alternatives leaves the approved rule in effect.
+If the owner requests a definition change, return the affected KPI to Phase 1. Retain its permanent KPI and card IDs. Preserve the earlier rule version and decisions. Reuse settled answers and resolve only changed settings. Issue a revised PDF and matching register, inspect every page, and get explicit approval of that version before resuming Phase 2. Reopen only affected implementation decisions. A request to compare alternatives leaves the approved rule in effect.
 
 If the owner stops, save the checkpoint without asking the next question. On resume, check for changed sources before you reuse prior results.
 
 ## Complete the review of the rules
 
 1. Repeat the checks affected by the decisions.
-2. Update the register and prompts from the decision history.
+2. Use the decision history to prepare implementation prompts that reference the approved register.
 3. Show the exact rule versions, pages, data sources, and acceptance tests selected for the next phase.
 4. Record any remaining decisions and excluded changes.
 5. Confirm the scope of local implementation if existing authorization leaves it unclear.

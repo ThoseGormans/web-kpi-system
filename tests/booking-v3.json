@@ -1,0 +1,68 @@
+{
+  "project": "Cedar Classes",
+  "scope": "Owner · Class bookings · June 1 to 7, 2026 · Coordinated Universal Time (UTC)",
+  "version": "3",
+  "appType": "Class booking service",
+  "fictional": true,
+  "coverage": "We read the owner's notes (E1) and booking list (E2). We had no access to screens, code, or live bookings.",
+  "summary": "The site saved 3 confirmed bookings. The records cannot show how often people finish a booking.",
+  "tasks": [
+    {
+      "title": "T1 · Book a class",
+      "action": "A visitor selects a class and submits the booking form. The owner describes this step in E1.",
+      "saved": "Link unverified. The list (E2) gives each booking's identifier and confirmation time. We cannot trace it to the original form entry.",
+      "reported": "The owner reports no dashboard or booking totals (E1).",
+      "rule": "The owner has no rule for counting bookings.",
+      "check": "E2 shows 1 confirmation on June 2 and 2 on June 5. That gives 3 confirmed bookings.",
+      "gap": "The number of attempts is unknown. A booking completion rate needs all attempts and their outcomes.",
+      "next": "Look for a record of each booking attempt. See if each confirmation points to the attempt."
+    }
+  ],
+  "excluded": [
+    {
+      "id": "B3",
+      "title": "Visits to the booking form",
+      "reason": "The owner wants to measure booking outcomes first."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "B1",
+      "title": "Weekly confirmed bookings",
+      "version": "1",
+      "category": "Bookings",
+      "status": "New measure. The booking list (E2) shows 3 confirmed bookings this week.",
+      "definition": "Count each booking once in the week of its first confirmation. Use Monday to Sunday in Coordinated Universal Time (UTC).",
+      "page": "Proposed page for the owner. Find the private booking summary and see who can open it.",
+      "source": "Use the owner's full booking list. In E2, bookingKey identifies a booking and confirmedAt gives the confirmation time. Verify the first confirmation time in the app.",
+      "implementation": "On the server, select this owner's bookings by first confirmation time. Count each booking identifier once. Show the total and the week.",
+      "test": "Expect 3 for E2. Add a repeated booking, another owner's booking, and a June 8 booking. The count must stay 3.",
+      "population": "Bookings for this owner's classes.",
+      "period": "Monday through Sunday in UTC.",
+      "audience": "The class owner.",
+      "exclusions": "Exclude other owners and repeated confirmations.",
+      "gap": "The original confirmation time still needs a check.",
+      "example": "Three different first confirmations in the same week count as 3 bookings.",
+      "action": "Use the count to decide which classes need more sessions."
+    },
+    {
+      "id": "B2",
+      "title": "Booking completion rate",
+      "version": "1",
+      "category": "Conversion",
+      "status": "Missing data. We cannot count attempts or match them to confirmed bookings.",
+      "definition": "Count each attempt once in its start week in Coordinated Universal Time (UTC). What percentage had a confirmation within 24 hours of starting? Wait 24 hours after the week ends.",
+      "page": "Proposed page for the owner. Show results on the private booking summary. With approval, record when people start the public booking form.",
+      "source": "Look for a saved attempt identifier and start time. If either is missing, propose recording it and linking the confirmation to that attempt.",
+      "implementation": "After approval, keep the same attempt identifier for retries. Match confirmations to attempts. Divide completed attempts by all eligible attempts and multiply by 100.",
+      "test": "With 4 attempts and 2 timely confirmations, expect 50%. If records are missing, show Unknown. If nobody started a booking, there is no rate.",
+      "population": "Booking attempts for this owner's classes.",
+      "period": "Start week in UTC, plus 24 hours to finish.",
+      "audience": "The class owner.",
+      "exclusions": "Exclude retries and other owners' attempts.",
+      "gap": "The available records contain no attempts.",
+      "example": "Two timely confirmations from 4 distinct attempts give 50%.",
+      "action": "Test the form if the rate falls. Compare weeks only when both have complete records."
+    }
+  ]
+}

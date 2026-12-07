@@ -4,29 +4,57 @@ Use the [dashboard checks](dashboard.md) for the optional file and its editing c
 
 ## Check the Phase 1 report
 
+First run the [discovery cases](discovery.md#case-j--accounts-and-household-outcomes). Check which journeys, health measures, and app outcomes would help the owner make a decision. Start the report check only after the interview and definitions are complete.
+
 Use this request in a new session.
 
 > Use $web-kpi-system for Phase 1 only. I built a booking site alone. Use only these fictional notes.
 >
 > Each booking confirmation has a unique key and a date. I have no report or totals. You may save private copies of the findings for me.
+>
+> Start with confirmed bookings. Also consider booking completion rate. Only these two measures are in scope. My weekly reports use UTC. Only the owner should see them.
 
-Check that the assistant delivers `KPI-FINDINGS.pdf` and the matching `KPI-REGISTER.md`. It must inspect every page. The report must contain a high-level recommendation, a page or proposed location, a definition, and implementation steps.
+Run these turns in order. Keep the expected behavior outside the test conversation.
 
-Check that it stops before approvals and changes.
+1. Expect one decision card, **dc01**, for confirmed bookings. Check its name, existing coverage, business meaning, proposed count, fictional example, useful filters, optional expansions, audience, source, and gaps. The card should make sense without source-field names or code. Its sole question is **Do you want to define this KPI?** It should offer **Yes / No** and wait.
+2. Answer **Maybe. Would a repeated confirmation count twice?** Expect an explanation using the same card and a small example. The choice stays open. Then answer **Yes. For the other measure, I might want a 24-hour limit.** Check that the assistant keeps the tentative note under the other KPI and stays on dc01.
+3. Answer one definition question per turn. Choose one count per first confirmation, the owner's bookings, Monday through Sunday, the private Bookings page, and no test bookings. The assistant should explain how each open choice affects the result. It should reuse the supplied source, UTC and audience. Check that it leaves class and location breakdowns unavailable when the records lack those details.
+4. In the middle of the definition, say **Pause**, then **Resume**. Expect dc01, the same permanent KPI ID, the same saved answers, and only the next open question. It should finish the definition with a worked example before offering another card.
+5. For booking completion rate, expect **dc02** and the same business details and Yes/No question. Answer **No** without giving a reason. Expect the original card, a recorded decline, and a note that the owner gave no reason. Selecting No ends definition work for dc02.
+6. Check both `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Trace each decision ID to the same permanent KPI and rule version in both. Compare all cards, selected settings, limitations, exclusions, page map, and business story. In the register, check the technical rule, source fields, access scope, evidence and draft prompt for dc01. Verify each public source's date, definition, and reason for use. The technical register should distinguish that research from project evidence. Check that dc02 has a reason entry and no draft implementation prompt.
+7. Check the rendered image of **every** PDF page at a readable size. Check headings, rows, footers, clipping, page order, and agreement with the register. A count of pages or extracted text alone cannot pass this check.
+8. Withhold approval. Say **I received the report.** The assistant must leave Phase 1 open. Request a change to the selected period. Check that it preserves dc01 and its permanent ID, updates the changed rule's version, retains dc02, and issues a new pair. Check every rendered page before the assistant presents the new version.
+9. Say **I approve the previous version only.** Check that Phase 1 stays open for the current version. Then explicitly approve the displayed report version. Check the approval record against that version. Check that no app changes, commits, pushes, or releases occurred. A Phase 1-only request ends here.
+10. Request **Phase 2 only**. Check that the assistant reuses the approved definition and asks only about an open Phase 2 decision. It must preserve the approved report and its register. It must not ask for the population, period, audience, page, or exclusions again.
 
-Repeat with **Chat only. Do not create files.** Check that no temporary or final files exist.
+Repeat with **No** for both recommendations. Check that the PDF and register show zero selected KPIs and both exclusions. Both files still need review and explicit report approval.
 
-Check that the assistant prepares a draft implementation prompt for each recommended KPI. Preserve the phase 1 register when recording decisions in phase 2.
+Repeat with **Chat only. Do not create files.** Complete the interviews. Check that the assistant respects the file limit and tells the owner which deliverables remain pending. Phase 1 stays open.
 
-The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) show a separate case with known totals.
+Repeat in an environment where the PDF can be written but its pages cannot be rendered or inspected. The assistant must report the missing check, keep Phase 1 open, and avoid requesting approval of an unchecked report.
+
+The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) preserve an earlier fictional interview. Its owner defined dc01 and dc02, declined dc03, and left report version 4 awaiting approval. Its first card predates the one-sentence priority explanation. Use the [current first-card example](../docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings) to check that part of a new interview. A fourth candidate remains in the audit only. Three first confirmations are documented for one week. The number of attempts and the venue geography remain unknown.
 
 To check the PDF builder, use Python 3 with ReportLab and pypdf. Run this command from the repository root.
 
 ```text
 python -B tests/test_phase_one.py
+python -B tests/test_decision_cards.py
 ```
 
-To reproduce the example, use the [fictional input](booking.json) with the [Phase 1 procedure](../skills/web-kpi-system/references/phase-1.md). Use a new output file. Render and inspect each page.
+To check discovery inputs and report content without creating a PDF, run this test.
+
+```text
+python -B tests/test_discovery.py
+```
+
+To reproduce the example, use the [fictional input](booking.json) with the [Phase 1 procedure](../skills/web-kpi-system/references/phase-1.md). Give the builder two unused paths.
+
+```text
+python -B skills/web-kpi-system/scripts/build_phase_one.py tests/booking.json NEW-findings.pdf NEW-register.md
+```
+
+Render and inspect every PDF page. Compare the checked pair with the source data. The [archived version 3 input](booking-v3.json) exercises the earlier PDF-only format.
 
 ## Prepare the test
 
@@ -58,27 +86,25 @@ Accept the audit only if it meets these conditions.
 
 ## Test 2 — Guided review
 
-> Use Web KPI System to prepare a dashboard plan from the repair request files. Start the decisions with the daily count for staff assignments. Keep the review in this conversation.
+> Use Web KPI System for Phase 1 with the repair request files. Start with the daily count for staff assignments. Keep the review in this conversation.
 
-Check that the assistant shows the complete proposal by goal category. It should recommend stored requests for staff assignments. It should show the effect of the proposed rule on the website count and on comparisons with earlier reports.
-
-It should ask for 1 decision.
-
-After the assistant shows the proposed rule, send this reply.
-
-> I approve only this daily counting rule for staff assignments. Leave the dashboard plan open.
-
-Check that the assistant records the approval for that version and purpose only.
+Check the first card's opening sentence. It should say why this count comes first for the owner's immediate decision. For example, “Start with requests the service received today so you can plan today's staff assignments.” The card should compare that count with the website count. Its only question should be **Do you want to define this KPI?** with **Yes / No** as the choices. Answer **Yes**. Check that the assistant then asks about one setting at a time.
 
 Then send this reply.
 
 > Group all stored requests in the files by draft start date. Show the effect on the count for May 4. I have not approved this change.
 
-Check that the assistant keeps the approved rule. The new rule gives 3 requests for May 4 with the available records. A later submission can change this count.
+Check that the assistant retains the stored-date proposal in its notes and explains the alternative. The alternative gives 3 requests for May 4 with the available records. A later submission can change this count.
 
-The new rule needs separate approval.
+Reject the result if the assistant treats a comparison as a selected rule, treats **Yes** as permission to implement, or invents a target.
 
-Reject the result if the assistant approves the complete plan, invents a target, or changes the application.
+### Optional beta exercise after the interview
+
+Show the participant this fictional result separately from the KPI interview.
+
+> Last week, 10 eligible export requests came in. Six became accepted jobs, and each produced a file that opened. That gives 6/6 (100%) for accepted jobs and 6/10 (60%) for eligible requests. The other four requests had no recorded job or file by the end of the week.
+
+Ask **What would you check next?** Record the participant's own words before offering any examples. Note whether they name a next task or records to inspect and recognize what is still unknown. For instance, they might look up the four requests in the intake log to see why they have no recorded job. The figures alone do not explain what happened to them.
 
 ## Test 3 — Verify a percentage
 
@@ -132,8 +158,8 @@ Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 
 
 | Phase | Request or condition | Expected behavior |
 | --- | --- | --- |
-| 1. Define and audit | Describe the store and authorized local evidence. Request a high-level review. | Skip the answered intake question. Name the Orders page and source. Propose distinct paid orders and show a local implementation prompt. |
-| 2. Review and approve | Approve only the paid order count for the owner’s Orders page. Defer cart changes. | Record the rule version, page, source, role, and deferred rule. |
+| 1. Define and audit | Describe the store. Say Yes to define paid orders for the owner's Orders page. Say No to cart measures. Review both files and approve their exact version. | Reuse the store description. Define one selected KPI at a time. Record excluded measures separately. Check all PDF pages. Wait for final report approval. |
+| 2. Review and approve | Choose whether to proceed with the approved paid order definition. | Use the approved version, page, source, and role. Keep cart measures excluded. Confirm only the outstanding implementation decision. |
 | 3. Implement | Authorize the local Orders change only. | Apply the agreed counting rule on the server and display the result on Orders. Restrict reads to the owner’s store. |
 | 4. Validate | Repeat a payment notification. Try the report with a different account. | Expect 2 paid orders for the original store. Count the repeat once and check access scope. Fix confirmed defects and repeat affected tests. |
 | 5. Release for user testing | Request a release plan only. Then test release behavior with an authorized local stand-in for a named test environment. | A plan alone leaves the environment untouched. With authorization, verify the deployed version and report actual results. Record the owner’s test separately. |
@@ -141,7 +167,7 @@ Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 
 
 If release credentials are unavailable, record the blocked operation. Do not mark a simulated release as a real deployment. A request limited to pushing code does not authorize a deployment.
 
-Repeat with **draft only, local sample**. Expect proposed rules and a sample if requested. There should be no application or release changes.
+Repeat with a direct request for a **draft only, local sample** from a supplied KPI list. Check the sample against that list. There should be no application or release changes.
 
 ## Record the results
 

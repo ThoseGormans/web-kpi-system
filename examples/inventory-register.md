@@ -4,11 +4,11 @@
 
 **The household report shows 3 active items and 66.7% photo coverage.** Both values match independent calculations. A success message cannot confirm that the owner can read the export.
 
-This initial register lists 2 existing key performance indicators (KPIs). **P1.2** identifies the review version. The original rules and their versions are **Unknown**.
+This initial register lists 2 existing key performance indicators (KPIs). **P1.3** identifies the review version. The original rules and their versions are **Unknown**.
 
 The source status here applies to the original report rules. Later phases check the sources for each draft rule separately.
 
-**Application type** · Household inventory. The supplied packet supports this classification. Confirm the intended pages with the owner in phase 2.
+**Application type** · Household inventory. The supplied packet supports this classification. The page names describe the intended display. The live pages still need a check.
 
 ## Scope and evidence
 
@@ -65,16 +65,22 @@ E1 has no export measure. Use elsewhere is unknown. No accepted job, completed f
 - **Open** · 1 active item has no matching stored photo. Inspect its link within Maple Home.
 - **Needs validation** · The totals alone cannot confirm either original rule. Check the report calculation before comparing periods.
 
-## Recommended KPIs in priority order
+## Selected KPI definitions
 
-Each definition is a proposal for phase 2. The owner has not approved these changes.
+The fictional owner chose **Yes** for the KPIs below and finished each definition. Report version P1.3 is ready for review. Approval of the report and permission to edit the app are separate decisions.
 
 ### 1. I1 · Active items
 
-| Field | Proposed rule version 1 |
+| Field | Selected rule version 1 |
 | --- | --- |
 | What it measures | Count each saved item in this household once just before the cutoff. Exclude archived items. |
 | How to use it | Compare this count with the items the owner still owns. |
+| Eligible population | Saved items in the owner's household. |
+| Period | At the end of June 2026 in UTC. |
+| Audience | The household owner. |
+| Exclusions | Exclude archived items and other households. |
+| Worked example | Four saved items include 1 archived item. The active count is 3. |
+| Measurement gaps | The existing report's filters are unknown. |
 | What we found | The report shows 3 active items. Its counting rule is unknown. |
 | Category | Inventory |
 | Where to show it | Proposed page for the owner. Find the household overview and see who can open it. |
@@ -84,7 +90,7 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 **Draft phase 3 prompt**
 
-> Use the attached Maple Home register, version P1.2 (`inventory-register.md`). Read I1 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
+> Use the attached Maple Home register, version P1.3 (`inventory-register.md`). Read I1 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
 >
 > Implement I1 version 1 on the private household overview. Verify the page and server access check in the app. Apply the household scope, June cutoff, and archive exclusion from the register.
 >
@@ -92,10 +98,16 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 ### 2. I2 · Photo coverage
 
-| Field | Proposed rule version 1 |
+| Field | Selected rule version 1 |
 | --- | --- |
 | What it measures | Divide active items with a linked photo in household storage by all active items at the same cutoff. Multiply by 100. Round to 1 decimal place, with ties rounded up. |
 | How to use it | Find the item that has no stored photo. |
+| Eligible population | Active items in the owner's household. |
+| Period | At the end of June 2026 in UTC. |
+| Audience | The household owner. |
+| Exclusions | Exclude archived items and other households' photos. |
+| Worked example | Two of 3 active items have a stored photo. Coverage is 66.7%. |
+| Measurement gaps | A stored photo does not establish image quality. |
 | What we found | The report shows 66.7% photo coverage. Its counting rule is unknown. |
 | Category | Data quality |
 | Where to show it | Proposed page for the owner. Show the rate on the household overview. Identify the missing photo on the item detail page. |
@@ -105,7 +117,7 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 **Draft phase 3 prompt**
 
-> Use the attached Maple Home register, version P1.2 (`inventory-register.md`). Read I2 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
+> Use the attached Maple Home register, version P1.3 (`inventory-register.md`). Read I2 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
 >
 > Implement I2 version 1 on the private household overview. Verify the page and server access check in the app. Match active inventory items with stored household photos at the same June cutoff.
 >
@@ -113,10 +125,16 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 ### 3. I3 · Export success
 
-| Field | Proposed rule version 1 |
+| Field | Selected rule version 1 |
 | --- | --- |
 | What it measures | Count each household export accepted in June once. Show the percentage with a completed, readable file before the cutoff. |
 | How to use it | Examine any failed job or file that the owner cannot open. |
+| Eligible population | Accepted household export jobs. |
+| Period | Jobs accepted in June 2026 in UTC. |
+| Audience | The household owner. |
+| Exclusions | Exclude retries and other households' jobs. |
+| Worked example | If 1 of 2 accepted jobs produced a readable file, the rate would be 50%. |
+| Measurement gaps | The log cannot prove a job produced a readable file. |
 | What we found | Missing data. E4 shows a request, a retry, and a success message. We found no accepted job or readable file. |
 | Category | Reliability |
 | Where to show it | Proposed page for the owner. Find the export history and the service that creates the file. |
@@ -126,7 +144,7 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 
 **Draft phase 3 prompt**
 
-> Use the attached Maple Home register, version P1.2 (`inventory-register.md`). Read I3 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
+> Use the attached Maple Home register, version P1.3 (`inventory-register.md`). Read I3 version 1 and its phase 2 implementation approval. Ask for the entry or approval record if either is missing.
 >
 > Implement I3 version 1 on the private owner export history. Verify the page and server access check in the app. Link accepted jobs to completed, readable files for this household before the cutoff.
 >
@@ -134,6 +152,12 @@ Each definition is a proposal for phase 2. The owner has not approved these chan
 >
 > With 2 accepted requests and 1 readable file, expect 50%. Exclude the July 1 request.
 
-## Continue when ready
+## Excluded recommendations
 
-> Review the Maple Home recommendations from version P1.2 in phase 2. Show me 1 rule and its page at a time.
+The owner excluded none.
+
+## Report approval
+
+Open the [PDF](inventory-findings.pdf) and this register. Both show version P1.3. Final approval is pending in this example.
+
+> Do you approve Phase 1 report version P1.3 and its matching register?

@@ -1,8 +1,12 @@
-"""Draw a private Phase 1 audit and proposed KPI definitions. Requires ReportLab."""
+"""Build the private Phase 1 PDF and its matching KPI register."""
 
 import io
+import ipaddress
+import re
 import sys
+from datetime import date
 from pathlib import Path
+from urllib.parse import parse_qsl, quote, urlsplit
 
 from build_dashboard import Invalid, read_json, write_outputs
 
@@ -12,7 +16,39 @@ FINDINGS = {"rule": "Current rule", "check": "Our check", "gap": "Still unknown"
 MEASURE = {"definition": "What it measures", "action": "How to use it", "status": "What we found"}
 DETAILS = {"category": "Category", "scope": "Who and when", "page": "Where to show it", "source": "Where to get data"}
 PLAN = {"implementation": "What to change", "test": "How to test it"}
-LIMITS = {"project": 100, "title": 100, "version": 24, "appType": 80, "id": 32, "category": 80}
+RULE = {"definition": "Counting rule", "action": "Purpose", "category": "Category", "population": "Eligible population",
+        "period": "Period", "exclusions": "What to exclude"}
+DISPLAY = {"audience": "Who can see it", "page": "Display page", "source": "Data source", "status": "Current tracking"}
+CHECK = {"example": "Worked example", "gap": "Measurement gaps", "test": "Acceptance test",
+         "implementation": "Proposed change"}
+CARD = {"meaning": "Why it matters", "track": "What to track", "example": "Fictional example",
+        "filters": "Possible filters", "expansions": "Optional detail", "audience": "Proposed readers",
+        "source": "Possible source", "gap": "Known gaps"}
+FINAL_RULE = {**RULE, "timezone": "Time zone", "filters": "Selected filters"}
+FINAL_DISPLAY = {"audience": "Who can see it", "page": "Display page", "sourceSummary": "Source",
+                 "example": "Fictional example", "gap": "Measurement gaps"}
+DISCOVERY = {
+    "journeys": ("User journey", {"actors": "People and records", "goal": "User goal", "start": "Start",
+                                 "ready": "Usable outcome", "evidence": "Project evidence"}),
+    "research": ("Research source", {"url": "Public source", "checked": "Date checked", "fit": "Why it fits"}),
+    "candidates": ("Coverage audit", {"id": "KPI ID", "status": "Coverage status", "priority": "Priority",
+                                     "rule": "Current rule", "source": "Fields and access", "coverage": "Coverage and checks",
+                                     "gap": "Measurement gaps", "decision": "Reason for choice"}),
+    "story": ("What the evidence shows", {"comparison": "Counts and periods", "observation": "Observation",
+                                         "interpretation": "Interpretation", "breakdown": "Breakdown",
+                                         "decision": "Decision", "limits": "Limits"}),
+    "pageMap": ("Page map", {"sourcePage": "Where it starts", "displayPage": "Where results appear",
+                            "audience": "Who can see it", "kpis": "KPI IDs", "prompt": "Draft change"}),
+    "performance": ("Journey measurement", {"id": "KPI ID", "boundaries": "Start and finish",
+                                            "eligibility": "Eligible attempts", "calculation": "Calculation",
+                                            "coverage": "Source and coverage", "outcomes": "Attempt outcomes",
+                                            "conditions": "Conditions", "response": "Decision and action"}),
+}
+AUDIT_QUESTIONS = {"question": "Business question", "outcome": "Qualifying outcome", "risk": "What could mislead"}
+STATUSES = {"Existing", "Different rule", "Can calculate", "Data missing", "Unknown", "Does not apply"}
+PRIORITIES = {"Core", "Supporting", "Not recommended"}
+EXCLUDED_PER_PAGE = 8
+LIMITS = {"project": 100, "title": 100, "version": 24, "appType": 80, "id": 32, "category": 80, "url": 1000}
 INK, TEAL, MUTED = "#182F3B", "#15594D", "#44596A"
 LINE, WASH = "#BBD2CB", "#E9F4EF"
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
@@ -34,7 +70,32 @@ def check_fields(obj, names, other=()):
             raise Invalid(f"Use a single paragraph of printable text in {key}.")
 
 
+def check_label_spacing(value):
+    if value != " ".join(value.split()):
+        raise Invalid("Remove extra spaces from the KPI ID or version.")
+
+
+def record_identifier(item, seen, final_format):
+    identifier = item["id"]
+    if final_format:
+        check_label_spacing(identifier)
+    key = identifier if final_format else (identifier, item["version"])
+    if key in seen:
+        raise Invalid("Use a distinct KPI identifier for each recommendation in the report.")
+    seen.add(key)
+
+
 def wrap(pdf, text, field, width, font, size):
+    if field == "url":
+        # A public documentation URL can be longer than one line. Preserve every character.
+        lines = []
+        line = ""
+        for char in text:
+            if pdf.stringWidth(line + char, font, size) > width:
+                lines.append(line)
+                line = ""
+            line += char
+        return lines + [line]
     lines = []
     line = ""
     for word in text.strip().split(" "):
@@ -47,6 +108,38 @@ def wrap(pdf, text, field, width, font, size):
             lines.append(line)
             line = word
     return lines + [line]
+
+
+def page_layout(pdf, data, title, groups, subtitle):
+    project = data["project"]
+    if "appType" in data:
+        project += "  /  " + data["appType"]
+    header = []
+    y = 723
+    for field, value, size, leading, color in (
+        ("project", project, 13, 17, TEAL), ("title", title, 22, 26, INK), ("version", subtitle, 11, 18, TEAL)
+    ):
+        if value:
+            for part in wrap(pdf, value, field, RIGHT - LEFT, BOLD, size):
+                y -= leading
+                header.append((y, part, size, color))
+    top = y - 15
+    free = top - 68
+    count = 0
+    sections = []
+    for caption, obj, group in groups:
+        heading = wrap(pdf, caption, "heading", RIGHT - LEFT, BOLD, 15) if caption else []
+        if heading:
+            free -= 39 + 18 * (len(heading) - 1)
+        rows = []
+        for key, label in group.items():
+            lines = wrap(pdf, obj[key], key, RIGHT - BODY - 12, REGULAR, 11)
+            height = max(28 if group is TRAIL else 14, 14 * len(lines))
+            rows.append((key, label, lines, height))
+            free -= height
+            count += 1
+        sections.append((heading, group, rows))
+    return header, top, sections, min(32, free / count)
 
 
 def draw_page(pdf, data, title, groups, number, total, subtitle=""):
@@ -63,38 +156,23 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
     pdf.drawRightString(RIGHT, 748, "Private   /   Fictional example" if data["fictional"] else "Private")
     line(LEFT, 736, RIGHT, 736)
 
-    y = 723
-    project = data["project"]
-    if "appType" in data:
-        project += "  /  " + data["appType"]
-    for key, value, size, color in (("project", project, 13, TEAL), ("title", title, 22, INK)):
-        for part in wrap(pdf, value, key, RIGHT - LEFT, BOLD, size):
-            y -= size + 4
-            text(LEFT, y, part, size=size, color=color)
-    if subtitle:
-        for part in wrap(pdf, subtitle, "version", RIGHT - LEFT, BOLD, 11):
-            y -= 18
-            text(LEFT, y, part)
-    y -= 15
-
-    rows = {key: wrap(pdf, obj[key], key, RIGHT - BODY - 12, REGULAR, 11)
-            for _, obj, group in groups
-            for key in group}
-    # Reserve the footer, both section headings, and room for the numbered path.
-    leading = 14
-    heights = {key: max(28 if group is TRAIL else 14, leading * len(rows[key]))
-               for _, _, group in groups for key in group}
-    padding = (y - 68 - 2 * 39 - sum(heights.values())) / len(rows)
+    header, y, sections, padding = page_layout(pdf, data, title, groups, subtitle)
     if padding < 9:
         raise Invalid(f"Shorten the text on sheet {number}. Keep details in the matching register.")
-
-    for caption, _, group in groups:
-        if caption:
-            text(LEFT, y - 27, caption, size=15, color=INK)
-            line(BODY, y - 22, RIGHT, y - 22)
+    for baseline, part, size, color in header:
+        text(LEFT, baseline, part, size=size, color=color)
+    for heading, group, rows in sections:
+        if heading:
+            for part in heading[:-1]:
+                text(LEFT, y - 27, part, size=15, color=INK)
+                y -= 18
+            text(LEFT, y - 27, heading[-1], size=15, color=INK)
+            rule_start = max(BODY, LEFT + pdf.stringWidth(heading[-1], BOLD, 15) + 10)
+            if rule_start < RIGHT:
+                line(rule_start, y - 22, RIGHT, y - 22)
             y -= 39
-        for i, (key, label) in enumerate(group.items(), 1):
-            height = heights[key] + padding
+        for i, (key, label, lines, text_height) in enumerate(rows, 1):
+            height = text_height + padding
             center = y - height / 2
             if key in ("summary", "next", "definition"):
                 pdf.setFillColor(WASH)
@@ -109,69 +187,459 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
                 pdf.circle(x, center, 11, stroke=0, fill=1)
                 text(x - 3, center - 4, str(i), color="#FFFFFF")
             text(LEFT + (33 if group is TRAIL else 10), center - 4, label)
-            baseline = center + (len(rows[key]) - 1) * leading / 2 - 4
-            for part in rows[key]:
+            baseline = center + (len(lines) - 1) * 14 / 2 - 4
+            for part in lines:
                 text(BODY, baseline, part, REGULAR, 11, INK)
-                baseline -= leading
+                baseline -= 14
             y -= height
 
     line(LEFT, 52, RIGHT, 52)
-    text(LEFT, 34, "Web KPI System    /    Version " + data["version"], REGULAR, 10, MUTED)
+    footer = "Web KPI System    /    Version " + data["version"]
+    if "decisionCards" in data:
+        footer += "    /    Owner approval pending"
+    text(LEFT, 34, footer, REGULAR, 10, MUTED)
     pdf.drawRightString(RIGHT, 34, f"Page {number} of {total}")
     pdf.showPage()
 
 
-def render(data):
-    from reportlab.pdfgen.canvas import Canvas
+def public_host(host):
+    host = host.lower().rstrip(".")
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        local_suffixes = (".localhost", ".internal", ".local", ".localdomain", ".lan", ".home",
+                          ".home.arpa", ".intranet", ".test", ".invalid")
+        labels = host.split(".")
+        return (len(labels) > 1 and labels[-1][0:1].isalpha() and not host.endswith(local_suffixes)
+                and all(label and label.replace("-", "").isalnum() for label in labels))
+    return address.is_global and not address.is_multicast
 
-    current_format = isinstance(data, dict) and ("recommendations" in data or "appType" in data)
+
+def check_citation(entry):
+    message = "Use a public documentation URL without private addresses or credentials."
+    try:
+        parts = urlsplit(entry["url"])
+        # Accessing port also validates its range and format.
+        port = parts.port
+    except ValueError:
+        raise Invalid(message) from None
+    if (parts.scheme not in ("http", "https") or not parts.hostname or not public_host(parts.hostname)
+            or port == 0 or parts.username is not None or "\\" in entry["url"]
+            or any(char.isspace() for char in entry["url"])):
+        raise Invalid(message)
+    for key, _ in parse_qsl(parts.query, keep_blank_values=True) + parse_qsl(parts.fragment):
+        key = key.casefold().replace("-", "_")
+        if (key in {"key", "sig", "pwd", "auth", "authorization", "key_pair_id"}
+                or any(word in key for word in ("token", "signature", "credential", "password", "secret",
+                                                "api_key", "apikey", "access_key", "subscription_key"))):
+            raise Invalid(message)
+    try:
+        checked = date.fromisoformat(entry["checked"])
+    except ValueError:
+        raise Invalid("Use YYYY-MM-DD for the date checked.") from None
+    if checked.isoformat() != entry["checked"]:
+        raise Invalid("Use YYYY-MM-DD for the date checked.")
+
+
+def map_references(ids, selected_versions):
+    return ", ".join(f"{key} (rule {selected_versions[key]})" if key in selected_versions else key for key in ids)
+
+
+def page_map_entry(entry, fields, candidates, selected, selected_versions):
+    if isinstance(entry, dict) and "prompt" not in entry:
+        fields = {key: label for key, label in fields.items() if key != "prompt"}
+    check_fields(entry, ("title", *(key for key in fields if key != "kpis")), ("kpis",))
+    ids = entry["kpis"]
+    allowed = selected if "prompt" in entry else candidates
+    if (not isinstance(ids, list) or not ids or len(ids) > 100
+            or any(not isinstance(key, str) or key not in allowed for key in ids)
+            or len(set(ids)) != len(ids)):
+        raise Invalid("List audited KPI IDs for a page. Use only selected IDs with a draft change.")
+    return dict(entry, kpis=map_references(ids, selected_versions)), fields
+
+
+def grouped_sheets(data, title, groups, metrics):
+    sheets = []
+    page = []
+    for group in groups:
+        if page and metrics is not None and page_layout(metrics, data, title, page + [group], "")[-1] < 9:
+            sheets.append((title, page, ""))
+            page = []
+        page.append(group)
+    if page:
+        sheets.append((title, page, ""))
+    return sheets
+
+
+def discovery_sheets(data, choices, metrics):
+    discovery = data["discovery"]
+    with_cards = "decisionCards" in data
+    has_limit = with_cards and isinstance(discovery, dict) and "researchLimit" in discovery
+    check_fields(discovery, ("researchLimit",) if has_limit else (), DISCOVERY)
+    if with_cards and (not discovery["journeys"] or not discovery["story"]):
+        raise Invalid("Describe at least one user journey and one business story. Record unknowns and limits.")
+    if with_cards and not discovery["research"] and not has_limit:
+        raise Invalid("Give the researchLimit when public research is unavailable.")
+    sheets = []
+    if has_limit:
+        sheets.append(("Research limits", (("", discovery, {"researchLimit": "What limited research"}),), ""))
+    candidates = {}
+    offered = {}
+    performance = set()
+    mapped = set()
+    selected = {entry["id"]: entry["title"] for entry in data["recommendations"]}
+    selected_versions = {entry["id"]: entry["version"] for entry in data["recommendations"]} if with_cards else {}
+    # Research comes before the audit on paper. Its links can be checked after the audit.
+    research_ids = []
+    for section, (label, fields) in DISCOVERY.items():
+        entries = discovery[section]
+        if not isinstance(entries, list) or len(entries) > 100:
+            raise Invalid(f"Use up to 100 entries for {section}.")
+        groups = []
+        for entry in entries:
+            labels = fields
+            if with_cards and section == "candidates":
+                labels = {**labels, **AUDIT_QUESTIONS}
+            if section == "pageMap":
+                mapped_entry, labels = page_map_entry(entry, fields, candidates, selected, selected_versions)
+                mapped.update(entry["kpis"])
+                entry = mapped_entry
+            elif section == "research" and with_cards:
+                labels = dict(labels, definition="Source definition", kpis="Related KPI IDs")
+                check_fields(entry, ("title", *(key for key in labels if key != "kpis")), ("kpis",))
+                ids = entry["kpis"]
+                if (not isinstance(ids, list) or not 1 <= len(ids) <= 100
+                        or any(not isinstance(key, str) for key in ids) or len(set(ids)) != len(ids)):
+                    raise Invalid("Link each research source to distinct audited KPI IDs.")
+                research_ids.extend(ids)
+                entry = dict(entry, kpis=", ".join(ids))
+            elif section == "candidates" and isinstance(entry, dict) and "offered" in entry:
+                check_fields(entry, ("title", *labels), ("offered",))
+                if not isinstance(entry["offered"], bool):
+                    raise Invalid("Set offered to true or false.")
+            else:
+                check_fields(entry, ("title", *labels))
+            if section == "research":
+                check_citation(entry)
+            elif section == "candidates":
+                check_label_spacing(entry["id"])
+                if entry["id"] in candidates or entry["status"] not in STATUSES or entry["priority"] not in PRIORITIES:
+                    raise Invalid("Check the candidate IDs, coverage statuses, and priorities.")
+                candidates[entry["id"]] = entry["title"]
+                if entry.get("offered", entry["priority"] != "Not recommended"):
+                    if entry["status"] == "Does not apply" or entry["priority"] == "Not recommended":
+                        raise Invalid("Explain a screened-out candidate and leave it outside the offered set.")
+                    offered[entry["id"]] = entry["title"]
+                    result = "Selected" if entry["id"] in selected else "Owner declined"
+                else:
+                    result = "Not offered"
+                entry = dict(entry, review=result)
+                labels = dict(labels, review="Review status")
+                if with_cards:
+                    # Field names, access paths and collection checks belong in the register.
+                    labels = {key: value for key, value in labels.items() if key not in ("source", "coverage")}
+            elif section == "performance":
+                if entry["id"] in performance or selected.get(entry["id"]) != entry["title"]:
+                    raise Invalid("Match each performance definition to one selected KPI ID and title.")
+                performance.add(entry["id"])
+                if with_cards:
+                    labels = {key: labels[key] for key in ("id", "boundaries", "outcomes", "conditions", "response")}
+            groups.append((entry["title"], entry, labels))
+        sheets.extend(grouped_sheets(data, label, groups, metrics))
+    if offered != choices:
+        raise Invalid("Match each offered KPI ID and title to one selected or excluded recommendation.")
+    if any(key not in candidates for key in research_ids):
+        raise Invalid("Link each research source to audited KPI IDs.")
+    if not selected.keys() <= mapped:
+        raise Invalid("Include a page map entry for every selected KPI.")
+    return sheets
+
+
+def decision_sheets(data, choices, metrics):
+    cards = data["decisionCards"]
+    if not isinstance(cards, list) or len(cards) != len(choices):
+        raise Invalid("Supply one decision card per offered recommendation.")
+    audits = {entry["id"]: entry for entry in data["discovery"]["candidates"]}
+    selected = {entry["id"]: entry for entry in data["recommendations"]}
+    declined = {entry["id"]: entry for entry in data["excluded"]}
+    seen = set()
+    decision_ids = set()
+    sheets = []
+    definitions = {}
+    exclusions = []
+    for card in cards:
+        check_fields(card, ("decisionId", "id", "version", *CARD))
+        decision_id, key, version = card["decisionId"], card["id"], card["version"]
+        if not re.fullmatch(r"dc(?:0[1-9]|[1-9][0-9]+)", decision_id) or decision_id in decision_ids:
+            raise Invalid("Use distinct decision IDs in the form dc01, dc02, ... dc100.")
+        if key not in choices or key in seen:
+            raise Invalid("Match each decision card to one distinct offered KPI.")
+        check_label_spacing(version)
+        seen.add(key)
+        decision_ids.add(decision_id)
+        audit = audits[key]
+        result = "Selected" if key in selected else "Owner declined"
+        title = f"{decision_id} · {choices[key]}"
+        subtitle = f"KPI {key}   /   Rule version {version}   /   {result}"
+        details = dict(card, coverage=audit["status"])
+        groups = (("Recommendation", details, {"coverage": "Existing coverage", **CARD}),)
+        sheets.append((title, groups, subtitle))
+        if key in selected:
+            definition = selected[key]
+            settled = definition["version"]
+            subtitle = f"{decision_id}   /   Rule version {settled}"
+            if settled != version:
+                if definition.get("revisedFrom") != version or "notes" not in definition:
+                    raise Invalid("Link the revised rule to its offered version and record the owner's change in notes.")
+                subtitle += f"   /   Offered as {version}"
+            elif "revisedFrom" in definition:
+                raise Invalid("Use revisedFrom only when the selected and offered rule versions differ.")
+            groups = (("Selected definition", definition, FINAL_RULE),
+                      ("Where it applies", definition, FINAL_DISPLAY))
+            definitions.setdefault(definition["category"], []).append((f"{key} · {choices[key]}", groups, subtitle))
+        else:
+            exclusions.append((title, {"rule": f"{key} · Rule version {version}", "reason": declined[key]["reason"]},
+                               {"rule": "KPI and rule", "reason": "Owner chose No"}))
+    for category_sheets in definitions.values():
+        sheets.extend(category_sheets)
+    sheets.extend(grouped_sheets(data, "Excluded recommendations", exclusions, metrics))
+    return sheets
+
+
+def report_sheets(data, metrics=None):
+    """Validate the input and return the ordered content without creating a document."""
+
+    with_cards = isinstance(data, dict) and "decisionCards" in data
+    final_format = isinstance(data, dict) and "excluded" in data
+    has_recommendations = isinstance(data, dict) and ("recommendations" in data or "appType" in data or final_format)
     text_fields = ("project", "version", *CONTEXT)
     other_fields = ("fictional", "tasks")
-    if current_format:
+    if has_recommendations:
         text_fields += ("appType",)
         other_fields += ("recommendations",)
+    if final_format:
+        other_fields += ("excluded",)
+        if "discovery" in data:
+            other_fields += ("discovery",)
+    if with_cards:
+        if not final_format or "discovery" not in data:
+            raise Invalid("Include the discovery, selected and excluded records with decision cards.")
+        other_fields += ("decisionCards",)
     check_fields(data, text_fields, other_fields)
+    if final_format:
+        check_label_spacing(data["version"])
     if not isinstance(data["fictional"], bool):
         raise Invalid("Set fictional to true or false.")
     if not isinstance(data["tasks"], list) or not 1 <= len(data["tasks"]) <= 100:
         raise Invalid("Supply 1 to 100 task sheets.")
     recommendations = data.get("recommendations", [])
-    if not isinstance(recommendations, list) or len(recommendations) > 100:
-        raise Invalid("Use a list of up to 100 recommendations in priority order.")
-    total = len(data["tasks"]) + len(recommendations)
-    output = io.BytesIO()
-    pdf = Canvas(output, pagesize=(612, 792), invariant=1, pageCompression=1)
-    pdf.setTitle("Web KPI System - Phase 1")
-    pdf.setAuthor("Web KPI System")
-    for number, task in enumerate(data["tasks"], 1):
+    excluded = data.get("excluded", [])
+    if not isinstance(recommendations, list) or not isinstance(excluded, list):
+        raise Invalid("Supply a list for each set of recommendations.")
+    if len(recommendations) + len(excluded) > 100:
+        raise Invalid("Supply up to 100 recommendations in total.")
+    sheets = []
+    for task in data["tasks"]:
         check_fields(task, ("title", *TRAIL, *FINDINGS))
         groups = (("", data, CONTEXT), ("What happened", task, TRAIL), ("What we know", task, FINDINGS))
-        draw_page(pdf, data, task["title"], groups, number, total)
+        choices = f"Selected for definition: {len(recommendations)}    /    Excluded: {len(excluded)}" if final_format else ""
+        sheets.append((task["title"], groups, choices))
     identifiers = set()
     for priority, kpi in enumerate(recommendations, 1):
-        check_fields(kpi, ("id", "title", "version", *MEASURE, "category", "page", "source", *PLAN))
-        pair = (kpi["id"], kpi["version"])
-        if pair in identifiers:
-            raise Invalid("Use one recommendation per KPI identifier and version.")
-        identifiers.add(pair)
+        if final_format:
+            fields = ("id", "title", "version", *RULE, *DISPLAY, *CHECK)
+            if with_cards:
+                fields += ("timezone", "filters", "sourceSummary", "calculation")
+                if isinstance(kpi, dict):
+                    fields += tuple(key for key in ("notes", "revisedFrom") if key in kpi)
+            check_fields(kpi, fields)
+            check_label_spacing(kpi["version"])
+            subtitle = f"Selected for definition   /   Rule version {kpi['version']}"
+            groups = (("", kpi, RULE), ("Where it applies", kpi, DISPLAY), ("How to check it", kpi, CHECK))
+        else:
+            check_fields(kpi, ("id", "title", "version", *MEASURE, "category", "page", "source", *PLAN))
+            subtitle = f"Priority {priority}   /   Rule version {kpi['version']}   /   Earlier proposal"
+            groups = (("", kpi, MEASURE), ("Where it applies", dict(kpi, scope=data["scope"]), DETAILS),
+                      ("Changes to review", kpi, PLAN))
+        record_identifier(kpi, identifiers, final_format)
         title = kpi["id"] + " · " + kpi["title"]
-        subtitle = f"Priority {priority}   /   Rule version {kpi['version']}   /   Pending review in phase 2"
-        groups = (("", kpi, MEASURE), ("Where it applies", dict(kpi, scope=data["scope"]), DETAILS),
-                  ("Changes to review", kpi, PLAN))
-        draw_page(pdf, data, title, groups, len(data["tasks"]) + priority, total, subtitle)
+        if not with_cards:
+            sheets.append((title, groups, subtitle))
+    for start in range(0, len(excluded), EXCLUDED_PER_PAGE):
+        values = {}
+        for number, item in enumerate(excluded[start:start + EXCLUDED_PER_PAGE], start + 1):
+            fields = ("id", "title", "reason") if with_cards or isinstance(item, dict) and "reason" in item else ("id", "title")
+            check_fields(item, fields)
+            record_identifier(item, identifiers, final_format=True)
+            note = " - " + item["reason"] if "reason" in item else ""
+            values[f"excluded row {number}"] = f"{item['id']} · {item['title']}{note}"
+        groups = (("", values, dict.fromkeys(values, "Owner chose No")),)
+        if not with_cards:
+            sheets.append(("Excluded recommendations", groups, ""))
+    if "discovery" in data:
+        choices = {entry["id"]: entry["title"] for entry in recommendations + excluded}
+        discovery = discovery_sheets(data, choices, metrics)
+        if with_cards:
+            sheets.extend(decision_sheets(data, choices, metrics))
+        sheets.extend(discovery)
+    return sheets
+
+
+def render(data):
+    from reportlab.pdfgen.canvas import Canvas
+
+    output = io.BytesIO()
+    pdf = Canvas(output, pagesize=(612, 792), invariant=1, pageCompression=1)
+    sheets = report_sheets(data, metrics=pdf)
+    pdf.setTitle("Web KPI System - Phase 1")
+    pdf.setAuthor("Web KPI System")
+    for number, (title, groups, subtitle) in enumerate(sheets, 1):
+        draw_page(pdf, data, title, groups, number, len(sheets), subtitle)
     pdf.save()
     return output.getvalue()
 
 
+def markdown_text(value):
+    """Keep private input literal, including Markdown, HTML and automatic links."""
+    if not re.search(r"[\\\x60*_\[\]<>|~!#@&:]|www\.", value, re.IGNORECASE):
+        return value
+    longest = max((len(run) for run in re.findall(r"\x60+", value)), default=0)
+    fence = chr(96) * (longest + 1)
+    return f"{fence} {value} {fence}"
+
+
+def render_register(data, register_name="KPI-REGISTER.md"):
+    """Return the private register for the same validated input as the current PDF."""
+    report_sheets(data)
+    if "decisionCards" not in data:
+        raise Invalid("Use the current decision-card input to generate a matching register.")
+    version = markdown_text(data["version"])
+    parts = [f"# {markdown_text(data['project'])} · Phase 1 KPI register",
+             f"Private · Report version {version} · Owner approval pending"]
+    if data["fictional"]:
+        parts.append("Fictional review. All results and examples are fictional.")
+
+    def rows(entry, fields):
+        lines = []
+        for key, label in fields.items():
+            if key not in entry:
+                continue
+            value = entry[key]
+            if key == "url":
+                # Only URLs checked as public citations can become active links.
+                value = "<" + quote(value, safe=":/?#[]@!$&'()*+,;=%") + ">"
+            else:
+                if isinstance(value, list):
+                    value = ", ".join(value)
+                value = markdown_text(value)
+            lines.append(f"- **{label}** · {value}")
+        parts.append("\n".join(lines))
+
+    def heading(label, count):
+        parts.append(f"## {label} ({count})")
+
+    def entry_title(value):
+        parts.append("### " + markdown_text(value))
+
+    rows(data, {"appType": "Application type", **CONTEXT})
+    heading("Task checks", len(data["tasks"]))
+    for task in data["tasks"]:
+        entry_title(task["title"])
+        rows(task, {**TRAIL, **FINDINGS})
+
+    discovery = data["discovery"]
+    if "researchLimit" in discovery:
+        rows(discovery, {"researchLimit": "Research limits"})
+    audits = {entry["id"]: entry for entry in discovery["candidates"]}
+    cards = {entry["id"]: entry for entry in data["decisionCards"]}
+    selected = {entry["id"]: entry for entry in data["recommendations"]}
+    declined = {entry["id"]: entry for entry in data["excluded"]}
+
+    for section, (label, fields) in DISCOVERY.items():
+        entries = discovery[section]
+        heading(label, len(entries))
+        for entry in entries:
+            entry_title(entry["title"])
+            labels = fields
+            if section == "research":
+                labels = dict(labels, definition="Source definition", kpis="Related KPI IDs")
+            if section == "pageMap":
+                versions = {key: rule["version"] for key, rule in selected.items()}
+                entry = dict(entry, kpis=map_references(entry["kpis"], versions))
+            if section == "candidates":
+                key = entry["id"]
+                disposition = "Not offered"
+                if key in cards:
+                    disposition = "Selected" if key in selected else "Owner declined"
+                entry = dict(entry, result=disposition)
+                labels = {**labels, **AUDIT_QUESTIONS, "result": "Review status"}
+                if key in cards:
+                    entry.update(decisionId=cards[key]["decisionId"], version=cards[key]["version"])
+                    labels = dict(labels, decisionId="Decision ID", version="Rule version")
+            rows(entry, labels)
+
+    heading("Decision cards", len(cards))
+    for key, card in cards.items():
+        entry_title(f"{card['decisionId']} · {audits[key]['title']}")
+        rows(dict(card, coverage=audits[key]["status"], result="Yes" if key in selected else "No"),
+             {"id": "KPI ID", "version": "Rule version", "coverage": "Existing coverage", **CARD, "result": "Owner choice"})
+
+    heading("Selected definitions", len(selected))
+    categories = {}
+    for entry in selected.values():
+        categories.setdefault(entry["category"], []).append(entry)
+    for category, entries in categories.items():
+        entry_title(category)
+        for entry in entries:
+            card = cards[entry["id"]]
+            parts.append("#### " + markdown_text(f"{card['decisionId']} · {entry['id']} · {entry['title']}"))
+            rows(entry, {"version": "Rule version", "revisedFrom": "Originally offered rule version",
+                         **FINAL_RULE, **FINAL_DISPLAY, "calculation": "Detailed calculation",
+                         "source": "Source fields and access", "status": "Current tracking", "notes": "Confirmed notes",
+                         "test": "Acceptance test"})
+            parts.append("**Draft implementation prompt**")
+            reference = markdown_text(f"{card['decisionId']} · {entry['id']} · {entry['title']} · Rule version {entry['version']}")
+            parts.append(
+                f"> Attach {markdown_text(register_name)} for {markdown_text(data['project'])}, report version {version}. "
+                f"Use {reference}. Attach the Phase 1 approval recorded in STATUS.md or its project equivalent. "
+                "Attach the Phase 2 decision that permits this local change for this rule and scope. "
+                "If an attachment or permission is missing, ask for it before editing.\n>\n"
+                f"> Use the selected calculation, source, time zone, and exclusions in that entry. "
+                f"Population: {markdown_text(entry['population'])} Audience: {markdown_text(entry['audience'])} "
+                f"Display: {markdown_text(entry['page'])}\n>\n"
+                f"> Change: {markdown_text(entry['implementation'])} Test: {markdown_text(entry['test'])}")
+
+    heading("Excluded recommendations", len(declined))
+    for key, entry in declined.items():
+        card = cards[key]
+        entry_title(f"{card['decisionId']} · {key} · {entry['title']}")
+        rows(dict(entry, version=card["version"]), {"version": "Rule version", "reason": "Owner chose No"})
+    parts.append(f"Phase 1 stays open. Ask the owner to approve the PDF and register for report version {version}. "
+                 "Get separate permission for app changes, commits, pushes, or deployment.")
+    return ("\n\n".join(parts) + "\n").encode("utf-8")
+
+
 def main(args):
-    if len(args) != 2:
-        print("Run python build_phase_one.py INPUT.json NEW.pdf")
+    if len(args) not in (2, 3):
+        print("Run python build_phase_one.py INPUT.json NEW.pdf NEW.md. For an archived input, omit NEW.md.")
         return 0 if args in (["-h"], ["--help"]) else 2
     try:
         path = Path(args[1])
         if path.suffix.lower() != ".pdf":
             raise Invalid("Use a file name that ends in .pdf.")
-        write_outputs([(path, render(read_json(args[0])))])
+        data = read_json(args[0])
+        if "decisionCards" in data and len(args) != 3:
+            raise Invalid("Give a new .md register path with the current Phase 1 PDF path.")
+        outputs = []
+        if len(args) == 3:
+            register = Path(args[2])
+            if register.suffix.lower() != ".md":
+                raise Invalid("Use a file name that ends in .md for the register.")
+            if not register.name.isprintable():
+                raise Invalid("Use a printable register file name.")
+            outputs.append((register, render_register(data, register.name)))
+        outputs.append((path, render(data)))
+        write_outputs(outputs)
     except Invalid as error:
         print(error, file=sys.stderr)
     except FileExistsError:

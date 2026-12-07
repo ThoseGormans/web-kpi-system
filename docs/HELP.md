@@ -10,7 +10,7 @@ The assistant uses your description to suggest key performance indicators (KPIs)
 
 > Use $web-kpi-system for Phase 1. I have no dashboard. Use only this project’s local code.
 >
-> Suggest 1 result to track. Show what to count, where to show it, and how to add it. Tell me when I would use it.
+> Show me one decision card. Explain what I could track, why it matters, and what my records can prove.
 
 For example, if you run a store, you might track **Paid orders awaiting shipment**. That count helps you plan what to pack today. See [how to choose the counting rule](BEGINNERS-GUIDE.md#from-a-feature-to-your-first-kpi).
 
@@ -24,7 +24,9 @@ If a field is missing, the assistant explains what it would help you measure. Yo
 
 Open `KPI-FINDINGS.pdf` in your private review folder. This report shows what your app tracks, which KPIs to add, and where to show them. Use the matching `KPI-REGISTER.md` for each rule, change, and test.
 
-Phase 1 includes both files, even for an app with no KPIs. A new rule starts as **Pending**. Your full or guided review includes phase 1.
+The files are ready for review after you answer each recommendation and finish each selected definition. They use the same report version. Use a card number such as **dc01** to find the same choice in both files. If you decline every recommendation, the files show those exclusions. You can still approve the report.
+
+The assistant asks for approval of the exact report version. Until you approve, Phase 1 stays open. To change a definition, tell the assistant what to correct. It will give you a revised PDF and register to review.
 
 If you requested only an audit, check, plan, or dashboard, ask **Run phase 1 only** to get the report.
 
@@ -34,7 +36,7 @@ If export is restricted, the assistant explains which details it can share. If i
 
 Name the page and the KPI. For example, ask **Expand idle carts on the owner’s Carts page. Show time bands, item counts, and checkout state.**
 
-The assistant identifies the fields your app already has. It links the detailed rules to the main KPI and names the required app changes. You can review these choices in phase 2.
+The assistant identifies the fields your app already has. It links the detailed rules to the main KPI and names the required app changes. A change to an approved definition requires a revised report. Phase 2 uses the approved version.
 
 ## When does my application change?
 
@@ -158,7 +160,13 @@ No. Your download includes hidden measures and values for every period. Share it
 
 Yes. Say **Use local evidence only**.
 
-When you permit public research, the assistant uses generic search terms. It records the source and date. An external example cannot establish what your project tracks or set an approved target.
+Phase 1 normally checks official guidance for general app health and the tasks your app supports. The assistant searches with generic terms. It records each source link, date, definition, and reason it fits. Your project evidence determines what the app actually tracks. If you request a local-only review, missing public research remains a stated limitation.
+
+## Can I start with the user experience and leave the report for later?
+
+Yes. For example, ask **Help me decide whether search needs work. Check the journey first. Leave the PDF for later.**
+
+The assistant checks when the results for the current search become usable. An empty result can count if the app confirms it. A successful server response alone cannot show what the user saw. The assistant explains one recommendation and waits for your choice. It keeps Phase 1 open when you defer the report.
 
 ## Why does the report say “STE conformance unverified”?
 

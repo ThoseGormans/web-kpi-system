@@ -2,11 +2,15 @@
 
 ## Establish the scope
 
-Start with the owner's description of the app. If it is missing, ask what people use the app to do. Use the answer to choose the [starting measures](selection.md).
+Start with the owner's description and the evidence you may read. Ask what people use the app to do only if the purpose remains unclear.
 
 Read the project instructions, approved definitions, and available reports. Identify the environment, source version, clients, user roles, and tasks.
 
-Prefer the local application and synthetic test data. Disable external effects before you test an action. If you cannot isolate the action, examine the available evidence without submitting the request.
+Map the people who use the app and the people who operate it. List the units the app can count. For example, one person may use several accounts. Several accounts may share one household and its properties. Check the keys and access scope before joining records.
+
+For each main journey, trace the starting action, the intended result, and the evidence that the result became usable or was saved. Include journeys that have no dashboard tile. Compare current tracking with [measures from research](selection.md) and [user experience measures](performance.md).
+
+Prefer permitted local evidence and fictional test data. Phase 1 can identify missing measurements without changing the app. Obtain applicable authorization before installing tools, changing instrumentation, or starting hosted tests. If an action could affect real records, examine the evidence without submitting it.
 
 For a full review, compare routes in the source code with navigation in the running application. Include dialogs, alternate paths, and role restrictions that affect a task.
 
@@ -87,7 +91,7 @@ Use the [source procedure](sources.md) for each existing calculation. Include th
 
 Report the number examined and the total discovered. State when the total is unknown.
 
-Use these findings in the [Phase 1 report](phase-1.md). Include the existing measures and recommended high-level KPIs for this app. Link each recommendation to the page, source, proposed change, and expected test result.
+Use these findings to prepare the [Phase 1 interview and report](phase-1.md). In the final report, include the existing measures, completed definitions, and separate list of excluded recommendations. Link each selected KPI to its page, source, proposed change, and expected test result.
 
 With only a public URL, report visible actions and labels. Leave hidden calculations, saved outcomes, and private dashboards unverified.
 

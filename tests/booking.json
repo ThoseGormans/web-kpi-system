@@ -1,7 +1,7 @@
 {
   "project": "Cedar Classes",
   "scope": "Owner · Class bookings · June 1 to 7, 2026 · Coordinated Universal Time (UTC)",
-  "version": "2",
+  "version": "4",
   "appType": "Class booking service",
   "fictional": true,
   "coverage": "We read the owner's notes (E1) and booking list (E2). We had no access to screens, code, or live bookings.",
@@ -18,6 +18,13 @@
       "next": "Look for a record of each booking attempt. See if each confirmation points to the attempt."
     }
   ],
+  "excluded": [
+    {
+      "id": "B3",
+      "title": "Visits to the booking form",
+      "reason": "The owner wants to measure booking outcomes first."
+    }
+  ],
   "recommendations": [
     {
       "id": "B1",
@@ -27,10 +34,21 @@
       "status": "New measure. The booking list (E2) shows 3 confirmed bookings this week.",
       "definition": "Count each booking once in the week of its first confirmation. Use Monday to Sunday in Coordinated Universal Time (UTC).",
       "page": "Proposed page for the owner. Find the private booking summary and see who can open it.",
-      "source": "Use the owner's full booking list. In E2, bookingKey identifies a booking and confirmedAt gives the confirmation time. Verify the first confirmation time in the app.",
+      "sourceSummary": "The owner's confirmation list gives a booking number and date for each entry.",
+      "source": "In E2, bookingKey identifies the booking and confirmedAt records confirmation. Verify owner scope and first confirmation against complete booking history.",
+      "calculation": "Scope the history to the authenticated owner. Group by bookingKey and take the earliest confirmedAt. Count those first times within the UTC week, including its start and excluding the next Monday.",
       "implementation": "On the server, select this owner's bookings by first confirmation time. Count each booking identifier once. Show the total and the week.",
       "test": "Expect 3 for E2. Add a repeated booking, another owner's booking, and a June 8 booking. The count must stay 3.",
-      "action": "Use the count to decide which classes need more sessions."
+      "population": "Bookings for this owner's classes.",
+      "period": "Monday through Sunday in UTC.",
+      "timezone": "UTC, chosen by the owner in E1.",
+      "filters": "Choose the week. Class, venue, and region are unavailable in E2.",
+      "audience": "The class owner.",
+      "exclusions": "Exclude other owners and repeated confirmations.",
+      "gap": "Confirm how the live service stores first confirmations before implementing this rule.",
+      "example": "Three different first confirmations in the same week count as 3 bookings.",
+      "action": "Compare weekly demand before adding sessions. Checking individual classes also requires their schedules and capacity.",
+      "notes": "The owner chose one reporting week and a private view for both selected KPIs."
     },
     {
       "id": "B2",
@@ -40,10 +58,180 @@
       "status": "Missing data. We cannot count attempts or match them to confirmed bookings.",
       "definition": "Count each attempt once in its start week in Coordinated Universal Time (UTC). What percentage had a confirmation within 24 hours of starting? Wait 24 hours after the week ends.",
       "page": "Proposed page for the owner. Show results on the private booking summary. With approval, record when people start the public booking form.",
-      "source": "Look for a saved attempt identifier and start time. If either is missing, propose recording it and linking the confirmation to that attempt.",
+      "sourceSummary": "A list of booking starts linked to confirmations is needed. The available list contains only confirmations.",
+      "source": "Verify an attempt key, owner scope, start timestamp, and a confirmation linked to each completed attempt. E2 supplies no starts.",
+      "calculation": "Group eligible starts by distinct attempt within the UTC week. Count attempts with a linked confirmation from start through 24 hours later. Divide by eligible starts and multiply by 100. Wait until every attempt has its full follow-up.",
       "implementation": "After approval, keep the same attempt identifier for retries. Match confirmations to attempts. Divide completed attempts by all eligible attempts and multiply by 100.",
       "test": "With 4 attempts and 2 timely confirmations, expect 50%. If records are missing, show Unknown. If nobody started a booking, there is no rate.",
+      "population": "Booking attempts for this owner's classes.",
+      "period": "Start week in UTC, plus 24 hours to finish.",
+      "timezone": "UTC, chosen by the owner in E1.",
+      "filters": "Choose the start week. Class and venue filters need more evidence.",
+      "audience": "The class owner.",
+      "exclusions": "Exclude retries and other owners' attempts.",
+      "gap": "The available records contain no attempts.",
+      "example": "Two timely confirmations from 4 distinct attempts give 50%.",
       "action": "Test the form if the rate falls. Compare weeks only when both have complete records."
     }
-  ]
+  ],
+  "decisionCards": [
+    {
+      "decisionId": "dc01",
+      "id": "B1",
+      "version": "1",
+      "meaning": "How many bookings did people finish this week? Compare demand before adding sessions.",
+      "track": "Count a booking once when the service first confirms it.",
+      "example": "Imagine three bookings. Sending one confirmation twice still gives three bookings.",
+      "filters": "Choose a week for this owner's classes. The list has no class or venue names.",
+      "expansions": "A class breakdown could guide scheduling if class and capacity records become available.",
+      "audience": "The class owner, viewing only their own bookings.",
+      "source": "The owner supplied a list of bookings first confirmed during one week.",
+      "gap": "The way the live service records a first confirmation still needs a check."
+    },
+    {
+      "decisionId": "dc02",
+      "id": "B2",
+      "version": "1",
+      "meaning": "How often do people finish a booking they start? A drop could prompt a form review.",
+      "track": "Compare distinct starts with those that reach confirmation within 24 hours.",
+      "example": "Imagine four attempts and two timely confirmations. The completion rate would be 50%.",
+      "filters": "Choose the week the booking started. The owner's reporting week uses UTC.",
+      "expansions": "If starts become available, compare classes with enough attempts to interpret the difference.",
+      "audience": "The class owner, viewing their own classes.",
+      "source": "The owner has confirmations. A linked record for each start is still needed.",
+      "gap": "The current completion rate is unknown because the records omit starts."
+    },
+    {
+      "decisionId": "dc03",
+      "id": "B3",
+      "version": "1",
+      "meaning": "How often is the booking form opened? That could help explain low demand.",
+      "track": "Count each recorded opening of the booking form, including repeat openings.",
+      "example": "Imagine one visitor opens the form twice. That gives two views.",
+      "filters": "Choose the form and reporting week. No view records were supplied.",
+      "expansions": "Compare views with starts if both become available for the same period.",
+      "audience": "The owner of the booking form.",
+      "source": "Page-view records would supply the count.",
+      "gap": "The owner supplied no page-view records. The number of views remains unknown."
+    }
+  ],
+  "discovery": {
+    "journeys": [
+      {
+        "title": "Book a place in a class",
+        "actors": "A visitor selects a class. The owner reviews bookings.",
+        "goal": "Reserve a place and see that the booking succeeded.",
+        "start": "The visitor starts filling in the booking form.",
+        "ready": "The service saves the booking and the visitor receives a usable confirmation.",
+        "evidence": "E1 describes form submission. E2 lists saved confirmations. The visitor's screen was unavailable."
+      }
+    ],
+    "research": [
+      {
+        "title": "Square · Booking status",
+        "url": "https://developer.squareup.com/reference/square/enums/BookingStatus",
+        "checked": "2026-12-06",
+        "definition": "Square distinguishes a booking awaiting acceptance from one the seller has accepted.",
+        "fit": "Use confirmation as the outcome for this class service. E1 and E2 supply the local evidence.",
+        "kpis": ["B1"]
+      },
+      {
+        "title": "Google Analytics · Traffic acquisition report",
+        "url": "https://support.google.com/analytics/answer/12923437",
+        "checked": "2026-12-06",
+        "definition": "Its session key event rate measures the share of sessions that included a chosen event.",
+        "fit": "Use the idea of a defined starting group. A booking attempt is the relevant unit for this owner's question.",
+        "kpis": ["B2"]
+      },
+      {
+        "title": "Google Analytics · Pages and screens report",
+        "url": "https://support.google.com/analytics/answer/12926732",
+        "checked": "2026-12-06",
+        "definition": "Page views count repeat openings of a page.",
+        "fit": "This rule explains why form views can exceed the number of people trying to book.",
+        "kpis": ["B3"]
+      }
+    ],
+    "candidates": [
+      {
+        "id": "B1",
+        "title": "Weekly confirmed bookings",
+        "question": "How many bookings did this owner's classes receive?",
+        "outcome": "The service confirms a booking for the first time.",
+        "status": "Can calculate",
+        "priority": "Core",
+        "rule": "The owner reports no booking count in E1.",
+        "source": "E2 contains bookingKey and confirmedAt for one owner's classes.",
+        "coverage": "E1 identifies E2 as the week's complete first confirmations. E2 has three distinct booking keys.",
+        "gap": "The live source was unavailable. Verify first-confirmation storage and the owner filter before implementation.",
+        "decision": "Select the count to help the owner decide whether session capacity needs review.",
+        "risk": "A repeated notice from an earlier booking could inflate the count."
+      },
+      {
+        "id": "B2",
+        "title": "Booking completion rate",
+        "question": "What share of booking starts reaches confirmation within a day?",
+        "outcome": "A booking attempt reaches a linked confirmation within 24 hours of starting.",
+        "status": "Data missing",
+        "priority": "Core",
+        "rule": "E1 reports no completion rate.",
+        "source": "E2 provides confirmations but no attempt key or start timestamp.",
+        "coverage": "The owner supplied one week of confirmations and no list of starts.",
+        "gap": "Check whether starts and linked confirmations exist before measuring a rate.",
+        "decision": "Select this rule because it can help the owner decide when to investigate the form.",
+        "risk": "Using only confirmations would hide people who left before finishing."
+      },
+      {
+        "id": "B3",
+        "title": "Visits to the booking form",
+        "question": "How often did visitors open the form?",
+        "outcome": "The booking form opens and a view is recorded.",
+        "status": "Unknown",
+        "priority": "Supporting",
+        "rule": "A matching report was not found in the sources checked. Existing page tracking remains unverified.",
+        "source": "Neither E1 nor E2 establishes whether the site records page views.",
+        "coverage": "No view history or site configuration was available.",
+        "gap": "Check whether page tracking exists and whether it covers the owner's form.",
+        "decision": "Offer this supporting measure to explain how often people open the form.",
+        "risk": "One visitor can open the form more than once."
+      },
+      {
+        "id": "B4",
+        "title": "Time to a usable confirmation",
+        "question": "How long does someone wait to see a usable confirmation?",
+        "outcome": "The visitor can see a usable confirmation for the submitted booking.",
+        "status": "Unknown",
+        "priority": "Supporting",
+        "offered": false,
+        "rule": "E1 describes the form but provides no timing rule.",
+        "source": "Only a confirmation timestamp is available in E2.",
+        "coverage": "The review could not observe a visitor's start or visible result.",
+        "gap": "Verify both points on the same visitor attempt.",
+        "decision": "Defer this diagnostic until the owner sees a delay worth investigating.",
+        "risk": "A saved time alone cannot show when the visitor saw a usable result."
+      }
+    ],
+    "story": [
+      {
+        "title": "What one week can tell the class owner",
+        "comparison": "One booking was confirmed on June 2 and two on June 5. There were three that week.",
+        "observation": "E2 records all three confirmations. No earlier week or attempt count was supplied.",
+        "interpretation": "Friday had one more confirmation than Tuesday. One week cannot establish a change in demand.",
+        "breakdown": "Venue country, state, and city are unavailable. All 3 bookings have Unknown venue geography.",
+        "decision": "Review another complete week and class capacity before adding a session.",
+        "limits": "A visitor's home address cannot establish the class venue. The reason for the daily difference is unknown."
+      }
+    ],
+    "pageMap": [
+      {
+        "title": "Weekly bookings for the owner",
+        "sourcePage": "Public booking form and the service that saves confirmations.",
+        "displayPage": "Proposed private booking summary. The live page was unavailable.",
+        "audience": "The signed-in class owner, for their own classes.",
+        "kpis": ["B1", "B2"],
+        "prompt": "Draft only. Use the selected rules on the private summary after the owner approves implementation."
+      }
+    ],
+    "performance": []
+  }
 }

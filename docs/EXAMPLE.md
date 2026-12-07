@@ -36,7 +36,7 @@ The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had 
 
 ## From the recommendation to the app
 
-The app handles repair requests. Phase 1 recommends W2 for the manager’s daily staffing count and documents W1 as the current website rule.
+The app handles repair requests. Phase 1 recommends W2 for the manager’s daily staffing count and documents W1 as the current website rule. This evidence packet shows the proposed measure. An owner running Phase 1 still needs to select it, define it, and approve the final report version.
 
 **Draft implementation prompt for W2**
 
@@ -48,7 +48,7 @@ The app handles repair requests. Phase 1 recommends W2 for the manager’s daily
 
 | Phase | Handoff for this example |
 | --- | --- |
-| 2. Review | Review [decision D-01](#pending-decision-d-01) for W2, version 1. The decision remains pending. |
+| 2. Review | After report approval, use W2 version 1 to review [decision D-01](#pending-decision-d-01). Decide which reports should change. |
 | 3. Implement | With authorization, apply the W2 prompt to the named manager page. Preserve any separate support measure. |
 | 4. Validate | Recalculate the expected 2 from saved records. Test the time boundary, retries, and another workspace. Record differences and retest fixes. |
 | 5. Release | Ask which environment the owner authorizes for user testing. Record the tested version and the manager’s expected result. |
@@ -104,10 +104,10 @@ I checked sentence length and the terms from the app. I did not check every word
 
 Include midnight at the start of the selected UTC day. Exclude midnight at the start of the next day. Recalculate earlier website totals with W2 or mark the rule change on the chart.
 
-**Will you approve W2 for both staffing reports?**
+**If you approve the Phase 1 report, should the plan use W2 for both staffing reports?**
 
 You can also keep the current rules, request a revision, defer the decision, or reject W2.
 
-Approval covers only the staffing definition. The support measure and the full plan remain open. Application changes require separate authorization.
+This decision covers the plan for the two staffing reports. Application changes require separate authorization.
 
 [Back to Web KPI System](../README.md)

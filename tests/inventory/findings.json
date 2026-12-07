@@ -1,7 +1,7 @@
 {
   "project": "Maple Home",
   "scope": "Household owner · Local records for June 2026. Exclude July 1 at 00:00 Coordinated Universal Time (UTC) and later.",
-  "version": "P1.2",
+  "version": "P1.3",
   "appType": "Household inventory",
   "fictional": true,
   "coverage": "We examined all 3 tasks and all 4 sources. We could not verify the app version, screens, code, or access controls.",
@@ -38,6 +38,7 @@
       "next": "Find the accepted job for this household and request. Make sure it finished and the owner can open the file."
     }
   ],
+  "excluded": [],
   "recommendations": [
     {
       "id": "I1",
@@ -50,6 +51,12 @@
       "source": "E2 lists the household, item identifier, archive state, and cutoff for each saved item. Compare the total with E1.",
       "implementation": "On the server, identify the owner's household. Read all its saved items at the cutoff. Count each active item once and show the count and cutoff.",
       "test": "E2 has 4 items. Exclude 1 archived item and expect 3. Ignore a matching item identifier from another household.",
+      "population": "Saved items in the owner's household.",
+      "period": "At the end of June 2026 in UTC.",
+      "audience": "The household owner.",
+      "exclusions": "Exclude archived items and other households.",
+      "gap": "The existing report's filters are unknown.",
+      "example": "Four saved items include 1 archived item. The active count is 3.",
       "action": "Compare this count with the items the owner still owns."
     },
     {
@@ -63,6 +70,12 @@
       "source": "E2 lists active items and photo links. E3 lists all stored photos for this household at the same cutoff.",
       "implementation": "On the server, match each item's links to stored photos for this household. Count each matched item once. Show the percentage and both counts.",
       "test": "Expect 2 of 3, or 66.7%. Ignore repeated links and photos in other households. If the storage list is missing, show Unknown.",
+      "population": "Active items in the owner's household.",
+      "period": "At the end of June 2026 in UTC.",
+      "audience": "The household owner.",
+      "exclusions": "Exclude archived items and other households' photos.",
+      "gap": "A stored photo does not establish image quality.",
+      "example": "Two of 3 active items have a stored photo. Coverage is 66.7%.",
       "action": "Find the item that has no stored photo."
     },
     {
@@ -76,6 +89,12 @@
       "source": "E4 lists requests. Match each request to an accepted job, its output file, and a successful read. Use the same household for each match.",
       "implementation": "With approval, record whether each job finished and the owner could open its file. Show the rate only for this household when both counts are complete.",
       "test": "With only E4, show Unknown. With 2 accepted requests and 1 readable file, expect 50%. Exclude the July 1 request.",
+      "population": "Accepted household export jobs.",
+      "period": "Jobs accepted in June 2026 in UTC.",
+      "audience": "The household owner.",
+      "exclusions": "Exclude retries and other households' jobs.",
+      "gap": "The log cannot prove a job produced a readable file.",
+      "example": "If 1 of 2 accepted jobs produced a readable file, the rate would be 50%.",
       "action": "Examine any failed job or file that the owner cannot open."
     }
   ]

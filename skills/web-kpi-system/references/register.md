@@ -1,10 +1,32 @@
 # KPI register
 
-The register is the list of existing and proposed key performance indicators (KPIs). Keep 1 entry for each distinct definition. Give each entry a permanent identifier (ID).
+The private register preserves the research, audit, business decision cards, selected KPI definitions, and owner exclusions for one report version. Use the [package builder](phase-1.md#build-the-private-pdf) to generate it with the PDF from the same input.
 
 Copy only evidence that the readers may receive. Mark restricted details as omitted. A fictional example cannot establish the current rule.
 
-Record the app description, type, audience, and scope at the top. In Phase 1, show the existing measures and a short list of high-level recommendations. Include useful recommendations even when required data is missing.
+Put the report version, app description, type, audience, period, scope, and evidence references at the top. Use the same version and scope in the PDF.
+
+## Record the Phase 1 interview
+
+Keep the recommendation queue and unfinished answers in the private review notes. Follow the [Phase 1 interview](phase-1.md). A **Yes** starts definition of the current KPI. A **No** records an exclusion for the version offered. An unanswered card stays open.
+
+Save the active decision card ID, its permanent KPI ID, rule version, confirmed settings, earlier notes, and next question. For chat-only reviews, leave a checkpoint in the conversation. To resume in a new chat, the owner supplies that checkpoint. Keep the same ID mapping across a pause, decline, reordering, or revision. Preserve the offered version and identify the settled version separately. If a note concerns another KPI, keep it with that KPI's ID. Reuse settled answers within their confirmed scope.
+
+After the last recommendation, use these sections in the register.
+
+| Section | What to enter |
+| --- | --- |
+| Journeys and page map | Give the user, operator, record type, starting action, and usable or saved outcome. Map the source and display pages to the selected rule version and draft prompt. |
+| Research | Give each public source a title, link, date checked, suggested definition, affected KPI IDs, and reason it fits this business. Record any research limit. |
+| Candidate audit | List each permanent KPI ID, name, business question, qualifying outcome, coverage classification, current rule, fields, timestamps, history, access, verification, gaps, and risk of misinterpretation. For an unsuccessful search, write **not found in the sources checked** and identify them. |
+| Existing tracking | Keep the observed rules and verification results. Link the selected definition if there is one. |
+| Decision cards | Preserve the cards in interview order. Link each stable card ID to a permanent KPI ID and rule version, including every **No**. Keep the offered meaning, example, filters, expansions, audience, sources, and gaps with the decision. |
+| Selected definitions | Include one complete entry for each KPI the owner chose to define. Group entries by category. |
+| Trends and breakdowns | Record the decision, comparable counts and periods, denominator, and permitted groups. Separate the observation from possible explanations. Give the next action or state what remains unknown. |
+| Excluded recommendations | For each **No**, give the card ID, KPI ID and name, offered version, and reason. Use **Owner declined. Reason not given.** when needed. |
+| Other important candidates | Explain why a candidate was screened out or retained only for diagnosis. Record unoffered options separately from owner decisions. |
+
+State the selected and excluded counts, including zero. A choice to exclude an existing KPI applies to this review. Keep the observed KPI in the audit. Include draft implementation prompts for selected definitions only.
 
 ## Group the register by goal
 
@@ -20,8 +42,8 @@ If you can measure only an indirect sign of success, name the sign. Explain when
 
 Start each category with a short table. Use the following columns.
 
-| ID and version | Current or proposed name | Decision and role | Where the result appears | Verification | Owner decision |
-| --- | --- | --- | --- | --- | --- |
+| Card ID | KPI ID and version | Current or proposed name | Decision and role | Where the result appears | Verification | Owner decision |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Below the table, give each entry the applicable details. Use **Unknown** for missing evidence. Use **None** only when evidence confirms absence.
 
@@ -29,33 +51,36 @@ Below the table, give each entry the applicable details. Use **Unknown** for mis
 | --- | --- |
 | Purpose | Goal, person responsible, dashboard audience, action, and limits on interpretation |
 | Origin | Task type, existing or proposed definition, related IDs, exact current labels, and source references |
-| Counting rule | Plain description, exact formula or query reference, unit, and entity counted |
+| Counting rule | Final definition in the owner's words. Give the exact reproducible calculation, unit, and counted entity in the technical entry. |
 | Population | Eligible records, filters, exclusions, access scope, and client or role differences |
 | Calculation | Source fields, keys for links and duplicates, treatment of retries, rounding, and missing values |
 | Time | Event or record timestamp, start and end boundaries, time zone, update frequency, and delay |
 | Comparison | Reference period, preferred direction if known, and impact of definition changes on past results |
-| Target | Value, source, decision date, and applicable period, or “No approved target” if the owner confirms there is none |
+| Target | Baseline, value, source, reason, decision date, and applicable period. Mark a proposed target as such. If the baseline is unknown, identify how to measure it. |
 | Evidence | Evidence IDs for collection, calculation, and display by layer |
-| Source | [Source status and instructions](sources.md) for this rule, scope, and audience. Include the read method, update time, test, and next check. |
-| Decision | Link to the decision ID and rule version |
+| Source | Name the final source in business terms. Keep the [technical source and checks](sources.md) with the fields, timestamp, read method, update time, and next check. |
+| Example | A small input and the result under this rule. Identify fictional data. |
+| Measurement gaps | Missing fields, history, access, or evidence, and the effect on the result. If no gap is known, say so. |
+| Decision and earlier notes | Link the definition to the card and rule version. Record confirmed choices and their scope. Record exact-version report approval and later implementation permission separately. |
 
 ## Describe each recommendation
 
-Use 1 entry per KPI. Start with what it counts, where the owner will see it, and what the owner can do. Give the source, calculation, and tests below that explanation.
+Use this template for each selected definition. Start with what it counts, where the owner will see it, and what the owner can do. Give the source, calculation, and tests below that explanation.
 
 | Include | What to write |
 | --- | --- |
 | Name and purpose | Identifier, rule version, category, name, decision, role, and suggested priority. |
-| Definition | Unit, entity, population, calculation, time window, exclusions, duplicate rule, and treatment of missing records. |
-| Existing coverage | Current result and current definition when known. State whether the measure exists, differs, can be calculated, or needs data. |
+| Definition | Unit, entity, population, calculation, time window, time zone, filters, exclusions, duplicate rule, and treatment of missing records. |
+| Existing coverage | Record the applicable [coverage classification](selection.md#compare-expected-measures-with-current-kpis), current rule, and result when known. |
 | Pages | Page or operation that records the outcome. Name the page that should display the result and who may see it. |
 | Implementation | Existing records and fields, or proposed additions. Explain what to collect, where to calculate the result, and what to display. |
-| Verification | Local test inputs, expected result, independent source check, and an access or missing-data case. |
-| Next action | What the owner can do with the result. Identify the open decision or missing fact. |
+| Example | A concrete input and its expected result under the selected rule. |
+| Verification | Local acceptance test, independent source check, and an access or missing-data case. |
+| Measurement gaps | What is unknown, why it affects the result, and which check can resolve it. |
 
 Link each source and page to evidence. Mark a suggested page, route, field, or operation as **Proposed** when its existence is unconfirmed.
 
-Write the draft app-change prompt for this entry in the register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Include the identifier, page, rule, source, change steps, and acceptance test. Use the [delivery procedure](delivery.md) after review.
+Keep the draft app-change prompt with this entry in the register. Include the exact report version, card and KPI identifiers, rule version, page, audience, calculation, source, change steps, and acceptance test. Link any separately requested prompt file to this entry. Use the [delivery procedure](delivery.md) after review.
 
 If the owner requests a [page expansion](selection.md#expand-one-page-on-request), retain the high-level definition. Link detail measures to that definition by identifier and version.
 
@@ -64,6 +89,8 @@ For a percentage, define the numerator and denominator.
 For a time limit, identify when the observation period starts for each record. Include only records with a complete observation period in a final result. Show incomplete groups separately.
 
 For a duration, define both endpoints, the clock, and the treatment of incomplete tasks. For a count, identify the key that makes each unit distinct.
+
+For [journey performance](performance.md), record the decision and what action a poor result should trigger. Record both boundaries, eligible attempts, clock, units, period, data coverage, and allowed conditions. Show the median, slow-end percentile, and timed sample count alongside failure and missing-outcome counts. Record the handling of retries, cancellations, and incomplete attempts.
 
 Keep alternate labels with the same definition. If the rules differ, keep separate entries. Link them and show the difference.
 
@@ -80,7 +107,10 @@ Use the same ID and version in an [editable dashboard](dashboard.md). Keep displ
 | Implementation | Calculation in the code or report and evidence that it ran |
 | Display | Observed dashboard value and location, or evidence of a configured display only |
 | Verification | Observed and expected results, arithmetic check, meaning check, period, and limits |
-| Approval | Owner decision on the specified version and scope |
+| Phase 1 report approval | Explicit owner reply for the exact PDF and register version presented after inspection. Keep the reply in the private status record. |
+| Implementation permission | Separate decision for named changes, pages, and scope. |
 | Connection | Planned access, any authorized operation, and evidence of a successful read by the intended server identity |
 
 A proposal can use data that already exists. A working calculation can have no approved definition. Approval alone does not verify the value.
+
+Before delivery, compare both files with the decision history and prior ID mappings. Check every card, selected definition, and decline reason against the exact version presented. Compare each business rule and example with the technical calculation, source, time zone, filters, and scope. Check the evidence, stories, illustrated page links, and implementation prompts. Correct material differences and inspect every rendered PDF page before asking for approval.

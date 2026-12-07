@@ -1,6 +1,6 @@
 # Find performance and reliability KPIs
 
-Start with a task the user needs to finish. Find the first point when the user can take the intended next action. Use existing, permitted evidence to check whether the app records that point.
+Choose a task the user needs to finish. Find the first moment they can take the next action. Check whether the app records that moment using evidence you may read.
 
 ## Map the journey
 
@@ -43,7 +43,11 @@ Record the decision, reader, display location, and action a poor result would tr
 5. Show missing outcomes and missing timing pairs separately. Include independently confirmed successes in completion totals even if a timing pair is missing. Use only valid pairs for duration statistics.
 6. If missing outcomes could change the rate, show **Unknown**. If both bounds are known, also show the possible range. An empty eligible population has no rate.
 
-Give each eligible attempt one outcome at the cutoff. Define how a replacement search affects eligibility. If replacements are excluded, show their count beside the rate. A late success after a timeout can explain recovery. Keep the original outcome for the agreed deadline. Mark groups still awaiting their full observation window as provisional. If coverage of starts is unknown, the denominator and overall rate are unknown.
+Give each eligible attempt one outcome at the cutoff. Define how a replacement search affects eligibility. If you exclude replacements, show their count beside the rate.
+
+A late success can show recovery after a timeout. Keep the outcome recorded at the agreed deadline.
+
+Mark groups as provisional until their observation window ends. If you cannot verify coverage of search starts, the denominator and the overall rate are unknown.
 
 **Fictional example.** Of 10 eligible searches, 6 displayed matching results and 2 displayed a confirmed empty result. One timed out and 1 failed.
 
@@ -55,7 +59,9 @@ Show the median, a suitable slow-end percentile, and the number of valid timings
 
 Compare like conditions. Consider first and repeat visits, cached and newly fetched data, initial and in-app navigation, and result set size. Check device group, connection, offline use, property switches, and pagination where they affect the decision. Use only necessary, permitted groups.
 
-Check whether collection or the mix of conditions changed between periods. Small samples can make the slow-end value unstable. Give counts and limitations. Use **Unknown** when the evidence cannot support the comparison.
+Check whether collection changed or a condition became more common between periods. A few slow attempts can change the reported percentile in a small sample. Give the sample counts and explain their limits.
+
+Use **Unknown** when the evidence cannot support the comparison.
 
 Measure a baseline before proposing a target. Explain the effect of a delay on the user's task and why the proposed target fits. If baseline data is missing, record the gap and the next permitted check. A published threshold applies to its defined measure and population.
 

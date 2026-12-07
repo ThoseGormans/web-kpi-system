@@ -4,4 +4,4 @@ Use the [release procedure](delivery.md) to publish the tested app changes to th
 
 ## Ask 1 question at a time
 
-An earlier dashboard guide used this address. For the optional sample dashboard, open the [Phase 6 questionnaire](phase-6.md#ask-1-question-at-a-time).
+Older dashboard guides link here. For the optional sample dashboard, open the [Phase 6 questionnaire](phase-6.md#ask-1-question-at-a-time).

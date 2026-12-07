@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Dashboard guide](DASHBOARD.md)
 
-**Can orders rise while the paid checkout rate falls?** The store example shows how. The service example shows how more paying subscriptions can offset lower ad payments.
+**Can orders rise while the paid checkout rate falls?** In the store example, orders increased, but checkout starts grew faster. In the service example, payments from more subscriptions offset a drop in ad payments.
 
 Both dashboards use fictional monthly totals from January through June 2026. You can open them offline without installing the skill or signing in to an app.
 
@@ -52,7 +52,7 @@ Each checkout can produce 1 paid order. Each order contains 1 notebook priced at
 | **E2 · Net sales (USD)** | **580** | **940** | **700** | **1300** | **1280** | **1600** |
 | **E3 · Paid checkout rate** | **40%** | **55%** | **50%** | **60%** | **70%** | **60%** |
 
-All paid checkouts in this example reached full payment in their start month. Unpaid checkouts include abandoned and cancelled checkouts. The counts exclude tests and repeated attempts.
+Each paid checkout reached full payment in the month it started. Abandoned and cancelled checkouts count as unpaid. The counts exclude tests and repeated attempts.
 
 | Measure | June calculation |
 | --- | --- |
@@ -66,7 +66,7 @@ Count each paid order once, even after a refund. Subtract each full or partial i
 
 ![The service dashboard shows subscription fees, advertising payments, and paying subscriptions from January through June.](service-preview.png)
 
-**After refunds, the service collected 1550 USD in both May and June.** It collected 200 USD more from subscriptions in June. It received 200 USD less from ads.
+**After refunds, the service collected 1550 USD in both May and June.** In June it collected 200 USD more from subscriptions and 200 USD less from ads.
 
 Check unpaid ad invoices before you estimate next month’s collections. A payment delay can reduce collections even if advertisers buy the same number of ads.
 
@@ -94,7 +94,7 @@ Count each subscription once if the service kept a fee for that month, even afte
 
 ## Rules for both examples
 
-Each month starts at midnight on day 1 in Coordinated Universal Time (UTC). Exclude midnight on day 1 of the next month. The June cutoff is July 1, 2026 at 00:00 UTC.
+Each month starts at midnight on day 1 in Coordinated Universal Time (UTC). Midnight on day 1 of the next month belongs to that next month. The June cutoff is July 1, 2026 at 00:00 UTC.
 
 In both examples, refunds occur in the same month as the original payment. The amounts exclude tax. Neither example deducts costs or calculates profit.
 

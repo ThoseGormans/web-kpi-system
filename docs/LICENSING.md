@@ -10,7 +10,7 @@ For a short credit, use “David Gorman, *Web KPI System*” and link to the pro
 
 ## Share a copy
 
-The installable skill contains the license and citation file. **Save a copy** keeps the license notice inside the dashboard file. Keep that notice when you share or adapt the dashboard code.
+The skill download includes the license and citation file. When you select **Save a copy**, the dashboard keeps its license notice. Keep that notice when you share or adapt the dashboard code.
 
 The MIT License covers the skill. Your app, customer records, and private reports have their own access and sharing rules.
 

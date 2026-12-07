@@ -1,0 +1,134 @@
+{
+  "project": "Birch Library",
+  "scope": "Public catalog · August 4, 2026 · Coordinated Universal Time (UTC)",
+  "reportFormat": "dashboard-feed-v1",
+  "version": "2",
+  "appType": "Library catalog",
+  "fictional": true,
+  "coverage": "Fictional evidence covers one minute of edge replies (E1), a controlled trace (E2), and the operator's settings (E3).",
+  "summary": "Two of four catalog replies returned HTTP 503 in the checked minute. The full day's rate is unknown.",
+  "tasks": [
+    {
+      "title": "T1 · Open the public catalog",
+      "action": "A reader opens the catalog. The edge is the gateway that sends the final reply.",
+      "saved": "E1 lists four final edge statuses in order. They were 200, 503, 503, and 200.",
+      "reported": "The operator has no dashboard for final catalog replies.",
+      "rule": "The operator reviews application exceptions when someone reports an outage.",
+      "check": "The independent edge counter in E3 also shows four eligible replies from 10:00 to 10:01 UTC.",
+      "gap": "The remaining minutes and the number of readers affected are unknown.",
+      "next": "Check whether each complete day's replies can reach a private report before the logs expire."
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "R1",
+      "title": "Share of catalog replies returning HTTP 503",
+      "version": "1",
+      "category": "Service reliability",
+      "status": "Final replies are recorded at the edge. Recording every outgoing status at the application remains unverified.",
+      "definition": "Count final catalog replies with status 503. Divide by all eligible final catalog replies. Multiply by 100.",
+      "page": "Proposed reliability view for the catalog operator.",
+      "sourceSummary": "The edge log records the final status sent for each request. A separate gateway counter checks coverage.",
+      "source": "E1 contains requestKey, finishedAt, site, routeGroup, trafficClass, and finalStatus. E3 counts all eligible final replies independently at the same edge.",
+      "calculation": "Filter to public reader traffic for this catalog. Deduplicate final replies by requestKey. Group by UTC completion day. Divide final 503 replies by all final replies in that group.",
+      "implementation": "After approval, read the gateway log every 15 minutes. Count each request once. Save both daily counts in the existing database. Show the percentage to catalog operators.",
+      "test": "E1 gives 2 of 4 or 50%. Replay one duplicate and expect the same counts. A missing day makes the requested range unknown. A complete period with no eligible replies has no rate.",
+      "population": "All final edge replies to public catalog requests from readers.",
+      "period": "One UTC day. For a date range, sum both counts only when every requested day is complete. Otherwise show Unknown for the range and identify the missing dates.",
+      "timezone": "UTC, the clock used by the gateway.",
+      "filters": "Choose the day or date range for the public catalog.",
+      "audience": "Authorized catalog operators.",
+      "exclusions": "Exclude probes, other sites, other routes, and requests without a final reply. Each new reader retry is a separate request.",
+      "gap": "Only one minute was reconciled. Daily completeness, historic coverage, and a durable feed still need verification.",
+      "example": "Two final 503 replies among four eligible replies give 50% for the minute.",
+      "action": "See how often readers receive a service unavailable reply. Use both counts to decide when to investigate.",
+      "dashboardFeed": {
+        "current": "The gateway log records the final status (E1). It recorded a 503 before the app ran (E2). The operator found no dashboard feed (E3). App logging still needs a check.",
+        "source": "Read the restricted gateway log. Use the request key, finish time, site, route, traffic type, and final status. Check the same traffic in the gateway counter (E3).",
+        "proposed": "After approval, read unsampled edge replies and deduplicate by request. Replace each day's counts and coverage together. Serve only aggregates to authorized operators.",
+        "refresh": "Propose updates every 15 minutes. Show the last complete time. Mark an open day provisional. Flag data as stale after 30 minutes without an update.",
+        "history": "The gateway is set to keep raw logs for 7 days (E3). Only one minute has verified coverage. The operator wants 365 days of daily counts.",
+        "backfill": "Check each available day against the gateway counter before importing it. Older days need a verified archive. Otherwise start with the first full UTC day of checked collection. Show earlier unsupported dates as unknown.",
+        "infrastructure": "Propose a scheduled reader and a daily table in the existing database. Check capacity, price reads and storage, and estimate the access needed. Ask for approval before changing access.",
+        "operations": "The catalog operator would monitor delays, dropped rows, and sampling. Mark incomplete dates unknown. Retry missing windows before raw logs expire.",
+        "verification": "In E2, one controlled request had a handled exception and ended in 200. Another had 503 at both layers. Count that reply once. Reconcile eligible totals to the edge counter."
+      }
+    }
+  ],
+  "excluded": [],
+  "decisionCards": [
+    {
+      "decisionId": "dc01",
+      "id": "R1",
+      "version": "1",
+      "meaning": "I recommend this first because the replies readers receive can help the operator decide where to investigate an outage.",
+      "track": "Count final unavailable replies and all final replies from the same gateway and catalog.",
+      "example": "If four catalog requests finish and two receive HTTP 503, the share is 50%.",
+      "filters": "Choose a UTC day or a range of days.",
+      "expansions": "Add route detail only if operators need it and can verify coverage for each route.",
+      "audience": "The catalog's operators.",
+      "source": "The gateway records the reply sent for each catalog request.",
+      "gap": "Only one minute was checked. No daily report currently exists."
+    }
+  ],
+  "discovery": {
+    "journeys": [
+      {
+        "title": "Look up a book",
+        "actors": "A reader opens the public catalog through its gateway.",
+        "goal": "Receive a usable catalog page.",
+        "start": "The gateway receives a catalog request.",
+        "ready": "The reader can see and use the catalog.",
+        "evidence": "E1 covers final gateway replies. The reader's screen was unavailable."
+      }
+    ],
+    "research": [
+      {
+        "title": "RFC 9110 · HTTP 503 Service Unavailable",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4",
+        "checked": "2026-12-07",
+        "definition": "HTTP 503 reports temporary inability to handle a request. An overloaded server can also refuse a connection.",
+        "fit": "Count the status on final replies. Failures before a reply need separate evidence.",
+        "kpis": ["R1"]
+      }
+    ],
+    "candidates": [
+      {
+        "id": "R1",
+        "title": "Share of catalog replies returning HTTP 503",
+        "question": "How often does a public catalog request receive a temporary unavailability reply?",
+        "outcome": "The gateway sends a final catalog reply with status 503.",
+        "priority": "Core",
+        "status": "Data missing",
+        "rule": "The operator currently reviews app exceptions.",
+        "source": "E1 contains gateway replies. E2 traces controlled requests between gateway and application using a shared test key.",
+        "coverage": "E3 confirms the eligible total for one minute and seven-day raw retention. Daily coverage remains unverified.",
+        "gap": "Verify daily completeness against the gateway's independent count and locate any older archives.",
+        "decision": "Define the rate to help catalog operators investigate unavailable replies.",
+        "risk": "An exception can end in a successful reply. Adding gateway and app records can count one reply twice."
+      }
+    ],
+    "story": [
+      {
+        "title": "Two unavailable replies in the checked minute",
+        "comparison": "Two of four final replies were 503 from 10:00 to 10:01 UTC. No other minute was checked.",
+        "observation": "The independent gateway counter agrees with the four replies in E1.",
+        "interpretation": "The 50% share describes this minute. The sample cannot establish a daily rate or an outage cause.",
+        "breakdown": "The records identify the public catalog. They provide no reader geography.",
+        "decision": "Find complete daily records before comparing days or changing service capacity.",
+        "limits": "A gateway reply cannot establish whether the reader saw a usable page."
+      }
+    ],
+    "pageMap": [
+      {
+        "title": "Catalog operations",
+        "sourcePage": "The public catalog gateway sends each final response.",
+        "displayPage": "Proposed private reliability chart with both counts, coverage, and update time.",
+        "audience": "Authorized catalog operators.",
+        "kpis": ["R1"],
+        "prompt": "Draft only. After approval, chart complete daily counts and distinguish missing or stale dates."
+      }
+    ],
+    "performance": []
+  }
+}

@@ -2,13 +2,13 @@
 
 [Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Worked example](EXAMPLE.md)
 
-A dashboard puts your key performance indicators (KPIs) in one place. Open the dashboard file in your browser. You can change the display and save a private copy.
+Open the dashboard in your browser to see your key performance indicators (KPIs) together. You can change the display and save a private copy.
 
 ![The Alder Repairs dashboard shows 3 measures, their results, and the edit and save buttons.](dashboard-preview.png)
 
 ## Try the example
 
-If you have `KPI-dashboard.html`, double-click it. Otherwise, open the example as follows.
+If you have `KPI-dashboard.html`, double-click it. To try the fictional repair dashboard, use these steps.
 
 1. On the [repository page](https://github.com/ThoseGormans/web-kpi-system), select **Code → Download ZIP**.
 2. Extract the ZIP file.
@@ -44,9 +44,9 @@ If you need help choosing measures, start with [Phase 1](BEGINNERS-GUIDE.md#star
 
 > I built a booking site. Which numbers would tell me if visitors can finish a booking? Use my local code and test records.
 
-The Phase 1 PDF and register describe each selected KPI, its page, and its data source or gap. Use the approved definitions for a dashboard from the guided review. [Fictional booking report](../examples/booking-findings.pdf)
+For each selected KPI, the Phase 1 PDF and register name the page and the source or missing records. Use those definitions for your dashboard once you approve them in the guided review. [Fictional booking report](../examples/booking-findings.pdf)
 
-The assistant uses the answers you already gave. It asks 1 question at a time about the remaining choices.
+The assistant reuses your answers and asks about the remaining choices 1 at a time.
 
 | Choice | Example answer |
 | --- | --- |
@@ -72,7 +72,7 @@ Use 2 to 12 comparable periods in date order. Keep the same rule, unit, and filt
 
 Select a chart to see all periods and exact values in **Details**. **Latest** shows the check for the last period. The chart leaves a gap when a value is missing.
 
-Charts include 0. Read the scale on each chart before you compare results. [Store and service examples](CHART-EXAMPLES.md)
+Each chart's scale includes 0. Check the scale before comparing it with another chart. [Store and service examples](CHART-EXAMPLES.md)
 
 ## Edit and save a copy
 
@@ -95,7 +95,7 @@ Use **Cancel** to discard edits before you apply them. If your browser asks to r
 | **Show** | Hide or show a measure. Keep at least 1 visible. |
 | **Move up**, **Move down** | Change the order. |
 
-A value you enter stays **Unverified**. It hides that measure's chart until you clear the value. **No eligible records** means you cannot enter a number.
+A value you enter stays **Unverified**. Clear the value to see that measure's chart again. When the result is **No eligible records**, you cannot enter a number.
 
 **A hidden measure stays in the downloaded file.** Share a copy only with people who may see all its data.
 

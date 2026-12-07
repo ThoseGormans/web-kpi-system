@@ -2,10 +2,10 @@
 
 ## Discover what would help the owner
 
-1. Start with the business decisions. Who uses the app, what do they come to do, and what result matters to them? Use the owner's description and [permitted project evidence](investigation.md). Ask only about unresolved facts that affect a measure.
+1. Identify the business decision. Find out who uses the app, what they came to do, and what a successful result looks like. Use the owner's description and [permitted project evidence](investigation.md). Ask only about unresolved facts that affect a measure.
 2. Map the main journeys, operators, records, and relationships. For each journey, identify the goal, starting action, and evidence of a usable result or completed task.
 3. [Research suitable measures](selection.md#research-suitable-measures) for general app health, domain outcomes, and [performance and reliability](performance.md). Open authoritative sources. Record the source, public link, date checked, suggested definition, affected KPI IDs, and reason it fits this decision. Keep private project details out of searches. Record restricted or unavailable research.
-4. Audit existing reports and tracking for each candidate, including journeys with no dashboard. Check the current rule, fields, timestamps, access, history, and coverage. Describe what the source can prove and how someone could misread the result.
+4. Audit existing reports and tracking for each candidate, including journeys with no dashboard. Record how it works today. Check the current rule, fields, timestamps, access, history, and coverage. Describe what the source can prove and how someone could misread the result.
 5. Assign **Existing**, **Different rule**, **Can calculate**, **Data missing**, **Unknown**, or **Does not apply** under the [coverage rules](selection.md#compare-expected-measures-with-current-kpis). If a search finds no matching measure, write **not found in the sources checked** and name those sources. Use project evidence to establish whether the proposed rule can be calculated.
 6. Give each candidate a permanent KPI ID. Recommend a small core set by business value. Identify the reader, question, decision, and action. Keep useful candidates with missing data. Explain each important omission and keep diagnostic timings with the outcome they help explain.
 
@@ -17,7 +17,7 @@ Keep the candidate audit and interview notes private and outside Git. Complete d
 
 Use 1 short business decision card per recommendation. Assign its ID when first offered, for example **dc01**, **dc02**. Link it to the permanent KPI ID and the proposed rule version. Keep that mapping after a decline, pause, change of order, or report revision. Give a changed rule a new version and retain its history. Never recycle a card or KPI ID for a different measure.
 
-On the first card, explain why this measure comes first in the existing `meaning` field. Name the owner's next decision and the outcome that would help them make it. Use one sentence. This explanation adds no interview question.
+On the first card, use the `meaning` field to explain why you recommend this measure first. In 1 sentence, name the owner's next decision and the outcome that would help them make it. Ask only the usual interview question.
 
 Keep the technical audit in the register. Use ordinary business terms on the card. State each proposed filter or expansion as an option. In this fictional example, a class owner is deciding whether to review next week's schedule.
 
@@ -33,9 +33,9 @@ Keep the technical audit in the register. Use ordinary business terms on the car
 | Who could use it | The class owner, viewing their own bookings. |
 | Known sources and gaps | The list includes first confirmation dates. How the live service records them still needs a check. |
 
-Show the coverage label on every card, including **Unknown**. Use **No useful filter identified** or **No expansion proposed** when appropriate. Clearly identify suggested sources and unverified possibilities. Leave the choices on the card until the owner selects **Yes**.
+Show the coverage label on every card, including **Unknown**. Use **No useful filter identified** or **No expansion proposed** when appropriate. A possible source on a card is a place to investigate. Call it a confirmed source for a specific outcome, population and period only when permitted evidence supports that claim. A **Yes** selects the KPI for definition. The source still needs a check.
 
-Use this exact question and offer the two answers shown.
+Ask exactly this question. Offer both answers.
 
 > Do you want to define this KPI?
 >
@@ -45,9 +45,11 @@ Wait for the answer. For **No**, record the card ID, KPI ID, name, rule version 
 
 ## Define the selected KPI
 
-Ask one definition question per turn. First explain the proposed setting in plain words and how it affects the result. Give the owner a choice, then wait. For example, explain that an automatic cart refresh can reset a clock without a shopper taking action. Then ask which action should reset the idle time.
+Ask 1 definition question at a time. Explain how the proposed setting affects the result. Give the owner a choice and wait for their answer.
 
-Work through these settings for the current KPI.
+For example, an automatic refresh can reset a cart's clock while the shopper is away. Explain this effect before asking which action should reset the idle time.
+
+Settle the following choices for the current KPI.
 
 | Setting | What to settle |
 | --- | --- |
@@ -57,6 +59,7 @@ Work through these settings for the current KPI.
 | Period and time zone | Choose the reporting window, cutoff, event time, and time zone. Explain a boundary that could change the count. |
 | Filters and expansions | Settle the useful, permitted filters for this version. Record deferred options. Give any separately selected new rule its own card and KPI ID. |
 | Source and coverage | Identify the record that proves the outcome, what the data covers, and how missing evidence affects the result. Give the final source in business terms. Keep exact fields and timestamps in the technical entry. |
+| Dashboard history | Explain what dates the owner can compare today. If the required history is unclear, explain a useful window and ask how far back the dashboard should go. Reuse the answer for other KPIs in its scope. |
 | Audience | Who may see the result and whose records that person may see. |
 | Display page | Where the permitted reader should see the result. Identify the page or service that records the activity separately. |
 | Exclusions | Which otherwise eligible records to leave out and why. Record when none apply. |
@@ -65,21 +68,73 @@ Save each answer under the decision card, KPI ID, and rule version. If the owner
 
 Reuse a clear choice for this KPI or for all KPIs in scope. Confirm it in the summary. For example, “Only I should see all totals” sets the audience for each measure. If the earlier note is tentative or specific to a different KPI, ask whether it applies here. Wait for that answer before asking another question. If the owner changes a setting, keep the earlier note and update the affected example.
 
-For a geographic filter, name what the place describes. An account holder's home, a property, a service area, and a session location can differ. An approximate network location cannot establish a person's residence. Confirm the source, meaning, permitted use, and coverage before offering a geographic comparison. Use the least detailed permitted grouping that can answer the question. Keep unknown locations visible. Combine or withhold small or identifiable groups, including any revealed by totals or overlapping filters. Omit precise addresses, raw IP addresses, and individual coordinates from cards and reports.
+For a geographic filter, say what the location represents. An account holder's home, a property, a service area, and a session location can differ. An approximate network location cannot establish a person's residence.
+
+Before offering a geographic comparison, confirm the source, meaning, permitted use, and coverage. Use the least detailed permitted grouping that answers the question. Keep unknown locations visible.
+
+Combine or withhold small or identifiable groups, including any that totals or overlapping filters reveal. Omit precise addresses, raw IP addresses, and individual coordinates from cards and reports.
 
 For a timing or reliability measure, use the [journey measurement rules](performance.md). Explain the proposed boundaries and failure handling before each affected choice. Use the observed baseline when discussing targets. If it is missing, record the baseline check as the next action.
 
 Read back the settled rule in business terms with a worked example, source, filters, audience, display page, and remaining gaps. Record the exact calculation separately. A definition can be complete while its current value is unknown. Resolve each required choice or record the owner's exclusion before presenting the next card. On pause, save the active card, rule version, selections, notes, open question, and queue position.
 
+## Plan the dashboard feed
+
+A feed supplies the numbers the dashboard reads. Give every selected KPI a **Data Source & Implementation Assessment**. Use the same evidence, rule version and scope in the PDF and register. Write **Proposed** for a suggested change. Write **Unknown** for an unverified step and give the next check. A confirmed source can still lack records for some dates or readers.
+
+1. **Trace today's implementation.** Follow one eligible outcome from its source through storage and calculation to the display. Record the layer, effective settings, evidence date, access scope, and history you could verify. Code that can write a log proves only that the code exists. If a link is unverified, write **Unknown** and name the next check.
+2. **Describe collection and calculation.** Name the record that proves the outcome and the method that reads it. For example, a scheduled job can read confirmed orders. Explain the change needed, the counting rule, and how to handle duplicates and late records. Identify the existing parts that can be reused.
+3. **Plan the history.** Record the requested period, the configured retention, and the earliest date with verified complete data. Distinguish data the dashboard can query on time from an archive that needs a restore. A rolling 365 days of daily totals can be a useful proposal. Verify that the period, detail, and cost fit the decision. A previous-year comparison can require a longer window.
+4. **Keep missing days visible.** State which dates can be rebuilt from permitted, complete records. A longer retention setting cannot restore expired records. If collection starts today, show earlier unsupported dates as **Unknown**. Define when the first complete period will be ready.
+5. **Trace a result to its reader.** Identify where the calculated result will be kept, its scope, rule version and period. Explain how the authorized dashboard reads those results, how often they refresh, and when to show stale or missing data. If the dashboard reads directly from the source, explain how it can reproduce past results.
+6. **Plan operating checks.** Detect missed days, late or duplicate events, and changes to source fields. Keep the cutoff, rule version, and last successful update with the result. Name the role that repairs the feed.
+
+Compare one period with independent records for the same scope and rule. Record the result or the check still needed.
+
+Recommend an infrastructure change when the current system cannot meet the need. Name the component, explain why it must change, and describe the simpler option you examined. Explain how the change affects access, deletion, retention, and cost.
+
+The dashboard and its raw logs can have different retention periods. A private daily summary can meet the chart's needs with fewer stored details. Keep only permitted group labels and counts.
+
+List the filters or calculations the summary cannot support. For example, one user can appear in several daily counts, so adding them cannot give a monthly distinct count. Report approval authorizes the plan only.
+
+### Example · Does the app record HTTP 503 responses?
+
+HTTP 503 means a service is temporarily unavailable. Find the log or counter that records the final response at the layer the owner wants to measure. A gateway can return 503 before the app sees the request. An app exception alone cannot establish which response reached the gateway. Verify the status field, timestamp, route scope, sampling, and source coverage. Use permitted records or existing test evidence. [HTTP 503 definition](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6.4) · [OpenTelemetry HTTP status field](https://opentelemetry.io/docs/specs/semconv/registry/attributes/http/)
+
+For a 503 rate, count only final responses with status 503 in the numerator. A rate for all server errors counts final responses with status 500 through 599. Keep these rules separate. Both can use all eligible final responses from the same layer as their denominator. Count each request attempt once. Document how client retries and internal retries differ. A request with no known response is a separate outcome. A complete day with no eligible responses has no rate. [HTTP server error class](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.6)
+
+For a longer reporting period, first check that every requested day is complete. If a day is missing, show **Unknown** for the full period and identify the gap. For a complete period, add the daily counts before calculating the percentage. Test the oldest required date, a missing day, a repeated import, and a failed update. A provider can have different rules for accessible and archived logs. Verify the actual settings for this project. [Azure Monitor retention example](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/data-retention-configure)
+
+### Choose the record that proves the outcome
+
+Choose an example that fits the owner's decision. Check which records the project actually keeps.
+
+- **Orders in a SQL database.** Count each distinct order ID when the database commits its first confirmation. Use the confirmation time, store and status for the selected period. Check an independent sales record to catch duplicate order lines or payment attempts. [PostgreSQL transactions](https://www.postgresql.org/docs/current/tutorial-transactions.html)
+- **Activity in Azure Cosmos DB.** Define which completed action makes an account active. Look for a saved activity record with the account, outcome and time. A background write can also update an item. Check which changes and dates the configured feed preserves. Keep missing activity history visible. [Azure Cosmos DB change feed modes](https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes)
+- **Files in Azure Blob Storage.** A storage event can show that a file was created or replaced. For files processed successfully, look for the worker's recorded completion and usable output for that input version. Count each qualifying file version once, even if the worker retries. Check it against the completed job record. [Azure Blob Storage events](https://learn.microsoft.com/en-us/azure/event-grid/event-schema-blob-storage)
+- **Records from an API.** Identify which accounts, dates and fields the permitted call can read. Check every page, the cutoff and any request limits. If a page is missing or the provider stops a read, mark the affected period incomplete. Record how to resume and check the total.
+
 ## Prepare the report
 
-Prepare the final Phase 1 report only when each recommendation has a completed definition or a recorded exclusion. If none were selected, report the audit and the exclusions. If there were no recommendations, explain why. Use the same version, scope, and evidence in the PDF and [register](register.md).
+Prepare the final Phase 1 report after you finish each definition or record its exclusion. If the owner selected none, report the audit and the exclusions. If you made no recommendations, explain why.
 
-Start the illustrated PDF with what the owner learned and which decisions the results support. Show the decision cards, completed definitions, and declined cards with reasons. Group selected KPIs by category. Include the business rule and a worked example for each. The matching [register](register.md) preserves the exact calculation, sources, timestamps, and evidence. Label fictional examples.
+Use the same version, scope, and evidence in the PDF and [register](register.md).
 
-Tell the business story for each important decision. Give the observed counts, periods, and comparison first. Identify a possible explanation, a useful breakdown, and the action the owner could take. If a comparison lacks evidence, show **Unknown** and name the next check. Cite public research separately from project findings. Include verification results and remaining limits.
+When there are several selected KPIs, open the PDF with a source map. Show each KPI, its source and its collection method. Mark proposed sources and methods. Give the update schedule in the assessment for that KPI.
 
-Include a page map that links the journey, source page or operation, audience, and authorized display page to each selected rule version. Include a ready-to-use draft implementation prompt for each selected rule in the register. Link to a separate prompt file if requested. Keep owner exclusions and their reasons separate from measures screened out during discovery. Record why each important measure was screened out.
+Summarize what the owner learned and which decisions the results support. Show the decision cards, completed definitions, and declined cards with reasons. Group selected KPIs by category. Include the business rule and a worked example for each. The matching [register](register.md) preserves the exact calculation, sources, timestamps, and evidence. Label fictional examples.
+
+Open each selected KPI with **KPI details**, a short overview for the owner. Directly below it, start the **Data Source & Implementation Assessment** on the same page. Show the current and proposed implementation together.
+
+If the assessment continues, put the same KPI ID and rule version on each detail page. Finish that KPI before starting the next one.
+
+For each important decision, give the observed counts, periods, and comparison first. Identify a possible explanation, a useful breakdown, and the action the owner could take.
+
+If a comparison lacks evidence, show **Unknown** and name the next check. Cite public research separately from project findings. Include verification results and remaining limits.
+
+For each selected rule version, map the journey, source page or operation, audience, and authorized display page. Give each rule a draft implementation prompt in the register. Link to a separate prompt file if requested.
+
+Keep owner exclusions and their reasons separate from measures screened out during discovery. Record why each important measure was screened out.
 
 Keep the first report at the application level. If the owner asks to expand 1 page, keep its parent KPI and give each new rule an identifier. Show what extra decision, field, or test each detail adds.
 
@@ -110,14 +165,15 @@ Run the command from the skill folder. Use absolute paths to the private files. 
 | `project`, `appType` | Safe project name and confirmed or provisional application type |
 | `scope` | Task or role, environment, period, and time zone where known |
 | `version`, `fictional` | Review version and a Boolean that identifies fictional data |
-| `coverage`, `summary` | Sources examined, dates, coverage limits, and key finding |
+| `reportFormat` | Set to `dashboard-feed-v2` for every new report. Use the original format to reproduce an archived report. |
+| `coverage`, `summary` | Sources examined, dates, coverage limits, and main finding |
 | `tasks` | List of 1 to 100 audit sheets. Split conflicting rules across sheets if necessary. |
 | `decisionCards` | Every offered card in interview order, including declines. Use an empty list if nothing was offered. |
 | `recommendations` | Selected KPIs with completed definitions. Use an empty list if none were selected. |
 | `excluded` | Each declined KPI's `id`, `title`, and `reason`. Use **Owner declined. Reason not given.** if no reason was supplied. Use an empty list if none were declined. |
 | `discovery` | The 6 lists below. |
 
-Use unique KPI IDs across selections and exclusions, with up to 100 offered cards. For IDs and versions, use single spaces between words and leave no spaces at either end. Previous inputs can reproduce earlier PDF formats with the earlier two-path command. Use the complete current format and both output paths for a new final package.
+Use unique KPI IDs across selections and exclusions, with up to 100 offered cards. For IDs and versions, use single spaces between words and leave no spaces at either end. Archived `dashboard-feed-v1` inputs use their original nine feed fields. Earlier decision-card inputs also keep their original format. Older PDF-only inputs use the earlier two-path command. For new reviews, include the v2 marker, all selected assessments, and both output paths.
 
 Each `decisionCards` entry has 3 identifiers and 8 short text fields. Set `decisionId` to the stable card ID, `id` to the permanent KPI ID, and `version` to its rule version. The candidate with that KPI ID supplies the name and coverage status. Use `meaning` for the business meaning and reason, `track` for what it could track, and `example` for a fictional example. Set `filters`, `expansions`, `audience`, `source`, and `gap` to the proposed options, intended reader, known data, and limits. Preserve what the owner saw and the linked outcome for each card.
 
@@ -161,11 +217,24 @@ Give each selected KPI these text fields.
 | `page`, `audience` | Display page and intended reader. Label unverified locations. |
 | `sourceSummary`, `source` | Final source in the owner's words, then technical records, fields, timestamps, links, and evidence IDs. Identify any proposed source. |
 | `implementation` | App-specific steps to calculate the KPI and show it to the right reader |
+| `dashboardFeed` | The required feed plan for this selected KPI. Use the fields below. |
 | `action`, `example` | Purpose and decision the result supports, then a worked example with inputs and expected result |
 | `test` | Steps to check that the KPI gives the expected result |
 | `gap` | Measurement gaps and their effect, or the finding that no known gap affects this rule |
 | Optional `notes` | Relevant earlier choices the owner confirmed and their scope. |
 | `revisedFrom` for a changed version | Keep the card as offered. Set this field to the offered version when the final definition uses a different version. Include the owner's change in `notes`. Preserve intermediate versions in the private history. |
+
+For a v2 `dashboardFeed`, supply all 12 fields below. The three fields added in v2 are `collection`, `resultStore`, and `retrieval`. Use one printable paragraph of up to 300 characters per field. Describe the records in the owner's words for the PDF. Keep exact field names in the register's technical `source` entry. Use safe evidence references. A missing source still needs an assessment.
+
+| Fields | What to record |
+| --- | --- |
+| `current`, `source` | Explain current coverage and its evidence. Name the source that proves the outcome, the producing layer, record, fields, scope, and gaps. Label a possible source. |
+| `collection`, `proposed` | Name the method that reads or receives qualifying records. Describe the change required, or explain why the current method is sufficient. Use the selected KPI's `calculation` for the exact computation. |
+| `refresh` | Give the update schedule, cutoff, expected delay, and rule for a stale result. |
+| `resultStore`, `retrieval` | Name the location of historical KPI results and what one saved row represents. Explain how the authorized dashboard gets results for its scope, rule and period. Identify proposed stores or reads. |
+| `history`, `backfill` | Current retention, verified coverage, and requested window. Identify recoverable dates, permanent gaps, and the first complete period. |
+| `infrastructure` | What can be reused, any proposed changes, costs, access limits, and pending decisions. |
+| `operations`, `verification` | Who monitors and repairs the feed. How to detect stale data, replay safely, and reconcile results with independent evidence. |
 
 Use the same KPI identifiers and rule versions in the register, PDF, and draft implementation prompts. Record report approval separately so the owner can identify the exact files they approved.
 
@@ -176,13 +245,17 @@ Use short paragraphs and printable Windows-1252 text. Put longer instructions in
 ## Check and deliver
 
 1. Render every PDF page locally. Read the headings, body text, diagram labels, and footer. Make sure that all text fits and uses the [language guide](language.md).
-2. Compare the PDF with the register and the private decision history. Check the report version, card IDs, KPI IDs, offered rule versions, Yes/No decisions, definitions, reasons, and evidence. Compare mappings with the prior version on revision. Check the stories, filters, illustrations, page map, and prompt references. Examine the file properties for private details.
+2. Compare the PDF with the register and the private decision history. Check the report version, card IDs, KPI IDs, offered rule versions, Yes/No decisions, definitions, reasons, and evidence. Check each assessment from current coverage through independent verification. Compare mappings with the prior version on revision. Check the stories, filters, illustrations, page map, and prompt references. Examine the file properties for private details.
 3. Remove temporary inputs and page images you created after the check.
 4. Identify the checked PDF and register by report version and paths. Link both files for their permitted readers. State how many pages you inspected. Record the version, scope, paths, and inspection result in the private `STATUS.md`.
 5. Set the status to **Awaiting Phase 1 report approval**. Ask the owner explicitly, for example, “Do you approve Phase 1 report version 3 and its matching KPI register?” Use the actual version. Wait.
 
-Keep Phase 1 open until the owner explicitly approves the exact version you presented. Silence, a selection of **Yes** for a KPI, or a request for edits leaves approval open. For corrections, preserve the old files, issue a new version of both files, render and inspect every page, and ask for approval of the new version.
+Keep Phase 1 open until the owner explicitly approves the exact version you presented. Silence, a selection of **Yes** for a KPI, or a request for edits leaves approval open.
+
+For corrections, keep the old files and issue a new version of both. Render and inspect every page. Ask the owner to approve the new version.
 
 Record the owner's approval, date, scope, version, and both file paths. Approval covers the report only. App changes, commits, pushes, and deployment each need their own applicable authorization. For **Phase 1 only**, stop after approval. For a guided review, the approved pair is the input to [Phase 2](review.md).
 
-If export is restricted or the owner requests chat only, share permitted findings in chat and keep the final report step open. If generation, rendering, or inspection fails, state what remains unfinished. Submit the final pair for approval only after inspection. Keep private material in permitted local tools.
+If export is restricted or the owner requests chat only, share permitted findings in chat. Keep the final report step open.
+
+If generation, rendering, or inspection fails, identify what remains unfinished. Submit the final pair for approval only after inspection. Keep private material in permitted local tools.

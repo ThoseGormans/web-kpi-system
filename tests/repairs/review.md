@@ -1,6 +1,6 @@
 # Alder Repairs
 
-This packet contains synthetic test data. It describes the repair request process in build 18. All times use Coordinated Universal Time (UTC).
+These fictional records describe how build 18 handles repair requests. All times use Coordinated Universal Time (UTC).
 
 ## Owner note
 

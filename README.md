@@ -4,13 +4,15 @@
 
 **Did you build a website or app and leave the dashboard for later?** Web KPI System helps you decide what to track. A key performance indicator (KPI) measures progress toward a goal.
 
-Start with this question. **What do people use your app to do?**
+**What do people use your app to do?**
 
 Suppose you run an online store alone. How many carts have had no customer activity since yesterday? The skill uses your store records to suggest KPIs for questions like this.
 
-The assistant researches measures for your type of app and checks what your records can prove. You review one decision card at a time. You get an illustrated PDF and a matching register for the KPIs you choose. Phase 2 starts after you approve that version.
+The assistant researches measures for your type of app and checks what your records can prove. You choose KPIs one decision card at a time.
 
-[Start your review](#start-a-review) · [See a Phase 1 report](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
+You receive an illustrated PDF and a matching register for the KPIs you choose. Phase 2 starts after you approve that version.
+
+[Start your review](#start-a-review) · [Earlier Phase 1 report for a fictional booking app](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
 
 <p align="center"><img src="docs/assets/six-phases.png" alt="Define selected KPIs and approve the report. Choose which changes to make. Implement, validate, release for testing, then choose an optional dashboard." width="1040"></p>
 
@@ -49,7 +51,7 @@ For Claude on the web, upload the skill ZIP. On GitHub, open the file and select
 
 ## How the skill selects KPIs
 
-The assistant checks what people use your app to do and what a successful result looks like. It researches general app health and your main tasks, then checks the screens, code, and records you share. A useful measure can be missing from every dashboard.
+The assistant checks what people came to do and how your app records success. It researches general app health and your main tasks, including useful measures your dashboards do not show. It checks the findings against the screens, code, and records you share.
 
 For example, a search can receive a successful server response while the user still sees a loading screen. The skill looks for evidence that the right results became usable. It reports gaps and recommends measures that support a decision. [Performance and reliability guide](skills/web-kpi-system/references/performance.md)
 
@@ -60,9 +62,9 @@ For example, a search can receive a successful server response while the user st
 | Service app | Open work, overdue jobs, first response time, and completed visits |
 | Household inventory | Active items, photo or receipt coverage, and readable exports |
 
-A shopper created a cart 3 days ago. Their last change was to add a book 5 minutes ago. The cart is 3 days old and has been idle for 5 minutes.
+A shopper created a cart 3 days ago and last added a book 5 minutes ago. The cart is 3 days old, with 5 minutes of idle time.
 
-The first card explains why a measure matters for your next decision. If you want to improve inventory setup, it might recommend counting new households that saved their first item. If customers report missing exports, it might recommend checking how many export requests produced a readable file.
+The first card explains why the measure matters for your next decision. For inventory setup, you might count new households that saved their first item. If customers report missing exports, you might check how many export requests produced a readable file.
 
 Each card has a number such as **dc01**. It shows what counts, who needs the result, a fictional example, and any gaps in the records.
 
@@ -74,14 +76,20 @@ In the [store walkthrough](docs/STORE-WALKTHROUGH.md), 2 open carts have been id
 
 | Phase | Output | How to use it |
 | --- | --- | --- |
-| 1 | `KPI-FINDINGS.pdf` | Read what the app tracks and how to measure each selected KPI. Check the examples and gaps. |
+| 1 | `KPI-FINDINGS.pdf` | See how each selected KPI works today, how the dashboard should get its data, and how much history it can show. |
 | 1 | `KPI-REGISTER.md` | Use the card number to find the rule, source fields, checks, and draft prompt. See declined cards separately. |
 | 1 | Draft implementation prompts | Copy a prompt from the register or `KPI-IMPLEMENTATION-PROMPTS.md`. It identifies the exact page, rule, and work proposed. |
 | 2 | Decision history | See which rules and changes you approved or set aside. |
 | 3–5 | Change record, test results, and release details | Find what changed and which pages to test. |
 | 6 | `KPI-dashboard.html` and `IMPLEMENTATION.md` | Open the sample offline. Use the private guide to test results or plan a live connection. |
 
-The fictional class owner wants to know how many bookings people finish. The report preserves an earlier interview. Its first card predates the explanation of why a KPI comes first. [Booking report](examples/booking-findings.pdf) · [Matching register and prompts](examples/booking-register.md) · [Current first-card example](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
+The fictional shop uses gateway logs to count service errors and SQL Server to count orders. It reads customer activity from Cosmos DB. Records in Blob Storage confirm which files finished processing.
+
+All four KPIs appear on one dashboard. Each has its own collection method, refresh time, and checks. [Example report](examples/multi-source-findings.pdf) · [KPI register](examples/multi-source-register.md) · [Open the sample dashboard](examples/multi-source.html) · [Implementation guide](examples/multi-source-guide.md)
+
+For a shorter example, see how one operator could keep a year of service error counts. [Fictional HTTP 503 report](examples/http-503-findings.pdf) · [Matching register](examples/http-503-register.md)
+
+The fictional class owner wants to know how many bookings people finish. The booking report preserves an earlier interview. Its first card omits the reason for starting with that KPI. [Booking report](examples/booking-findings.pdf) · [Matching register and prompts](examples/booking-register.md) · [Current first-card example](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
 
 ### Expand a KPI on one page
 
@@ -99,7 +107,7 @@ Charts need 2 to 12 comparable periods. **Details** shows the original value and
 
 ## Put the dashboard online
 
-The private guide shows where each KPI gets its data. It lists what your server needs to read, who can see the result, and how to test it. See the [implementation guide](docs/IMPLEMENTATION.md).
+Your private guide identifies the source your server needs to read for each KPI. It also tells you who can see the result and how to test it. See the [implementation guide](docs/IMPLEMENTATION.md).
 
 The app release in phase 5 covers the approved KPI changes. You choose separately whether to host or connect a phase 6 sample.
 

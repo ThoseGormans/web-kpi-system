@@ -12,16 +12,17 @@ Keep the recommendation queue and unfinished answers in the private review notes
 
 Save the active decision card ID, its permanent KPI ID, rule version, confirmed settings, earlier notes, and next question. For chat-only reviews, leave a checkpoint in the conversation. To resume in a new chat, the owner supplies that checkpoint. Keep the same ID mapping across a pause, decline, reordering, or revision. Preserve the offered version and identify the settled version separately. If a note concerns another KPI, keep it with that KPI's ID. Reuse settled answers within their confirmed scope.
 
-After the last recommendation, use these sections in the register.
+Complete the register after the owner answers the last recommendation.
 
 | Section | What to enter |
 | --- | --- |
 | Journeys and page map | Give the user, operator, record type, starting action, and usable or saved outcome. Map the source and display pages to the selected rule version and draft prompt. |
 | Research | Give each public source a title, link, date checked, suggested definition, affected KPI IDs, and reason it fits this business. Record any research limit. |
-| Candidate audit | List each permanent KPI ID, name, business question, qualifying outcome, coverage classification, current rule, fields, timestamps, history, access, verification, gaps, and risk of misinterpretation. For an unsuccessful search, write **not found in the sources checked** and identify them. |
+| Candidate audit | Give each KPI's permanent ID, name, business question, qualifying outcome, coverage classification, and current rule. Record the fields, timestamps, history, access, verification, gaps, and risk of misinterpretation. For an unsuccessful search, write **not found in the sources checked** and identify them. |
 | Existing tracking | Keep the observed rules and verification results. Link the selected definition if there is one. |
 | Decision cards | Preserve the cards in interview order. Link each stable card ID to a permanent KPI ID and rule version, including every **No**. Keep the offered meaning, example, filters, expansions, audience, sources, and gaps with the decision. |
 | Selected definitions | Include one complete entry for each KPI the owner chose to define. Group entries by category. |
+| Data Source & Implementation Assessment | Include this section for every selected KPI. Match the [assessment](phase-1.md#plan-the-dashboard-feed) in the PDF by KPI ID and settled rule version. |
 | Trends and breakdowns | Record the decision, comparable counts and periods, denominator, and permitted groups. Separate the observation from possible explanations. Give the next action or state what remains unknown. |
 | Excluded recommendations | For each **No**, give the card ID, KPI ID and name, offered version, and reason. Use **Owner declined. Reason not given.** when needed. |
 | Other important candidates | Explain why a candidate was screened out or retained only for diagnosis. Record unoffered options separately from owner decisions. |
@@ -36,11 +37,11 @@ Give each KPI 1 primary category. Keep the category separate from the client, la
 
 For each decision, identify the measure of the outcome. A supporting measure helps explain the outcome. A safeguard measures possible harm when the outcome improves.
 
-If you can measure only an indirect sign of success, name the sign. Explain when it can give the wrong impression. For example, leaving a help page does not prove that the user solved the problem.
+If you can measure only an indirect sign of success, explain its limits. For example, a user can leave a help page with their problem still unresolved.
 
 ## Record each definition
 
-Start each category with a short table. Use the following columns.
+Start each category with a short table.
 
 | Card ID | KPI ID and version | Current or proposed name | Decision and role | Where the result appears | Verification | Owner decision |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -78,7 +79,11 @@ Use this template for each selected definition. Start with what it counts, where
 | Verification | Local acceptance test, independent source check, and an access or missing-data case. |
 | Measurement gaps | What is unknown, why it affects the result, and which check can resolve it. |
 
-Link each source and page to evidence. Mark a suggested page, route, field, or operation as **Proposed** when its existence is unconfirmed.
+After the owner's overview, give the current coverage, evidence and source in the **Data Source & Implementation Assessment**. Explain how to collect the outcome, what must change, and how to calculate and refresh the number.
+
+Describe where to keep past results and how the authorized dashboard reads them. Name an independent check for the same period and population. Record what it verified and what remains open.
+
+Link each source and page to evidence. Mark a suggested page, route, field, or operation as **Proposed**. A source can prove one part of the calculation while other parts remain **Unknown**. Keep the next check with each gap.
 
 Keep the draft app-change prompt with this entry in the register. Include the exact report version, card and KPI identifiers, rule version, page, audience, calculation, source, change steps, and acceptance test. Link any separately requested prompt file to this entry. Use the [delivery procedure](delivery.md) after review.
 
@@ -90,7 +95,9 @@ For a time limit, identify when the observation period starts for each record. I
 
 For a duration, define both endpoints, the clock, and the treatment of incomplete tasks. For a count, identify the key that makes each unit distinct.
 
-For [journey performance](performance.md), record the decision and what action a poor result should trigger. Record both boundaries, eligible attempts, clock, units, period, data coverage, and allowed conditions. Show the median, slow-end percentile, and timed sample count alongside failure and missing-outcome counts. Record the handling of retries, cancellations, and incomplete attempts.
+For [journey performance](performance.md), name the decision and the action to take if performance is poor. Specify both timing boundaries, eligible attempts, clock, units, period, data coverage, and allowed conditions.
+
+Show the median, slow-end percentile, and timed sample count with the counts of failures and missing outcomes. Explain how retries, cancellations, and incomplete attempts count.
 
 Keep alternate labels with the same definition. If the rules differ, keep separate entries. Link them and show the difference.
 

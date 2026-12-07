@@ -4,7 +4,7 @@
 
 ## I built my app alone. What should I measure first?
 
-Start with this question. **What do people use your app to do?** For example, customers can order books for collection.
+**What do people use your app to do?** For example, customers can order books for collection.
 
 The assistant uses your description to suggest key performance indicators (KPIs). If the app type is unclear, it asks what type it is. It identifies the records your app already saves.
 
@@ -24,9 +24,11 @@ If a field is missing, the assistant explains what it would help you measure. Yo
 
 Open `KPI-FINDINGS.pdf` in your private review folder. This report shows what your app tracks, which KPIs to add, and where to show them. Use the matching `KPI-REGISTER.md` for each rule, change, and test.
 
-The files are ready for review after you answer each recommendation and finish each selected definition. They use the same report version. Use a card number such as **dc01** to find the same choice in both files. If you decline every recommendation, the files show those exclusions. You can still approve the report.
+You can review the files after you decide on each recommendation and finish the definitions you chose. Both files use the same report version. A card number such as **dc01** identifies the same choice in both.
 
-The assistant asks for approval of the exact report version. Until you approve, Phase 1 stays open. To change a definition, tell the assistant what to correct. It will give you a revised PDF and register to review.
+If you decline every recommendation, both files show those exclusions. You can still approve the report.
+
+Phase 1 stays open until you approve the exact version the assistant presents. To change a definition, tell the assistant what to correct. You receive a revised PDF and register to review.
 
 If you requested only an audit, check, plan, or dashboard, ask **Run phase 1 only** to get the report.
 
@@ -36,7 +38,9 @@ If export is restricted, the assistant explains which details it can share. If i
 
 Name the page and the KPI. For example, ask **Expand idle carts on the owner’s Carts page. Show time bands, item counts, and checkout state.**
 
-The assistant identifies the fields your app already has. It links the detailed rules to the main KPI and names the required app changes. A change to an approved definition requires a revised report. Phase 2 uses the approved version.
+The assistant identifies the fields your app already has and links each detailed rule to the main KPI. It names the app changes you would need.
+
+Changing an approved definition requires a revised report. Phase 2 uses the approved version.
 
 ## When does my application change?
 
@@ -92,7 +96,7 @@ If no list fits, describe what a user should be able to finish. Ask the assistan
 
 ## Why did I receive a plan without a dashboard file?
 
-If you asked for a plan, you receive the plan. To build a [local dashboard](BEGINNERS-GUIDE.md#create-an-editable-dashboard), send this request.
+A request for a plan ends before the assistant builds the file. To build a [local dashboard](BEGINNERS-GUIDE.md#create-an-editable-dashboard), send this request.
 
 > Create an editable dashboard from my KPIs. Use suggested settings.
 
@@ -160,19 +164,23 @@ No. Your download includes hidden measures and values for every period. Share it
 
 Yes. Say **Use local evidence only**.
 
-Phase 1 normally checks official guidance for general app health and the tasks your app supports. The assistant searches with generic terms. It records each source link, date, definition, and reason it fits. Your project evidence determines what the app actually tracks. If you request a local-only review, missing public research remains a stated limitation.
+Phase 1 normally checks official guidance for app health and the tasks your app supports. The assistant searches with generic terms and records each source link, date, definition, and reason it fits.
+
+Your project records establish what the app tracks. If you request a local-only review, the report says which public research it could not check.
 
 ## Can I start with the user experience and leave the report for later?
 
 Yes. For example, ask **Help me decide whether search needs work. Check the journey first. Leave the PDF for later.**
 
-The assistant checks when the results for the current search become usable. An empty result can count if the app confirms it. A successful server response alone cannot show what the user saw. The assistant explains one recommendation and waits for your choice. It keeps Phase 1 open when you defer the report.
+The assistant checks when the results for the current search become usable. An empty result can count if the app confirms it. A successful server response alone cannot show what the user saw.
+
+You review one recommendation at a time. The assistant explains it and waits for your choice. Phase 1 stays open if you defer the report.
 
 ## Why does the report say “STE conformance unverified”?
 
 The message means the assistant could not finish all the checks for ASD-STE100 Simplified Technical English (STE). For example, it may lack the dictionary needed to confirm the correct meaning of a word.
 
-Read the review note to see which language checks remain. Read the KPI test result separately. See the [language guide](../skills/web-kpi-system/references/language.md).
+The review note lists the remaining language checks. Look up the KPI test result separately. See the [language guide](../skills/web-kpi-system/references/language.md).
 
 ## How do I report a problem safely?
 

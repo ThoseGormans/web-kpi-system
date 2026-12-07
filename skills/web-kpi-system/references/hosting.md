@@ -1,6 +1,6 @@
 # Prepare or release a dashboard
 
-Use this procedure after the customer chooses a private website or live data. First prepare the implementation guide. Execute only the operations the customer authorizes.
+When the customer chooses a private website or live data, prepare the implementation guide first. Carry out only the operations the customer authorizes.
 
 Use the [Phase 5 release procedure](delivery.md) for the app changes. A later Phase 6 request to host the sample needs its own destination and authority.
 
@@ -43,7 +43,7 @@ For either online path, use trusted code. Never deploy an uploaded HTML file, ra
 
 If the customer prohibits downloads, do not host the portable file. Use the app's protected screen. Explain that users can still copy information they see.
 
-For the connected app, use the following steps.
+For a connected app, apply the access checks on the server.
 
 1. Check the current user's role and account on the server for every request.
 2. Apply that scope to every query, including earlier periods. Deny access when the scope is unknown.
@@ -56,7 +56,7 @@ For the connected app, use the following steps.
 
 Record who checks failed updates, how to retry safely, and how to disable the new read. Keep credentials and private records on the server.
 
-Do not enable browser network access in the offline template to make a live connection. Build the connection in the app. Avoid shared caches for private reports.
+Build the live connection in the app. Keep the offline template free of network access and private reports out of shared caches.
 
 ## Set up the server connection
 
@@ -80,7 +80,7 @@ Changing settings can restart an app or trigger a deployment. Check those effect
 - [Azure App Service with Azure Key Vault](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references). Bind a server setting to a vault reference. Use an app identity with permission to read that secret.
 - [Amazon Elastic Container Service with Secrets Manager](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html). Bind the selected secret to a server variable. Check the task execution role and the restart procedure.
 
-For another provider, follow its current documentation and the project's release process. Record setting names and their purpose. Do not invent a working connection.
+For another provider, follow its current documentation and the project's release process. Record setting names and their purpose. Describe a connection as working only after a successful check.
 
 ## Release only the authorized version
 

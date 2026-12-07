@@ -10,7 +10,7 @@ Give each completed, selected key performance indicator (KPI) a draft prompt. Li
 
 Save the prompts with the versioned register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Include links in both directions. Put shared work in one prompt when measures share a page or read operation.
 
-Each prompt must stand on its own. Include these instructions with the values for the selected project.
+Write the prompt for someone opening the project in a new chat.
 
 Include the full rule and test, or reference the exact register path, review version, and KPI version. Tell the assistant to read that entry before editing. If the entry is unavailable, request it or use the complete attached definition.
 
@@ -18,10 +18,10 @@ Include the full rule and test, or reference the exact register path, review ver
 2. Identify the existing source and access checks. Describe any missing field or proposed event.
 3. Specify the collection point, calculation, unit, time zone, period, exclusions, and treatment of retries.
 4. Specify the display label, permitted action, freshness information, and handling of missing data.
-5. Give a small acceptance example. Include an access or data failure that should leave the value unknown.
-6. Name the applicable project checks and boundaries. Identify what still needs a decision.
+5. Use the selected feed plan. Test that the expected history is readable, repeated updates keep the same counts, and missing periods appear as unknown. Distinguish simulated checks from observed history.
+6. Give a small acceptance example and a failed read or access check. Name applicable project checks, boundaries, and infrastructure decisions that still need permission.
 
-For an existing KPI, a prompt can retain and verify the current calculation. For an unknown source, specify a discovery step before writing code. Avoid guessing a storage location or showing private measurements to all page visitors.
+For an existing KPI, the prompt can direct the assistant to keep and check the current calculation. If the source is unknown, specify how to find it before writing code. Use verified storage locations and restrict private measurements to authorized readers.
 
 ### Example of a draft prompt
 
@@ -68,11 +68,13 @@ Compare the **implemented** result with an independent count from permitted reco
 
 Tell the owner which count you expected and which count the page showed. Label each check passed, failed, or unverified. Record the cause when known, then repeat the check after a fix.
 
-If the fix changes the approved definition or audience, revise the affected Phase 1 entry and obtain approval of the new report version. Then review the revised change in Phase 2. Carry the tested version, remaining issues, and recovery steps into phase 5.
+If the fix changes the approved definition or audience, revise the affected Phase 1 entry. Obtain approval for the new report version. Then review the revised change in Phase 2.
+
+Carry the tested version, remaining issues, and recovery steps into phase 5.
 
 If a required check fails, mark the affected version **Blocked for release**. Fix the defect and retest it. A release owner can select a narrower scope or accept a documented exception when project rules permit it.
 
-Record the decision after disclosing the failure. Verify the resulting release scope and its access protections before publishing.
+Tell the release owner which check failed, then record their decision. Before publishing, check which changes the release includes and who can access them.
 
 ## Phase 5 · Release for user testing
 

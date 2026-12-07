@@ -6,7 +6,9 @@
 2. Restore each decision card ID, linked permanent KPI ID, rule version, and Yes/No decision from that package. For selected rules, reuse the definition, period, time zone, filters, audience, display page, source, example, and confirmed notes. Leave declined cards in the history.
 3. Identify the first open implementation decision. For example, a KPI can have a defined display page while the decision to add it there is still open.
 
-If the approved report contains no selected KPIs, record that there are no KPI changes to plan. End the guided review unless the owner requests other work.
+If the register proposes changes to logs, storage, permissions, or retention, review their scope, cost, reader access, and owner. Record which changes can proceed. Keep unapproved changes in the plan.
+
+If the approved report has no selected KPIs, record that result and the absence of planned KPI changes. End the guided review unless the owner requests other work.
 
 For a planning request, show the requested comparisons or draft prompts and leave implementation decisions pending.
 
@@ -28,7 +30,7 @@ Keep the approved pair intact. Record later implementation decisions in the deci
 
 ## Plan the dashboard
 
-Group dashboard items by the decisions that the intended user makes. Link each item to its KPI ID and category.
+Group dashboard items by the decisions the reader needs to make. Link each item to its KPI ID and category.
 
 Start with the primary result. Put supporting measures and safeguards where the user can examine the cause or risk.
 
@@ -92,11 +94,15 @@ Show several choices together only if the owner requests it. Record a separate a
 
 Record each answer once in the decision history. Link to the exact approved register entry and the draft prompt. Update the status file with the date, version, pages, role, scope, and dependent choices.
 
-Record exactly what the owner authorized. A definition can have approval while its proposed page change still needs a decision.
+A definition can have approval while its proposed page change still needs a decision.
 
 A question, silence, or an ambiguous answer leaves the choice open.
 
-If the owner requests a definition change, return the affected KPI to Phase 1. Retain its permanent KPI and card IDs. Preserve the earlier rule version and decisions. Reuse settled answers and resolve only changed settings. Issue a revised PDF and matching register, inspect every page, and get explicit approval of that version before resuming Phase 2. Reopen only affected implementation decisions. A request to compare alternatives leaves the approved rule in effect.
+If the owner requests a definition change, return the affected KPI to Phase 1. Keep the permanent KPI and card IDs, the earlier rule version, and its decisions. Reuse settled answers and resolve only changed settings.
+
+Issue a revised PDF and matching register. Inspect every page. Get explicit approval of that version before resuming Phase 2.
+
+Reopen only the affected implementation decisions. A request to compare alternatives leaves the approved rule in effect.
 
 If the owner stops, save the checkpoint without asking the next question. On resume, check for changed sources before you reuse prior results.
 

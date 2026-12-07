@@ -1,0 +1,72 @@
+{
+  "scope": "Bracken Paper Shop",
+  "audience": "Operators authorized to view this shop.",
+  "period": "12 November 2026 UTC",
+  "asOf": "13 November 2026 at 01:00 UTC",
+  "fictional": true,
+  "title": "Daily shop measures",
+  "items": [
+    {
+      "id": "H1",
+      "version": "1",
+      "period": "12 November 2026 UTC",
+      "rule": "Count distinct storefront requests whose final gateway reply had status 500 through 599. Show the 503 count as a subset.",
+      "unit": "replies",
+      "name": "HTTP server errors today",
+      "category": "Service reliability",
+      "action": "Decide when to investigate failures at the storefront gateway.",
+      "source": "Gateway logs. Partial day. Only 12:00 to 12:01 UTC on 12 November was checked.",
+      "note": "Partial day. Only 12:00 to 12:01 UTC on 12 November was checked.",
+      "value": "Unknown",
+      "check": "Unverified",
+      "approval": "Pending"
+    },
+    {
+      "id": "O1",
+      "version": "1",
+      "period": "12 November 2026 UTC",
+      "rule": "Count distinct customer orders first created for this shop on the UTC day. Use the original creation time regardless of payment time.",
+      "unit": "orders",
+      "name": "Orders created today",
+      "category": "Sales operations",
+      "action": "Decide whether the packing team needs another shift.",
+      "source": "SQL Server order records. Complete day. Checked at 00:10 UTC on 13 November.",
+      "note": "Complete day. Checked at 00:10 UTC on 13 November.",
+      "value": "3",
+      "check": "Match",
+      "approval": "Pending"
+    },
+    {
+      "id": "A1",
+      "version": "1",
+      "period": "12 November 2026 UTC",
+      "rule": "Count each signed-in customer who saved an item or placed an order at least once during the UTC day.",
+      "unit": "accounts",
+      "name": "Daily active users",
+      "category": "Customer activity",
+      "action": "Check whether signed-in customers are using the shop's shopping tools.",
+      "source": "Cosmos DB activity records. Complete day. Checked at 01:00 UTC on 13 November.",
+      "note": "Complete day. Checked at 01:00 UTC on 13 November.",
+      "value": "2",
+      "check": "Match",
+      "approval": "Pending"
+    },
+    {
+      "id": "F1",
+      "version": "1",
+      "period": "12 November 2026 UTC",
+      "rule": "Count each supplier file version once on the UTC day of its first successful import.",
+      "unit": "file version",
+      "name": "Files processed today",
+      "category": "Catalog imports",
+      "action": "Decide whether the operator needs to investigate a catalog import backlog.",
+      "source": "Blob Storage completion records. Complete day. Checked at 00:30 UTC on 13 November.",
+      "note": "Complete day. Checked at 00:30 UTC on 13 November.",
+      "value": "1",
+      "check": "Match",
+      "approval": "Pending"
+    }
+  ],
+  "display": "numbers",
+  "layout": "cards"
+}

@@ -6,7 +6,7 @@ This example uses fictional records from Alder Repairs, build 18. The review cov
 
 ## Key performance indicator (KPI) register · Version 1
 
-Residents can start a draft on the website and send it from the mobile app. Both daily reports include both clients. The service saves at most 1 request per task.
+Residents can start a draft on the website and send it from the mobile app. Each daily report includes activity from the website and the app. The service saves at most 1 request per task.
 
 | Category | Measure | Counting rule | Evidence |
 | --- | --- | --- | --- |
@@ -36,7 +36,9 @@ The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had 
 
 ## From the recommendation to the app
 
-The app handles repair requests. Phase 1 recommends W2 for the manager’s daily staffing count and documents W1 as the current website rule. This evidence packet shows the proposed measure. An owner running Phase 1 still needs to select it, define it, and approve the final report version.
+Phase 1 recommends W2 for the repair manager’s daily staffing count. W1 is the current website rule. The fictional records support W2 as a proposal.
+
+In your own Phase 1 review, select the measure and define it before approving the final report version.
 
 **Draft implementation prompt for W2**
 
@@ -54,7 +56,7 @@ The app handles repair requests. Phase 1 recommends W2 for the manager’s daily
 | 5. Release | Ask which environment the owner authorizes for user testing. Record the tested version and the manager’s expected result. |
 | 6. Offer | Ask whether the owner wants a sample dashboard and a private guide to the data sources. |
 
-This packet contains fictional evidence. It supplies no deployed app or owner acceptance.
+The fictional example ends before deployment or owner acceptance.
 
 ## Proposed dashboard
 
@@ -83,7 +85,7 @@ After user testing, choose **Build now** or **Finish**. You can also request a d
 >
 > Use only the fictional May 4 records and the May 5 cutoff from this example. Keep all decisions open.
 
-The example covers only 1 day, so **Numbers** fits the evidence. The assistant skips the choices in your request and asks about any remaining choice separately.
+The example covers only 1 day, so **Numbers** fits the evidence. The assistant uses the choices in your request and asks about each remaining choice separately.
 
 Open `KPI-dashboard.html` to check the result. Read the private `IMPLEMENTATION.md` for local instructions. The draft does not change the app.
 

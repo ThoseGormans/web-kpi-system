@@ -20,11 +20,11 @@ Check export permission before writing data to any file. Make a separate file fo
 
 ## Prepare the file
 
-Perform these steps for the owner. Do not ask the owner to write code or prepare a data file.
+Prepare the data and run the builder for the owner.
 
 1. Choose a private folder outside the skill. If the folder is in a Git repository, verify that Git ignores it.
 2. Prepare a new JSON object with only the selected measures. Use the fields below.
-3. Prepare the [private source file](sources.md#prepare-the-private-source-file) from the register or supplied evidence.
+3. Prepare the [private source file](sources.md#prepare-the-private-source-file) from the register or supplied evidence. Include the matching feed plan there.
 4. Write both inputs in UTF-8 to new temporary files in the private folder.
 5. Run the [builder](../scripts/build_dashboard.py) with Python 3.
 6. After the check, remove only the temporary inputs you created. Preserve earlier outputs.
@@ -33,9 +33,15 @@ Perform these steps for the owner. Do not ask the owner to write code or prepare
 python -B scripts/build_dashboard.py INPUT.json KPI-dashboard.html IMPLEMENTATION.md SOURCES.json
 ```
 
-The command starts in the skill folder. Use absolute paths for all 4 files. The builder checks the fields and refuses to overwrite a file.
+Run the command from the skill folder. Use absolute paths for all 4 files. The builder checks the fields and preserves existing files.
 
 Older commands without `SOURCES.json` still work. Any guide they create shows **Unknown** for every source. For a new build, include the source file even if some details are unknown.
+
+Keep the technical feed plan in the private guide. The top-level `asOf` gives the snapshot cutoff. Check data completeness separately for each source.
+
+In each item's `source` text, give its permitted coverage, actual cutoff or last successful update, and time zone. Readers see this text in **Details** under **Source and check**. Use **Unknown** for missing evidence or **Late data** when a scheduled update is overdue.
+
+Match each version 2 **Data Source & Implementation Assessment** to its rule before building the file. Verify the source, calculation, collection method, stored result, and permitted read. Show a missing or overdue source only on results that depend on it.
 
 If you cannot run the builder safely, give the owner the selected measures in the conversation. Explain that you could not create the file. Do not deliver the fictional dashboard as a real result.
 
@@ -111,7 +117,9 @@ The builder checks field formats and the last point. You must check time order, 
 
 If only 1 period exists or all values are unavailable, omit both chart fields. Show the current card. Explain which earlier totals would support a chart.
 
-For more than 12 periods, state which 12 you show. For longer intervals, calculate each rate again from its counts. Do not add percentages.
+For more than 12 periods, state which 12 you show. A feed can retain more periods than the chart shows.
+
+For longer intervals, calculate each rate again from its counts. Do not add percentages.
 
 For [subscription and advertising measures](selection.md#paid-subscriptions-and-advertising), chart each payment source separately. Exclude other currencies unless the owner has a conversion rule. Keep collections separate from profit.
 
@@ -132,6 +140,8 @@ Recheck historical values and access before you retain them. Rebuild each series
 
 Recheck each private source entry against the current register, scope, and cutoff. Rebuild the guide with the dashboard. Do not infer private source fields from an edited dashboard.
 
+Check the feed's last successful update and earliest supported period. Show values for dates the records cover, and mark gaps.
+
 ## Check and deliver
 
 1. Compare all included measures with the permitted source, including hidden items. Check for leftover example values.
@@ -148,7 +158,7 @@ Explain the controls in plain language.
 >
 > If your edits are correct, select **I checked my copy** in the original window.
 
-Explain that **My value** stays unverified. Hidden items remain in the file. The dashboard does not update automatically.
+Tell the owner that **My value** is their unverified entry. Hidden items remain in the file. The dashboard needs a new copy to show updated source data.
 
 For a chart, show the owner how to open the table of exact values. Explain that **None** hides the chart. It leaves every period in the file.
 

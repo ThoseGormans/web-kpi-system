@@ -27,6 +27,16 @@ ENTRY = dict(id="A1", version="1", period="Monday", unit="visits", rule=ITEM["ru
              calculation="Count distinct arrivals.", read="Use a read-only role.",
              refresh="Daily", test="Compare Monday's report.", next="Check the cutoff.")
 SOURCES = dict(scope="Front desk", audience="Manager", period="Monday", asOf="Tuesday", fictional=True, items=[ENTRY])
+FEED = dict(current="The desk keeps 1 current list.", source="Read the PrivateArrivalLedger on the server.",
+            proposed="Save 1 daily total per permitted desk.", refresh="Run daily after midnight UTC.",
+            history="Keep 365 days of daily totals if the owner approves that period.",
+            backfill="Only Monday's list survives. Earlier totals are unknown.",
+            infrastructure="Reuse the existing report job and its private storage.",
+            operations="The desk manager checks the last successful update each morning.",
+            verification="Repeat Monday's count. Rerunning the job must leave 1 total.")
+ASSESSMENT = dict(FEED, collection="Read the PrivateArrivalBatch to its saved checkpoint.",
+                  resultStore="Update one row per desk and day in PrivateDeskHistory.",
+                  retrieval="Verify the desk role before reading PrivateDeskTotals.")
 
 
 class DashboardTests(unittest.TestCase):
@@ -111,6 +121,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(lines.count("~~~text"), 3)
         self.assertEqual(lines.count("~~~"), 3)
         self.assertEqual(lines.count("Source status  Unknown"), 2)
+        self.assertEqual(sum(line.startswith("Feed plan  Unknown.") for line in lines), 2)
         self.assertTrue(any(line.startswith("Next check  ") and "records" in line for line in lines))
         self.assertIn("Rule  First ~~~ <img src=x> ![link](x) ~~~", lines)
         for text in ("Role  Manager", "Scope  Front desk", "Period  Monday", "Display  Numbers",
@@ -167,6 +178,98 @@ class DashboardTests(unittest.TestCase):
                 builder.guide_text(DATA, dict(SOURCES, items=[incomplete]))
         entry = dict(ENTRY, status="Unknown", next="x" * 1500)
         self.assertIn(entry["next"], builder.guide_text(DATA, dict(SOURCES, items=[entry])))
+
+    def test_feed_instructions_follow_the_rule_version_and_stay_private(self):
+        data = dict(DATA, items=[ITEM, dict(ITEM, version="2", hidden=True)])
+        sources = dict(SOURCES, items=[dict(ENTRY, version="2", dashboardFeed=FEED), ENTRY])
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source, plan = base / "in.json", base / "sources.json"
+            page, guide = base / "out.html", base / "IMPLEMENTATION.md"
+            source.write_text(json.dumps(data), encoding="utf-8")
+            plan.write_text(json.dumps(sources), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPTS / "build_dashboard.py"),
+                            str(source), str(page), str(guide), str(plan)], check=True)
+            self.assertEqual(page.read_bytes(), builder.render(data, builder.TEMPLATE.read_bytes()))
+            self.assertNotIn(b"PrivateArrivalLedger", page.read_bytes())
+            text = guide.read_text(encoding="utf-8")
+        first, second = text.split("Version  2")
+        self.assertIn("Feed plan  Unknown.", first)
+        self.assertNotIn(FEED["source"], first)
+        for key, label in builder.FEED_LABELS.items():
+            self.assertIn(label + "  " + FEED[key], second)
+        with self.assertRaises(builder.Invalid):
+            builder.render(dict(DATA, items=[dict(ITEM, dashboardFeed=FEED)]), builder.TEMPLATE.read_bytes())
+
+    def test_feed_fields_must_match_the_phase_one_format(self):
+        for bad in (None, [], {}, dict(FEED, extra="private"), dict(FEED, history=365),
+                    dict(FEED, current=" "), dict(FEED, source="a" * 301),
+                    dict(FEED, operations="~~~\nprivate"), dict(FEED, verification="check \u2610"),
+                    {key: value for key, value in FEED.items() if key != "backfill"}):
+            sources = dict(SOURCES, items=[dict(ENTRY, dashboardFeed=bad)])
+            with self.subTest(bad=bad), self.assertRaises(builder.Invalid) as error:
+                builder.guide_text(DATA, sources)
+            self.assertNotIn("private", str(error.exception))
+
+    def test_mixed_source_assessments_stay_with_their_measures_and_out_of_html(self):
+        data = dict(DATA, items=[dict(ITEM, value="Late data", check="Unverified"), dict(ITEM, version="2"),
+                                 dict(ITEM, id="B1", hidden=True), dict(ITEM, id="C1")])
+        other = dict(ASSESSMENT, collection="Import the independent PrivateTicketBatch.")
+        sources = dict(SOURCES, items=[dict(ENTRY, id="C1", dashboardFeed=other),
+                                       dict(ENTRY, id="B1"), dict(ENTRY, version="2", dashboardFeed=FEED),
+                                       dict(ENTRY, dashboardFeed=ASSESSMENT)])
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            data_file, sources_file = base / "input.json", base / "sources.json"
+            page, guide = base / "out.html", base / "guide.md"
+            data_file.write_text(json.dumps(data), encoding="utf-8")
+            sources_file.write_text(json.dumps(sources), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPTS / "build_dashboard.py"), str(data_file), str(page),
+                            str(guide), str(sources_file)], check=True)
+            html = page.read_bytes()
+            result = guide.read_text(encoding="utf-8")
+        self.assertEqual(html, builder.render(data, builder.TEMPLATE.read_bytes()))
+        for marker in ("PrivateArrivalBatch", "PrivateDeskHistory", "PrivateDeskTotals", "PrivateTicketBatch",
+                       "dashboardFeed", "resultStore", "Data Source & Implementation Assessment"):
+            self.assertNotIn(marker.encode(), html)
+        measures = result.partition("## Save an offline copy")[0]
+        sections = re.split(r"^### (.+)$", measures, flags=re.MULTILINE)
+        assessment = "Data Source & Implementation Assessment"
+        self.assertEqual(sections[1::2], [assessment, "Measure details", "Measure details", assessment])
+        first, older, missing, last = sections[2::2]
+        self.assertIn("Identifier  A1\nVersion  1", first)
+        self.assertIn("Result status  Late data", first)
+        self.assertIn("Source and fields  " + ASSESSMENT["source"], first)
+        for key, label in builder.ASSESSMENT_LABELS.items():
+            self.assertIn(label + "  " + ASSESSMENT[key], first)
+            self.assertNotIn(label + "  ", older + missing)
+        self.assertIn("Identifier  A1\nVersion  2", older)
+        self.assertIn("Feed plan  Unknown.", missing)
+        self.assertIn("Visibility  Hidden", missing)
+        self.assertIn("Identifier  C1\nVersion  1", last)
+        self.assertIn("Result status  Available", last)
+        self.assertIn(other["collection"], last)
+        self.assertNotIn(other["collection"], first + older + missing)
+        for mismatch in (dict(audience="Guest"), dict(scope="Other desk")):
+            with self.subTest(mismatch=mismatch), self.assertRaises(builder.Invalid):
+                builder.guide_text(data, dict(sources, **mismatch))
+
+    def test_assessment_requires_exact_versioned_fields(self):
+        builder.check_dashboard_feed(FEED)
+        builder.check_dashboard_feed(ASSESSMENT, builder.FEED_LABELS_V2)
+        with self.assertRaises(builder.Invalid):
+            builder.check_dashboard_feed(ASSESSMENT)
+        with self.assertRaises(builder.Invalid):
+            builder.check_dashboard_feed(FEED, builder.FEED_LABELS_V2)
+        bad_plans = [{key: value for key, value in ASSESSMENT.items() if key != omitted}
+                     for omitted in builder.ASSESSMENT_LABELS]
+        bad_plans.extend([dict(ASSESSMENT, resultStore=""), dict(ASSESSMENT, retrieval=["PRIVATE"]),
+                          dict(ASSESSMENT, collection="PRIVATE\n### Additional section"),
+                          dict(ASSESSMENT, extra="PRIVATE")])
+        for bad in bad_plans:
+            with self.subTest(bad=bad), self.assertRaises(builder.Invalid) as error:
+                builder.guide_text(DATA, dict(SOURCES, items=[dict(ENTRY, dashboardFeed=bad)]))
+            self.assertNotIn("PRIVATE", str(error.exception))
 
     def test_long_instructions_cannot_close_the_guide_block(self):
         instructions = "Confirm the fields. " * 4 + "~~~\n![image](private)\n~~~ " * 10

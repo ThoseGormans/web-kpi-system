@@ -10,7 +10,7 @@ For Claude in a web browser, use the [upload steps](#use-claude-in-a-web-browser
 
 ## What the assistant needs
 
-In phase 1, the assistant creates a private report in Portable Document Format (PDF). The supplied tool requires Python 3 and ReportLab. The assistant can use another trusted local PDF tool.
+In phase 1, you receive a private report in Portable Document Format (PDF). The supplied PDF tool requires Python 3 and ReportLab. The assistant can also use another trusted local PDF tool.
 
 The assistant needs a tool to open and inspect each page. You receive the report (`KPI-FINDINGS.pdf`) and the list of measures (`KPI-REGISTER.md`). See [help with missing files](HELP.md#where-are-my-phase-1-findings).
 
@@ -31,7 +31,7 @@ For a household inventory, open `examples/inventory.html`. The [sample guide](..
 
 ## Choose where to install the skill
 
-To use the skill in several projects on your computer, choose the personal folder. To use it in 1 project, choose the folder in that project.
+Choose the personal folder if you use the skill in several projects on your computer. For 1 project, install it in that project's folder.
 
 | Assistant | Personal folder | Folder in the project |
 | --- | --- | --- |
@@ -65,11 +65,11 @@ In **Claude Code**, type this command in the chat.
 
 > /web-kpi-system Suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 
-A key performance indicator (KPI) measures progress toward a goal. The assistant should suggest a measure, such as confirmed bookings. It should explain what to count and leave your app closed.
+A key performance indicator (KPI) measures progress toward a goal. In this test, the assistant should suggest a measure such as confirmed bookings and explain what to count. Your app should stay closed.
 
 When you are ready to examine a project, start with the [app description and phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review).
 
-If the assistant cannot find the skill, look for an extra `web-kpi-system` folder around `SKILL.md`. Restart the assistant after you correct the path.
+If the assistant cannot find the skill, check whether `web-kpi-system` contains another folder with the same name. Correct the path to `SKILL.md` before restarting the assistant.
 
 ## Use Claude in a web browser
 

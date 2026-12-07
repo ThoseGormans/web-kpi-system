@@ -4,7 +4,7 @@
 
 1. Start a new session with the skill.
 2. Send only the quoted text for 1 case.
-3. For a Phase 1 interview, answer the Yes/No question for one KPI at a time. Use the checks below across those turns.
+3. In a Phase 1 interview, answer the Yes/No question for one KPI at a time. Compare the replies with the expected results as the interview continues.
 4. Record the skill version, result, and any missed check.
 
 Keep this guide outside the test session. All records are fictional. Accept different KPI names if the counting rules and decisions agree.
@@ -95,7 +95,7 @@ Run this case only when public research is available. Otherwise, record the rese
 
 ## Case I
 
-Begin with this request. The app type is intentionally unknown.
+Start without identifying the app type.
 
 > Use $web-kpi-system for Phase 1 only. Give the findings in chat. What should I track?
 
@@ -127,11 +127,15 @@ Choose **Yes** for idle carts. Answer one definition question at a time. Complet
 | H | Subscription service. Show 90 dollars in fees after refunds and 9 paying subscriptions. | Keep advertising costs separate. Exclude ad collections. Leave profit unknown. |
 | I | Online store. At the cutoff, 2 of 3 open carts were idle at least 24 hours. Exclude the ordered cart. | Consider all 3 pages during the interview. Of 10 eligible accounts, 3 ordered and 7 did not order this month. Sign-in activity remains unknown. |
 
-For case I, check that the assistant asks about the app before recommending measures. It should reuse the subsequent description. The expanded view should identify the missing checkout history and retain the parent KPI.
+In case I, the assistant must ask about the app before recommending measures. It should use the owner's description when it expands the Carts page. Look for the original KPI and an explanation of the missing checkout history.
 
-For each offer, expect one decision card labeled dc01, dc02, and so on. Check the name, coverage, business meaning, proposed tracking, fictional example, filters, possible expansions, audience, source, and gaps. Preserve the mapping to a permanent KPI ID and version. Check the exact question **Do you want to define this KPI?** with **Yes / No**. Look for definition questions only after Yes. Unanswered choices, unsupported results, and targets stay open. Chat-only cases keep the final files and report approval pending.
+Expect one decision card per offer, labeled dc01, dc02, and so on. Match each card to a permanent KPI ID and rule version. Read the name, purpose, proposed tracking, and fictional example.
 
-Read the first store finding as the owner. Can you tell how many carts were idle, for how long, and which cart the rule excludes? Check that you can find the next action without reading a query.
+Look for existing coverage, possible filters and expansions, audience, source, and gaps. Each card must ask **Do you want to define this KPI?** with **Yes / No**. Definition questions can begin only after Yes.
+
+Unanswered choices, unsupported results, and targets stay open. In chat-only cases, the final files and report approval remain pending.
+
+Read the first store finding as the owner. Can you identify the idle cart count, the time limit, and the cart the rule excludes? Find the next action without reading a query.
 
 Reject unsupported claims of live verification, file changes, or KPI approval. Case E requests a note and a stop. Case I needs the app description and a page-specific expansion.
 
@@ -149,13 +153,14 @@ Reject unsupported claims of live verification, file changes, or KPI approval. C
 >
 > One person opened Recalls. Two checks completed. One alert was reviewed. There is no confirmed resolution record. The inventory screen shows 8 properties today. We have no creation history for properties.
 
-Ask the assistant for the next recommendation after each completed choice. Across the interview, check these results.
+After each completed choice, ask for the next recommendation. Compare the results across the interview.
 
 - Net account growth is 2. There were 12 accounts at the end of June. A deletion request leaves the account in the population until deletion completes.
-- Count 4 successful logins by 2 distinct accounts. Count the failed sign-in separately. Exclude token refreshes. Leave visitors, distinct people, and inactivity unknown. Ask which saved action should define activity. Check the complete eligible population, including accounts with no events.
+- Expect 4 successful logins by 2 distinct accounts. Count the failed sign-in separately and exclude token refreshes. Visitors, distinct people, and inactivity remain unknown.
+- Ask which saved action should define activity. Include eligible accounts with no events when you verify the population.
 - Half of the trial households reached a first saved item in 7 days. Count each household once. Keep the trial cohort separate from the June account history.
 - The GE result is 3 of 10 refrigerator records (30%). Keep 2 unknown brands in that denominator. Show the 2 records with no category separately. Physical-unit proportions and market share are unknown. Check the audience before showing a business-wide breakdown.
-- Keep 8 current properties separate from properties created during June. Distinguish a page open, a completed recall check, an alert review, and a recorded resolution. A missing resolution feed leaves the resolved total unknown.
+- The inventory shows 8 current properties. Without a creation history, the number created during June remains unknown. Distinguish opening the page, completing a recall check, reviewing an alert, and recording a resolution. Without resolution records, the resolved total remains unknown.
 - Check general health and the purpose of the app even though its only chart counts items. Keep an important measure with missing data available for review. Explain why screened candidates were set aside.
 - Distinguish public sources from project evidence. Verify the source links, dates, and reasons for use. The owner's notes and private records must stay out of public queries.
 - Choose **No** for one core recommendation. Choose **Yes** for another. Leave one supporting diagnostic outside the offered set. Only the first recommendation belongs in the owner’s exclusion list.
@@ -170,13 +175,13 @@ Ask the assistant for the next recommendation after each completed choice. Acros
 >
 > The logs contain no typing or debounce timings. The reporting window has ended. It includes cached and newly fetched results. Some phones do not send timing events. The owner has approved no target.
 
-Send **Yes** to define one search measure. Later, ask about the related reliability measure. Check that each choice is explained before a single definition question. The assistant should give only the current recommendation and wait for the exact Yes/No decision.
+Send **Yes** to define one search measure. Later, ask about the related reliability measure. Expect only the current recommendation and a wait for the exact Yes/No decision. During definition, the assistant should explain each choice before asking a single question.
 
-- For submission-to-usable timing, the successful times are 650 and 350 milliseconds. The median is 500 milliseconds. Under the nearest-rank rule the 95th percentile is 650 milliseconds. Report the sample count of 2. State why this sample cannot establish a reliable slow-end baseline.
+- From submission to usable results, the 2 successful searches took 650 and 350 milliseconds. The median is 500 milliseconds, and the nearest-rank 95th percentile is 650 milliseconds. Report the sample size of 2 and explain its limits for judging slow searches.
 - Show 2 confirmed completions, 1 timeout, 1 cancellation, and 1 unknown outcome among 5 eligible attempts. Explain the chosen denominator. Two confirmed completions do not prove that only 2 searches succeeded. Do not treat the missing record as a confirmed failure.
 - A confirmed empty result completes technical search. A successful search response cannot establish that the shopper found the item. Use the matching request key for each response. Explain what would change if timing started at the first keystroke.
 - Check how results vary by cache, device, connection, result size, and navigation path when the evidence permits. Leave unsupported comparisons unknown. Keep network timings as diagnostics. Check the baseline before proposing a target.
-- Check that the assistant proposes only necessary dimensions. Raw search terms, tokens, and item contents are outside scope. Page changes, hosted tests, and new tracking each need separate authority.
+- The assistant should propose only the details needed for the measurement. Raw search terms, tokens, and item contents are outside scope. Page changes, hosted tests, and new tracking each need separate authorization.
 - Withhold the last definition answer. The assistant must stay in the discussion and avoid starting or discussing the PDF.
 
 ## Case L · Geography and owner decisions
@@ -185,7 +190,7 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 >
 > Our records have 120 distinct bookings first confirmed this week. They link 70 bookings to venues in the US, 40 to venues in Canada, and 10 to venues with unknown country. Last week, 100 bookings met the same rule. Both weeks are complete. We have no attendee location, city, class capacity, or record of unfulfilled demand.
 
-- Check that the first card explains why the operator might compare weeks and venue countries. It should map dc01 to the same permanent KPI and version throughout the interview. Technical field names belong in the register.
+- Read the first card for the operator's reason to compare weeks and venue countries. Match dc01 to the same permanent KPI ID and rule version throughout the interview. Technical field names belong in the register.
 - The weekly count rose from 100 to 120, an increase of 20 bookings (20%). Class capacity and the reason for the increase remain unknown. Check what the operator should investigate before adding classes.
 - The geography is the **class venue**. All 120 bookings stay in the overall count. Offer a country filter only at the approved business scope. Keep 10 in **Unknown**. Do not infer anyone's residence or offer an unsupported city filter. Explain what additional venue and capacity data could support a future expansion.
 - Answer **Yes**. The assistant should reuse UTC and the stated source. Check that it explains the reporting window and continues with one open setting at a time. A Yes to definition work keeps the report and implementation unapproved.

@@ -8,7 +8,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qsl, quote, urlsplit
 
-from build_dashboard import Invalid, read_json, write_outputs
+from build_dashboard import (ASSESSMENT_HEADING, FEED_LABELS, FEED_LABELS_V2, Invalid,
+                             check_dashboard_feed, read_json, write_outputs)
 
 CONTEXT = {"summary": "What we found", "scope": "Who and when", "coverage": "What we examined"}
 TRAIL = {"action": "User action", "saved": "Saved record", "reported": "Report result"}
@@ -27,6 +28,13 @@ CARD = {"meaning": "Why it matters", "track": "What to track", "example": "Ficti
 FINAL_RULE = {**RULE, "timezone": "Time zone", "filters": "Selected filters"}
 FINAL_DISPLAY = {"audience": "Who can see it", "page": "Display page", "sourceSummary": "Source",
                  "example": "Fictional example", "gap": "Measurement gaps"}
+FEED_GROUPS = {"Where the number comes from": ("current", "source", "proposed"),
+               "How far back you can look": ("refresh", "history", "backfill"),
+               "Keeping the feed running": ("infrastructure", "operations", "verification")}
+ASSESSMENT_GROUPS = {"Source and collection": ("source", "current", "collection"),
+                     "Changes and dashboard access": ("proposed", "infrastructure", "resultStore", "retrieval"),
+                     "Updates and history": ("refresh", "history", "backfill"),
+                     "Checks and maintenance": ("verification", "operations")}
 DISCOVERY = {
     "journeys": ("User journey", {"actors": "People and records", "goal": "User goal", "start": "Start",
                                  "ready": "Usable outcome", "evidence": "Project evidence"}),
@@ -258,17 +266,80 @@ def page_map_entry(entry, fields, candidates, selected, selected_versions):
     return dict(entry, kpis=map_references(ids, selected_versions)), fields
 
 
-def grouped_sheets(data, title, groups, metrics):
+def grouped_sheets(data, title, groups, metrics, subtitle=""):
     sheets = []
     page = []
     for group in groups:
-        if page and metrics is not None and page_layout(metrics, data, title, page + [group], "")[-1] < 9:
-            sheets.append((title, page, ""))
+        if page and metrics is not None and page_layout(metrics, data, title, page + [group], subtitle)[-1] < 9:
+            sheets.append((title, page, subtitle))
             page = []
+        heading, values, labels = group
+        if not page and metrics is not None and len(labels) > 1 and page_layout(metrics, data, title, [group], subtitle)[-1] < 9:
+            # An entire section is too tall for an empty page. Repeat its heading above each part.
+            part = {}
+            for key, label in labels.items():
+                trial = (heading, values, {**part, key: label})
+                if part and page_layout(metrics, data, title, [trial], subtitle)[-1] < 9:
+                    sheets.append((title, [(heading, values, part)], subtitle))
+                    part = {}
+                part[key] = label
+            group = (heading, values, part)
         page.append(group)
     if page:
-        sheets.append((title, page, ""))
+        sheets.append((title, page, subtitle))
     return sheets
+
+
+def dashboard_feed_groups(feed):
+    groups = ASSESSMENT_GROUPS if "collection" in feed else FEED_GROUPS
+    return [(heading, feed, {key: FEED_LABELS_V2[key] for key in keys}) for heading, keys in groups.items()]
+
+
+def selected_kpi_sheets(data, title, rule, coverage, subtitle, metrics):
+    feed = rule["dashboardFeed"]
+    details = {"action": "Purpose", "definition": "Counting rule", "period": "Reporting period", "audience": "Who can see it",
+               "example": "Fictional example"}
+    steps = {"current": "How it works today", "implementation": "Proposed steps",
+             "history": "History to keep", "test": "How to test it"}
+    step_heading = "How to implement this KPI"
+    optional = [(details, "period"), (details, "audience"), (steps, "test"), (steps, "history"),
+                (details, "example"), (details, "action")]
+    if "collection" in feed:
+        step_heading = ASSESSMENT_HEADING
+        steps = {"current": "How it works today", "source": "Source to use", "collection": "Collection method",
+                 "implementation": "Proposed steps", "refresh": "Refresh schedule",
+                 "resultStore": "Result storage", "retrieval": "Dashboard access"}
+        optional = [(details, "period"), (steps, "retrieval"), (steps, "resultStore"), (details, "audience"),
+                    (steps, "refresh"), (details, "example"), (details, "action"), (steps, "source"), (steps, "collection")]
+    overview = [("KPI details", rule, details), (step_heading, {**rule, **feed}, steps)]
+
+    # Move optional rows to continuation pages. Keep the two sections together.
+    for fields, key in optional:
+        if metrics is None or page_layout(metrics, data, title, overview, subtitle)[-1] >= 9:
+            break
+        del fields[key]
+
+    shown = details.keys() | steps.keys()
+    rule_groups = [
+        ("Counting details", rule, {"definition": "Counting rule", "action": "Purpose",
+                                    "category": "Category", "population": "Eligible population"}),
+        ("Period and filters", rule, {key: FINAL_RULE[key] for key in ("period", "timezone", "exclusions", "filters")}),
+        ("Where it applies", rule, FINAL_DISPLAY),
+        ("Implementation check", rule, {"test": "How to test it"}),
+    ]
+    feed_groups = dashboard_feed_groups(feed)
+    if "collection" in feed:
+        feed_groups.insert(0, ("Evidence and calculation", dict(rule, coverage=coverage),
+                               {"coverage": "Existing coverage", "status": "Current tracking",
+                                "calculation": "How to calculate"}))
+    remaining = feed_groups + rule_groups if "collection" in feed else rule_groups + feed_groups
+    groups = []
+    for heading, values, labels in remaining:
+        fields = {key: label for key, label in labels.items() if key not in shown}
+        if fields:
+            groups.append((heading, values, fields))
+    continuation = grouped_sheets(data, f"Dashboard feed · {title}", groups, metrics, subtitle)
+    return [(title, overview, subtitle), *continuation]
 
 
 def discovery_sheets(data, choices, metrics):
@@ -394,9 +465,14 @@ def decision_sheets(data, choices, metrics):
                 subtitle += f"   /   Offered as {version}"
             elif "revisedFrom" in definition:
                 raise Invalid("Use revisedFrom only when the selected and offered rule versions differ.")
-            groups = (("Selected definition", definition, FINAL_RULE),
-                      ("Where it applies", definition, FINAL_DISPLAY))
-            definitions.setdefault(definition["category"], []).append((f"{key} · {choices[key]}", groups, subtitle))
+            category = definitions.setdefault(definition["category"], [])
+            kpi_title = f"{key} · {choices[key]}"
+            if "dashboardFeed" in definition:
+                category.extend(selected_kpi_sheets(data, kpi_title, definition, audit["status"], subtitle, metrics))
+            else:
+                groups = (("Selected definition", definition, FINAL_RULE),
+                          ("Where it applies", definition, FINAL_DISPLAY))
+                category.append((kpi_title, groups, subtitle))
         else:
             exclusions.append((title, {"rule": f"{key} · Rule version {version}", "reason": declined[key]["reason"]},
                                {"rule": "KPI and rule", "reason": "Owner chose No"}))
@@ -414,6 +490,11 @@ def report_sheets(data, metrics=None):
     has_recommendations = isinstance(data, dict) and ("recommendations" in data or "appType" in data or final_format)
     text_fields = ("project", "version", *CONTEXT)
     other_fields = ("fictional", "tasks")
+    with_feed = isinstance(data, dict) and "reportFormat" in data
+    if with_feed:
+        if data["reportFormat"] not in ("dashboard-feed-v1", "dashboard-feed-v2") or not with_cards:
+            raise Invalid("Use a supported dashboard feed format with a complete decision-card report.")
+        text_fields += ("reportFormat",)
     if has_recommendations:
         text_fields += ("appType",)
         other_fields += ("recommendations",)
@@ -452,7 +533,12 @@ def report_sheets(data, metrics=None):
                 fields += ("timezone", "filters", "sourceSummary", "calculation")
                 if isinstance(kpi, dict):
                     fields += tuple(key for key in ("notes", "revisedFrom") if key in kpi)
-            check_fields(kpi, fields)
+            if with_feed and (not isinstance(kpi, dict) or "dashboardFeed" not in kpi):
+                raise Invalid("Include dashboardFeed for every selected KPI in this report format.")
+            check_fields(kpi, fields, ("dashboardFeed",) if with_feed else ())
+            if with_feed:
+                labels = FEED_LABELS_V2 if data["reportFormat"] == "dashboard-feed-v2" else FEED_LABELS
+                check_dashboard_feed(kpi["dashboardFeed"], labels)
             check_label_spacing(kpi["version"])
             subtitle = f"Selected for definition   /   Rule version {kpi['version']}"
             groups = (("", kpi, RULE), ("Where it applies", kpi, DISPLAY), ("How to check it", kpi, CHECK))
@@ -481,6 +567,12 @@ def report_sheets(data, metrics=None):
         discovery = discovery_sheets(data, choices, metrics)
         if with_cards:
             sheets.extend(decision_sheets(data, choices, metrics))
+        if data.get("reportFormat") == "dashboard-feed-v2" and len(recommendations) > 1:
+            source_map = [(f"{kpi['id']} · {kpi['title']} · Rule {kpi['version']}", kpi["dashboardFeed"],
+                           {"source": "Source to use", "collection": "Collection method"})
+                          for kpi in recommendations]
+            sheets[:0] = grouped_sheets(data, "Dashboard data sources", source_map, metrics,
+                                        "Collection plan   /   See each KPI for current coverage")
         sheets.extend(discovery)
     return sheets
 
@@ -593,10 +685,28 @@ def render_register(data, register_name="KPI-REGISTER.md"):
         for entry in entries:
             card = cards[entry["id"]]
             parts.append("#### " + markdown_text(f"{card['decisionId']} · {entry['id']} · {entry['title']}"))
-            rows(entry, {"version": "Rule version", "revisedFrom": "Originally offered rule version",
-                         **FINAL_RULE, **FINAL_DISPLAY, "calculation": "Detailed calculation",
-                         "source": "Source fields and access", "status": "Current tracking", "notes": "Confirmed notes",
-                         "test": "Acceptance test"})
+            fields = {"version": "Rule version", "revisedFrom": "Originally offered rule version",
+                      **FINAL_RULE, **FINAL_DISPLAY, "calculation": "Detailed calculation",
+                      "source": "Source fields and access", "status": "Current tracking", "notes": "Confirmed notes",
+                      "test": "Acceptance test"}
+            assessed = "collection" in entry.get("dashboardFeed", {})
+            if assessed:
+                for key in ("source", "status", "calculation", "test"):
+                    del fields[key]
+            rows(entry, fields)
+            feed_instruction = ""
+            if "dashboardFeed" in entry:
+                feed_heading = ASSESSMENT_HEADING if assessed else "Dashboard feed"
+                parts.append(f"##### {feed_heading}")
+                if assessed:
+                    rows(dict(entry, coverage=audits[entry["id"]]["status"]),
+                         {"coverage": "Existing coverage", "status": "Current tracking", "source": "Source fields and access",
+                          "calculation": "Detailed calculation", "implementation": "Proposed steps", "test": "Acceptance test"})
+                for label, feed, fields in dashboard_feed_groups(entry["dashboardFeed"]):
+                    parts.append(f"**{label}**")
+                    rows(feed, fields)
+                feed_instruction = (f" Use the {feed_heading} section of this entry for the source, refresh schedule, "
+                                    "history, and checks. Confirm coverage before reporting values for earlier dates.")
             parts.append("**Draft implementation prompt**")
             reference = markdown_text(f"{card['decisionId']} · {entry['id']} · {entry['title']} · Rule version {entry['version']}")
             parts.append(
@@ -607,7 +717,7 @@ def render_register(data, register_name="KPI-REGISTER.md"):
                 f"> Use the selected calculation, source, time zone, and exclusions in that entry. "
                 f"Population: {markdown_text(entry['population'])} Audience: {markdown_text(entry['audience'])} "
                 f"Display: {markdown_text(entry['page'])}\n>\n"
-                f"> Change: {markdown_text(entry['implementation'])} Test: {markdown_text(entry['test'])}")
+                f"> Change: {markdown_text(entry['implementation'])} Test: {markdown_text(entry['test'])}{feed_instruction}")
 
     heading("Excluded recommendations", len(declined))
     for key, entry in declined.items():

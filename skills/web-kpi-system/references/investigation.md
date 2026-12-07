@@ -8,13 +8,15 @@ Read the project instructions, approved definitions, and available reports. Iden
 
 Map the people who use the app and the people who operate it. List the units the app can count. For example, one person may use several accounts. Several accounts may share one household and its properties. Check the keys and access scope before joining records.
 
-For each main journey, trace the starting action, the intended result, and the evidence that the result became usable or was saved. Include journeys that have no dashboard tile. Compare current tracking with [measures from research](selection.md) and [user experience measures](performance.md).
+For each main journey, trace the first action to the intended result. Find evidence that the user could use the result or that the service saved it. Include journeys that have no dashboard tile.
+
+Compare current tracking with [measures from research](selection.md) and [user experience measures](performance.md).
 
 Prefer permitted local evidence and fictional test data. Phase 1 can identify missing measurements without changing the app. Obtain applicable authorization before installing tools, changing instrumentation, or starting hosted tests. If an action could affect real records, examine the evidence without submitting it.
 
 For a full review, compare routes in the source code with navigation in the running application. Include dialogs, alternate paths, and role restrictions that affect a task.
 
-For a limited review, state the limits. Do not describe a sample as a full review.
+For a limited review, name the screens, roles, or sources you could check. Identify anything outside that sample.
 
 ## Select the evidence
 
@@ -73,7 +75,7 @@ Use separate evidence for an action, a request, a saved result, and a displayed 
 
 A dashboard can calculate a KPI without a tracking event.
 
-Read the saved record separately when possible. Count event rows, distinct actions, distinct tasks, and confirmed results separately when retries can change the totals. A missing record alone cannot explain why a task did not finish.
+Read the saved record separately when possible. If retries affect the count, report event rows, distinct actions, distinct tasks, and confirmed results separately. A missing record alone cannot explain why a task did not finish.
 
 ## Record coverage
 
@@ -89,7 +91,7 @@ Identify observations and inferences separately. For a screenshot, record the en
 
 Use the [source procedure](sources.md) for each existing calculation. Include the sources you cannot examine. Mark a source from an unused configuration as unconfirmed.
 
-Report the number examined and the total discovered. State when the total is unknown.
+Report how many entries you examined out of the total you found. If the total is unknown, say so.
 
 Use these findings to prepare the [Phase 1 interview and report](phase-1.md). In the final report, include the existing measures, completed definitions, and separate list of excluded recommendations. Link each selected KPI to its page, source, proposed change, and expected test result.
 

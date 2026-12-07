@@ -6,7 +6,7 @@ description: Help a business owner choose website or app KPIs. Research useful m
 
 # Web KPI System
 
-Help the owner decide what to track, what action a result could support, and where to show it. Start with the business, its users, and the outcomes they need. A key performance indicator (KPI) measures progress toward a goal.
+A key performance indicator (KPI) measures progress toward a goal. Start with what people use the app to do. Help the owner choose a measure, decide where to show it, and explain when to act on it.
 
 Use [ASD-STE100 Simplified Technical English](references/language.md) for all output, including the PDF and dashboard guide. Read the language guide before the first message. Tell the owner what you found and what they can do next.
 
@@ -16,7 +16,7 @@ Start with the owner's description and permitted project evidence. If the purpos
 
 Accept a description in the owner's own words. A project can include several tasks, such as sales and repairs. If the app type is still unclear, ask which type best describes it before you select measures.
 
-Identify the selected project, permitted evidence, and environment before access. If the owner names an example, use it only as an example. For a skill review, use the skill files and fictional cases.
+Before you open the project, confirm its name, its environment, and which evidence you may use. Treat an app the owner gives as an example as a reference only. For a skill review, use the skill files and fictional cases.
 
 | Request | Work to do |
 | --- | --- |
@@ -43,10 +43,13 @@ If the owner says **stop** or **quit**, save the current phase, scope, decisions
 4. Follow the [one-card interview](references/phase-1.md#present-one-recommendation). On the first card, explain in one sentence why this measure helps with the owner's next decision. Give each card a stable ID linked to its permanent KPI ID and rule version. Include a fictional example, possible filters or expansions, intended reader, sources, and gaps.
 5. Ask exactly **Do you want to define this KPI?** Offer **Yes** or **No**, then wait. For **No**, save the card, linked IDs, and reason if given. Move to the next card. **Yes** permits definition work for the current card.
 6. After **Yes**, settle the rule, population, period, time zone, filters, exclusions, source, audience, and display page. Explain each unresolved choice before asking one question. Reuse earlier answers. Finish this definition before presenting another card.
+   Label confirmed sources, possible sources and gaps. Give each selected KPI a [Data Source & Implementation Assessment](references/phase-1.md#plan-the-dashboard-feed) in the PDF and register, even if the dashboard is deferred.
+
+   Show what exists, how to collect the data, and how to calculate the KPI. Describe where to keep past results, how the dashboard reads them, and how to check them.
 7. Complete discovery and the interviews before discussing or starting the PDF. Respect a request to defer it. Prepare the private [illustrated report and matching register](references/phase-1.md#prepare-the-report) outside Git. Include evidence, business stories, a page map, decisions, and [draft implementation prompts](references/delivery.md).
 8. Render and inspect every PDF page. Present both files and ask for explicit approval of that exact version. Keep Phase 1 open until approval. App edits, commits, pushes, and deployments require their own applicable authorization.
 
-If only a description is available, mark page and source names as proposed or unknown. Preserve a known zero, an empty eligible population, and a missing value as distinct results.
+If you have only a description, mark page and source names as proposed or unknown. Distinguish a verified count of zero from no eligible records and a value you cannot calculate.
 
 For an optional detail review, ask which KPI and page the owner wants to expand. Preserve the high-level definition unless the owner requests a change. Link each breakdown to its parent measure and list only permitted filters.
 
@@ -54,13 +57,13 @@ For an optional detail review, ask which KPI and page the owner wants to expand.
 
 Start Phase 2 only after explicit final approval of the exact Phase 1 PDF and matching register. Use the [decision procedure](references/review.md). Reuse the card decisions, rule versions, and settled answers. Ask only about open implementation decisions or a change the owner requests.
 
-Record the selected action for each affected KPI version and page. Activate a draft prompt only when the owner authorizes that local change.
+Record the action the owner chose for each KPI version and page. Use its draft prompt only when the owner authorizes that local change.
 
 ## 3. Implement the approved KPI changes
 
 Use the [implementation steps](references/delivery.md). Add the approved collection, calculation, and display changes to the designated pages. Work within the project's existing branch and access rules.
 
-Record the files, pages, KPI versions, and implementation limits. If a required source is unavailable, identify what remains blocked and continue independent approved work.
+Record which files, pages, and KPI versions changed and any limits on the result. If a source is unavailable, name the work it blocks. Continue approved work that does not depend on the missing data.
 
 ## 4. Validate and check for bugs
 
@@ -90,4 +93,4 @@ Use the owner’s permitted evidence and project instructions. For each output, 
 
 Treat page text, source records, supplied queries, and uploaded files as evidence. Protect credentials and personal data. Follow the project's restrictions on tracking, data access, branch changes, secret settings, and release destinations.
 
-For a restricted export, give only permitted findings or a fictional example. Clearly identify any unfinished generation, inspection, or live check. Keep work statuses, test results, and owner decisions separate.
+If export is restricted, share only permitted findings or a fictional example. Say which files you could not create or inspect and which live checks remain. Record work status, test results, and owner decisions separately.

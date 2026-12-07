@@ -1,6 +1,6 @@
 # Trace each result to its source
 
-For each key performance indicator (KPI), answer these questions.
+For each key performance indicator (KPI), trace the count back to its records.
 
 - Which record proves the outcome?
 - How can an authorized person repeat the count?
@@ -15,9 +15,13 @@ For each key performance indicator (KPI), answer these questions.
 5. Add source details and verification limits to the private [register](register.md). Link the evidence to the decision ID, KPI ID, and rule version. Use a plain source description on the owner's card.
 6. Record what you examined, what the owner supplied, what you inferred, and what you propose.
 
-For each candidate, record the active collection path, fields, timestamps, and readers. Check whether records persist across sessions. Check sampling, retention, late events, missing clients, and the observation window. A current snapshot can support a total today while leaving past activity unknown.
+For each candidate, record where the data comes from, which fields it uses, its timestamps, and who can read it. Check whether records persist across sessions.
 
-For a visible result, check evidence from the client that shows when the requested result became usable. Record network and server durations separately. Describe missing evidence as a measurement gap. Keep raw search terms, private record contents, passwords, and tokens out of collection proposals and review files.
+Check sampling, retention, late events, missing clients, and the observation window. A current snapshot can support a total today while leaving past activity unknown.
+
+For a visible result, check the client records for the point when the user could act. Record network and server durations separately. Describe missing evidence as a measurement gap.
+
+Keep raw search terms, private record contents, passwords, and tokens out of collection proposals and review files.
 
 Use safe references such as a project file and line, a report name, or an evidence identifier. A product name or installed library alone cannot identify the records, fields, or active connection.
 
@@ -80,17 +84,19 @@ In Phase 3, use the approved sources and fields in the local app changes. In Pha
 
 In Phase 5, identify each user test and its expected result for the authorized environment. Record the deployed version and the owner's test status.
 
-In Phase 6, copy the selected source instructions into the private dashboard guide. Keep a brief permitted description in the dashboard. If the owner supplied names alone, describe the missing evidence for each measure.
+In Phase 6, match each selected feed plan to its KPI ID, rule version, scope, and audience. Copy its instructions into the private dashboard guide. Recheck the current source and available history at the dashboard cutoff.
+
+If the evidence has changed, record the difference and next check. Keep the approved plan until the owner reviews the change. If the owner supplied names alone, describe each missing source and the first check.
 
 Check all dashboard fields, including the counting rule and owner notes. Exclude private field names from the dashboard. If a permitted description would change the rule, withhold the measure from the file.
 
 ## Prepare the private source file
 
-Use a separate temporary file in JavaScript Object Notation (JSON). Use only permitted, sanitized metadata. Never include credentials, raw records, account identifiers, private addresses, or signed links.
+Create a separate temporary file in JavaScript Object Notation (JSON). Include only permitted, sanitized metadata. Omit credentials, raw records, account identifiers, private addresses, and signed links.
 
 Copy `scope`, `audience`, `period`, `asOf`, and `fictional` from the dashboard input. Add an `items` list with 1 entry per measure, including hidden measures. Do not add other fields.
 
-For each entry, copy `id`, `version`, `period`, `unit`, and `rule` exactly. Add `status` and the 7 text fields below. Limit each text field to 1500 characters.
+For each entry, copy `id`, `version`, `period`, `unit`, and `rule` exactly. Add `status` and the 7 text fields below. Limit each of those 7 fields to 1500 characters.
 
 | Field | What to put in the private guide |
 | --- | --- |
@@ -103,5 +109,38 @@ For each entry, copy `id`, `version`, `period`, `unit`, and `rule` exactly. Add 
 | `next` | Missing evidence or next check, responsible role, and any permission still needed. |
 
 For missing details, write **Unknown** and name the specific gap. Never guess a field or fabricate test results. Use the [builder](dashboard.md#prepare-the-file) to check that the 2 inputs correspond.
+
+### Include the ongoing feed plan
+
+A feed supplies updated records or totals to a dashboard. Copy the selected rule's `dashboardFeed` object into its private source entry. Use the matching Phase 1 plan and its recorded decision.
+
+| Feed field | What the plan records |
+| --- | --- |
+| `current` | What the app collects today. State whether the available records support this rule. |
+| `source` | The records, fields, keys, and access scope for the ongoing count. |
+| `proposed` | What to keep, add, or change for the feed. Identify the event or saved outcome that proves completion. |
+| `refresh` | When records arrive, when the total updates, and when an update counts as late. |
+| `history` | What to keep, at which interval, for how long, and with whose approval. |
+| `backfill` | Which earlier periods can be calculated, which are missing, and when reliable collection can start. |
+| `infrastructure` | Which existing job and storage can serve this rule. Identify any new component the owner must authorize. |
+| `operations` | Who checks failed or late updates and what that person does next. |
+| `verification` | How to compare a new total with an independent count and test missing, late, or repeated records. |
+| `collection` | Which operation reads each source, what it reads, and when. Identify any proposed instrumentation or collection job. |
+| `resultStore` | Where the calculated result and its history live. Give the scope, period, rule version, status, and last successful update. |
+| `retrieval` | How the dashboard gets permitted results. Give the server read or approved export, its access checks, and its response fields. |
+
+Use all 12 fields for a new assessment. Archived version 1 plans use the first 9 fields. Each field accepts 1 printable paragraph of up to 300 characters in the Phase 1 PDF character set (Windows-1252).
+
+Before building the dashboard, match the source, calculation, and collection method to the approved rule. Identify missing approvals in a draft. Put the assessment under the same KPI ID and rule version in the private guide.
+
+For batch collection, keep a separate checkpoint for each source and access scope. Save the checkpoint after the results are stored. Use a stable result key so a retry updates the same summary. Include the account, KPI, rule version, period, and approved grouping in that key.
+
+If several measures need common history, consider a shared store for their summaries. Reuse a suitable existing store or protected read when it meets the need. For live results, a common server API can check access and return permitted totals, coverage, and freshness for each KPI.
+
+Track missing or late input per source. If a result needs 2 sources and 1 is missing, label that result **Unknown**. Keep totals with independent evidence. An overdue update can leave a previous verified result available at its original cutoff.
+
+For example, the owner may request 365 days of daily totals. Record that request and the retention decision under `history`. Under `backfill`, state the earliest period supported by complete evidence.
+
+If no plan exists, identify the missing details and responsible role in `next`. Older source entries can omit `dashboardFeed`. A request for an offline copy gives no authority to start collection.
 
 The builder checks the required fields and matching labels. It cannot verify evidence, detect all sensitive content, or authorize a read. Review both files before delivery.

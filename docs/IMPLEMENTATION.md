@@ -27,6 +27,35 @@ The item and photo lists show that 2 of 3 active items have photos (66.7%). A lo
 
 **When to update** tells you when to get new records. The guide uses the sources from the [Phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings). Keep technical source details in the private guide and register.
 
+### Data Source & Implementation Assessment
+
+For each KPI with a new assessment, check its source, calculation, and collection method before building the dashboard.
+
+| In your private guide | What to look for |
+| --- | --- |
+| **Collection method** | Which job, report, or export collects the records and when it runs. |
+| **Result storage** | Where each total is kept, which dates are available, and when the last update succeeded. |
+| **Dashboard access** | How each reader gets only the totals for their permitted account, role, and dates. |
+
+If a daily import stops halfway, its checkpoint tells you which batch the job last saved. Keep a separate checkpoint for each source. When you retry, update the same daily totals so the batch counts once.
+
+If several KPIs need the same history, the app can store their permitted summaries together. A shared application programming interface (API) on the server can check each reader's access. It returns the totals that reader may see, with their status and cutoffs.
+
+If a payment update is overdue, mark the affected result **Late data**. Keep a verified booking count that uses an independent source. Use **Unknown** when evidence for a count is missing.
+
+## Find out when a dashboard can show history
+
+If Phase 1 includes a feed plan, your private guide shows how each selected measure can receive new data.
+
+- **Current setup** and **Past coverage** identify what you can calculate today and the first period with reliable records.
+- **Proposed changes** and **Systems needed** describe the work required for ongoing updates. Check which changes you approved.
+- **History to keep** gives the proposed or approved retention period. **Refresh schedule** tells you when the next update is due.
+- **Who maintains it** names the person or team responsible for failed updates. **How to check it** explains how to verify the result.
+
+Suppose you approve keeping 365 days of daily totals and collection starts on Monday. On Tuesday, the dashboard can show Monday's verified total. Earlier dates stay **Unknown** unless you have complete records for an independent count.
+
+If the guide says **Unknown**, follow **Next check** to find the missing evidence. An older guide can list a source without an ongoing feed plan.
+
 ## Add the approved KPI to an app page
 
 | Phase | What you do |
@@ -84,7 +113,7 @@ Verify the user's role and account for every request, including direct file link
 
 Keep individual records on the server. Keep private reports out of public storage and shared caches. A reader can keep a downloaded copy.
 
-An environment variable holds a server setting. For example, `KPI_TIME_ZONE` can hold `UTC`. Use the setting names from your app.
+Your server can read a setting from an environment variable. For example, `KPI_TIME_ZONE` can hold `UTC`. Use the setting names from your app.
 
 If a connection needs a secret, store it in Azure Key Vault or another protected store. A server setting such as `KPI_DATA_SECRET_REF` can identify the secret. [Azure Key Vault references](https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references)
 

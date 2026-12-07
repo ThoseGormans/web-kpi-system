@@ -1,7 +1,5 @@
 # Which numbers should an online store track?
 
-**Start with the store owner's questions.**
-
 > Which carts need attention? How many orders did we receive? How many customers were active in the last 30 days?
 
 This fictional store has a public cart and checkout. Its private pages are Carts, Orders, and Customers. The owner may see totals for this store.
@@ -12,7 +10,9 @@ The assistant asks **What do people use your app to do?** Here, the owner alread
 
 The fictional order summary counts successful payment messages. The cart page shows individual carts. The customer page lists enabled accounts.
 
-The owner wants high-level key performance indicators (KPIs) on the 3 private pages. This example shows the finished definitions from separate conversations about each KPI. The report is version 2. Each counting rule is version 1. The example uses Coordinated Universal Time (UTC).
+The owner wants high-level key performance indicators (KPIs) on the 3 private pages. The owner and assistant defined each measure in a separate conversation.
+
+Report version 2 uses counting rule version 1 for each measure. All times use Coordinated Universal Time (UTC).
 
 | ID and category | KPI and definition | Owner page and action |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ If the activity log has a retention gap, the inactive count is **Unknown**. An e
 
 ### Excluded recommendations
 
-The owner excluded none.
+The owner kept all the recommendations.
 
 ### How this store can implement each KPI
 
@@ -110,7 +110,7 @@ Record the new view under C2. Keep its audience, eligible population, and cutoff
 
 ## Phases 2 to 6
 
-The PDF and this register are ready for the fictional owner's review. Phase 1 remains open until the owner approves report version 2. The later steps below show what can happen after that approval.
+The fictional owner can now review the PDF and this register. Phase 1 stays open until the owner approves report version 2. The owner can then decide which changes to make.
 
 | Phase | What happens next |
 | --- | --- |

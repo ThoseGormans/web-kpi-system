@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Installation](INSTALL.md) · [Worked example](EXAMPLE.md) · [Dashboard guide](DASHBOARD.md)
 
-You can start with the app you built. Describe one thing people use it to do, such as placing an order.
+Describe one thing people use your app to do, such as placing an order.
 
 A key performance indicator (KPI) measures progress toward a goal. The assistant helps you choose KPIs, add them to your app, and test what users see.
 
@@ -28,9 +28,9 @@ If the app's purpose is unclear from your description and project evidence, the 
 
 You can answer in 1 sentence. For example, “I run a store that sells books online and takes paid orders for collection.”
 
-The assistant checks who uses the app, who operates it, and which records show a successful task. It uses your description and the evidence you permit. It asks about details that are still unclear.
+The assistant uses your description and the evidence you permit to identify the users, operators, and records of completed tasks. It asks about details it still needs.
 
-It checks official guidance for general app health and your app's purpose. For example, a household inventory app might need to know how many new households saved their first item. For a slow inventory screen, the owner might need the time until the first item is usable. The assistant checks whether the app can measure either result.
+It checks official guidance for general app health and your app's purpose. For inventory setup, it checks whether the records show how many new households saved their first item. For a slow inventory screen, it checks whether you can measure the time until the first item becomes usable.
 
 ## Read your phase 1 findings
 
@@ -52,13 +52,27 @@ First, the assistant shows one decision card and explains why it comes first. In
 >
 > **Yes** or **No**
 
-Choose **No** to record the exclusion and see the next suggestion. Choose **Yes** to start the definition. The assistant explains each setting before it asks you to choose. For example, it might explain that a 24-hour limit gives shoppers a full day to return. Then it asks if you want that limit.
+Choose **No** to record the exclusion and see the next suggestion. Choose **Yes** to define the measure.
 
-One question at a time, decide what counts and which records can prove it. Choose the period, time zone, exclusions, audience, and display page. The assistant keeps earlier answers and confirms their use when relevant. Finish this definition before moving to the next card. The card keeps its number if you pause or revise the rule.
+The assistant explains each setting before you choose it. For idle carts, a 24-hour limit gives shoppers a full day to return. You decide whether that limit fits your store.
 
-After the last card, open `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Both show the same report version. The PDF explains what the evidence shows and what remains unknown. Look up the card number in the register for the source fields, calculation, and draft change. Declined cards have their own list. The assistant renders and checks every PDF page before delivery.
+Decide what counts and which records can prove it, one question at a time. Choose the period, time zone, exclusions, audience, and display page. The assistant keeps earlier answers and confirms when they apply.
 
-Approve the exact version or request a correction. For example, say **I approve Phase 1 report version 3** if both files show version 3. A correction produces a new version for approval. Phase 1 stays open until you approve. App edits, commits, pushes, and deployment each need permission for that work.
+Finish this definition before moving to the next card. The card keeps its number if you pause or revise the rule.
+
+After the last card, open `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Both show the same report version. The assistant renders and checks every PDF page before delivery.
+
+Read the PDF to see what the records show and what remains unknown. Look up the card number in the register for the source fields, calculation, and draft change. Declined cards have their own list.
+
+Each selected KPI starts with **KPI details**. Directly below, its **Data Source & Implementation Assessment** shows how the measure works today and what to change. Further details stay with that KPI.
+
+An order can leave several log messages. The shop counts the saved order once in SQL Server. For processed files, it checks the record that confirms each file finished processing.
+
+Both counts can appear on one dashboard. Each keeps its own source, update time, and coverage. [See the four-source example](../examples/multi-source-findings.pdf)
+
+Approve the exact version or request a correction. For example, say **I approve Phase 1 report version 3** if both files show version 3.
+
+A correction produces a new version for approval. Phase 1 stays open until you approve. App edits, commits, pushes, and deployment each need separate permission.
 
 Start with the high-level results. For example, a store might need these measures.
 
@@ -74,7 +88,19 @@ For a focused review, ask **Expand cart inactivity on my Carts page. Compare idl
 
 For each page, the assistant writes a prompt with the steps to add the KPI. Find it in the register or in `KPI-IMPLEMENTATION-PROMPTS.md`. Review it before you approve a change.
 
-See the [booking report](../examples/booking-findings.pdf) or [help with incomplete reports](HELP.md#where-are-my-phase-1-findings).
+### How will the dashboard keep its history?
+
+Use each selected KPI's feed plan to check its history and update schedule.
+
+- **How does it work today?** Which records prove the result, and how far back can you check them?
+- **How should it work?** Which records should the dashboard read, how often, and what needs to change?
+- **How will you keep it working?** Who checks for a missed update, how can they repair it, and which dates will stay unknown?
+
+Suppose you want 365 days of service error rates, but the logs cover only 30 complete days. The report identifies the gap and explains whether you can recover older dates.
+
+The report might recommend keeping daily counts for a year. You decide whether to authorize any change to logging or storage. [Fictional error report and feed plan](../examples/http-503-findings.pdf) · [Matching register](../examples/http-503-register.md)
+
+See the [booking report in the earlier format](../examples/booking-findings.pdf) or [help with incomplete reports](HELP.md#where-are-my-phase-1-findings).
 
 ## From a feature to your first KPI
 
@@ -124,9 +150,9 @@ An existing session or a simulated sign-in cannot verify a new sign-in with the 
 
 In Phase 2, use a KPI from the approved report. Compare what the page shows today with what it would show after the change.
 
-Find where the number comes from. The register names the database, file, log, or report when the assistant can identify it.
+Look up the KPI in the register to find the database, file, log, or report that supplies it. The assistant names the source when it can identify it.
 
-In the inventory example, the records show 3 active items. More evidence is needed to count successful exports. See the [inventory guide](../examples/inventory-guide.md).
+In the inventory example, the records show 3 active items. To count successful exports, you still need evidence that the exported file opens. See the [inventory guide](../examples/inventory-guide.md).
 
 To check the effect of a change, use the approved definition.
 
@@ -164,7 +190,7 @@ You can also request a draft directly from a saved plan or list. The assistant c
 
 > Create an editable dashboard from my KPIs. Use suggested settings.
 
-**Use suggested settings** lets the assistant choose a name, measures, and a display from the findings. It confirms who may see private totals. To choose settings yourself, leave that sentence out of your request.
+The assistant suggests a name from the findings and confirms who may see private totals. **Use suggested settings** accepts the display choices for the measures you selected. To choose the display yourself, leave that sentence out of your request.
 
 Choose **Numbers**, **Charts**, or **Both**. A chart needs 2 to 12 comparable periods.
 

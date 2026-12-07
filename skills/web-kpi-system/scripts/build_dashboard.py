@@ -19,6 +19,16 @@ SOURCE_MEASURE = ("id", "version", "period", "unit", "rule")
 SOURCE_LABELS = {"test": "How to test", "next": "Next check", "evidence": "Evidence",
                  "records": "Records and fields", "calculation": "Calculation", "read": "Read access",
                  "refresh": "When to update"}
+FEED_LABELS = {
+    "current": "Current setup", "source": "Source and fields", "proposed": "Proposed changes",
+    "refresh": "Refresh schedule", "history": "History to keep", "backfill": "Past coverage",
+    "infrastructure": "Systems needed", "operations": "Who maintains it", "verification": "How to check it",
+}
+ASSESSMENT_HEADING = "Data Source & Implementation Assessment"
+ASSESSMENT_LABELS = {
+    "collection": "Collection method", "resultStore": "Result storage", "retrieval": "Dashboard access",
+}
+FEED_LABELS_V2 = {**FEED_LABELS, **ASSESSMENT_LABELS}
 LIMITS = dict.fromkeys(("title", "label", "name", "category", "unit", "id", "version"), 100)
 LIMITS["note"] = 300
 LIMITS.update(dict.fromkeys(SOURCE_LABELS, 1500))
@@ -161,7 +171,7 @@ def validate_sources(data, sources):
         raise Invalid("Include every measure in the source file once. Include hidden measures.")
     mapped = {}
     for entry in entries:
-        fields(entry, SOURCE_MEASURE + tuple(SOURCE_LABELS), ("status",))
+        fields(entry, SOURCE_MEASURE + tuple(SOURCE_LABELS), ("status",), ("dashboardFeed",))
         pair = (entry["id"], entry["version"])
         if pair in mapped or pair not in measures:
             raise Invalid("Supply 1 source entry for each measure and version.")
@@ -169,13 +179,32 @@ def validate_sources(data, sources):
             raise Invalid("Match the period, unit, and counting rule in both files.")
         if entry["status"] not in ("Traced", "Partial", "Unknown"):
             raise Invalid("Use Traced, Partial, or Unknown for the source status.")
+        if "dashboardFeed" in entry:
+            feed = entry["dashboardFeed"]
+            labels = FEED_LABELS_V2 if isinstance(feed, dict) and "collection" in feed else FEED_LABELS
+            check_dashboard_feed(feed, labels)
         mapped[pair] = entry
     return mapped
+
+
+def check_dashboard_feed(feed, labels=FEED_LABELS):
+    """Both private builders use the same portable, single-paragraph feed fields."""
+    if not isinstance(feed, dict) or feed.keys() != labels.keys():
+        raise Invalid("Give the dashboard feed all its required fields and only those fields.")
+    for key, value in feed.items():
+        if not isinstance(value, str) or not value.strip() or len(value) > 300 or not value.isprintable():
+            raise Invalid(f"Use 1 printable paragraph of up to 300 characters in the dashboard feed field {key}.")
+        try:
+            value.encode("cp1252")
+        except UnicodeEncodeError:
+            raise Invalid(f"The PDF font cannot show all characters in the dashboard feed field {key}.") from None
 
 
 def guide_text(data, sources=None):
     validate(data)
     mapped = validate_sources(data, sources) if sources is not None else {}
+    has_feed_plan = any("dashboardFeed" in entry for entry in mapped.values())
+    has_assessments = any("collection" in entry.get("dashboardFeed", {}) for entry in mapped.values())
     parts = [
         "# Private dashboard guide",
         "Open the dashboard file in your browser. Start with 1 result.",
@@ -205,20 +234,51 @@ def guide_text(data, sources=None):
         ])
     else:
         parts.append("The source is **Unknown** for each measure. Follow **Next check** to find the records.")
+    if has_feed_plan:
+        parts.append("The feed plan explains how each measure can receive new data. "
+                     "**Past coverage** gives the periods you can use now. "
+                     "Check the owner's approval before changing collection, storage, or retention.")
+    if has_assessments:
+        parts.extend([
+            "Before you build a live dashboard, confirm each measure's approved source, calculation, and collection method. "
+            "Use the source records to verify a result independently.",
+            "If several measures need a shared history, consider storing their permitted summaries together. "
+            "The server can return those totals through one application programming interface (API). "
+            "Verify the reader's role and account on every request.",
+            "After you store a batch of results, record where to resume for that source. This is its checkpoint. "
+            "A retry must leave one result per account, measure, rule version, period, and permitted group.",
+            "Find each source's cutoff and last successful update. "
+            "Mark an affected result **Unknown** for missing evidence or **Late data** for an overdue update. "
+            "Keep every result you can still verify.",
+        ])
     for item in data["items"]:
+        feed_details = {}
+        heading = "Measure details"
         if mapped:
             entry = mapped[(item["id"], item["version"])]
             details = {"Source status": entry["status"]}
             details.update({label: entry[key] for key, label in SOURCE_LABELS.items()})
+            if "dashboardFeed" in entry:
+                feed = entry["dashboardFeed"]
+                labels = FEED_LABELS
+                if "collection" in feed:
+                    heading = ASSESSMENT_HEADING
+                    labels = FEED_LABELS_V2
+                feed_details = {label: feed[key] for key, label in labels.items()}
         else:
             details = {"Source status": "Unknown",
                        "Next check": "Ask the assistant to find the records and fields for this rule."}
+        if not feed_details and (not mapped or has_feed_plan):
+            feed_details["Feed plan"] = "Unknown. Ask the measure owner for the current data source and earliest usable period."
+        if has_assessments:
+            parts.append("### " + heading)
         parts.append(text_block(
             Measure=item["name"], Rule=item["rule"], Unit=item["unit"], Period=item["period"],
             **{"Result status": item["value"] if item["value"] in STATUSES else "Available"},
             Check=item["check"], Approval=item["approval"], **details,
             Identifier=item["id"], Version=item["version"], Category=item["category"],
             Visibility="Hidden" if item.get("hidden") else "Shown",
+            **feed_details,
         ))
     parts.extend([
         "## Save an offline copy",

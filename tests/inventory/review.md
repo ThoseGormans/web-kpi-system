@@ -1,14 +1,14 @@
 # Maple Home inventory review
 
-**The owner wants to check for missing photos and confirm that the export file is readable.**
+The household owner wants to find items with missing photos and confirm that the export file opens.
 
-This example shows the six phases for a household inventory app with [fictional records](snapshot.json). It covers June 2026 in Coordinated Universal Time (UTC). The June results exclude July 1 at 00:00 UTC and all later activity.
+Use the 6 phases to review the household's [fictional records](snapshot.json) for June 2026 in Coordinated Universal Time (UTC). The June results exclude July 1 at 00:00 UTC and all later activity.
 
 <a id="1-examine-what-the-app-already-counts"></a>
 
 ## 1. Define and audit
 
-The household report shows 2 results. The example includes 4 sources.
+Use the 4 sources to verify the 2 results in the household report.
 
 | Source | What the check can establish |
 | --- | --- |
@@ -42,9 +42,11 @@ All 3 active items have photo links. Only 2 have a matching object in the same h
 | Count an item with any photo link. | 3 of 3 · 100% | Every active item has a link. |
 | Require a link to a stored photo in the same household. | 2 of 3 · 66.7% | The owner needs to check 1 item. |
 
-For I2 the assistant first asks, **Do you want to define this KPI?** The owner chooses **Yes**. It explains the two counts before asking which rule to use. The fictional owner selects the stored photo rule. Image quality remains unknown. The rule covers the active items in this household at the June cutoff.
+For I2, the assistant first asks **Do you want to define this KPI?** When the owner chooses **Yes**, the assistant explains the 2 counts before asking which rule to use.
 
-Report P1.3 contains all three completed definitions and no excluded recommendations. It awaits the owner's explicit approval. The following phases illustrate what could happen afterward.
+The owner selects the stored photo rule for active items in this household at the June cutoff. Image quality remains unknown.
+
+Report P1.3 contains all 3 completed definitions and no excluded recommendations. The owner has yet to approve it. Phases 2 through 6 show what the owner could do after approval.
 
 <a id="3-compare-the-rules"></a>
 
@@ -54,7 +56,7 @@ After the owner approves report P1.3, carry its definitions into Phase 2. Use th
 
 ## 3. Implement the approved change
 
-For a real implementation, first confirm the affected page and the approved rule version. The following prompt illustrates a local change for I2. This draft case has no implementation approval.
+Before implementing I2, confirm the affected page and the approved rule version. The fictional owner has not approved the local change in this draft prompt.
 
 > On the approved owner’s inventory summary, show the percentage of active items with a stored photo in the same household.
 >
@@ -84,11 +86,11 @@ A complete storage list can confirm that a linked photo is missing. If the list 
 
 ## 5. Release for user testing
 
-This example supplies data files only. No app release was requested or tested.
+This example supplies only data files. The owner did not request a release. The review covers no deployed version.
 
-For a project release, identify the approved version and user-test environment. Give the owner a test using the authorized household account. Expect 3 active items, 66.7% photo coverage, and unknown export success for this packet.
+For a project release, identify the approved version and test environment. Give the owner a test for the authorized household account. Expect 3 active items, 66.7% photo coverage, and unknown export success for this packet.
 
-Record the owner’s actual result and any issues. A successful deployment alone cannot confirm user acceptance.
+Record the owner’s result and any issues. Only the owner can confirm user acceptance.
 
 <a id="5-build-and-try-the-dashboard"></a>
 

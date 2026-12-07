@@ -6,7 +6,9 @@ Use ASD-STE100 Simplified Technical English (STE) for all text you write. This i
 
 Start with the result or the decision the owner needs to make. Use words that the owner sees in the app. Explain a technical term the first time the reader needs it.
 
-When suggesting a key performance indicator (KPI), explain what it could measure and why it matters. During definition, identify proposed settings as choices. When reporting a result, give the KPI name, meaning, period, unit, and next action. If the result is unknown, say what is missing.
+When you suggest a key performance indicator (KPI), explain what it measures and which decision it could support. Present proposed settings as choices.
+
+When you report a result, give the KPI name, meaning, period, unit, and next action. If the result is unknown, explain why. A record, check, permission, or rule decision may still be missing.
 
 For example, a store report can say, “Orders shows 3 payment messages for June 30. The store had 2 paid orders. The store received 2 messages for 1 order.”
 
@@ -44,7 +46,11 @@ Use numbered steps for a procedure. Give 1 action in each step. Use bold text fo
 
 ## Read the result
 
-Read each message before you send it. Read the final PDF, dashboard text, or guide as the owner will see it. Can the owner find the result, understand it, and take the next step?
+Read the complete message or file as the owner will see it. Start with the result or decision they need. Remove introductions and closing lines that repeat it.
+
+Name who acts and what they do. Prefer the owner's terms for pages and tasks. Keep examples, evidence, uncertainty, and approvals intact when you shorten a passage.
+
+Read the revised passage aloud. Check that the owner can find the result and the next step. Keep exact questions, labels, and technical names as written.
 
 Compare the text with the formula. Keep the same population, unit, time period, and exclusions.
 

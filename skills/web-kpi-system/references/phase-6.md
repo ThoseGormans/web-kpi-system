@@ -1,10 +1,10 @@
 # Phase 6 · Offer a sample dashboard
 
-After the Phase 5 handoff, ask **Would you like an editable sample dashboard for these measures?** Use the owner's answer if they already gave one.
+After the Phase 5 handoff, use the owner's answer if they already gave one. Otherwise ask **Would you like an editable sample dashboard for these measures?**
 
 ## Start from the findings
 
-Start here for a direct dashboard request. Use the Phase 1 findings, the owner's measures, or a saved plan. If the owner needs help choosing what to track, [start with the task](../SKILL.md#select-the-task).
+For a direct dashboard request, use the Phase 1 findings, the owner's measures, or a saved plan. If the owner needs help choosing what to track, [start with the task](../SKILL.md#select-the-task).
 
 1. Match the selected rules to the latest decisions and checks for this owner and audience.
 2. Confirm which findings the owner may see before discussing private data.
@@ -12,6 +12,8 @@ Start here for a direct dashboard request. Use the Phase 1 findings, the owner's
 4. Ask the first unanswered question below.
 
 For a draft with suggested settings, skip optional questions. Mark undecided rules **Pending**. Mark missing information **Unknown**.
+
+Before you calculate a result, confirm the approved source, calculation, and collection method for its rule. For a draft, show which decisions are pending. Identify how the dashboard will read the result and who may see it.
 
 Before you write any file, confirm permission to export the rules, results, and history. Identify who may receive the source details. If export is restricted, keep protected data out of all files, including temporary inputs.
 
@@ -55,12 +57,16 @@ Keep subscription and ad payments separate. If the findings cover ad spending on
 
 1. Summarize the name, display, audience, measures, dates, and intended use.
 2. Use the [file builder](dashboard.md) to create `KPI-dashboard.html` and the private guide, `IMPLEMENTATION.md`.
-3. In the guide, identify the records and next check for every selected rule.
+3. In the guide, identify the records and next check for every selected rule. Include its [ongoing feed plan](sources.md#include-the-ongoing-feed-plan) when available.
 4. For requested connections, use the databases, logs, storage, or other sources the review found. [Connection instructions](hosting.md)
 5. Compare the display and values with the agreed settings and source records. Open the saved copy.
 6. Give each file to its permitted readers with instructions to open, edit, and save it.
 7. Record the version, scope, period, file locations, remaining decisions, and incomplete checks in the private status.
 
 The owner can open the dashboard file directly. The repository ZIP contains the skill and examples. Keep the guide and private review files out of the website.
+
+For each version 2 plan, include **Data Source & Implementation Assessment** in the private guide. Keep its collection, result storage, and retrieval instructions with the matching KPI. Verify each input's cutoff before you combine results.
+
+Tell the owner the earliest date the dashboard can show. A plan to keep 365 days cannot recover missing past records. Use the agreed retention period and the date collection began.
 
 A build request covers local files only. Get separate permission for app changes, connections, access changes, or release. Each release needs its own authorization.

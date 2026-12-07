@@ -65,7 +65,9 @@ Use the [Phase 1 interview](phase-1.md) for each recommendation. Present one at 
 
 ## General website and app health
 
-Evaluate each family for the project. Define the unit before counting. A person may have several accounts. Several people can share a household. One account can start several sessions and produce many events.
+Check each group of measures against the work people do in this app. First define what you will count. A person may have several accounts, and several people can share a household.
+
+One account can start several sessions and produce many events.
 
 | Owner question | Candidate measures and evidence to check |
 | --- | --- |
@@ -86,7 +88,9 @@ Give “new users” a precise name. A first recorded visit, a newly created acc
 
 To measure visitor-to-registration conversion, start with eligible visitors in a defined period. Count those linked to confirmed registrations within the same follow-up window. If permitted linkage or coverage is missing, report registration volume where known and mark conversion **Unknown**.
 
-For retention, allow each cohort the full return window. Report immature cohorts separately. If collection is incomplete, identify the affected accounts or show **Unknown** for the cohort. Losing activity records can make retention appear to fall.
+For retention, give each group of accounts the full return window. Report groups still in that window separately.
+
+If collection is incomplete, identify the affected accounts or show **Unknown** for the group. Losing activity records can make retention appear to fall.
 
 Use opening and closing totals for the same account scope. Net growth is closing accounts minus opening accounts. Reconcile it with creations, completed deletions, and other changes such as restores, merges, or transfers. Report any unexplained difference.
 
@@ -109,7 +113,7 @@ Get creation time, last customer activity, and cart state from the cart service 
 
 An automatic refresh can update a general modification timestamp. Check the event owner and meaning before using that timestamp as customer activity. Mark missing timestamps and their coverage.
 
-Cart age and idle time answer different questions. For example, a 48-hour-old cart can have an item added 1 hour ago. It has 48 hours of age and 1 hour of idle time.
+Suppose a shopper created a cart 48 hours ago and added an item 1 hour ago. Its age is 48 hours. Its idle time is 1 hour.
 
 An idle cart can still convert. To propose **abandoned cart rate**, define the eligible cart group and a complete observation window. Specify the required terminal state or the proposed inactivity rule.
 
@@ -134,7 +138,7 @@ In the draft prompt for C1, require a local check with a converted cart and anot
 
 ### Other store measures
 
-Use the following measures when relevant to the owner's decision.
+Choose a measure when its result would help the owner make the decision shown.
 
 | Category | Candidate and rule | Decision |
 | --- | --- | --- |
@@ -154,7 +158,7 @@ Keep currencies separate unless the project defines a conversion rule. An unpaid
 
 ## Household inventory
 
-For a household inventory app such as PocketShed, investigate these outcomes using permitted evidence. These examples make no claim about a particular app's records, features, or results.
+For a household inventory app such as PocketShed, use these examples as candidates. Check the app's actual records, features, and results with permitted evidence.
 
 | Category | Candidate and proposed rule | Decision |
 | --- | --- | --- |
@@ -199,7 +203,9 @@ As a fictional check, take 4 eligible users with complete records. If 1 user per
 
 Check which group could change the owner's decision. Consider category, brand, model, property, entry method, and relevant user groups. Record the authorized audience, population, period or cutoff, numerator, denominator, and unit. Count item records or physical quantities consistently. A row can represent several physical items.
 
-**Fictional example.** At one cutoff, 10 eligible records have the category Refrigerator. Three have brand GE, 5 have another brand, and 2 have unknown brand. GE accounts for 3 of 10 recorded refrigerators (30%). The unknown brands remain in the denominator. Report records with missing category separately because their product type is unknown.
+**Fictional example.** At one cutoff, 10 eligible records have the category Refrigerator. Of those, 3 have brand GE, 5 have another brand, and 2 have unknown brand.
+
+GE accounts for 3 of 10 recorded refrigerators (30%). The unknown brands remain in the denominator. Report records with missing category separately because their product type is unknown.
 
 Use consistent category and brand names. Document verified aliases and keep unresolved values visible. Label each share as a result for the recorded sample. It cannot establish market share. Use a property breakdown only within the reader's permitted scope.
 

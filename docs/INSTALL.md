@@ -2,7 +2,9 @@
 
 [Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
 
-For Codex or Claude Code, [download the skill ZIP](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip). Extract it. Copy the whole `web-kpi-system` folder to the [location for your assistant](#choose-where-to-install-the-skill).
+On GitHub, sign in with an account that has access to this project. Open the [skill ZIP](../downloads/web-kpi-system.zip) and select **Download raw file**.
+
+For Codex or Claude Code, extract the ZIP. Copy the whole `web-kpi-system` folder to the [location for your assistant](#choose-where-to-install-the-skill).
 
 For Claude in a web browser, use the [upload steps](#use-claude-in-a-web-browser). For examples, open the [findings report](../examples/booking-findings.pdf) or [get the full project](#get-the-files).
 
@@ -71,7 +73,7 @@ If the assistant cannot find the skill, look for an extra `web-kpi-system` folde
 
 ## Use Claude in a web browser
 
-1. [Download the skill ZIP](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip). Keep it as a ZIP file.
+1. Download the [skill ZIP](../downloads/web-kpi-system.zip) as described above. Keep it as a ZIP file.
 2. In Claude, open **Customize → Skills**.
 3. Select **+ → Create skill → Upload a skill**.
 4. Upload `web-kpi-system.zip`.

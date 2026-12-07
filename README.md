@@ -45,7 +45,7 @@ Open the findings report in Portable Document Format (PDF). Each entry tells you
 
 If you already described the app, the assistant uses your answer. It can start with permitted notes or screenshots when code is unavailable. It marks any unconfirmed pages, rules, or data sources.
 
-For Claude on the web, upload the skill ZIP. [Download the skill](https://raw.githubusercontent.com/ThoseGormans/web-kpi-system/main/downloads/web-kpi-system.zip) · [Setup instructions](docs/INSTALL.md)
+For Claude on the web, upload the skill ZIP. On GitHub, open the file and select **Download raw file**. [Skill ZIP](downloads/web-kpi-system.zip) · [Setup instructions](docs/INSTALL.md)
 
 ## How the skill selects KPIs
 

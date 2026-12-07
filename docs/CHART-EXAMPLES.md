@@ -16,9 +16,19 @@ Both dashboards use fictional monthly totals from January through June 2026. You
 
 If you see code, use **Open with** to select your browser. See the [dashboard guide](DASHBOARD.md#edit-and-save-a-copy) to edit and save your copy.
 
-Each card shows the June value. Each chart shows 6 months. **Match** applies only to the arithmetic in the tables below.
+With **Both**, each card shows the June value and a chart for 6 months. **Match** applies only to the arithmetic in the tables below.
 
 All rule decisions remain **Pending**. The examples cannot confirm what your app measures.
+
+## Change what you see
+
+1. Select **Edit dashboard**.
+2. Under **Display**, choose **Numbers**, **Charts**, or **Both**.
+3. Select **Apply changes**.
+
+**Numbers** hides the graphs and keeps the history. **Charts** shows the graph first. If a measure has no chart, you see its value or data status.
+
+Open **Details** to compare the exact monthly values with the tables below.
 
 ## Online store · Birch Paper
 
@@ -90,6 +100,10 @@ In both examples, refunds occur in the same month as the original payment. The a
 
 ## Ask for your own charts
 
-> Use $web-kpi-system to create an editable dashboard from these permitted monthly totals. Use bars for counts and lines for rates. Leave missing months unknown.
+Start **Phase 5 · Build the dashboard** directly with your own monthly totals.
+
+> Use $web-kpi-system to create a local dashboard called Monthly sales for the store owner. Use only the attached monthly totals. Choose Both.
 >
-> Show which payments and refunds count. Identify any rule I still need to review.
+> Use bars for counts and lines for rates. Leave missing months unknown. Show which payments and refunds count.
+
+The assistant asks about remaining choices 1 at a time. You receive `KPI-dashboard.html` and `IMPLEMENTATION.md`. Keep both files private.

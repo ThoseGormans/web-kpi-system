@@ -45,11 +45,7 @@ Show a labeled sketch. Identify synthetic values. Use the approved site styles w
 
 A sketch does not prove that the application displays a result.
 
-Tell the owner how to request the [editable dashboard](dashboard.md). Use this example.
-
-> Create an editable dashboard from my KPIs.
-
-Create the file only on request. Record the file location and snapshot period in the private review status. Keep the selected review mode and pending decisions.
+In a guided review, explain that [phase 5](phase-5.md) can turn the plan into an editable dashboard. Wait until the final review to offer the build.
 
 ## Show 1 decision in a guided review
 
@@ -101,13 +97,14 @@ If a rule changes, reopen the decisions that depend on it. Preserve other decisi
 
 If the owner stops, save the checkpoint without asking the next question. On resume, check for changed sources before you reuse prior results.
 
-## Complete the guided review
+## Complete the review of the rules
 
 1. Repeat the affected checks.
 2. Rebuild the register and plan from the decision history.
 3. Show the revised version, scope, selected rules, exclusions, and remaining gaps.
 4. Ask for approval of that version and scope.
 5. Record the answer separately from the individual choices.
+6. If the customer wants to continue, follow [phase 5](phase-5.md). Respect any request to stop with the plan.
 
 Use a **Findings review** section. List confirmed issues by severity. Give the source, practical effect, status, recommended action, and retest result.
 

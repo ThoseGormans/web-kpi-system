@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
-  short_description: "Check website and app KPIs or create a dashboard with charts"
+  short_description: "Review KPIs and build a dashboard from your answers"
   default_prompt: "Use $web-kpi-system to identify what this application does. Compare existing KPIs with the ones you recommend. Ask me about 1 decision at a time."

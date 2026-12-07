@@ -10,6 +10,8 @@ The file shows results for the period you choose. You can add charts to compare 
 
 ## Try the example
 
+Use the repository ZIP for the complete skill and examples. If you already have `KPI-dashboard.html`, open that file directly.
+
 1. On the [repository page](https://github.com/ThoseGormans/web-kpi-system), select **Code → Download ZIP**.
 2. Extract the ZIP file.
 3. In the extracted folder, open **skills → web-kpi-system → assets**.
@@ -33,15 +35,30 @@ Open **Details** for a measure. Check the original rule, value, source, approval
 
 ## Create your own dashboard
 
-If the assistant already has your KPI list, send this request.
+After phase 4, choose **Build now** or **Finish with the plan**. A direct request starts **Phase 5 · Build the dashboard**.
 
 > Create an editable dashboard from my KPIs.
 
-You can also start with a short list. You do not need a prior review. Use only totals you have permission to share.
+The assistant uses the findings to suggest settings. It skips the choices you already made. It asks 1 question at a time about any remaining choices.
 
-> Use $web-kpi-system to create an editable dashboard for my repair team. Use only these totals from my daily report for May 4, 2026, UTC.
+| Choice | What to tell the assistant |
+| --- | --- |
+| Name | Give the dashboard a title that describes the decision. |
+| Display | Choose **Numbers**, **Charts**, or **Both**. |
+| Role and goal | Say who can see the data and what decision they need to make. |
+| Measures | List the KPIs in the order you want. |
+| Periods | Specify the dates, time zone, and earlier periods to compare. |
+| Intended use | Choose a local copy, a private website, or a live app screen. For online use, name the environment. |
+
+For a local copy with the assistant’s recommendations, say **Use suggested settings**. You can start with a short list without a prior review. Share only permitted totals.
+
+> Create a local dashboard called Daily repairs for the dispatcher. Choose Numbers. Use only my totals for May 4, 2026, UTC.
 >
-> We saved 12 new requests and completed 9 repairs that day. Count each request or repair once. Leave both rules open for review.
+> Show 12 new requests first, then 9 completed repairs. Count each saved request or completed repair once. Leave both rules open for review.
+
+Open `KPI-dashboard.html` in your browser. Read `IMPLEMENTATION.md` for instructions specific to your choice. Keep both files private.
+
+For a private website or a live app screen, the assistant prepares setup instructions. You authorize the connection and release separately. See the [implementation guide](IMPLEMENTATION.md).
 
 ## Compare periods with a chart
 
@@ -74,6 +91,7 @@ The [store and service examples](CHART-EXAMPLES.md) compare monthly results from
 | --- | --- |
 | **Dashboard title** | Name the dashboard. |
 | **Layout** | Choose **Cards** or **Rows**. |
+| **Display** | Choose **Numbers**, **Charts**, or **Both** for the whole dashboard. |
 | **Chart** | Choose **Bars** or **Line** for a measure with several periods. Choose **None** to hide the chart. |
 | **Display label** | Change the name shown for a measure. |
 | **Note** | Add a reminder, such as “Check for late requests.” |
@@ -81,9 +99,11 @@ The [store and service examples](CHART-EXAMPLES.md) compare monthly results from
 | **Show** | Clear the box to hide a measure. |
 | **Move up** or **Move down** | Change the order of the measures. |
 
-Your number remains **Unverified**. Enter a number such as `2.5` without a unit. If the measure shows **No eligible records**, you cannot enter a number.
+**Numbers** hides the charts and keeps their history. **Charts** shows the graph first. **Both** shows the latest value with the graph.
 
-**My value** temporarily hides the chart for that measure. Clear the field to show the chart again. The original values stay in **Details**.
+If a measure has no chart, the dashboard shows its value or data status. Open **Details** for exact values from all available periods.
+
+**My value** remains **Unverified** and temporarily hides the chart for that measure. Enter a number such as `2.5` without a unit. If the measure shows **No eligible records**, you cannot enter a number.
 
 Leave at least 1 measure visible. **Each download includes hidden measures and their full history.** Keep each copy private.
 
@@ -91,7 +111,7 @@ Leave at least 1 measure visible. **Each download includes hidden measures and t
 
 Check that you have permission to share the entire file with the assistant. Provide your saved copy and the permitted totals for the new period.
 
-> Refresh my saved dashboard for the period shown in the attached totals. Keep my title, layout, chart choices, labels, notes, order, and hidden measures. Do not carry my manual values into the new period.
+> Refresh my saved dashboard for the period shown in the attached totals. Keep my display, title, layout, chart choices, labels, relevant notes, order, and hidden measures. Do not carry my manual values into the new period.
 
 To add or remove a measure, ask the assistant in chat. To change a rule, ask for a [guided review](BEGINNERS-GUIDE.md#start-the-guided-review).
 

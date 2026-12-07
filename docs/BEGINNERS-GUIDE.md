@@ -73,19 +73,32 @@ Use the decision number, rule version, and scope from the proposal. These replie
 
 You can keep a label if its formula is unknown. The formula remains unapproved. Asking to see another calculation leaves an approved rule in effect.
 
-At the end, the assistant repeats the affected checks and shows the revised plan. You decide separately whether to approve that version and scope. Approval does not authorize new tracking, code changes, publication, or deployment.
+In phase 4, the assistant repeats the affected checks and shows the revised plan. You decide separately whether to approve that version and scope. Approval does not authorize new tracking, code changes, publication, or deployment.
 
 ## Create an editable dashboard
 
-Use the KPIs from your review or supply a short list. Send this request.
+After phase 4, choose **Build now** or **Finish with the plan**. If you choose to build, the assistant starts **Phase 5 · Build the dashboard**.
 
-> Use $web-kpi-system. Create an editable dashboard from my KPIs.
+You can start phase 5 directly with a saved plan or a short list.
 
-The dashboard is 1 file that works offline in your browser. You do not need to install software. Creating the file does not approve any KPI or start new tracking.
+> Use $web-kpi-system. Create an editable dashboard from my KPIs. Use suggested settings.
 
-If you have results for 2 to 12 comparable periods, ask for a bar or line chart. Try the [store and service examples](CHART-EXAMPLES.md).
+**Use suggested settings** lets the assistant build a local copy from the findings. If access is unclear, it asks before including private totals. To choose the settings yourself, omit that sentence.
 
-Select **Edit dashboard** to change the layout, labels, or notes. [Save a copy](DASHBOARD.md#edit-and-save-a-copy) before you close or reload the page.
+The assistant skips questions you already answered. It suggests a name, measures, and a display for your role. It asks about 1 remaining choice at a time.
+
+Choose **Numbers**, **Charts**, or **Both**. Check the order and periods for your measures. Choose a local copy or name the environment you want to prepare for.
+
+You receive 2 private files.
+
+| File | How to use it |
+| --- | --- |
+| `KPI-dashboard.html` | Open the dashboard offline in your browser. [Edit and save a copy](DASHBOARD.md#edit-and-save-a-copy). |
+| `IMPLEMENTATION.md` | Read the instructions for your chosen environment. See the [implementation guide](IMPLEMENTATION.md). |
+
+Building the dashboard leaves rule decisions unchanged. Deployment needs separate authorization.
+
+To try **Numbers**, **Charts**, and **Both**, open the [store or service example](CHART-EXAMPLES.md#change-what-you-see).
 
 ## Stop and resume
 

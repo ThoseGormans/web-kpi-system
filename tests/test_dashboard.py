@@ -74,6 +74,52 @@ class DashboardTests(unittest.TestCase):
                  dict(ITEM, version="4", value="Late data", entered="-2.5", check="Difference")]
         builder.validate(dict(DATA, items=items))
 
+    def test_display_choices(self):
+        self.assertIn("Display  Both", builder.guide_text(DATA))
+        for display in ("numbers", "charts", "both"):
+            builder.validate(dict(DATA, display=display))
+        for display in (None, "", ["numbers"], "pie"):
+            with self.assertRaises(ValueError):
+                builder.validate(dict(DATA, display=display))
+
+    def test_private_guide(self):
+        hostile = "First\r\n~~~\n<img src=x>\u2028![link](x)\n~~~"
+        item = dict(ITEM, rule=hostile, value="998877", entered="887766",
+                    source="PRIVATE SOURCE", note="PRIVATE NOTE")
+        data = dict(DATA, display="numbers", items=[item, dict(ITEM, version="2", hidden=True)])
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source, page, guide = base / "in.json", base / "out.html", base / "IMPLEMENTATION.md"
+            source.write_text(json.dumps(data), encoding="utf-8")
+            subprocess.run([sys.executable, str(SCRIPTS / "build_dashboard.py"),
+                            str(source), str(page), str(guide)], check=True)
+            self.assertEqual(page.read_bytes(), builder.render(data, builder.TEMPLATE.read_bytes()))
+            lines = guide.read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines.count("~~~text"), 3)
+        self.assertEqual(lines.count("~~~"), 3)
+        self.assertIn("Rule  First ~~~ <img src=x> ![link](x) ~~~", lines)
+        for text in ("Role  Manager", "Scope  Front desk", "Period  Monday", "Display  Numbers",
+                     "Measure  Arrivals", "Unit  visits", "Approval  Pending", "Check  Match",
+                     "Version  2", "Visibility  Hidden"):
+            self.assertIn(text, lines)
+        for private in ("PRIVATE SOURCE", "PRIVATE NOTE", "998877", "887766"):
+            self.assertNotIn(private, "\n".join(lines))
+
+    def test_cli_guide_collisions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            source = base / "in.json"
+            source.write_text(json.dumps(DATA))
+            existing = base / "existing.md"
+            existing.write_text("Keep this file.")
+            command = [sys.executable, str(SCRIPTS / "build_dashboard.py"), str(source)]
+            for page, guide in (("out.html", "existing.md"), ("existing.md", "out.md"),
+                                ("out.md", "out.md"), ("out.html", "guide.html")):
+                result = subprocess.run(command + [str(base / page), str(base / guide)], stderr=subprocess.PIPE)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(set(base.iterdir()), {source, existing})
+                self.assertEqual(existing.read_text(), "Keep this file.")
+
     def test_series_preserves_text_precision_and_order(self):
         points = [dict(period="</script><script>alert('&')</script>\u2028\u2029",
                        value="-9007199254740993.000001"),

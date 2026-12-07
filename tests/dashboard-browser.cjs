@@ -127,7 +127,7 @@ async function run() {
 
     await click('Edit dashboard');
     await field('Dashboard title').fill('Morning review');
-    await page.getByRole('combobox').selectOption({ label: 'Rows' });
+    await page.getByRole('combobox', { name: /^Layout/ }).selectOption('rows');
     assert.ok(await button('Move up', w2).isDisabled());
     await entered.fill('0');
     await field('Display label', w2).fill('Incoming work');
@@ -255,8 +255,36 @@ async function run() {
     await checkHistory(values, periods);
     assert.equal(await page.locator('img').count(), 0);
     assert.equal(await page.evaluate(() => window.injected), undefined);
+    async function display(mode) {
+      await click('Edit dashboard');
+      await page.getByRole('combobox', { name: /^Display/ }).selectOption(mode);
+      await click('Apply changes');
+    }
+    await display('charts');
+    assert.equal((await numbers())[0], 'Unknown');
+    assert.match(await cards.nth(1).innerText(), /2 comparable periods/);
+    await saveAndReopen(6);
+
+    await openExample('service', ['1200', '350', '120']);
+    await display('charts');
+    await saveAndReopen(7);
+    assert.deepEqual(await numbers(), []);
+    assert.equal(await cards.locator('svg').count(), 3);
+    assert.match(await cards.first().innerText(), /Unit · USD/);
+    await overflow('charts only');
+    await view('P1').click();
+    await checkHistory(['500', '650', '580', '850', '1000', '1200']);
+    await display('numbers');
+    await saveAndReopen(8);
+    assert.equal(await cards.locator('svg').count(), 0);
+    assert.deepEqual(await numbers(), ['1200', '350', '120']);
+    await click('Details for P1 Subscription fees collected');
+    await checkHistory(['500', '650', '580', '850', '1000', '1200']);
+    await display('both');
+    assert.equal(await cards.locator('svg').count(), 3);
+    assert.deepEqual(await numbers(), ['1200', '350', '120']);
     assert.deepEqual(errors, []);
-    console.log('Offline browser checks passed for 4 widths, edits, rule versions, charts, and 5 saved copies.');
+    console.log('Offline checks passed at 4 widths with 3 display choices and 8 saved copies.');
     console.log('No network requests, console errors, or page errors detected.');
   } finally {
     if (errors.length) console.error(errors);

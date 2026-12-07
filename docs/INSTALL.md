@@ -4,6 +4,8 @@
 
 To install the skill, copy the complete [web-kpi-system folder](../skills/web-kpi-system/). If you already have a [dashboard file](DASHBOARD.md), open it in your browser. You can edit it without installing the skill.
 
+Use the repository ZIP only to get the complete skill and the examples. In phase 5, the assistant creates your private `KPI-dashboard.html` and `IMPLEMENTATION.md` separately.
+
 ## Get the files
 
 1. Open the [repository](https://github.com/ThoseGormans/web-kpi-system) with a GitHub account that has access.
@@ -50,7 +52,13 @@ If the assistant cannot find the skill, check for an extra `web-kpi-system` fold
 
 ## Use another assistant
 
-Give the assistant access to the whole skill folder. The 6 files in [references](../skills/web-kpi-system/references/) include [dashboard.md](../skills/web-kpi-system/references/dashboard.md). Ask the assistant to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
+Give the assistant access to the whole skill folder. Ask it to follow [SKILL.md](../skills/web-kpi-system/SKILL.md) for your task.
+
+The [references folder](../skills/web-kpi-system/references/) contains 8 files. These 3 explain how to build your dashboard.
+
+- [Phase 5](../skills/web-kpi-system/references/phase-5.md) explains how to use the findings and ask about your choices.
+- [Dashboard](../skills/web-kpi-system/references/dashboard.md) explains how to prepare and check the file.
+- [Hosting](../skills/web-kpi-system/references/hosting.md) explains how to prepare instructions for your environment.
 
 Available checks depend on the assistant’s access to files, screens, and tools. You can start with the [fictional example](EXAMPLE.md).
 

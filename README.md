@@ -32,7 +32,11 @@ Double-click either file to open it in your browser. Select a chart to see the e
 
 Give the assistant a short list of measures or use the results of a review. Ask for the file in plain language.
 
-> Create an editable dashboard from my KPIs.
+> Start Phase 5. Build a dashboard from my KPI findings. Ask me 1 question at a time.
+
+The assistant suggests a name, measures, and dates from your review. Choose **Numbers**, **Charts**, or **Both**. It skips questions you already answered.
+
+**You do not need the ZIP to open your dashboard.** The ZIP contains the whole skill, its guides, and the fictional examples. Open `KPI-dashboard.html` directly.
 
 For charts, supply totals for 2 to 12 comparable periods. You can also ask for a specific chart.
 
@@ -40,17 +44,25 @@ For charts, supply totals for 2 to 12 comparable periods. You can also ask for a
 
 1. Open the file in your browser.
 2. Select **Edit dashboard**.
-3. Choose **Bars**, **Line**, or **None** for each chart.
+3. Under **Display**, choose **Numbers**, **Charts**, or **Both**.
 4. Select **Apply changes**.
 5. Select **Save a copy**.
 6. Open the download to check your changes.
 7. If your edits are correct, select **I checked my copy** in the original window.
 
-You can also change the title, layout, labels, order, and notes. The file works offline.
+You can also change the title, layout, labels, order, notes, and individual chart types. The file works offline.
 
 **Details** shows the original rule, values, and source. A number you enter yourself stays **Unverified** and temporarily hides the chart.
 
 Hidden measures remain in the file. Keep it private. For new totals, [ask the assistant to refresh the dashboard](docs/DASHBOARD.md#update-the-dashboard).
+
+## Put the dashboard online
+
+Phase 5 includes a private `IMPLEMENTATION.md` guide. Choose a private website for fixed totals or a connection inside your app for current totals.
+
+The assistant can use your project's deployment tools after you approve the version and destination. Connections and secret changes need separate permission. **Save a copy** only downloads a file.
+
+See the [service implementation example](docs/IMPLEMENTATION.md) for access checks, server settings, and secret storage.
 
 ## Find the help you need
 
@@ -58,6 +70,8 @@ Hidden measures remain in the file. Keep it private. For new totals, [ask the as
 | --- | --- |
 | Install the skill or update an earlier copy | [Installation](docs/INSTALL.md) |
 | Create, change, or save a dashboard | [Dashboard guide](docs/DASHBOARD.md) |
+| See the questions before I build | [Phase 5 questionnaire](skills/web-kpi-system/references/phase-5.md#ask-1-question-at-a-time) |
+| Host a report or connect it to my app | [Implementation guide](docs/IMPLEMENTATION.md) |
 | Start a review and answer each question | [Owner’s guide](docs/BEGINNERS-GUIDE.md) |
 | Review code or screens with optional sign-in | [Access and inspection](docs/BEGINNERS-GUIDE.md#choose-how-to-inspect-the-application) |
 | Choose measures for my type of app | [18 starting rules by category](skills/web-kpi-system/references/selection.md) |
@@ -94,12 +108,13 @@ A parts store that also books repairs can use 2 lists. Payment confirms a sale. 
 
 For other tasks, the assistant can research public sources with generic search terms. Say **Use local evidence only** to exclude public searches. External suggestions cannot confirm what your app tracks or set an approved target.
 
-## The 4 steps of a guided review
+## The 5 phases of a guided review
 
 1. **Examine the evidence.** Trace each task through the available screens, code, saved records, and reports.
-2. **Propose a plan.** Compare existing rules with possible measures by category. Identify missing data.
+2. **Define.** Compare existing rules with possible measures by category. Identify missing data.
 3. **Decide.** Compare both rules on the same source data. Keep, approve, revise, defer, or reject 1 change at a time.
 4. **Verify.** Check the selected rules independently. Review the final plan before you approve its version and scope.
+5. **Build the dashboard.** Choose **Build now** or **Finish with the plan**. You can return to Phase 5 later.
 
 For a shorter review, say **audit only**, **propose only**, or **verify**. These modes do not ask for approval. Say **stop** to pause or **resume** to continue.
 
@@ -111,6 +126,7 @@ For a shorter review, say **audit only**, **propose only**, or **verify**. These
 | `DASHBOARD-PLAN.md` | Labels, charts, actions for each role, rule comparisons, and decision history |
 | `STATUS.md` | Review mode, version, open decisions, approved scope, and next task |
 | `KPI-dashboard.html` | Optional dashboard that you can edit and save in your browser |
+| `IMPLEMENTATION.md` | Your dashboard choices, counting rules, checks, and steps to use the dashboard |
 
 The assistant can also keep the review in the conversation. Keep private reports outside the skill folder and out of Git.
 

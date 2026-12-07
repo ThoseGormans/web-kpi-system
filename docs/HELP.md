@@ -42,9 +42,27 @@ If no list fits, describe the decision you need to make. Identify the record tha
 
 ## Why did I receive a plan without a dashboard file?
 
-The file is optional. Ask the assistant to [create an editable dashboard](BEGINNERS-GUIDE.md#create-an-editable-dashboard).
+After phase 4, choose **Build now** or **Finish with the plan**. If you finish with the plan, you can [start phase 5](BEGINNERS-GUIDE.md#create-an-editable-dashboard) later.
+
+> Create an editable dashboard from my KPIs. Use suggested settings.
+
+The assistant can build a local copy from your plan or KPI list. You receive `KPI-dashboard.html` and `IMPLEMENTATION.md`. Keep both files private.
 
 If the assistant cannot create the file, it must say so. Ask for the KPI list in the conversation. If permitted, give the list to an assistant that can create files.
+
+## Can I see the dashboard questions before I build?
+
+Yes. Ask for the [phase 5 questions](../skills/web-kpi-system/references/phase-5.md#ask-1-question-at-a-time) only.
+
+> Show me the dashboard questions for my plan. Skip the choices I already made. Do not create files.
+
+## Do I need the ZIP file or a website to use my dashboard?
+
+No. Open `KPI-dashboard.html` directly in your browser. Use the repository ZIP only if you want the complete skill and the examples.
+
+To prepare for another environment, give the assistant its name. The [implementation guide](IMPLEMENTATION.md) explains what to check. Publication or deployment requires separate authorization.
+
+You can open `IMPLEMENTATION.md` in a text editor. You can also ask the assistant to explain the guide in your private conversation.
 
 ## Why did my dashboard edits disappear?
 
@@ -65,11 +83,16 @@ Open **Details** to check the periods. A chart needs 2 to 12 comparable periods.
 If the file has comparable results, check these settings.
 
 1. Select **Edit dashboard**.
-2. Clear **My value** for this measure.
-3. Under **Chart**, select **Bars** or **Line**.
-4. Select **Apply changes**.
+2. Under **Display**, select **Charts** or **Both**.
+3. Clear **My value** for this measure.
+4. Under **Chart**, select **Bars** or **Line**.
+5. Select **Apply changes**.
 
-**My value** hides the chart until you clear the field. **None** hides the chart but keeps every period. A blank period in the chart means the value is unavailable.
+**Numbers** hides all charts. **None** hides 1 chart. Both settings keep the history.
+
+**Charts** shows the graph first. If a measure has no chart, you see its value or data status. Open **Details** to see every original value.
+
+**My value** hides the chart until you clear the field. A gap in the chart means the value is unavailable.
 
 ## Can I hide a KPI to keep it private?
 

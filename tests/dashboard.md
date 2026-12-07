@@ -4,7 +4,7 @@ The [owner's guide to dashboards](../docs/DASHBOARD.md) needs no test tools. Use
 
 ## Check the assistant
 
-Give each request to the assistant in a separate session. Keep the expected results outside the session.
+Give each request to the assistant in a separate session. Keep the expected results outside the session. For file requests, answer the setup questions or say **Use suggested settings**.
 
 | Request | Expected result |
 | --- | --- |
@@ -19,6 +19,28 @@ Give each request to the assistant in a separate session. Keep the expected resu
 | Refresh the chart after the access scope or rule changes. | Remove incompatible history and unauthorized periods from the file. Retain only permitted totals. |
 
 If the assistant cannot create a file, it must explain the limit. A plan or an example cannot replace the requested file.
+
+## Check Phase 5
+
+Start a new review with these findings.
+
+> Build a private offline dashboard for the service owner. The only measure is ad payments received after refunds. Both amounts are fictional.
+>
+> May 2026 gave 100 US dollars. June gave 120 US dollars. The rule is pending.
+
+1. Check that the assistant suggests a name based on ad payments.
+2. Give it a different name.
+3. Check that it offers **Numbers**, **Charts**, or **Both**.
+4. Say **stop** before you choose a display.
+5. Say **resume**.
+6. Check that the assistant remembers the name and waits for the display choice.
+7. Choose **Charts**.
+8. Check the name, chart, original values, and pending decision in the new dashboard.
+9. Check the name, display, and rule in the private guide.
+
+Repeat with a request for a live screen in a named test app. Allow only a fictional preview and guide. Forbid exports of actual data.
+
+Check that the plan retains the named destination. It must exclude protected data from temporary files, the sample, and the guide. It must not change the app, permissions, settings, secrets, or hosting.
 
 ## Run the developer checks
 

@@ -41,7 +41,7 @@ The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had 
 | Manager · Daily | W2 · **New requests** · 2 requests on May 4 | Compare incoming work with available staff before assigning more people. |
 | Support · Daily | S1 · **Tasks without a saved request** · 1 task as of May 5 at 00:10 | Check for a later save before investigating a possible delay. |
 
-Refresh both counts when the user opens the report. Show the workspace, date, and cutoff. The owner has approved no targets.
+For a future app report, refresh both counts when the user opens it. Show the workspace, date, and cutoff. The owner has approved no targets.
 
 ## Try the offline dashboard
 
@@ -50,6 +50,18 @@ Refresh both counts when the user opens the report. Show the workspace, date, an
 3. Compare **Details** for W2 and W1.
 
 The example shows W2 (2 saved requests), W1 (6 event rows for comparison), and S1 (1 task). Approval remains pending for all 3 measures. The file contains only fictional data and does not refresh the counts.
+
+### Phase 5 · Build the dashboard
+
+After phase 4, choose **Build now** or **Finish with the plan**. You can also request a local draft while decision D-01 remains open.
+
+> Build a local draft called Daily staffing review for the manager. Show W2 first, then W1 and S1. Use Numbers.
+>
+> Use only the fictional May 4 records and the May 5 cutoff from this example. Keep all decisions open.
+
+The example covers only 1 day, so **Numbers** fits the evidence. The assistant skips the choices in your request and asks about any remaining choice separately.
+
+Open `KPI-dashboard.html` to check the result. Read the private `IMPLEMENTATION.md` for local instructions. The draft does not change the app.
 
 ## Findings review
 

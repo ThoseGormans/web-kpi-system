@@ -1,6 +1,6 @@
 ---
 name: web-kpi-system
-description: Review key performance indicators (KPIs) for websites and apps. Check measures for online stores, inventory, services, subscriptions, and advertising. Plan, create, edit, or refresh an offline dashboard with optional bar and line charts.
+description: Review key performance indicators (KPIs) for stores, inventory, services, subscriptions, and advertising. Build or refresh an editable dashboard from the findings. Guide the customer through display choices, private hosting, and protected data connections.
 ---
 
 # Web KPI System
@@ -17,11 +17,12 @@ For an application review, identify the selected project and permitted environme
 
 | Request | Work to do |
 | --- | --- |
-| Guided review | Complete steps 1 to 4. Start with a full proposal. Review 1 decision at a time. |
+| Guided review | Complete phases 1 to 4. Offer phase 5 unless the customer wants only a plan. |
 | Audit, code review, or second check | Complete step 1 within the requested scope. Report findings and verification results. Stop before proposals and approvals. |
 | Suggest, define, or propose | Complete steps 1 and 2. Stop before decisions unless the owner also requests a guided review. |
 | Verify | Use the [verification procedure](references/investigation.md#check-a-kpi) for the selected KPI. Report differences and gaps. |
-| Create, edit, or refresh a dashboard file | Use the [dashboard procedure](references/dashboard.md). Deliver an editable offline file. Preserve existing decisions. |
+| Build, edit, or refresh a dashboard | Start at [phase 5](references/phase-5.md). Keep earlier answers and decisions. |
+| Implement, connect, or publish a dashboard | Follow the [implementation and release procedure](references/hosting.md). Check the scope of each authorized action. |
 | Resume | Restore the saved mode, step, version, and scope. Check for changed evidence. Continue with the next unfinished task. |
 
 “Create a dashboard from my KPIs” requests a file. “Help me plan a dashboard” starts the guided review. An explicit request for a file does not require a guided review.
@@ -32,7 +33,7 @@ If the owner requests a review and a file, use the requested review mode first. 
 
 A request to inspect screens or code selects an audit unless the owner also requests a plan. Follow all stated limits. A plan alone does not request a file.
 
-Only the guided review includes rule decisions and approval requests. If the owner says **stop** or **quit**, stop work in any mode. Save the mode, step, version, scope, and next task.
+Only the guided review asks for rule approval. If the owner says **stop** or **quit**, stop work in any mode. Save the mode, step, version, scope, and next task.
 
 Wait for an explicit request to resume. If the saved mode or scope is unclear, ask before you continue.
 
@@ -69,6 +70,14 @@ Save the decision with the exact rule, version, and scope.
 Check the selected definitions with independent calculations. Keep the verification result separate from owner approval.
 
 Rebuild the register and the dashboard plan. Ask for approval of the exact version and scope. Report remaining gaps.
+
+## 5. Build the dashboard
+
+Use the [customer questionnaire](references/phase-5.md). Suggest a dashboard name and a display from the KPI findings. Ask 1 unanswered question at a time.
+
+Offer **Numbers**, **Charts**, or **Both**. Build the [editable dashboard and private guide](references/dashboard.md). Check the files before delivery.
+
+If the customer wants a website or live data, tailor the [implementation guide](references/hosting.md). Keep deployment and connection changes separate from the local build.
 
 ## Limits
 

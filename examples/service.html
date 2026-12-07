@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-bS85bDLyYcnDYFlHnk1QMHgsLVNefVCAKChavmYgJpI='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-JLOtx9587e+EAm6Q51t2CSx8QgktvVij4Ph8hotGPVg='; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web KPI System</title>
 <style>
@@ -105,7 +105,7 @@ input:not([type=checkbox]), textarea, select {
 input[type=checkbox] { width:1.2rem; height:1.2rem; vertical-align:middle; accent-color:var(--green) }
 textarea { resize:vertical }
 .editor { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:.8rem; margin:.9rem 0 }
-.editor.with-chart { grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) }
+.editor.three { grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) }
 form > .buttons { position:sticky; bottom:0; padding:.5rem 0; background:#f7f9f6 }
 form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 #download:not(:empty) { margin-top:.9rem; background:var(--light); padding:.75rem; border-radius:.55rem }
@@ -118,7 +118,7 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
   .rows .note { grid-column:1/-1 }
 }
 @media(max-width:40rem) {
-  .editor,.editor.with-chart,.step { grid-template-columns:1fr }
+  .editor,.editor.three,.step { grid-template-columns:1fr }
   .step { padding:.85rem 1rem }
   .step button { justify-self:start; padding:.35rem 0 }
   .step.head { display:none }
@@ -170,12 +170,11 @@ function button(parent, text, action, style) {
   return control;
 }
 
+function chartVisible(item) {
+  return data.display !== "numbers" && item.series && item.chart !== "none" && !item.entered;
+}
+
 function showChart(card, item) {
-  if (!item.series || item.chart === "none") return;
-  if (item.entered) {
-    add(card, "p", "Clear My value to show the original chart.", "small");
-    return;
-  }
   const chart = button(card, "", () => details(item, true), "chart");
   const series = item.series;
   chart.setAttribute("aria-label", "View values for " + reference(item) + " " + label(item));
@@ -294,10 +293,18 @@ function showItem(item, cards, steps) {
   if (item.period !== data.period) add(heading, "p", item.period, "small");
   const reading = add(card, "div", "", "reading");
   const value = item.entered || item.value;
-  add(reading, "span", value, value.length > 8 ? "number long" : "number");
-  if (numeric(value)) add(reading, "span", item.unit, "unit");
+  const chart = chartVisible(item);
+  const chartOnly = data.display === "charts" && chart && numeric(value);
+  if (!chartOnly) add(reading, "span", value, value.length > 8 ? "number long" : "number");
+  if (!chartOnly && numeric(value)) add(reading, "span", item.unit, "unit");
   else if (item.series) add(reading, "p", "Unit · " + item.unit, "small");
-  showChart(card, item);
+  if (chart) showChart(card, item);
+  else if (data.display === "charts" && !item.series)
+    add(reading, "p", "A chart needs at least 2 comparable periods.", "small");
+  else if (data.display === "charts" && item.chart === "none")
+    add(reading, "p", "Chart hidden. Choose Bars or Line to show it.", "small");
+  else if (item.series && item.entered && item.chart !== "none" && data.display !== "numbers")
+    add(reading, "p", "Clear My value to show the original chart.", "small");
   const tags = add(card, "div", "", "tags");
   const check = item.entered ? "My value · Unverified" : item.check;
   const when = item.series && !item.entered ? "Latest · " : "";
@@ -325,7 +332,7 @@ function show(focus) {
   add(context, "span", "Period · " + data.period);
   add(context, "span", "Data as of · " + data.asOf);
   if (changed) add(context, "strong", "Unsaved changes").id = "unsaved";
-  if (data.items.some(i => i.series && !i.hidden && !i.entered && i.chart !== "none"))
+  if (data.items.some(i => !i.hidden && chartVisible(i)))
     add(content, "p", "Each chart has its own scale. Select a chart to see exact values for each period.", "small guidance");
   const notice = add(content, "div", "", "line");
   notice.id = "download";
@@ -365,9 +372,11 @@ function edit() {
   add(content, "h1", "Edit dashboard");
   add(content, "p", "Apply your changes to see them. Then save a copy to keep them.", "context");
   const form = add(content, "form");
-  const top = add(form, "div", "", "editor");
+  const top = add(form, "div", "", "editor three");
   const title = input(top, "Dashboard title", data.title, 100);
+  const display = choice(top, "Display", ["Numbers", "Charts", "Both"], data.display || "both");
   const layout = choice(top, "Layout", ["Cards", "Rows"], data.layout);
+  add(form, "p", "Use Numbers for totals or Charts for trends. Choose Both to see totals and trends.");
   add(form, "p", "Keep at least 1 measure visible. Hidden measures stay in the file.");
   add(form, "p", "My value applies to the same period. It stays unverified. Clear it to restore the original.");
   if (data.items.some(item => item.series))
@@ -385,7 +394,7 @@ function edit() {
     const moves = add(bar, "div", "", "buttons");
     box.up = button(moves, "Move up", () => move(box, -1));
     box.down = button(moves, "Move down", () => move(box, 1));
-    const inputs = add(box, "div", "", item.series ? "editor with-chart" : "editor");
+    const inputs = add(box, "div", "", item.series ? "editor three" : "editor");
     const shownLabel = input(inputs, "Display label", item.label, 100);
     shownLabel.placeholder = item.name;
     const entered = input(inputs, "My value", item.entered);
@@ -434,7 +443,7 @@ function edit() {
       items.push(item);
     }
     if (items.every(item => item.hidden)) return error(list.querySelector("input"), "Show at least 1 measure.");
-    data = {...data, title:title.value.trim(), layout:layout.value, items};
+    data = {...data, title:title.value.trim(), display:display.value, layout:layout.value, items};
     changed = true;
     message.textContent = "Select Save a copy to keep your changes.";
     show("save");

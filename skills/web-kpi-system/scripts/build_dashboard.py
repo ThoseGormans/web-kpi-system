@@ -1,8 +1,10 @@
 """Build an offline dashboard from a JSON file."""
 
 import json
+import os
 import re
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "dashboard.html"
@@ -79,9 +81,11 @@ def validate_series(item):
 
 
 def validate(data):
-    fields(data, ROOT_TEXT, ("fictional", "layout", "items"))
+    fields(data, ROOT_TEXT, ("fictional", "layout", "items"), ("display",))
     if not isinstance(data["fictional"], bool) or data["layout"] not in ("cards", "rows"):
         raise Invalid("Check fictional and layout.")
+    if data.get("display", "both") not in ("numbers", "charts", "both"):
+        raise Invalid("Use numbers, charts, or both for display.")
     items = data["items"]
     if not isinstance(items, list) or not 1 <= len(items) <= 100:
         raise Invalid("Supply a list of 1 to 100 items.")
@@ -124,16 +128,98 @@ def render(data, template):
     return before + marker + payload.encode("ascii") + end + after
 
 
+def text_block(**entries):
+    # Trusted labels start every line. Input text cannot close the fence.
+    lines = [f"{key}  {' '.join(value.splitlines())}" for key, value in entries.items()]
+    return "~~~text\n" + "\n".join(lines) + "\n~~~"
+
+
+def guide_text(data):
+    parts = [
+        "# Private dashboard guide",
+        "This dashboard is an offline snapshot. It has no connection to your app. "
+        "The values do not update automatically.",
+        "Keep both files in a private folder. The dashboard includes hidden measures and their history.",
+        text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
+                   Period=data["period"], Cutoff=data["asOf"], Display=data.get("display", "both").title()),
+    ]
+    if data["fictional"]:
+        parts.append("This dashboard uses fictional data. Do not use it for business decisions.")
+    parts.extend([
+        "## Check your dashboard",
+        "1. Open the dashboard file in your browser.\n"
+        "2. Select **Details** for each measure.\n"
+        "3. Compare the original result with your report for the same period.\n"
+        "4. Resolve each difference before you use the result.\n"
+        "5. Review each pending rule with the person who makes the decision.",
+        "## Measures",
+        "The check applies to the original result. Any number you enter remains unverified. "
+        "This guide describes the initial dashboard.",
+    ])
+    for item in data["items"]:
+        parts.append(text_block(
+            Measure=item["name"], Identifier=item["id"], Version=item["version"],
+            Category=item["category"], Unit=item["unit"], Period=item["period"],
+            Visibility="Hidden" if item.get("hidden") else "Shown", Approval=item["approval"],
+            Check=item["check"], Result=item["value"] if item["value"] in STATUSES else "Available",
+            Rule=item["rule"],
+        ))
+    parts.extend([
+        "## Choose how to use the dashboard",
+        "### Keep an offline copy",
+        "Choose **Edit dashboard** to change the display. Select **Apply changes**. "
+        "Select **Save a copy** to keep your edits.",
+        "Open the download to check your edits. Ask the assistant to refresh the dashboard when you have new totals.",
+        "### Request a private website",
+        "Ask your assistant or technical helper for a plan to put the report behind sign-in. "
+        "Specify who can see each measure. Exclude restricted data from each copy before delivery.",
+        "### Request automatic updates",
+        "Ask for a read-only connection plan for your app. "
+        "Specify the approved source and update schedule. Ask how to detect missing or late updates.",
+        "Use server settings for the connection. If it needs a secret, use a protected store such as Azure Key Vault. "
+        "The browser must never receive that secret.",
+        "### Before release",
+        "Name the exact app and environment. Agree on how to restore the earlier version if a check fails.",
+        "Ask for an access test and a comparison with your report before release. "
+        "Publishing, connecting a source, and storing or changing secrets each require separate approval. "
+        "Keep passwords and access keys out of files and chat.",
+    ])
+    return "\n\n".join(parts) + "\n"
+
+
+def write_outputs(outputs):
+    created = []
+    try:
+        with ExitStack() as stack:
+            streams = []
+            for path, content in outputs:
+                stream = stack.enter_context(open(path, "xb", opener=lambda p, flags: os.open(p, flags, 0o600)))
+                created.append((path, os.fstat(stream.fileno())))
+                streams.append((stream, content))
+            for stream, content in streams:
+                stream.write(content)
+    except (OSError, ValueError):
+        for path, identity in created:
+            if os.path.samestat(identity, path.lstat()):
+                path.unlink()
+        raise
+
+
 def main(args):
-    if len(args) != 2:
-        print("Run python build_dashboard.py INPUT.json OUTPUT.html")
+    if len(args) not in (2, 3):
+        print("Run python build_dashboard.py INPUT.json OUTPUT.html [GUIDE.md]")
         return 0 if args in (["-h"], ["--help"]) else 2
     try:
         text = Path(args[0]).read_text(encoding="utf-8-sig")
         data = json.loads(text, object_pairs_hook=unique_keys)
         page = render(data, TEMPLATE.read_bytes())
-        with Path(args[1]).open("xb") as output:
-            output.write(page)
+        outputs = [(Path(args[1]), page)]
+        if len(args) == 3:
+            guide = Path(args[2])
+            if guide.suffix.lower() != ".md":
+                raise Invalid("Use a file name that ends in .md for the guide.")
+            outputs.append((guide, guide_text(data).encode("utf-8")))
+        write_outputs(outputs)
     except Invalid as error:
         print(error, file=sys.stderr)
     except FileExistsError:

@@ -117,7 +117,7 @@ If a measure has no chart, the dashboard shows its value or data status. Open **
 
 **My value** remains **Unverified** and temporarily hides the chart for that measure. Enter a number such as `2.5` without a unit. If the measure shows **No eligible records**, you cannot enter a number.
 
-Leave at least 1 measure visible. **Each download includes hidden measures and their full history.** Keep each copy private.
+Leave at least 1 measure visible. **If you hide a measure, the download keeps its data.** Keep each copy private.
 
 ## Update the dashboard
 

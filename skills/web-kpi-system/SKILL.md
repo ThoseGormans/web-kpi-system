@@ -77,7 +77,9 @@ Verify the deployed version and give the owner a short test for each changed pag
 
 Ask **Would you like a sample dashboard built from these KPI findings?** Use an answer the owner already gave. If the owner declines, finish with the app results.
 
-If accepted, use the [questionnaire and builder](references/phase-6.md). Ask for the name and **Numbers**, **Charts**, or **Both**. Reuse the chosen rules, pages, audience, and periods.
+If accepted, use the [questionnaire and builder](references/phase-6.md). Suggest a name and **Numbers**, **Charts**, or **Both**. Ask only about choices still open.
+
+If the owner selects the suggested settings, use them. Reuse the chosen rules, pages, audience, and periods.
 
 Deliver the editable dashboard and private implementation guide. Explain how to connect the permitted logs, databases, storage, reports, or services identified in phase 1. Use the [hosting procedure](references/hosting.md) for requested connections.
 

@@ -4,7 +4,7 @@ This optional dashboard is an offline snapshot. Open it in your browser to view 
 
 For a Phase 6 sample, start with the Phase 1 register. Use the selected rule versions and the latest implementation and validation results. A sample can include pending rules when you request a draft.
 
-Keep both files in a private folder. The dashboard includes hidden measures and their history.
+Keep both files in a private folder. If you hide a measure, the file keeps its data.
 
 ~~~text
 Dashboard  Inventory check

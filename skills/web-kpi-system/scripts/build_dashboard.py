@@ -181,7 +181,7 @@ def guide_text(data, sources=None):
         "For a Phase 6 sample, start with the Phase 1 register. "
         "Use the selected rule versions and the latest implementation and validation results. "
         "A sample can include pending rules when you request a draft.",
-        "Keep both files in a private folder. The dashboard includes hidden measures and their history.",
+        "Keep both files in a private folder. If you hide a measure, the file keeps its data.",
         text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
                    Period=data["period"], Cutoff=data["asOf"], Display=data.get("display", "both").title()),
     ]

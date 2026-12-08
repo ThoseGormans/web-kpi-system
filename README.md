@@ -8,9 +8,9 @@
 
 Suppose you run an online store alone. How many carts have had no customer activity since yesterday? The skill uses your store records to suggest KPIs for questions like this.
 
-The assistant researches measures for your type of app and checks what your records can prove. You choose KPIs one decision card at a time.
+The assistant researches measures for your type of app and checks what your records can prove. Before the first card, it explains the review and tells you how many KPI decisions you have to make. You choose one KPI at a time.
 
-You receive an illustrated PDF and a matching register for the KPIs you choose. Phase 2 starts after you approve that version.
+You receive an illustrated PDF and a matching register. The assistant summarizes the checked report in chat and asks you to approve that version. Phase 2 starts after your approval.
 
 [Start your review](#start-a-review) · [Earlier Phase 1 report for a fictional booking app](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
 

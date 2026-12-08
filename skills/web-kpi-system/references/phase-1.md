@@ -14,7 +14,33 @@ Use the [application health checklist](selection.md#application-health-dashboard
 
 Consider which comparisons would explain growth, first useful results, continued use, task quality, or failure. Compare like periods, populations, definitions, and operating conditions. Label observations, interpretations, and evidence gaps. A trend alone cannot establish a cause.
 
-Keep the candidate audit and interview notes private and outside Git. Complete discovery and the selected definitions before discussing, drafting, or generating the PDF. If the owner defers report work, pause there until asked to resume.
+Keep the candidate audit and interview notes private and outside Git. The opening summary may name the final deliverables. Complete discovery and the selected definitions before discussing report details, drafting the PDF, or generating it. If the owner defers report work, pause there until asked to resume.
+
+## Introduce the interview
+
+After the audit, open the interview with a short summary in chat. State what people use this app to do and what you checked. Explain what the owner will decide and how the answers lead to the review of the findings.
+
+Count each distinct KPI you plan to offer in this review, including cards you have yet to show. Use the audited offer set and its permanent KPI IDs. Exclude screened-out candidates, optional breakdowns without their own card, definition questions, and final report approval.
+
+If the owner asks for a count before the audit is ready, explain what you still need to check.
+
+This fictional inventory app has 3 recommendations in scope.
+
+> **Phase 1 · Choose what to measure**
+>
+> Households use this app to record what they own. I checked how the app saves items and prepares reports.
+>
+> You have **3 KPI decisions** to make. Please answer **Yes** or **No** for each measure. If you choose Yes, we will define that measure together before moving on.
+>
+> After the questions, you will review the findings. Phase 1 ends when you approve them.
+
+Use the actual count and the owner's scope. Follow the summary immediately with the first card in the same message. Ask only the card's Yes/No question. For a chat-only or deferred review, tell the owner where the requested work stops.
+
+On resume, give the number answered, the current total, and the number still awaiting Yes or No. If the opening was missed, give the summary and current counts before the next unanswered question. A **Yes** counts as answered even while its definition is open.
+
+Continue with the current definition's next unanswered question or the next undecided card. If the offer set changes, give the revised count and a short reason. Keep earlier answers and IDs.
+
+If the audit found no recommendations to offer, say so and explain why. Skip the card question. For a full Phase 1 review, continue to the findings after any open definitions are complete.
 
 ## Present one recommendation
 
@@ -277,12 +303,17 @@ Use short paragraphs and printable Windows-1252 text. Put longer instructions in
 1. Render every PDF page locally. Read the headings, body text, diagram labels, and footer. Make sure that all text fits and uses the [language guide](language.md).
 2. Compare the PDF with the register and the private decision history. Check the report version, card IDs, KPI IDs, offered rule versions, Yes/No decisions, definitions, reasons, and evidence. Check each assessment from current coverage through independent verification. Compare mappings with the prior version on revision. Check the stories, filters, illustrations, page map, and prompt references. Examine the file properties for private details.
 3. Remove temporary inputs and page images you created after the check.
-4. Identify the checked PDF and register by report version and paths. Link both files for their permitted readers. State how many pages you inspected. Record the version, scope, paths, and inspection result in the private `STATUS.md`.
-5. Set the status to **Awaiting Phase 1 report approval**. Ask the owner explicitly, for example, “Do you approve Phase 1 report version 3 and its matching KPI register?” Use the actual version. Wait.
+4. Give the owner a short summary in chat from the exact PDF you inspected. Check the counts against its matching register. Use only findings the reader may receive.
+5. Identify that version and link both files. State how many pages you inspected. Record the version, scope, paths, and inspection result in the private `STATUS.md`.
+6. Set the status to **Awaiting Phase 1 report approval**. After the summary and links, ask “Do you approve Phase 1 report version 3 and its matching KPI register?” Substitute the actual version. Wait for the owner's answer.
+
+Start the summary with the report version and what the review covered. State how many KPIs the owner selected and declined. Mention the most useful measures or the main audit finding if the owner selected none.
+
+Explain what the evidence supports, an important gap and its effect, and the decision or next check the report supports. Use the period and unit when you cite a result. Label proposed rules and fictional examples. If no value could be verified, say what remains **Unknown**. A summary of the file contents alone does not tell the owner what the review found.
 
 Keep Phase 1 open until the owner explicitly approves the exact version you presented. Silence, a selection of **Yes** for a KPI, or a request for edits leaves approval open.
 
-For corrections, keep the old files and issue a new version of both. Render and inspect every page. Ask the owner to approve the new version.
+For corrections, keep the old files and issue a new version of both. Render and inspect every page. Summarize the revised findings and identify what changed. Present the new pair for approval.
 
 Record the owner's approval, date, scope, version, and both file paths. Approval covers the report only. App changes, commits, pushes, and deployment each need their own applicable authorization. For **Phase 1 only**, stop after approval. For a guided review, the approved pair is the input to [Phase 2](review.md).
 

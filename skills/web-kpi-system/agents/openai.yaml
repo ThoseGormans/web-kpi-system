@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
   short_description: "Choose and define KPIs for business decisions"
-  default_prompt: "Use $web-kpi-system for Phase 1. Review my app's existing dashboards and alerts. Suggest business and app health KPIs one at a time. Let me skip any KPI."
+  default_prompt: "Use $web-kpi-system for Phase 1. Start with my app. Explain what we will decide and how many KPI choices I have. Ask about one KPI at a time. Summarize the checked report before asking for approval."

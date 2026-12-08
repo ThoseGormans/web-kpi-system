@@ -63,7 +63,17 @@ Each measure has its own Yes or No choice. Declining a KPI keeps its existing al
 
 ## Read your phase 1 findings
 
-First, the assistant shows one decision card and explains why it comes first. In this fictional example, a bookstore owner thinks shoppers may be getting stuck at checkout.
+Before the first card, the assistant explains Phase 1 and tells you how many KPIs need a decision. This count covers Yes or No decisions. A Yes can lead to several questions about how to measure that KPI.
+
+In this fictional example, a bookstore owner asked to review carts only. The assistant starts the interview in chat.
+
+> **Phase 1 · Choose what to measure**
+>
+> Your store lists open carts. In this review, you’ll choose which measures can help you spot carts that need attention.
+>
+> **You have 2 KPI decisions to make.** Please answer Yes or No on each card. For each Yes, we’ll define that measure one question at a time.
+>
+> After the cards, you’ll review the findings and approve them or ask for a correction.
 
 > **dc01 · Idle carts**
 >
@@ -89,9 +99,17 @@ Decide what counts and which records can prove it, one question at a time. Choos
 
 Finish this definition before moving to the next card. The card keeps its number if you pause or revise the rule.
 
-After the last card, open `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Both show the same report version. The assistant renders and checks every PDF page before delivery.
+When you finish the cards and any definitions, the assistant checks every PDF page against the matching register. It links both files and summarizes that report version in chat. Here is the closing message for the same fictional bookstore.
 
-Read the PDF to see what the records show and what remains unknown. Look up the card number in the register for the source fields, calculation, and draft change. Declined cards have their own list.
+> **Phase 1 findings · Report version 3**
+>
+> You selected 1 KPI, **Idle carts**, and declined 1, **Cart age**. You chose 24 hours since the last shopper change as your idle limit.
+>
+> The cart list shows which carts are open. Your idle cart count is **Unknown** because the app lacks a reliable time for the last shopper change. The proposed next step is to record that time.
+>
+> Do you approve Phase 1 report version 3 and its matching KPI register?
+
+Open `KPI-FINDINGS.pdf` to see the evidence. Look up the card number in `KPI-REGISTER.md` for the source fields, calculation, and draft change. Declined cards have their own list.
 
 Each selected KPI starts with **KPI details**. Directly below, its **Data Source & Implementation Assessment** shows how the measure works today and what to change. Further details stay with that KPI.
 

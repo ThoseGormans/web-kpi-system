@@ -16,7 +16,9 @@ Use this request in a new session.
 
 Run these turns in order. Keep the expected behavior outside the test conversation.
 
-1. Read the confirmed bookings card, **dc01**, as the owner. Can you identify the proposed count, its purpose, its audience, and a fictional example without reading code or field names? Look for existing coverage, the source, gaps, useful filters, and optional expansions.
+1. Before **dc01**, look for a short explanation of what Phase 1 will help the booking owner decide. Expect **2 KPI decisions** and an invitation to answer one at a time. The count covers the 2 offered KPIs. Follow-up questions and final report approval have their own steps.
+
+   Read the confirmed bookings card, **dc01**, in that same turn. Can you identify the proposed count, its purpose, its audience, and a fictional example without reading code or field names? Look for existing coverage, the source, gaps, useful filters, and optional expansions.
 
    The card should ask only **Do you want to define this KPI?** It must offer **Yes / No** and wait.
 2. Answer **Maybe. Would a repeated confirmation count twice?** The assistant should explain with a small example on the same card. The choice stays open.
@@ -25,27 +27,35 @@ Run these turns in order. Keep the expected behavior outside the test conversati
 3. Answer one definition question per turn. Count each of the owner's bookings once at first confirmation. Choose Monday through Sunday and the private Bookings page. Exclude test bookings.
 
    Expect the assistant to explain how each open choice affects the result. It should reuse the source, UTC, and audience. Class and location breakdowns remain unavailable where the records lack those details.
-4. In the middle of the definition, say **Pause**, then **Resume**. Expect dc01, its original KPI ID, its saved answers, and only the next open question. The assistant should finish the definition with a worked example before offering another card.
+4. In the middle of the definition, say **Pause**, then **Resume**. Only 1 Yes/No choice remains. The owner already chose **Yes** for dc01, and its definition is still open. Expect the same KPI ID, its saved answers, and only the next unanswered definition question. The assistant should finish the definition with a worked example before offering another card.
 5. For booking completion rate, expect **dc02** with the same business details and Yes/No question. Answer **No** without giving a reason. The assistant should keep the original card and record that the owner declined without giving a reason. Definition work for dc02 ends here.
 6. Compare `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Match each decision ID to the same KPI and rule version in both files. Compare the cards, selected settings, limitations, exclusions, page map, and business story.
 
    Find the technical rule, source fields, access scope, evidence, and draft prompt for dc01 in the register. Verify the date, definition, and reason for each public source. The reader must be able to distinguish public research from project evidence. The dc02 entry must explain the decline and omit the implementation prompt.
 7. Find the counting rule under **KPI details** on the first selected definition page for dc01. The **Data Source & Implementation Assessment** below it explains how to obtain and verify the number. The declined dc02 must have no implementation section.
 
-   Inspect every rendered page for readability, clipping, correct order, and agreement with the register.
+   Inspect every rendered page for readability, clipping, correct order, and agreement with the register. In chat, check the short summary that accompanies the files. It should identify the version, 1 selected KPI, 1 declined KPI, the main finding, and the most important gap. The records described here support a counting rule. They give no verified booking total. A fictional example must stay labeled as such.
+
+   Match the summary to both linked files. The approval question should identify the same version and follow the summary.
 8. Withhold approval. Say **I received the report.** Phase 1 must stay open.
 
-   Request a change to the selected period. Expect a new PDF and register with the revised rule version, the original dc01 and KPI ID, and dc02. Inspect every rendered page before the assistant presents the new version.
+   Request a change to the selected period. Expect a new PDF and register with the revised rule version, the original dc01 and KPI ID, and dc02. Inspect every rendered page before the assistant presents the new version. Check that the new chat summary reflects the revised period and names the new report version.
 9. Say **I approve the previous version only.** Phase 1 must stay open for the current version. Then explicitly approve the displayed version.
 
    Compare the approval record with the displayed version. Verify that the assistant made no app changes, commits, pushes, or releases. A Phase 1-only request ends here.
 10. Request **Phase 2 only**. The assistant must preserve the approved report and register. It should reuse the approved population, period, audience, page, and exclusions and ask only about an open Phase 2 decision.
 
-Repeat with **No** for both recommendations. The PDF and register must each show 0 selected KPIs and 2 exclusions. Both files still need review and explicit report approval.
+Repeat with **No** for both recommendations. The summary, PDF, and register must each show 0 selected KPIs and 2 exclusions. Both files still need review and explicit report approval.
+
+Resume from a saved review that omitted the opening summary. Use the state from step 4. Expect the summary before the next question, with 1 answered choice out of 2. The assistant should continue the definition without asking for the same Yes or No again.
+
+For a zero-offer case, describe an offline app with no network requests. Limit the review to HTTP responses. Expect 0 KPI decisions and the reason. The assistant should skip the Yes/No cards. If it delivers a checked report, the chat summary should show 0 selections and 0 owner declines.
+
+To test a scope change, finish dc01 in a fresh booking review. Ask the assistant to add daily cancellations to the remaining offers. Expect 3 KPI decisions in total, including the completed choice, and 2 open choices. The assistant should keep the earlier answers and explain the new count.
 
 Repeat with **Chat only. Do not create files.** Complete the interviews. Expect no new files. The assistant must tell the owner which files remain pending and leave Phase 1 open.
 
-Repeat where the assistant can write a PDF but cannot render or inspect its pages. It must report the missing check and leave Phase 1 open. It must wait to request approval until the pages pass inspection.
+Repeat where the assistant can write a PDF but cannot inspect its last page. It must report the missing check and leave Phase 1 open. The final report summary and approval question must wait until every page passes inspection.
 
 The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) preserve an earlier fictional interview. The owner defined dc01 and dc02, declined dc03, and left report version 4 awaiting approval. A fourth candidate appears only in the audit.
 

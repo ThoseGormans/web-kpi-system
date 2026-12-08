@@ -21,7 +21,7 @@ Before you open the project, confirm its name, its environment, and which eviden
 | Request | Work to do |
 | --- | --- |
 | Discovery only or report deferred | Research candidates, check the evidence, and discuss the requested measures. Keep the interview position in the permitted private notes or chat. Keep Phase 1 open. |
-| Phase 1 only, define and audit | Work through the recommendations with the owner. Deliver the checked PDF and matching register, then ask for final approval of that version. |
+| Phase 1 only, define and audit | Explain how many KPI decisions the owner has. Define the selected measures. Summarize the checked PDF in chat and deliver it with the register for approval. |
 | Full or guided process | Start with phase 1. Use the decisions and permissions for each later phase. Ask the dashboard question in phase 6. |
 | Audit existing measures only | Inspect the permitted evidence. Report existing rules, verification results, and gaps within that scope. |
 | Propose only or draft | Give the requested planning material. A proposal or partial review leaves Phase 1 open. |
@@ -45,14 +45,14 @@ If the owner says **stop** or **quit**, save the current phase, scope, decisions
    For an app that uses HTTP, offer separate cards for **5xx server errors** and **403 access denials**. The owner can decline either.
    Check [application errors](references/selection.md#application-errors), including null reference errors and events the app marks as fatal or severe.
    Keep infrastructure monitoring outside the application review.
-4. Follow the [one-card interview](references/phase-1.md#present-one-recommendation). On the first card, explain in one sentence why this measure helps with the owner's next decision. Give each card a stable ID linked to its permanent KPI ID and rule version. Include a fictional example, possible filters or expansions, intended reader, sources, and gaps.
+4. [Introduce the interview](references/phase-1.md#introduce-the-interview) before the first card. Summarize the app review and tell the owner how many KPI choices remain. If there are no recommendations, explain why and skip the interview. Otherwise, explain how to answer and present [the first recommendation](references/phase-1.md#present-one-recommendation) in the same message. Explain why this measure comes first. Give each card a stable ID linked to its permanent KPI ID and rule version. Include a fictional example, possible filters or expansions, intended reader, sources, and gaps.
 5. Ask exactly **Do you want to define this KPI?** Offer **Yes** or **No**, then wait. For **No**, save the card, linked IDs, and reason if given. Move to the next card. **Yes** permits definition work for the current card.
 6. After **Yes**, settle the rule, population, period, time zone, filters, exclusions, source, audience, and display page. Explain each unresolved choice before asking one question. Reuse earlier answers. Finish this definition before presenting another card.
    Label confirmed sources, possible sources and gaps. Give each selected KPI a [Data Source & Implementation Assessment](references/phase-1.md#plan-the-dashboard-feed) in the PDF and register, even if the dashboard is deferred.
 
    Show what exists, how to collect the data, and how to calculate the KPI. Describe where to keep past results, how the dashboard reads them, and how to check them.
-7. Complete discovery and the interviews before discussing or starting the PDF. Respect a request to defer it. Prepare the private [illustrated report and matching register](references/phase-1.md#prepare-the-report) outside Git. Include evidence, business stories, a page map, decisions, and [draft implementation prompts](references/delivery.md).
-8. Render and inspect every PDF page. Present both files and ask for explicit approval of that exact version. Keep Phase 1 open until approval. App edits, commits, pushes, and deployments require their own applicable authorization.
+7. The opening summary may name the final deliverables. Complete discovery and the interviews before discussing report details or starting the PDF. Respect a request to defer it. Prepare the private [illustrated report and matching register](references/phase-1.md#prepare-the-report) outside Git. Include evidence, business stories, a page map, decisions, and [draft implementation prompts](references/delivery.md).
+8. Render and inspect every PDF page. [Summarize that version in chat](references/phase-1.md#check-and-deliver), link both files, and ask for explicit approval of the pair. Keep Phase 1 open until approval. App edits, commits, pushes, and deployments require their own applicable authorization.
 
 If you have only a description, mark page and source names as proposed or unknown. Distinguish a verified count of zero from no eligible records and a value you cannot calculate.
 

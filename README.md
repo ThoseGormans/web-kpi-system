@@ -16,6 +16,18 @@ You receive an illustrated PDF and a matching register. The assistant summarizes
 
 <p align="center"><img src="docs/assets/six-phases.png" alt="Define selected KPIs and approve the report. Choose which changes to make. Implement, validate, release for testing, then choose an optional dashboard." width="1040"></p>
 
+## Companion skills
+
+Build a consistent application, choose useful measures, and plan its quality checks with these companion skills.
+
+| Skill | What it helps you do |
+| --- | --- |
+| [Web Style System](https://github.com/ThoseGormans/web-style-system) | Define and approve a visual standard, audit pages, and compare implemented changes with the approved design. |
+| [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) | Choose and define useful KPIs, check their supporting evidence, and optionally create a dashboard. |
+| [Web Test System — in development](https://github.com/ThoseGormans/web-test-system) | Discover page and API test plans with positive and negative cases. Playwright execution and final QA reporting are planned. |
+
+Use each skill independently or combine their workflows as your project needs. Each retains its own scope and approvals. Private companion repositories require GitHub access.
+
 <a id="the-5-phases-of-a-guided-review"></a>
 
 ## The 6 phases

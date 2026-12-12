@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">How to use Web KPI System</title>
+  <desc id="desc">Start with application goals and permitted records. Define and approve KPI findings, choose changes, implement them, validate the results, authorize a release separately, and optionally create a sample dashboard. The approved definitions and supporting evidence remain the foundation.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf3ed"/><stop offset="1" stop-color="#faf7f1"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#aa8d5c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect width="1200" height="820" rx="28" fill="url(#background)"/>
+  <g fill="#d8c7a7" opacity=".55"><circle cx="1101" cy="50" r="3"/><circle cx="1123" cy="50" r="3"/><circle cx="1145" cy="50" r="3"/><circle cx="1101" cy="72" r="3"/><circle cx="1123" cy="72" r="3"/><circle cx="1145" cy="72" r="3"/></g>
+  <g font-family="Segoe UI,Arial,sans-serif">
+    <text x="54" y="77" fill="#1b2c29" font-size="46" font-weight="700">Useful measures start with clear rules.</text>
+    <rect x="54" y="106" width="1092" height="49" rx="15" fill="#fff" stroke="#dcd1bc"/>
+    <text x="76" y="139" fill="#50655e" font-size="25"><tspan font-weight="700" fill="#8c5a00">INPUT</tspan><tspan dx="17">Application goals + permitted records</tspan></text>
+    <g fill="none" stroke="#aa8d5c" stroke-width="3" marker-end="url(#arrow)"><path d="M395 310H420M777 310H802"/><path d="M978 446V465H224V482" stroke-dasharray="6 7"/><path d="M395 608H420M777 608H802"/></g>
+    <g transform="translate(54 186)">
+      <rect width="340" height="260" rx="22" fill="#fff" stroke="#dcd1bc" stroke-width="2"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">1</text>
+      <text x="26" y="112" fill="#1b2c29" font-size="36" font-weight="700">Define</text>
+      <text x="26" y="163" fill="#50655e" font-size="25">Choose one KPI at a time.</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">Approve the checked</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">report and register.</text>
+      <g transform="translate(264 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect width="45" height="49" rx="7"/><path d="M11 14H34M11 26H34M11 38H26"/></g>
+    </g>
+    <g transform="translate(436 186)">
+      <rect width="340" height="260" rx="22" fill="#fff" stroke="#dcd1bc" stroke-width="2"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">2</text>
+      <text x="26" y="112" fill="#1b2c29" font-size="36" font-weight="700">Choose changes</text>
+      <text x="26" y="163" fill="#50655e" font-size="25">Use approved definitions.</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">Select the app work</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">you want to make.</text>
+      <g transform="translate(264 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round"><rect y="4" width="12" height="12" rx="3"/><rect y="31" width="12" height="12" rx="3"/><path d="M23 10H45M23 37H45"/></g>
+    </g>
+    <g transform="translate(818 186)">
+      <rect width="328" height="260" rx="22" fill="#fff" stroke="#dcd1bc" stroke-width="2"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">3</text>
+      <text x="26" y="112" fill="#1b2c29" font-size="36" font-weight="700">Implement</text>
+      <text x="26" y="163" fill="#50655e" font-size="25">Make the chosen</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">changes in the</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">local application.</text>
+      <g transform="translate(252 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6L2 24L15 42M33 6L46 24L33 42M28 4L20 44"/></g>
+    </g>
+    <g transform="translate(54 484)">
+      <rect width="340" height="260" rx="22" fill="#fff" stroke="#dcd1bc" stroke-width="2"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">4</text>
+      <text x="26" y="112" fill="#1b2c29" font-size="36" font-weight="700">Validate</text>
+      <text x="26" y="163" fill="#50655e" font-size="25">Recount independently.</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">Check permissions</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">and missing data.</text>
+      <g transform="translate(264 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round"><rect width="45" height="46" rx="7"/><path d="M10 13H35M10 24H20M29 24H35M10 35H20M29 35H35"/></g>
+    </g>
+    <g transform="translate(436 484)">
+      <rect width="340" height="260" rx="22" fill="#fff" stroke="#dcd1bc" stroke-width="2"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">5</text>
+      <text x="26" y="112" fill="#1b2c29" font-size="36" font-weight="700">Release</text>
+      <text x="26" y="163" fill="#50655e" font-size="25">Authorize separately.</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">Open the agreed site</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">and review the result.</text>
+      <g transform="translate(264 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28V47H45V28M24 36V3M12 15L24 3L36 15"/></g>
+    </g>
+    <g transform="translate(818 484)">
+      <rect width="328" height="260" rx="22" fill="#faf6ec" stroke="#8c5a00" stroke-width="2" stroke-dasharray="7 6"/>
+      <circle cx="40" cy="43" r="23" fill="#8c5a00"/><text x="40" y="51" text-anchor="middle" fill="#fff" font-size="25" font-weight="700">6</text>
+      <text x="26" y="105" fill="#1b2c29" font-size="36" font-weight="700">Optional</text>
+      <text x="26" y="148" fill="#1b2c29" font-size="36" font-weight="700">dashboard</text>
+      <text x="26" y="201" fill="#50655e" font-size="25">Choose a sample view.</text>
+      <text x="26" y="235" fill="#50655e" font-size="25">Keep an editable copy.</text>
+      <g transform="translate(252 24)" fill="none" stroke="#8c5a00" stroke-width="3" stroke-linecap="round"><rect width="46" height="43" rx="6"/><path d="M9 33V24M23 33V15M37 33V8"/></g>
+    </g>
+    <text x="56" y="788" fill="#8c5a00" font-size="25" font-weight="700">OUTPUT</text>
+    <text x="180" y="788" fill="#50655e" font-size="25">Defined KPIs + supporting evidence. A sample dashboard is your choice.</text>
+  </g>
+</svg>

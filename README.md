@@ -1,5 +1,7 @@
 # Web KPI System
 
+> **Turn app activity into measures you can explain.**
+
 ## Overview
 
 **Did you build a website or app and leave the dashboard for later?** Web KPI System helps you decide what to track. A key performance indicator (KPI) measures progress toward a goal.
@@ -17,6 +19,8 @@ You receive an illustrated PDF and a matching register. The assistant summarizes
 <p align="center"><img src="docs/assets/six-phases.png" alt="Define selected KPIs and approve the report. Choose which changes to make. Implement, validate, release for testing, then choose an optional dashboard." width="1040"></p>
 
 ## Companion skills
+
+<p align="center"><img src="docs/assets/companion-skills.svg" alt="Three companion skills: Style for a consistent interface, KPI for useful measures, and Test for page and API test planning. Test execution is in development." width="1040"></p>
 
 Build a consistent application, choose useful measures, and plan its quality checks with these companion skills.
 
@@ -42,6 +46,10 @@ Use each skill independently or combine their workflows as your project needs. E
 | **6 · Offer a sample dashboard** | Choose whether to build a sample. If you want one, choose a name and a display. You receive an editable dashboard and a guide to connecting your data. |
 
 ## Start a review
+
+<p align="center"><img src="docs/assets/kpi-usage.svg" alt="Web KPI workflow: define KPIs, choose changes, implement, validate, authorize release, and optionally create a dashboard." width="1040"></p>
+
+**From a question to a measure you can use.** Define the KPI, check its evidence and choose the next step.
 
 1. [Install the skill](docs/INSTALL.md).
 2. Open your project in Codex or Claude Code.

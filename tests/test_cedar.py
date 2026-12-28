@@ -108,6 +108,27 @@ class CedarTests(unittest.TestCase):
         self.assertEqual(self.read().bookings.value, "Unknown")
         self.assertEqual(self.read(when=cedar.FIXTURE_CLOCK + timedelta(seconds=1)).bookings.value, "Late data")
 
+    def test_partial_source_reports_cutoff_seconds(self):
+        self.db.execute("UPDATE source_coverage SET complete_before=? WHERE owner='cedar'", (WEEK_END - 1,))
+        reading = self.read().bookings
+        self.assertEqual(reading.value, "Unknown")
+        self.assertIn("2026-06-07 23:59:59 UTC", reading.freshness)
+
+    def test_rate_rounding_preserves_exact_zero_and_perfect_completion(self):
+        self.cover("cedar")
+        starts = [f"attempt-{number}" for number in range(2001)]
+        self.db.executemany("INSERT INTO booking_start VALUES ('cedar', ?, ?)",
+                            [(attempt, WEEK_START) for attempt in starts])
+        outcomes = [(f"booking-{attempt}", WEEK_START + 1, attempt) for attempt in starts]
+        insert = "INSERT INTO confirmation VALUES ('cedar', ?, ?, ?)"
+        self.assertEqual(self.read().completion.value, "0%")
+        self.db.execute(insert, outcomes[0])
+        self.assertEqual(self.read().completion.value, "<0.1%")
+        self.db.executemany(insert, outcomes[1:-1])
+        self.assertEqual(self.read().completion.value, ">99.9%")
+        self.db.execute(insert, outcomes[-1])
+        self.assertEqual(self.read().completion.value, "100%")
+
     def test_week_follows_utc_and_excludes_open_week(self):
         utc_monday = cedar.FIXTURE_CLOCK - timedelta(days=1)
         local_sunday = utc_monday.astimezone(timezone(-timedelta(hours=7)))

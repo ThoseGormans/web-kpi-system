@@ -74,7 +74,9 @@ def utc_midnight(day):
 
 
 def utc_label(timestamp):
-    return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    instant = datetime.fromtimestamp(timestamp, timezone.utc)
+    precision = "seconds" if instant.second else "minutes"
+    return instant.isoformat(sep=" ", timespec=precision).removesuffix("+00:00") + " UTC"
 
 
 def initialize(db):
@@ -161,7 +163,13 @@ def read_week(db, owner, as_of):
             total, complete = db.execute(ATTEMPTS, params).fetchone()
             rate = "No eligible records"
             if total:
-                rate = f"{100 * complete / total:.1f}".removesuffix(".0") + "%"
+                rounded = f"{100 * complete / total:.1f}"
+                if rounded == "0.0" and complete > 0:
+                    rate = "<0.1%"
+                elif rounded == "100.0" and complete < total:
+                    rate = ">99.9%"
+                else:
+                    rate = rounded.removesuffix(".0") + "%"
             completion = Reading(
                 rate,
                 f"{complete} of {total} eligible attempts. Follow-up checked through {utc_label(ready_at)}.",

@@ -1,18 +1,25 @@
 # Web KPI System
 
-> **Turn app activity into measures you can explain.**
+**You built an app. Find out whether people can do what they came to do.**
+
+> Use $web-kpi-system to help me understand how my app is doing.
 
 ## Overview
 
-**Did you build a website or app and leave the dashboard for later?** Web KPI System helps you decide what to track. A key performance indicator (KPI) measures progress toward a goal.
+A key performance indicator (KPI) is a number that helps you make a decision. For a booking app, start with confirmed bookings. If one member signs in three times, you have three sign-ins and one account signing in. Neither tells you whether the member booked a class.
 
-**What do people use your app to do?**
+The assistant checks what your app does and what its records can prove. Pick **Essential** for a few key numbers, **Recommended** for a wider view or **Custom** to add or remove measures. You can also review one at a time.
 
-Suppose you run an online store alone. How many carts have had no customer activity since yesterday? The skill uses your store records to suggest KPIs for questions like this.
+| Phase | What you get |
+| --- | --- |
+| 1. Discover | A starter set for your app and a checked report to approve |
+| 2. Design | A plan for reading, storing and updating each number, including gaps and costs |
+| 3. Implement | Approved changes to tracking and calculations |
+| 4. Validate | A comparison with independent counts and tests for missing or repeated records |
+| 5. Release | A tested version for the environment you authorize, with recovery steps |
+| 6. Dashboard | A view tailored to the decisions you make most often |
 
-The assistant researches measures for your type of app and checks what your records can prove. Before the first card, it explains the review and tells you how many KPI decisions you have to make. You choose one KPI at a time.
-
-You receive an illustrated PDF and a matching register. The assistant summarizes the checked report in chat and asks you to approve that version. Phase 2 starts after your approval.
+You can stop after the recommendations or resume later. Your report and register stay private. You approve the report before Design. You decide which changes to make and where to release them.
 
 [Start your review](#start-a-review) · [Earlier Phase 1 report for a fictional booking app](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
 
@@ -57,12 +64,12 @@ Use each skill independently or combine their workflows as your project needs. E
 
 **Codex**
 
-> Use $web-kpi-system for phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
+> Use $web-kpi-system to help me understand how my app is doing. Recommend a starter set.
 
 **Claude Code**
 
 ```text
-/web-kpi-system Run phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
+/web-kpi-system Help me understand how my app is doing. Recommend a starter set.
 ```
 
 If you already described the app, the assistant uses your answer. It can start with permitted notes or screenshots when code is unavailable. It marks any unconfirmed pages, rules, or data sources.
@@ -88,7 +95,7 @@ For example, a search can receive a successful server response while the user st
 
 A shopper created a cart 3 days ago and last added a book 5 minutes ago. The cart is 3 days old, with 5 minutes of idle time.
 
-The first card explains why the measure matters for your next decision. For inventory setup, you might count new households that saved their first item. If customers report missing exports, you might check how many export requests produced a readable file.
+If you choose individual review, the first card explains why the measure matters for your next decision. For inventory setup, you might count new households that saved their first item. If customers report missing exports, you might check how many export requests produced a readable file.
 
 Each card has a number such as **dc01**. It shows what counts, who needs the result, a fictional example, and any gaps in the records.
 
@@ -120,6 +127,12 @@ The fictional class owner wants to know how many bookings people finish. The boo
 > Expand idle carts on the Carts page. Show time since the last shopper change in 3 groups.
 
 The assistant keeps the high-level measure and proposes the extra detail for that page. You can limit the breakdown by reader, interval, or filter. A changed definition gets a new version for review.
+
+## Choose where to keep your numbers
+
+Use existing records when they prove the result. A database can show current bookings. A sign-in log can show previous visits. For a longer trend, you might keep small daily summaries after the log expires. The assistant checks access, cost and missing history with you before suggesting changes.
+
+[Follow a booking from its log to a dashboard](docs/STUDIO.md) · [Read the storage guide](skills/web-kpi-system/references/data-plan.md)
 
 ## Create a dashboard you can keep
 
@@ -170,7 +183,7 @@ The skill uses ASD-STE100 Simplified Technical English for the PDF, prompts, and
 
 ## Developer checks
 
-The bundled builders use Python 3. The PDF builder also uses ReportLab. You can read the report and edit the dashboard in a browser.
+Run `python -B tests/test_refresh.py` for the daily SQLite and JSON checks. The bundled builders use Python 3. The PDF builder also uses ReportLab. You can read the report and edit the dashboard in a browser.
 
 - [Test the review and Phase 1 report](tests/review.md).
 - [Test KPI selection and access limits](tests/discovery.md).

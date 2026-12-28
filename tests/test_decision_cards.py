@@ -31,6 +31,20 @@ class DecisionCardTests(unittest.TestCase):
     def setUp(self):
         self.data = json.loads(BOOKING.read_text(encoding="utf-8"))
 
+    def test_group_choice_keeps_other_candidates_separate_from_declines(self):
+        self.data["starterSet"] = "Essential"
+        other = next(c for c in self.data["discovery"]["candidates"] if c.get("offered") is False)
+        other["priority"] = "Supporting"
+        report = " ".join(pdf_pages(io.BytesIO(builder.render(self.data))))
+        register = builder.render_register(self.data).decode()
+        for document in (report, register):
+            self.assertIn("Essential", document)
+            self.assertIn("Outside selected set", document)
+            self.assertIn("Owner declined", document)
+        self.data["starterSet"] = "Everything"
+        with self.assertRaises(builder.Invalid):
+            builder.render_register(self.data)
+
     def test_published_example_reproduces_the_checked_week_and_both_artifacts(self):
         pages = pdf_pages(ROOT / "examples/booking-findings.pdf")
         register = (ROOT / "examples/booking-register.md").read_text(encoding="utf-8")

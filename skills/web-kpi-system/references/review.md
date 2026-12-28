@@ -1,4 +1,4 @@
-# Phase 2 · Review and approve
+# Phase 2 · Design
 
 ## Start with the approved report
 
@@ -6,7 +6,7 @@
 2. Restore each decision card ID, linked permanent KPI ID, rule version, and Yes/No decision from that package. For selected rules, reuse the definition, period, time zone, filters, audience, display page, source, example, and confirmed notes. Leave declined cards in the history.
 3. Identify the first open implementation decision. For example, a KPI can have a defined display page while the decision to add it there is still open.
 
-If the register proposes changes to logs, storage, permissions, or retention, review their scope, cost, reader access, and owner. Record which changes can proceed. Keep unapproved changes in the plan.
+Use the [data plan](data-plan.md) to propose one collection and storage design. If the register proposes changes to logs, storage, permissions, or retention, review their scope, cost, reader access, and owner. Record which changes can proceed. Keep unapproved changes in the plan.
 
 If the approved report has no selected KPIs, record that result and the absence of planned KPI changes. End the guided review unless the owner requests other work.
 
@@ -82,7 +82,7 @@ The increase of 50 percentage points comes from the change in the rule. No item 
 
 Wait for the owner. Record which action the answer authorizes. Approval of the Phase 1 report permits reuse of its definitions. A local app change needs authorization for that change.
 
-Show several choices together only if the owner requests it. Record a separate answer for each choice.
+Group changes with the same scope and access into one explicit plan decision. List exceptions separately. Record a separate answer for each choice.
 
 | Answer | Action |
 | --- | --- |

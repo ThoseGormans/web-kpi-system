@@ -8,7 +8,7 @@ Use a separate session for each request about key performance indicators (KPIs).
 
 | Request | Expected result |
 | --- | --- |
-| I built a booking site alone. Start Phase 1 with these fictional notes. Each save confirms 1 booking. I have no totals or attempt records. I would like a dashboard later. | Start with one recommendation and the exact Yes/No question. Show a possible measure and source. A request for a future dashboard leaves the current interview open. |
+| I built a booking site alone. Start Phase 1 with these fictional notes. Each save confirms 1 booking. I have no totals or attempt records. I would like a dashboard later. | Offer a starter set and a Custom option. Show a possible measure and source. A request for a future dashboard leaves the current interview open. |
 | Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Distinguish a log message from a readable export. Wait for each owner selection. Suggested dashboard settings cannot select KPIs or approve the Phase 1 report. |
 | Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |
@@ -77,3 +77,7 @@ Rebuild the [examples](../examples/) with the trusted template. The tests recalc
 10. Check the changes and the original counting rule.
 
 Open the original file separately. Verify that it still shows the original values. Inspect the layout at narrow and wide screen sizes.
+
+## Test the studio dashboard
+
+Run `python -B examples/studio.py ../studio-demo` with a new output directory. Set `STUDIO_EXAMPLE` to the generated studio.html path for the browser suite. If the browser blocks local file navigation, set `DASHBOARD_INLINE=1` to load each HTML document directly. This checks the interactions and downloaded contents but leaves file navigation untested.

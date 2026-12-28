@@ -27,7 +27,11 @@ async function run() {
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     page.on('websocket', socket => errors.push(socket.url()));
 
-    const open = file => page.goto(pathToFileURL(file).href);
+    const open = async file => {
+      if (!process.env.DASHBOARD_INLINE) return page.goto(pathToFileURL(file).href);
+      await page.goto('about:blank');
+      await page.setContent(await fs.readFile(file, 'utf8'));
+    };
     const button = (name, parent = page) => parent.getByRole('button', { name, exact: true });
     const click = (name, parent) => button(name, parent).click();
     const field = (name, parent = page) => parent.getByLabel(name, { exact: true });
@@ -314,6 +318,14 @@ async function run() {
     await checkInventory();
     assert.match(await cards.first().innerText(), /2 comparable periods/);
     assert.deepEqual(await details('I3'), exportResult);
+    if (process.env.STUDIO_EXAMPLE) {
+      await open(process.env.STUDIO_EXAMPLE);
+      await overflow('studio');
+      assert.deepEqual(await numbers(), ['1', '2', '1']);
+      assert.equal(await cards.locator('svg').count(), 3);
+      assert.match((await details('L2'))['Source and check'], /2025-06-03/);
+      console.log('Studio daily dashboard passed.');
+    }
     assert.deepEqual(errors, []);
     console.log('Offline checks passed at 4 widths with 3 display choices and 9 saved copies.');
     console.log('No network requests, console errors, or page errors detected.');

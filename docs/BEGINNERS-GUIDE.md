@@ -32,6 +32,20 @@ The assistant uses your description and the evidence you permit to identify the 
 
 It checks official guidance for general app health and your app's purpose. For inventory setup, it checks whether the records show how many new households saved their first item. For a slow inventory screen, it checks whether you can measure the time until the first item becomes usable.
 
+### Choose a set
+
+For a class booking app, you might see this suggestion.
+
+> **Essential** includes confirmed bookings, members who booked and cancellations.
+> **Recommended** adds successful sign-ins, accounts signing in, server errors and access denials.
+> **Custom** lets you change the list.
+
+You can answer **Essential** or **Add successful sign-ins to Essential**. The assistant checks shared settings once. It explains any gaps before you approve the findings. You can ask to review individual measures instead.
+
+After approval, the assistant shows which numbers can come from your current database, logs or files. You decide whether to save more history. A weekly count of different members needs a way to recognize the same account across days. Daily totals alone cannot give you that count.
+
+You can keep many measures and show only your priorities. For example, ask **Show bookings and cancellations first. Keep sign-ins for a separate report.** See the [studio example](STUDIO.md).
+
 ### Review your web and iOS dashboards
 
 > Review my website, app services, and iOS app in Phase 1. List the existing app dashboards and alerts you can verify. Record any gaps. Offer one KPI at a time. Keep infrastructure outside this review.
@@ -59,11 +73,11 @@ The assistant checks what labels such as `FATAL` and `SEVERE` mean in your app's
 
 For example, a service logs the same null-reference error twice during checkout. Its crash report confirms that the process stopped during the request that returned HTTP 500. One failure appears in the error, crash, and HTTP counts.
 
-Each measure has its own Yes or No choice. Declining a KPI keeps its existing alert or dashboard in the inventory. You decide which measures to define for your dashboard.
+In individual review, each measure has its own Yes or No choice. Declining a KPI keeps its existing alert or dashboard in the inventory. You decide which measures to define for your dashboard.
 
 ## Read your phase 1 findings
 
-Before the first card, the assistant explains Phase 1 and tells you how many KPIs need a decision. This count covers Yes or No decisions. A Yes can lead to several questions about how to measure that KPI.
+If you choose individual review, before the first card, the assistant explains Phase 1 and tells you how many KPIs need a decision. This count covers Yes or No decisions. A Yes can lead to several questions about how to measure that KPI.
 
 In this fictional example, a bookstore owner asked to review carts only. The assistant starts the interview in chat.
 

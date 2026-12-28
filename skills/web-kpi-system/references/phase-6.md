@@ -1,6 +1,6 @@
-# Phase 6 · Offer a sample dashboard
+# Phase 6 · Dashboard
 
-After the Phase 5 handoff, use the owner's answer if they already gave one. Otherwise ask **Would you like an editable sample dashboard for these measures?**
+After the Phase 5 handoff, use the owner's answer if they already gave one. Otherwise propose one view and ask **Would you like me to build this dashboard?**
 
 ## Start from the findings
 
@@ -9,7 +9,15 @@ For a direct dashboard request, use the Phase 1 findings, the owner's measures, 
 1. Match the selected rules to the latest decisions and checks for this owner and audience.
 2. Confirm which findings the owner may see before discussing private data.
 3. Explain which measures the records support and which need more evidence. [Source checks](sources.md)
-4. Ask the first unanswered question below.
+4. Start with the decision the reader makes most often. Suggest one primary outcome, one comparison and one signal needing action. Aim for 3 to 6 visible measures. Offer changes by name. Group extra measures by task. Changing the view does not stop collection.
+5. Suggest the name, dates, audience, display and delivery path together. Ask only for missing decisions. A private file suits a snapshot. Use an existing protected app page for current results or the owner's reporting platform for an existing report. Follow [hosting](hosting.md) for connected work and [refresh](refresh.md) for dated updates.
+6. Export only the authorized subset. Hidden cards remain in the file. Never use hiding for access control. Apply approved targets only. Show the last complete update and a next action for each gap.
+
+### Use the project's style
+
+Look for an approved Web Style System record in the permitted project. Reuse its version, typography, spacing, colors, focus states and components for integrated pages. Use the existing chart and empty-state patterns. With no approved style, use the app's accessible defaults or the bundled offline template. Keep local files self-contained. Do not import scripts or fonts into the offline file. Check narrow and wide layouts, keyboard access, readable labels and contrast. Record the style version and any departures. No companion skill is required.
+
+For example, an owner investigating failed bookings could pin confirmed bookings, failed attempts and the last complete refresh. Put member growth on a separate view if requested. Compare like periods only. Do not infer why a count changed.
 
 For a draft with suggested settings, skip optional questions. Mark undecided rules **Pending**. Mark missing information **Unknown**.
 

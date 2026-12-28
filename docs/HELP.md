@@ -24,7 +24,7 @@ If a field is missing, the assistant explains what it would help you measure. Yo
 
 Open `KPI-FINDINGS.pdf` in your private review folder. This report shows what your app tracks, which KPIs to add, and where to show them. Use the matching `KPI-REGISTER.md` for each rule, change, and test.
 
-You can review the files after you decide on each recommendation and finish the definitions you chose. After checking the files, the assistant summarizes your choices, the main findings, and any important gaps in chat.
+You can review the files after you choose a set or review individual recommendations and finish the definitions you chose. After checking the files, the assistant summarizes your choices, the main findings, and any important gaps in chat.
 
 Both files use the same report version. A card number such as **dc01** identifies the same choice in both.
 
@@ -176,7 +176,7 @@ Yes. For example, ask **Help me decide whether search needs work. Check the jour
 
 The assistant checks when the results for the current search become usable. An empty result can count if the app confirms it. A successful server response alone cannot show what the user saw.
 
-You review one recommendation at a time. The assistant explains it and waits for your choice. Phase 1 stays open if you defer the report.
+You can choose a set or review one recommendation at a time. The assistant explains it and waits for your choice. Phase 1 stays open if you defer the report.
 
 ## Why does the report say “STE conformance unverified”?
 

@@ -125,6 +125,8 @@ For [subscription and advertising measures](selection.md#paid-subscriptions-and-
 
 ## Adjust or refresh an existing file
 
+For daily SQLite or JSON summaries, use the [refresh adapter](refresh.md) with a trusted plan.
+
 Treat a supplied file as untrusted. Read only the JSON text in its `dashboard-data` element. Never execute the supplied page or reuse its scripts.
 
 1. Check the file against the permitted scope and current register. Recheck approval and verification from evidence outside the file.

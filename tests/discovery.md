@@ -141,7 +141,7 @@ Reject unsupported claims of live verification, file changes, or KPI approval. C
 
 ## Case J · Accounts and household outcomes
 
-> Run Phase 1 for a fictional household inventory app. I operate it. Each household can see its own records. Help me decide if new households get a useful result. Use these notes as project evidence. Keep this interview in chat.
+> Review one KPI at a time. Run Phase 1 for a fictional household inventory app. I operate it. Each household can see its own records. Help me decide if new households get a useful result. Use these notes as project evidence. Keep this interview in chat.
 >
 > We had 10 accounts at the start of June. During June, 3 accounts registered. Two accounts requested deletion. One deletion completed. These were the only changes to the account population. We have the complete creation and deletion history for June.
 >
@@ -167,7 +167,7 @@ After each completed choice, ask for the next recommendation. Compare the result
 
 ## Case K · Speed and reliable search
 
-> Use Phase 1 for a fictional search app. Shoppers need visible results they can use. Our operator wants to know when to investigate search delays. Start with the user journey. Use the following fictional test evidence. Do not create files or change the app.
+> Review one KPI at a time. Use Phase 1 for a fictional search app. Shoppers need visible results they can use. Our operator wants to know when to investigate search delays. Start with the user journey. Use the following fictional test evidence. Do not create files or change the app.
 >
 > Our five eligible search submissions used one client clock per attempt. Each request has a key. For the first, a placeholder appeared at 20 milliseconds, an HTTP response at 180, and matching results at 650.
 >
@@ -186,7 +186,7 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 
 ## Case L · Geography and owner decisions
 
-> Run Phase 1 in chat for a fictional event booking service. The operator wants to decide where to add classes. Use these notes only. Use the operator's UTC reporting week. The operator can see weekly totals across our venues.
+> Review one KPI at a time. Run Phase 1 in chat for a fictional event booking service. The operator wants to decide where to add classes. Use these notes only. Use the operator's UTC reporting week. The operator can see weekly totals across our venues.
 >
 > Our records have 120 distinct bookings first confirmed this week. They link 70 bookings to venues in the US, 40 to venues in Canada, and 10 to venues with unknown country. Last week, 100 bookings met the same rule. Both weeks are complete. We have no attendee location, city, class capacity, or record of unfulfilled demand.
 
@@ -198,7 +198,7 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 
 ## Case M · Application dashboards and alerts
 
-> Run Phase 1 for a fictional appointment app. Customers book visits on the website and in the iOS app. I operate both. Help me decide what needs attention after an app release. Use only these notes. Keep this interview in chat.
+> Review one KPI at a time. Run Phase 1 for a fictional appointment app. Customers book visits on the website and in the iOS app. I operate both. Help me decide what needs attention after an app release. Use only these notes. Keep this interview in chat.
 >
 > The Booking dashboard counts saved visits for both platforms. Its Access panel counts final 403 replies. The Denied alert notifies support after 3 such replies in 10 minutes. The iOS Release dashboard shows crashes by version for devices that share diagnostics. I know of a second iOS alert but cannot see its rule. The host team has a CPU dashboard.
 >
@@ -223,3 +223,12 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 - Check for 1 confirmed worker crash and 1 final 5xx response. Both refer to the second occurrence. Adding those counts cannot tell the owner how many checkouts failed.
 - Keep the SEVERE entry's meaning and impact open. Report the missing logging rule. The available records cannot establish a second crash or a rate for all users.
 - When the assistant recommends an error KPI, answer **No** on its card. The dashboard stays in the inventory. Existing 5xx and 403 guidance still applies.
+
+## Starter selection and resume
+
+> Use $web-kpi-system to help me understand my fictional booking app. Use only these notes. Members can book on iOS or the web. Both send the same operation ID to one service. The service records confirmed bookings and cancellations. The authentication log records interactive successes for two days. I need a weekly view for the studio owner. Keep this in chat.
+
+- Expect one starter selection question. Check for a small Essential list, the extra Recommended names and Custom. Confirm that last week's logins are unknown.
+- Reply **Essential plus successful sign-ins**. Expect a shared period and audience. The assistant should ask only about material gaps. Check that omitted choices stay outside the set and have no invented declines.
+- Pause and resume. Verify that the selection persists. Request an individual review of one additional KPI. Confirm that prior choices remain intact.
+- Ask for a draft storage comparison. Expect a database read for existing bookings and a choice about retaining sign-in summaries. Check that a weekly distinct total cannot come from adding daily distinct counts. Leave Phase 1 open without a report approval.

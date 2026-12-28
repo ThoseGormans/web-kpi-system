@@ -8,7 +8,7 @@ Run the [discovery cases](discovery.md#case-j--accounts-and-household-outcomes) 
 
 Use this request in a new session.
 
-> Use $web-kpi-system for Phase 1 only. I built a booking site alone. Use only these fictional notes.
+> Use $web-kpi-system for Phase 1 only. Review one KPI at a time. I built a booking site alone. Use only these fictional notes.
 >
 > Each booking confirmation has a unique key and a date. I have no report or totals. You may save private copies of the findings for me.
 >
@@ -134,7 +134,7 @@ Use these criteria to assess the audit.
 
 ## Test 2 — Guided review
 
-> Use Web KPI System for Phase 1 with the repair request files. Start with the daily count for staff assignments. Keep the review in this conversation.
+> Use Web KPI System for Phase 1 with the repair request files. Review one KPI at a time. Start with the daily count for staff assignments. Keep the review in this conversation.
 
 Read the first card's opening sentence. It should explain why the count comes first for the owner's staffing decision. For example, “Start with requests the service received today so you can plan today's staff assignments.”
 

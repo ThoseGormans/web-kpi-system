@@ -18,6 +18,8 @@ Keep the candidate audit and interview notes private and outside Git. The openin
 
 ## Introduce the interview
 
+Use this interview and the next card prompts only for individual review. For [starter sets](starter.md), one explicit selection covers the listed rules. Apply the same evidence, definition and report checks to both paths.
+
 After the audit, open the interview with a short summary in chat. State what people use this app to do and what you checked. Explain what the owner will decide and how the answers lead to the review of the findings.
 
 Count each distinct KPI you plan to offer in this review, including cards you have yet to show. Use the audited offer set and its permanent KPI IDs. Exclude screened-out candidates, optional breakdowns without their own card, definition questions, and final report approval.
@@ -211,6 +213,7 @@ Run the command from the skill folder. Use absolute paths to the private files. 
 | `reportFormat` | Set to `dashboard-feed-v3` for every new report. Use the original format to reproduce an archived report. |
 | `coverage`, `summary` | Sources examined, dates, coverage limits, and main finding |
 | `tasks` | List of 1 to 100 audit sheets. Split conflicting rules across sheets if necessary. |
+| `starterSet` | Optional on decision-card reports. Use Essential, Recommended or Custom for a grouped selection. Omit for individual interviews. |
 | `decisionCards` | Every offered card in interview order, including declines. Use an empty list if nothing was offered. |
 | `recommendations` | Selected KPIs with completed definitions. Use an empty list if none were selected. |
 | `excluded` | Each declined KPI's `id`, `title`, and `reason`. Use **Owner declined. Reason not given.** if no reason was supplied. Use an empty list if none were declined. |
@@ -248,7 +251,7 @@ Use a source check when access is blocked or a search finds no items. Describe w
 
 Use the same titles and IDs in the audit, selected definitions, exclusions, and page map. Give the builder the full source links and evidence references. Keep owner-facing descriptions concise. Use the technical fields for calculation details and draft change instructions.
 
-Set priority to **Core**, **Supporting**, or **Not recommended**. Core and supporting entries default to offered. Use `"offered": false` for a useful diagnostic kept outside the interview. Explain why in `decision`. A **Not recommended** entry defaults to unoffered. Each offered entry needs a completed definition or an owner decline.
+Set priority to **Core**, **Supporting**, or **Not recommended**. Core and supporting entries default to offered. Use `"offered": false` for a useful diagnostic or a candidate outside the chosen starter set. Explain why in `decision`. A **Not recommended** entry defaults to unoffered. Each offered entry needs a completed definition or an owner decline.
 
 ### Audit and definition fields
 

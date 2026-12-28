@@ -26,7 +26,7 @@ If the owner or direct evidence identifies the task, use **Confirmed**. If only 
 
 For example, a business can sell parts and book repairs. A paid order cannot confirm a completed repair. If the business only invoices repairs, skip retail checkout measures.
 
-If the owner has no specific decision yet, suggest one from the main task. Consider useful breakdowns during discovery. Offer page-level detail when it supports a decision. Present one recommendation at a time.
+If the owner has no specific decision yet, suggest one from the main task. Consider useful breakdowns during discovery. Offer page-level detail when it supports a decision. Use the [starter sets](starter.md) unless the owner wants individual review.
 
 ## Compare expected measures with current KPIs
 
@@ -61,7 +61,7 @@ Check how often people need the task. A household may update its inventory after
 
 Record each important omission and its reason. Distinguish an owner decline from a candidate outside scope or a diagnostic detail. If the owner gives no reason for a decline, record **Reason not given**. Preserve existing KPIs even when a different rule is recommended.
 
-Use the [Phase 1 interview](phase-1.md) for each recommendation. Present one at a time. Complete or exclude it before showing another. Write a [register entry](register.md#describe-each-recommendation) for each completed definition.
+For individual review, use the [Phase 1 interview](phase-1.md) for each recommendation. Write a [register entry](register.md#describe-each-recommendation) for each completed definition.
 
 ## General website and app health
 
@@ -116,7 +116,7 @@ For an application that uses HTTP or HTTPS, offer the following 2 recommendation
 
 Use one observation point for each count. Check the [status and coverage rules](phase-1.md#example--does-the-app-record-http-503-responses). Review other status codes as evidence for existing alerts or an explicitly requested investigation. Keep the default HTTP recommendations to these two cards.
 
-If an existing rule already matches a card, link it as **Existing**. Ask **Do you want to define this KPI?** for each card. An owner can decline an existing or proposed measure. A silent owner has made no decision.
+If an existing rule already matches a card, link it as **Existing**. In individual review ask **Do you want to define this KPI?** for each card. An owner can decline an existing or proposed measure. A silent owner has made no decision.
 
 ### Application errors
 

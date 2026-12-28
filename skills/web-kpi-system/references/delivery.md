@@ -41,7 +41,7 @@ The 24-hour threshold belongs to this fictional example. In Phase 1, explain and
 
 ## Phase 3 · Implement locally
 
-Read the approved register, selected prompts, and decision history. Check for separate permission to change the local app. Choosing a KPI or approving its report does not grant that permission. Confirm the current version of the affected code. Use existing measurements when their rules and access scope match.
+Apply the [approved collection design](data-plan.md#implement-and-prove-the-path) through Phases 3 to 5. Read the approved register, selected prompts, and decision history. Check for separate permission to change the local app. Choosing a KPI or approving its report does not grant that permission. Confirm the current version of the affected code. Use existing measurements when their rules and access scope match.
 
 1. Follow the page action to its server handler, saved outcome, and report. Use the project’s existing permission checks.
 2. Apply only the approved changes. Derive the account and role from the verified session before each read.
@@ -70,6 +70,8 @@ Tell the owner which count you expected and which count the page showed. Label e
 
 If the fix changes the approved definition or audience, revise the affected Phase 1 entry. Obtain approval for the new report version. Then review the revised change in Phase 2.
 
+For a summary job, run the same window twice. Check that the totals stay the same. Simulate a late mobile sync and verify the affected window changes once. Compare the dashboard value with the approved source for the same reader and cutoff. Verify that a partial feed cannot replace a complete result with zero.
+
 Carry the tested version, remaining issues, and recovery steps into phase 5.
 
 If a required check fails, mark the affected version **Blocked for release**. Fix the defect and retest it. A release owner can select a narrower scope or accept a documented exception when project rules permit it.
@@ -80,11 +82,11 @@ Tell the release owner which check failed, then record their decision. Before pu
 
 Use the environment the owner designates for user validation. A release request needs a destination, version or identifiable change set, and applicable project permission. Use an already authorized destination when the project defines it.
 
-1. Identify the tested version, affected pages, release destination, and recovery method.
+1. Identify the tested version, affected pages, release destination, and recovery method. Include job schedules, schema compatibility, backup and the previous reader. If no release is authorized, mark it pending. A private dashboard preview can proceed independently.
 2. Check repository and hosting rules. A source push can trigger a deployment.
 3. Follow the authorized release procedure. Use the approved version and destination.
 4. Verify which version the environment serves. Check basic availability and permitted access within the project’s testing rules.
-5. Give the owner a short test for each changed KPI. Name the account role, the page to open, the action to take, and the expected result.
+5. Verify the first complete refresh and the access boundary. Record pending scheduled checks separately. Give the owner a short test for each changed KPI. Name the account role, the page to open, the action to take, and the expected result.
 6. Record the deployment result, user feedback, and acceptance state. Record **Awaiting user validation** when the owner still needs to test.
 
 For a Git-only request, perform the authorized repository operation. If deployment is unavailable, identify the missing permission or tool and deliver the test instructions. Report only operations you could verify.

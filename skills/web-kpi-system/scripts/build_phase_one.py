@@ -353,6 +353,12 @@ def discovery_sections(data):
     return DISCOVERY
 
 
+def unselected_status(data, entry):
+    if "starterSet" in data and entry["priority"] != "Not recommended":
+        return "Outside selected set"
+    return "Not offered"
+
+
 def discovery_sheets(data, choices, metrics):
     discovery = data["discovery"]
     with_cards = "decisionCards" in data
@@ -420,7 +426,7 @@ def discovery_sheets(data, choices, metrics):
                     offered[entry["id"]] = entry["title"]
                     result = "Selected" if entry["id"] in selected else "Owner declined"
                 else:
-                    result = "Not offered"
+                    result = unselected_status(data, entry)
                 entry = dict(entry, review=result)
                 labels = dict(labels, review="Review status")
                 if with_cards:
@@ -523,6 +529,10 @@ def report_sheets(data, metrics=None):
         if not final_format or "discovery" not in data:
             raise Invalid("Include the discovery, selected and excluded records with decision cards.")
         other_fields += ("decisionCards",)
+        if "starterSet" in data:
+            if data["starterSet"] not in ("Essential", "Recommended", "Custom"):
+                raise Invalid("Choose Essential, Recommended or Custom for the starter set.")
+            text_fields += ("starterSet",)
     check_fields(data, text_fields, other_fields)
     if final_format:
         check_label_spacing(data["version"])
@@ -541,6 +551,8 @@ def report_sheets(data, metrics=None):
         check_fields(task, ("title", *TRAIL, *FINDINGS))
         groups = (("", data, CONTEXT), ("What happened", task, TRAIL), ("What we know", task, FINDINGS))
         choices = f"Selected for definition: {len(recommendations)}    /    Excluded: {len(excluded)}" if final_format else ""
+        if "starterSet" in data:
+            choices = data["starterSet"] + "    /    " + choices
         sheets.append((task["title"], groups, choices))
     identifiers = set()
     for priority, kpi in enumerate(recommendations, 1):
@@ -628,6 +640,9 @@ def render_register(data, register_name="KPI-REGISTER.md"):
     if data["fictional"]:
         parts.append("Fictional review. All results and examples are fictional.")
 
+    if "starterSet" in data:
+        parts.append("Starter set · " + data["starterSet"])
+
     def rows(entry, fields):
         lines = []
         for key, label in fields.items():
@@ -677,7 +692,7 @@ def render_register(data, register_name="KPI-REGISTER.md"):
                 entry = dict(entry, kpis=map_references(entry["kpis"], versions))
             if section == "candidates":
                 key = entry["id"]
-                disposition = "Not offered"
+                disposition = unselected_status(data, entry)
                 if key in cards:
                     disposition = "Selected" if key in selected else "Owner declined"
                 entry = dict(entry, result=disposition)

@@ -8,7 +8,7 @@ Put the report version, app description, type, audience, period, scope, and evid
 
 ## Record the Phase 1 interview
 
-Keep the recommendation queue and unfinished answers in the private review notes. Follow the [Phase 1 interview](phase-1.md). A **Yes** starts definition of the current KPI. A **No** records an exclusion for the version offered. An unanswered card stays open.
+Keep the recommendation queue and unfinished answers in the private review notes. For [starter sets](starter.md), record the exact group selection against each included ID. Keep other candidates outside the set unless explicitly declined. For individual review follow the [Phase 1 interview](phase-1.md). A **Yes** starts definition of the current KPI. A **No** records an exclusion for the version offered. An unanswered card stays open.
 
 Save the active decision card ID, its permanent KPI ID, rule version, confirmed settings, earlier notes, and next question. For chat-only reviews, leave a checkpoint in the conversation. To resume in a new chat, the owner supplies that checkpoint. Keep the same ID mapping across a pause, decline, reordering, or revision. Preserve the offered version and identify the settled version separately. If a note concerns another KPI, keep it with that KPI's ID. Reuse settled answers within their confirmed scope.
 

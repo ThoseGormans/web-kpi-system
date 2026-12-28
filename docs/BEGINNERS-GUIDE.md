@@ -268,7 +268,7 @@ To try **Numbers**, **Charts**, and **Both**, open the [store or service example
 
 ## Stop and resume
 
-Say **stop** or **quit** to pause any review. The assistant records the mode, step, version, scope, and next task.
+Say **pause**, **stop**, or **quit** to pause a review. The assistant saves your choices, known gaps, and next task.
 
 Keep the review files together in your private folder. If you cannot save files, ask the assistant to record only permitted findings and the next step in chat.
 

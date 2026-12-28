@@ -41,6 +41,10 @@ class DecisionCardTests(unittest.TestCase):
             self.assertIn("Essential", document)
             self.assertIn("Outside selected set", document)
             self.assertIn("Owner declined", document)
+        cards = section(register, "Decision cards")
+        self.assertEqual(cards.count("**Owner choice** · Selected with Essential"),
+                         len(self.data["recommendations"]))
+        self.assertIn("**Owner choice** · No", cards)
         self.data["starterSet"] = "Everything"
         with self.assertRaises(builder.Invalid):
             builder.render_register(self.data)

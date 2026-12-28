@@ -70,4 +70,6 @@ For a web and iOS app, distinguish a local save from server confirmation. Count 
 
 ## Resume without repeating the interview
 
-In the private STATUS.md record the phase, app and evidence revision, audience, mode, exact offered sets, chosen IDs and versions, exclusions, time zone, report and design decisions, implementation version, checks, release state, dashboard focus and next open question. On resume verify access and restore the first open decision. Reopen only affected choices when evidence changes. A new rule needs a new version. Keep earlier results tied to the original definition.
+On pause, save the review in the private STATUS.md. Record the exact sets shown, the owner's reply, and the current phase, app, audience and evidence revision. For each selected KPI, save its card ID, KPI ID, rule version, settled definition, period, time zone, source and known gaps. Record exclusions, pending choices and the next unfinished task. Link to private files with these details if the project keeps them separately. Then wait for the owner to resume.
+
+On resume, read the saved state and recheck evidence and access. Confirm the selected set and continue at the next unfinished task. If definitions are complete, continue with the report or its pending approval. Reopen only choices affected by a change. Give a changed rule a new version and keep earlier results with the original version.

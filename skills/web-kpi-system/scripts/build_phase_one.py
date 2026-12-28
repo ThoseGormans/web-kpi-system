@@ -703,9 +703,10 @@ def render_register(data, register_name="KPI-REGISTER.md"):
             rows(entry, labels)
 
     heading("Decision cards", len(cards))
+    selected_choice = f"Selected with {data['starterSet']}" if "starterSet" in data else "Yes"
     for key, card in cards.items():
         entry_title(f"{card['decisionId']} · {audits[key]['title']}")
-        rows(dict(card, coverage=audits[key]["status"], result="Yes" if key in selected else "No"),
+        rows(dict(card, coverage=audits[key]["status"], result=selected_choice if key in selected else "No"),
              {"id": "KPI ID", "version": "Rule version", "coverage": "Existing coverage", **CARD, "result": "Owner choice"})
 
     heading("Selected definitions", len(selected))

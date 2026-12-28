@@ -33,7 +33,7 @@ Before you open the project, confirm its name, its environment, and which eviden
 
 Use the requested actions to interpret older instructions. Earlier versions called the dashboard build “phase 5”. For a saved review, restore the version, evidence, named action, and approvals before using the current phase numbers.
 
-If the owner says **stop** or **quit**, save the current phase, scope, decisions, and next action. Wait for a request to resume. Recheck changed evidence and permissions on resume.
+If the owner says **pause**, **stop**, or **quit**, save the current phase, scope, decisions, and next action. Wait for a request to resume. Recheck changed evidence and permissions on resume.
 
 ## 1. Discover
 
@@ -44,7 +44,7 @@ For a new guided review, use the [starter workflow and catalog](references/start
    Check the [standard application measures](references/selection.md#application-health-dashboard) for the web app, its services, and any iOS app in scope.
 3. Audit each candidate against permitted project evidence. Assign a [coverage status](references/selection.md#compare-expected-measures-with-current-kpis) and explain the evidence. Keep important candidates when tracking is missing. Rank recommendations by the business decisions they serve.
    [Inventory existing application alerts and dashboards](references/investigation.md#inventory-application-alerts-and-dashboards), including those the owner declines to use.
-   For an app that uses HTTP, offer separate cards for **5xx server errors** and **403 access denials**. The owner can decline either.
+   For an app that uses HTTP, list **5xx server errors** and **403 access denials** as separate Recommended options. In individual review, give each its own card.
    Check [application errors](references/selection.md#application-errors), including null reference errors and events the app marks as fatal or severe.
    Keep infrastructure monitoring outside the application review.
 4. Offer **Essential**, **Recommended** or **Custom** in one question. Show the exact measures in each set, coverage and important gaps. For Custom, accept additions or removals by name, or offer individual review. In individual review only, [introduce the interview](references/phase-1.md#introduce-the-interview) and ask **Do you want to define this KPI?** on each card.

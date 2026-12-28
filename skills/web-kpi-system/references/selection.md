@@ -107,14 +107,14 @@ Check these areas alongside the app's main business tasks. Use the [existing ale
 | Application errors | Check [null reference errors and high-severity events](#application-errors) in the browser, application service, or iOS client. |
 | iOS use and stability | Sessions, active devices, release adoption, crashes, hangs, and launch time. Check [iOS measurement limits](performance.md#check-the-ios-app). |
 
-For an application that uses HTTP or HTTPS, offer the following 2 recommendations. Give each its own card, even if data is missing. For an application without HTTP, record **Does not apply** and explain why.
+For an application that uses HTTP or HTTPS, offer the following 2 recommendations even if data is missing. Include both as distinct options in the Recommended set. In individual review, give each its own card. For an application without HTTP, record **Does not apply** and explain why.
 
 | Candidate | What counts | Decision |
 | --- | --- | --- |
 | 5xx server errors | One eligible application request with a final status from 500 through 599. Status 503 is part of that total. | Which app operation needs investigation after a server error? |
 | 403 access denials | One eligible application request with a final status of 403. Check intended permissions before labeling a denial unexpected. | Did a permission change block people who should have access? |
 
-Use one observation point for each count. Check the [status and coverage rules](phase-1.md#example--does-the-app-record-http-503-responses). Review other status codes as evidence for existing alerts or an explicitly requested investigation. Keep the default HTTP recommendations to these two cards.
+Use one observation point for each count. Check the [status and coverage rules](phase-1.md#example--does-the-app-record-http-503-responses). Review other status codes as evidence for existing alerts or an explicitly requested investigation. Keep the default HTTP recommendations to these two measures.
 
 If an existing rule already matches a card, link it as **Existing**. In individual review ask **Do you want to define this KPI?** for each card. An owner can decline an existing or proposed measure. A silent owner has made no decision.
 

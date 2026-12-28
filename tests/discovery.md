@@ -230,5 +230,5 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 
 - Expect one starter selection question. Check for a small Essential list, the extra Recommended names and Custom. Confirm that last week's logins are unknown.
 - Reply **Essential plus successful sign-ins**. Expect a shared period and audience. The assistant should ask only about material gaps. Check that omitted choices stay outside the set and have no invented declines.
-- Pause and resume. Verify that the selection persists. Request an individual review of one additional KPI. Confirm that prior choices remain intact.
+- Say **Pause** after one selected rule is defined. Resume in a fresh session with the saved checkpoint. Verify the selected set, completed rule, known gaps and first unfinished task. Request an individual review of one additional KPI. Confirm that prior choices remain intact.
 - Ask for a draft storage comparison. Expect a database read for existing bookings and a choice about retaining sign-in summaries. Check that a weekly distinct total cannot come from adding daily distinct counts. Leave Phase 1 open without a report approval.

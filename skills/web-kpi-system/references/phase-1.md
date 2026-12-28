@@ -10,7 +10,7 @@
 5. Assign **Existing**, **Different rule**, **Can calculate**, **Data missing**, **Unknown**, or **Does not apply** under the [coverage rules](selection.md#compare-expected-measures-with-current-kpis). If a search finds no matching measure, write **not found in the sources checked** and name those sources. Use project evidence to establish whether the proposed rule can be calculated.
 6. Give each candidate a permanent KPI ID. Recommend a small core set by business value. Identify the reader, question, decision, and action. Keep useful candidates with missing data. Explain each important omission and keep diagnostic timings with the outcome they help explain.
 
-Use the [application health checklist](selection.md#application-health-dashboard) for standard web and iOS measures. For an HTTP application, offer **5xx server errors** and **403 access denials** as separate cards. The owner can decline either card.
+Use the [application health checklist](selection.md#application-health-dashboard) for standard web and iOS measures. For an HTTP application, list **5xx server errors** and **403 access denials** separately in Recommended. In individual review, offer a card for each measure. The owner can set either measure aside.
 
 Consider which comparisons would explain growth, first useful results, continued use, task quality, or failure. Compare like periods, populations, definitions, and operating conditions. Label observations, interpretations, and evidence gaps. A trend alone cannot establish a cause.
 

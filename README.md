@@ -122,6 +122,8 @@ For a shorter example, see how one operator could keep a year of service error c
 
 The fictional class owner wants to know how many bookings people finish. The booking report preserves an earlier interview. Its first card omits the reason for starting with that KPI. [Booking report](examples/booking-findings.pdf) · [Matching register and prompts](examples/booking-register.md) · [Current first-card example](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
 
+Run the Cedar Classes example to see the owner’s weekly booking count and source freshness. [Local weekly booking summary](docs/CEDAR.md)
+
 ### Expand a KPI on one page
 
 > Expand idle carts on the Carts page. Show time since the last shopper change in 3 groups.

@@ -8,7 +8,7 @@ Use [Phase 3](delivery.md#phase-3--implement-locally) for authorized changes to 
 
 ## Use the owner's setup choices
 
-Ask where the dashboard should run after the owner tries the [sample](phase-6.md#build-the-sample). Recommend the existing protected app where possible. Reuse known choices from the project, chat or private `KPI-setup.json` file.
+Offer [live setup](phase-6.md#build-a-live-dashboard-with-ai) only when relevant. Look for the current host, sign-in and protected pages before asking where to run the dashboard. Reuse known choices from the project, chat or private `KPI-setup.json` file. If the owner wants to stay with the sample, skip hosting and continue any requested [page reviews](phase-7.md#check-every-page-change).
 
 1. Check the proposed host against the project's permitted destinations. An app on Vercel can use totals from Azure, Google Cloud or approved logs. The host and data sources are separate choices.
 2. Confirm who can see the results. Limit the plan to the authorized account and audience. A request to share with a team cannot grant access.
@@ -73,6 +73,8 @@ Record who checks failed updates, how to retry safely, and how to disable the ne
 Build the live connection in the app. Keep the offline template free of network access and private reports out of shared caches.
 
 ## Set up the server connection
+
+For [maintenance](phase-7.md), reuse the existing host and approved audience when they still apply. Verify access separately for each new source. A saved host choice gives no permission to change credentials or publish.
 
 Prefer an existing read-only app identity that can access the source without a password. Use the project's secret store when credentials are necessary.
 

@@ -7,6 +7,7 @@ Use fictional records throughout. Check the sample, the setup plan and the conne
 | What you test | What to expect |
 | --- | --- |
 | Editable dashboard | The layout and permitted sample numbers survive saving and reopening. |
+| [New suggestions](#check-new-suggestions) | A page change can offer new measures without placing a card or granting live access. |
 | Setup plan | The file contains the chosen numbers, pages and sources. It excludes personal values and private notes. A completed questionnaire verifies no connections. |
 | Protected dashboard | The server checks the current account and allowed sources on each read. An unauthorized source cannot supply a number. |
 
@@ -18,6 +19,21 @@ Use fictional records throughout. Check the sample, the setup plan and the conne
 4. Let only 1 source refresh and match an independent total. Expect **50% verified (1 of 2)** with the other result waiting. Save the sample and plan. The verified count must stay at 1.
 5. Pause, resume and check the second source. Verify permission on every refresh. Expect **100% verified (2 of 2)** only after both checks pass in the requested test environment.
 6. Follow the [server contract](../skills/web-kpi-system/references/connected.md) with a local test app. Check a changed total, denied access, a missing read, a late update and a stale account session.
+
+## Check new suggestions
+
+In **Add KPI**, expand **How do I get suggestions for new pages?** Check that the message can be copied on a phone and with a keyboard. It must leave every widget, review preference and live connection unchanged until the owner acts.
+
+Use the fictional [store dashboard](../examples/store.html) at phone and desktop widths. Keep the browser offline.
+
+1. Choose **Add page**, name it **Returns** and select **Create page**. Open **Add KPI**.
+2. Under **New suggestions**, find **Returns awaiting refund** with **Ready to try** and **Average time to refund** with **Needs setup**.
+3. Add the first card. Expect 3 returns on the new page.
+4. Add the second card. Expect **Unknown** because both times are missing. Check that the starting page keeps its layout.
+5. Reopen **Add KPI**. Check that the 2 cards on this page are no longer offered here. Try a monthly suggestion such as **Unpaid checkouts**.
+6. Select **Save a copy**. Open the saved file to check the pages and cards. Confirm that the sample still needs live verification.
+
+For a [maintenance run](review.md#check-phase-7), repeat with a restricted proposal and a deferred one. Check both the displayed suggestions and the saved file for excluded data.
 
 ## Check the assistant
 

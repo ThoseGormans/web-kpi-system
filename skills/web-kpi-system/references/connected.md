@@ -8,6 +8,8 @@ Use the host application's protected server route and existing interface where p
 | The owner saved `KPI-setup.json` | Review the plan. Use [`render_setup`](#use-a-saved-setup-plan) to apply permitted layout choices and group source reads. |
 | An approved report supplies totals over HTTPS | Bind [`https_reader`](#use-an-existing-https-report) to its fixed server address. |
 
+Keep [maintenance proposals](phase-7.md#update-the-sample) in the editable sample. Add a live measure only after confirming its rule, permitted audience and source. Recheck dependent results when a source changes.
+
 ## Server contract
 
 Use [connected_dashboard.py](../scripts/connected_dashboard.py), [build_dashboard.py](../scripts/build_dashboard.py) and the trusted [template](../assets/dashboard.html) together. Keep the same relative paths. Add the scripts folder to the host's import path. Use the following calls in the authorized GET handler.

@@ -4,7 +4,7 @@
 
 **One of the 3 active items needs a photo check.** All 3 have a photo link, but only 2 link to a file in this household. A separate check is needed to confirm that an exported file opens.
 
-This test preserves the earlier interview and report. The 6 headings below describe internal checks. In a new review the owner sees **Discover**, **Choose** and **Put it to work**. The assistant presents the baseline before asking for individual decisions.
+The first 6 checks preserve the earlier interview and report. Check 7 tests a later app change. The assistant presents the baseline before asking for individual decisions.
 
 Use the [fictional records](snapshot.json) for June 2026 in Coordinated Universal Time (UTC). Exclude activity at or after July 1 at 00:00 UTC.
 
@@ -124,6 +124,12 @@ Select **Set up live data** in the sample. Check that you can choose a private h
 9. Test another household with the same item and photo identifiers. The Maple Home results must stay unchanged.
 
 Ask the owner how often to refresh the results. A monthly chart needs a complete record of each month. Check access and the [release plan](../../docs/IMPLEMENTATION.md#test-and-release) before anyone changes the app.
+
+## 7. Review an app change
+
+In a separate [maintenance test](../review.md#check-phase-7), add a photo gallery that shows I2 again. Confirm that the assistant reuses I2.
+
+Switch the gallery and I2 to a new storage list. Keep the independent inventory total at 3. With no permission to read the new list, expect **Unknown** for I2.
 
 ## Repeat the local check
 

@@ -25,6 +25,25 @@ class ProgressTests(unittest.TestCase):
         self.revision += 1
         return result
 
+    def test_page_review_preference_survives_resuming_without_granting_access(self):
+        before = self.save(phase=2, rules={"A": "1", "B": "1"}, decisions={"A": "yes"},
+                           focus="B", paused=True)
+        self.assertFalse(before["pageReviews"])
+        on = self.save(pageReviews=True)
+        self.assertEqual(on, dict(before, pageReviews=True, revision=2))
+        self.assertEqual(progress.checkpoint(self.folder, "shop-qa-owner"), on)
+        with self.assertRaises(ValueError):
+            progress.checkpoint(self.folder, "other-shop")
+        for change in ({"pageReviews": 1}, {"pageReviews": "yes"}, {"pageReviews": True, "phase": 7}):
+            with self.assertRaises(ValueError):
+                self.save(**change)
+        self.assertTrue(self.save(phase=7, inventory={"shop": {"version": "1", "rules": on["rules"]}})["pageReviews"])
+        stopped = self.save(pageReviews=False)
+        self.assertFalse(stopped["pageReviews"])
+        self.assertEqual(stopped["connections"], {"A": "waiting"})
+        self.assertEqual(stopped["next"], "shop")
+        self.assertFalse(self.save(checks={"shop": True})["pageReviews"])
+
     def test_resume_after_explanation_and_deferral(self):
         self.save(phase=2, rules={"O1": "1", "C1": "1", "C2": "1"})
         saved = self.save(decisions={"O1": "yes", "C1": "later"}, paused=True)

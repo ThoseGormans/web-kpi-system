@@ -2,21 +2,21 @@
 
 [Web KPI System](../README.md) · [All guides](README.md) · [Choose what to track](BEGINNERS-GUIDE.md) · [Examples](EXAMPLES.md)
 
-**Try the sample first.** You can change the layout without touching your business records. When it looks right, [set up live data](#set-up-your-dashboard).
+**Try the sample first.** You can change the layout without touching your business records. Keep your sample offline or [ask AI to help you build a live dashboard](LIVE-DASHBOARD.md).
 
 ## Make the sample yours
 
-Open the sample the assistant gave you. Each card shows a number you can track, called a key performance indicator (KPI). You can also [try a fictional example](#try-the-example).
+Open the sample the assistant gave you. Each widget is a card that shows a number you can track, called a key performance indicator (KPI). You can also [try a fictional example](#try-the-example).
 
-**Try this in [the store sample](EXAMPLES.md#try-the-store).** Select **Add KPI** and then **Add** beside **Unpaid checkouts**. In June, 60 checkouts ended without payment. Open **Details** to compare that with 30 in May.
+In [the store sample](EXAMPLES.md#try-the-store), select **Add KPI**. Under **Other numbers**, select **Add** beside **Unpaid checkouts**. Open **Details** to compare **60 unpaid checkouts** in June with **30** in May.
 
-![Add KPI offers Unpaid checkouts or Item refunds. Select Add next to Unpaid checkouts.](assets/kpi-picker.png)
+![The store offers two new suggestions from its Returns page in Add KPI.](assets/kpi-picker.png)
 
 | I want to… | What to select |
 | --- | --- |
 | Group numbers by topic | **Add page**. Give it a name such as **Shipping**. |
 | Rename, move or remove a page | Open that page. Select **Page options**. |
-| Try another number the assistant found | Open the page you want. Select **Add KPI**. Choose a suggestion. |
+| Try a number from a new app page | Open the dashboard page you want. Select **Add KPI**. Under **New suggestions**, select **Add** beside the number. |
 | Add my own idea | Select **Add KPI** and then **Create a KPI**. |
 | Move a card or make it wider | Select **Edit dashboard**. Select **Edit** beside the number. Change **Page** or **Width**. Select **Apply changes**. |
 | Put a number back on the list | Edit the card. Check **Remove from page**. Select **Apply changes**. Find it again under **Add KPI**. |
@@ -30,7 +30,7 @@ If you have a report you like, show the assistant a copy you may share.
 
 ## Set up your dashboard
 
-Select **Set up live data**. You can also say **“Help me connect my dashboard.”** The assistant asks for 1 missing choice at a time.
+**This step is optional.** Say **“Help me build a live dashboard using my current setup.”** The assistant checks your existing app and saved choices. It asks for one missing choice at a time. To make a plan yourself, select **Set up live data**.
 
 1. **Where will you open it?** Start with your existing app if it has a private page.
 2. **Who can see it?** Choose yourself or the people who need these numbers.
@@ -45,7 +45,7 @@ For example, your dashboard could run on Vercel. Paid orders could come from Azu
 
 Unsure which option to choose? Tell the assistant **“I check sales on the Orders page.”** The assistant can look for the source in your project.
 
-Select **Review plan**, then **Save setup plan**. Keep `KPI-setup.json` private. Tell the assistant where you saved it.
+Select **Review plan**, then **Save setup plan**. Keep `KPI-setup.json` private. Copy the suggested request under **Build a live dashboard with AI** into chat and tell the assistant where you saved the file.
 
 > Use my setup plan. Show me what you need to connect the first number.
 
@@ -164,6 +164,14 @@ A value you enter stays **Unverified**. Use **Details** to compare it with the o
 **A hidden measure stays in the downloaded file.** Share a copy only with people who may see all its data.
 
 ## Update the dashboard
+
+For a single app change, say **“Update my dashboard.”** To repeat the check as you develop pages, [turn on continual KPI monitoring](MAINTENANCE.md#check-every-page-change).
+
+The assistant adds new suggestions to the updated sample. Go to the page where you want a widget. Select **Add KPI → New suggestions**, then **Add** beside the number you want. [Try it with Returns](MAINTENANCE.md#try-a-suggestion).
+
+**Want to check a total?** Say **“Check my dashboard”** and name the result you want to compare with your records.
+
+### Get fresh totals
 
 For a connected dashboard, check the last update time. If an update is late, ask which source needs attention.
 

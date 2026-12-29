@@ -128,6 +128,50 @@ class DashboardTests(unittest.TestCase):
         self.assertIn("Source status  Unknown", builder.guide_text(data, complete))
         self.assertNotIn(ENTRY["records"].encode(), page)
 
+    def test_library_preserves_edits_and_skips_duplicates(self):
+        shown = dict(ITEM, page="Desk", size="wide", label="Visitors", entered="3", note="Check Wednesday")
+        hidden = dict(ITEM, id="A2", hidden=True, page="Week")
+        old = dict(ITEM, id="A3", suggested=True)
+        data = dict(DATA, pages=["Desk", "Week"], display="numbers", items=[shown, hidden, old])
+        fresh = dict(id="A4", version="1", category="Appointments", name="Missed visits",
+                     unit="visits", rule="Count no-shows.", source="Calendar", action="Plan reminders.")
+        offers = [fresh, fresh, dict(fresh, id="A1", version="2"), dict(fresh, id="A2")]
+        result = builder.merge_suggestions(data, offers, retire=["A1", "A2", "A3"])
+        self.assertEqual(result["items"][:2], [shown, hidden])
+        self.assertEqual(result["items"][2:], [dict(fresh, approval="Pending", period="Monday",
+                                                   value="Unknown", check="Unverified",
+                                                   suggested=True, newSuggestion=True)])
+        self.assertEqual(dict(result, items=[shown, hidden, old]), data)
+        self.assertEqual(builder.merge_suggestions(result, offers), result)
+        self.assertEqual(builder.merge_suggestions(result, [], retire=["A4"])["items"], [shown, hidden])
+
+    def test_library_rejects_extra_fields_and_invalid_states(self):
+        fresh = {key: ITEM[key] for key in builder.SUGGESTION_TEXT}
+        for change in (dict(approval="Approved"), dict(note="private"), dict(hidden=False),
+                       dict(check="Match"), dict(period=""), dict(value=1), dict(rule=[])):
+            with self.subTest(change=change), self.assertRaises(builder.Invalid):
+                builder.merge_suggestions(DATA, [dict(fresh, id="B", **change)])
+        for change in (dict(suggested=False), dict(approval="Approved"), dict(newSuggestion="true")):
+            item = dict(ITEM, id="B", newSuggestion=True, suggested=True)
+            with self.subTest(change=change), self.assertRaises(builder.Invalid):
+                builder.validate(dict(DATA, items=[ITEM, dict(item, **change)]))
+
+    def test_read_saved_dashboard_discards_input_html(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "saved.html"
+            data = dict(DATA, title="</script><img src=x>")
+            page = builder.render(data, builder.TEMPLATE.read_bytes())
+            path.write_bytes(page + b"<script>untrusted()</script>")
+            restored = builder.read_dashboard(path)
+            self.assertEqual(restored, data)
+            self.assertEqual(builder.render(restored, builder.TEMPLATE.read_bytes()), page)
+            for unsafe in (page + page, page.replace(builder.END, b""),
+                           page.replace(b"<main>", b"<main data-connected>"),
+                           page.replace(b'{"title"', b'{"title":"Duplicate","title"')):
+                path.write_bytes(unsafe)
+                with self.assertRaises(ValueError):
+                    builder.read_dashboard(path)
+
     def test_page_names_limits_and_placement(self):
         pages = [str(i) for i in range(19)] + ["x" * 50]
         builder.validate(dict(DATA, pages=pages, items=[dict(ITEM, page=pages[-1], size="standard")]))
@@ -466,9 +510,23 @@ class DashboardTests(unittest.TestCase):
                 builder.validate(data)
                 self.assertTrue(data["fictional"])
                 self.assertCountEqual([item["id"] for item in data["items"] if not item.get("suggested")], ids)
-                self.assertCountEqual([item["id"] for item in data["items"] if item.get("suggested")],
+                self.assertCountEqual([item["id"] for item in data["items"]
+                                       if item.get("suggested") and not item.get("newSuggestion")],
                                       suggestions[name])
+                new = {item["id"]: item for item in data["items"] if item.get("newSuggestion")}
+                if name == "store":
+                    source = builder.read_dashboard(ROOT / "tests/store-dashboard.json")
+                    self.assertEqual(page, builder.render(source, template))
+                    self.assertEqual(set(new), {"R1", "R2"})
+                    self.assertEqual((new["R1"]["value"], new["R1"]["check"]), (str(7 - 4), "Match"))
+                    self.assertEqual((new["R2"]["value"], new["R2"]["check"]), ("Unknown", "Unverified"))
+                else:
+                    self.assertFalse(new)
                 for item in data["items"]:
+                    if item.get("newSuggestion"):
+                        self.assertEqual(item["category"], "Returns")
+                        self.assertNotIn("series", item)
+                        continue
                     self.assertEqual((item["check"], item["approval"]), ("Match", "Pending"))
                     self.assertFalse(item.get("entered") or item.get("hidden") or item.get("chart") == "none")
                     row = suggestions[name].get(item["id"], item["id"])

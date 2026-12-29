@@ -12,12 +12,20 @@ For everyday use, [install the skill](INSTALL.md) and [start a review](BEGINNERS
 | Check what a source can prove | [Access and evidence](../skills/web-kpi-system/references/investigation.md) · [Reliability](../skills/web-kpi-system/references/performance.md) |
 | Deliver a report and its matching tracking list | [Delivery](../skills/web-kpi-system/references/delivery.md) · [Report builder](../skills/web-kpi-system/scripts/build_phase_one.py) |
 | Build an offline dashboard and its guide | [Dashboard procedure](../skills/web-kpi-system/references/phase-6.md) · [Dashboard builder](../skills/web-kpi-system/scripts/build_dashboard.py) |
-| Help an owner connect their data | [Connection guide](IMPLEMENTATION.md) · [Setup and browser checks](../tests/dashboard.md) |
+| Help an owner connect their data | [Optional AI setup](LIVE-DASHBOARD.md) · [Connection guide](IMPLEMENTATION.md) · [Setup and browser checks](../tests/dashboard.md) |
+| Review page, action or source changes | [Phase 7 procedure](../skills/web-kpi-system/references/phase-7.md) · [Compare reviews](../skills/web-kpi-system/scripts/maintenance.py) · [Save progress](../skills/web-kpi-system/scripts/progress.py) |
 | Choose where to keep the numbers | [Storage and access decisions](../skills/web-kpi-system/references/data-plan.md) · [Update an offline dashboard from daily summaries](../skills/web-kpi-system/references/refresh.md) |
 
-Keep the technical phases in the skill. Owners see **Discover**, **Choose** and **Put it to work**. Keep the progress of a review separate from how many live connections have passed their checks.
+In conversation, guide the owner through **Discover**, **Choose** and **Put it to work**. The owner can keep the sample, [update or check a dashboard](MAINTENANCE.md) or [ask AI for a live plan](LIVE-DASHBOARD.md). A saved plan carries layout and source choices. It grants no access.
 
-The [earlier workflow illustration](assets/kpi-usage.svg) shows the technical steps for an app change. You can try a sample dashboard before changing or releasing an app. A live connection requires its own checks and publication needs separate approval.
+## Maintain an existing dashboard
+
+**Phase 7 · Continual KPI monitoring** runs during page work with the skill when the owner opts in. Save that preference with the private review. Add a reminder to the project instructions only with approval. Keep private information out of shared instructions. Installing the skill starts no watcher.
+
+1. Compare the current inventory with the last private review for this app, audience and environment. Report gaps if a previous review or part of the app is unavailable.
+2. Match actions to the outcomes they save. Reuse an existing rule for the same outcome. Review a changed definition with the owner.
+3. Preserve the owner’s layout and choices. Offer permitted suggestions under **Add KPI → New suggestions**. Only **Add** places a widget on the current page. Flag affected cards when a page disappears.
+4. Recheck the connections affected by changed records. Report review progress separately from verified connections. Publication needs separate approval.
 
 ## Companion skills
 
@@ -26,7 +34,7 @@ Use these skills independently or together. Each has its own scope and approvals
 | Skill | What it helps you do |
 | --- | --- |
 | [Web Style System](https://github.com/ThoseGormans/web-style-system) | Approve a visual standard, audit pages and compare the implementation with the approved design. |
-| [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) | Define measures, check their supporting evidence and build an optional dashboard. |
+| [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) | Build a dashboard, check its numbers and suggest new ones as the app changes. |
 | [Web Test System](https://github.com/ThoseGormans/web-test-system) | Plan positive and negative tests for pages and APIs. Playwright execution and final QA reporting are planned. |
 
 ## Run local checks
@@ -52,6 +60,7 @@ Use fictional records for local checks. Confirm that saving a copy preserves edi
 ## Review a change
 
 - [Run a guided review](../tests/review.md) and check that the report and tracking list agree.
+- [Repeat the maintenance check](../tests/review.md#check-phase-7) after an app change. [Try the new suggestions](../tests/dashboard.md#check-new-suggestions) in the offline store.
 - [Test suggestions and access limits](../tests/discovery.md). Missing evidence should stay visible.
 - [Check the repair example](../tests/repairs/review.md) and [repeat the inventory calculations](../tests/inventory/review.md#repeat-the-local-check).
 - Check [installation](INSTALL.md), [the examples](EXAMPLES.md) and all changed links in a rendered copy. Check wide and narrow screens.

@@ -8,6 +8,8 @@ This initial register lists 2 existing key performance indicators (KPIs). **P1.3
 
 The source status here applies to the original report rules. Later phases check the sources for each draft rule separately.
 
+**For a future review** · If you add an export history page, ask [Update my dashboard](../docs/MAINTENANCE.md). Reuse the **Export success** rule if it still applies. A success message alone cannot prove that the owner opened the file.
+
 **Application type** · Household inventory. The supplied packet supports this classification. The page names describe the intended display. The live pages still need a check.
 
 ## Scope and evidence

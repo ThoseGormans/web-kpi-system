@@ -22,7 +22,9 @@ Start with a question, a few notes or a report you have permission to share. You
 <details>
 <summary>Tools for optional files</summary>
 
-The standard review needs no PDF tool. For an illustrated PDF, the assistant uses [Python 3 and ReportLab](../skills/web-kpi-system/references/illustrated-pdf.md). For an editable offline dashboard, the assistant uses Python 3. You can open the finished file in your browser.
+The standard review needs no PDF tool. For an illustrated PDF, the assistant uses [Python 3 and ReportLab](../skills/web-kpi-system/references/illustrated-pdf.md).
+
+The assistant uses Python 3 to make an editable offline dashboard and compare saved reviews. You can open the finished dashboard in your browser.
 
 </details>
 
@@ -89,7 +91,7 @@ The assistant uses the [reference guides](../skills/web-kpi-system/references/) 
 
 Use the location your assistant already reads. For example, an earlier Codex installation can be in `~/.codex/skills/`.
 
-1. Save your current review status in a private location outside the skill folder.
+1. Keep your private review folder and latest saved dashboard outside the skill folder.
 2. Move the old skill folder to a backup location outside all skill directories.
 3. Copy the new `web-kpi-system` folder into the original location.
 4. Repeat the [installation test](#test-the-installation).
@@ -98,17 +100,23 @@ If the check fails, move the new copy out of the skill directory. Restore the ol
 
 Keep only 1 active copy for each assistant. An update leaves your previous decisions in effect for their recorded scope.
 
+## Choose what happens next
+
+- **Try a sample.** [Open the store](EXAMPLES.md#try-the-store) without connecting your records.
+- **Check new pages.** Say **“Check for new KPIs whenever we change a page.”** The assistant can [save your choice](MAINTENANCE.md#check-every-page-change) for future work. Installing the skill starts no background checks.
+- **Use your own numbers.** [Ask AI to guide live setup](LIVE-DASHBOARD.md). It can suggest a plan before you give it access to any business records.
+
 ## Get the files
 
 The full project includes the examples, tests and guides. These are separate from the small skill ZIP.
 
-1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system) and select **Code → Download ZIP** on `main`.
+1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system). Choose the same branch as this guide, then select **Code → Download ZIP**.
 2. Extract the ZIP. Open the extracted project folder.
 3. Open a sample in your browser. If you see code, right-click the file and choose **Open with** followed by your browser.
 
 | Try this | File inside the project |
 | --- | --- |
-| [Add a number to a store dashboard](BEGINNERS-GUIDE.md#try-the-sample) | `examples/store.html` |
+| [Add a number to a store dashboard](BEGINNERS-GUIDE.md#try-the-sample) or [try the Returns suggestions](MAINTENANCE.md#try-a-suggestion) | `examples/store.html` |
 | [Compare six months of subscription payments](CHART-EXAMPLES.md) | `examples/service.html` |
 | [Check an inventory total](../examples/inventory-guide.md) | `examples/inventory.html` |
 | [Find out why two reports disagree](EXAMPLE.md) | `skills/web-kpi-system/assets/dashboard.html` |

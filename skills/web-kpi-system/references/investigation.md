@@ -62,6 +62,8 @@ For example, visit totals alone leave returning customers **Unknown**. Ask wheth
 
 A second run of the same query can repeat its error. A storage readback can confirm that a write persisted. Fixtures can check arithmetic. A verified live measurement needs permitted evidence of the actual outcome and comparable result in the stated environment. Leave live verification open when that evidence is unavailable.
 
+For [Check my dashboard](phase-7.md#check-my-dashboard), name the affected totals and the last time each was checked. If a saved check no longer applies, reopen the connection and explain what needs verifying.
+
 ## Select relevant test cases
 
 Choose the smallest check that could expose a wrong count. For example, a repeated confirmation for one booking should still give one completed booking. Add relevant boundary and access checks when a change affects dates or customer isolation. Follow the project's required checks. For a rate, check both counts and an empty denominator. Use **0** only for a complete source with no qualifying outcomes. Use **Unknown** for a gap.

@@ -6,6 +6,8 @@ Each approved plan row can serve as a prompt. Include the KPI ID and rule versio
 
 ## Phase 3 · Implement locally
 
+When a [maintenance review](phase-7.md) identifies a new outcome, limit implementation to approved changes. Reuse working reads and verify that the new rule leaves earlier totals and access checks intact.
+
 Use the [approved collection and storage design](data-plan.md#implement-and-prove-the-path) for the changes, validation and any authorized release.
 
 Show **Put it to work · Make changes** and the [task percentage](progress.md). Include authorized dashboard reads and display changes in the same plan. Prepare local setup while the owner handles missing access. Follow the [dashboard procedure](phase-6.md) for each selected rule.

@@ -2,7 +2,13 @@
 
 **Open your offline copy in a browser.** Pick one number and select **Details** to see how it was counted.
 
-For updates, say **Help me connect my dashboard**. A saved setup plan records your choices. The assistant needs your approval to connect your records and check the results.
+## Phase 7 · Continual KPI monitoring
+
+Ask your assistant, “Check for new KPIs whenever we change a page.” During that work, the assistant checks what the app records. In the updated copy, open the page you want. Select **Add KPI → New suggestions**. Select **Add** to place a widget on that page. To check your existing numbers, ask **Check my dashboard**.
+
+## Optional · Build a live dashboard with AI
+
+Say “Help me build a live dashboard using my current setup.” Your assistant can check your existing app, sign-in and reports. It can ask for missing details one at a time and show you a plan. You choose whether to connect your records.
 
 Keep this guide, your dashboard and any setup plan private. The dashboard file includes hidden numbers and suggestions. Use the sign-in screen for your service. Keep passwords out of chat.
 
@@ -313,9 +319,9 @@ The file shows fixed results. Ask the assistant to update it when you have new t
 
 For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. Protect that copy with sign-in and access checks.
 
-For **live results**, select **Set up live data**. Choose where to host the dashboard. Choose where each number comes from.
+To prepare a plan for **live results**, select **Set up live data**. Choose where to host the dashboard. Choose where each number comes from.
 
-Select **Save setup plan**. Ask the assistant to help connect each number. The plan leaves your app and your records unchanged.
+Select **Save setup plan**. Keep **KPI-setup.json** private. The download shows a message you can copy into your chat. After approval, check one refreshed total against your report before connecting the rest.
 
 1. Confirm the rule version and update time for each measure.
 2. List the server settings and read permissions for the chosen environment.

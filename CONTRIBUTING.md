@@ -17,6 +17,8 @@ Edit the [shared skill](skills/web-kpi-system/) used by Codex and Claude. Follow
 | Prompts or workflow | [Run a guided review](tests/review.md#check-the-phase-1-report). Proposals stay open until the owner decides. Work on the app stays within the authorized scope. |
 | Counting rules or examples | [Try a selection case](tests/discovery.md). Compare each result with the original records, including missing data and duplicate events. |
 | Dashboard, setup or data access | [Run the local checks](tests/dashboard.md#run-the-developer-checks). Test the offline file and the protected view separately. |
+| [Continual KPI monitoring](docs/MAINTENANCE.md) | [Compare two reviews](tests/review.md#check-phase-7). Check a one-time review, repeated page checks and turning checks off. Confirm that adding one widget leaves the other cards in place. |
+| [AI-guided live setup](docs/LIVE-DASHBOARD.md) | Save a fictional plan. Verify that the suggested request works in chat without sending data from the sample. Check that the assistant reuses known settings and confirms missing choices. |
 | Guides or visuals | Open the rendered pages at phone and desktop widths. Check the links, alternate text, sample values and names of controls. |
 
 Include what you changed, the checks you ran and any checks still open. Use fictional records. A local test does not authorize publishing or access to business data.

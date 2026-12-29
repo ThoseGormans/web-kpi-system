@@ -13,7 +13,8 @@ TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "dashboard.html"
 START = b'<script id="dashboard-data" type="application/json">'
 END = b"</script>"
 ROOT_TEXT = ("title", "scope", "audience", "period", "asOf")
-ITEM_TEXT = ("id", "version", "category", "name", "unit", "rule", "source", "action", "period")
+SUGGESTION_TEXT = ("id", "version", "category", "name", "unit", "rule", "source", "action")
+ITEM_TEXT = SUGGESTION_TEXT + ("period",)
 STATUSES = ("Unknown", "No eligible records", "Late data")
 SOURCE_CONTEXT = ("scope", "audience", "period", "asOf")
 SOURCE_MEASURE = ("id", "version", "period", "unit", "rule")
@@ -50,6 +51,24 @@ def read_json(path):
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
     if not isinstance(data, dict):
         raise Invalid("Use a JSON object for each input file.")
+    return data
+
+
+def read_dashboard(path):
+    """Read data only. Never reuse a supplied HTML file as the template."""
+    path = Path(path)
+    if path.suffix.lower() == ".json":
+        data = read_json(path)
+    elif path.suffix.lower() == ".html":
+        page = path.read_bytes()
+        before, start, rest = page.partition(START)
+        payload, end, _ = rest.partition(END)
+        if not start or not end or START in rest or b"<" in payload or b"<main data-connected" in before:
+            raise Invalid("Use a saved, editable dashboard copy.")
+        data = json.loads(payload.decode("utf-8"), object_pairs_hook=unique_keys)
+    else:
+        raise Invalid("Use an editable HTML copy or a dashboard JSON file.")
+    validate(data)
     return data
 
 
@@ -137,7 +156,7 @@ def validate(data):
     for item in items:
         fields(item, ITEM_TEXT, ("value", "check", "approval"),
                ("label", "note", "meaning", "updated", "entered", "hidden", "series", "chart",
-                "comparePrevious", "changeText", "page", "size", "suggested"))
+                "comparePrevious", "changeText", "page", "size", "suggested", "newSuggestion"))
         pair = (item["id"], item["version"])
         if pair in seen:
             raise Invalid("Each item must have a unique combination of id and version.")
@@ -146,9 +165,11 @@ def validate(data):
             raise Invalid("Choose an existing page for each number.")
         if item.get("size", "standard") not in ("standard", "wide"):
             raise Invalid("Use standard or wide for size.")
-        for flag in ("hidden", "suggested"):
+        for flag in ("hidden", "suggested", "newSuggestion"):
             if not isinstance(item.get(flag, False), bool):
                 raise Invalid(f"Set {flag} to true or false.")
+        if item.get("newSuggestion") and (not item.get("suggested") or item["approval"] != "Pending"):
+            raise Invalid("Offer new suggestions as pending rules in the library.")
         if item["check"] not in ("Match", "Difference", "Unverified"):
             raise Invalid("Use Match, Difference, or Unverified for check.")
         if item["approval"] not in ("Approved", "Kept", "Pending"):
@@ -164,6 +185,32 @@ def validate(data):
         validate_series(item)
     if all(item.get("hidden") or item.get("suggested") for item in items):
         raise Invalid("Show at least 1 number on the dashboard.")
+
+
+def merge_suggestions(data, suggestions, retire=()):
+    """Merge eligible, audience-safe proposals into the library without moving saved cards."""
+    validate(data)
+    retire = set(retire)
+    items = [item for item in data["items"] if not (item.get("suggested") and item["id"] in retire)]
+    existing = {item["id"]: index for index, item in enumerate(items)}
+    for candidate in suggestions:
+        fields(candidate, SUGGESTION_TEXT, (), ("period", "value", "check"))
+        item = {"period": data["period"], "value": "Unknown", "check": "Unverified", **candidate,
+                "suggested": True, "newSuggestion": True, "approval": "Pending"}
+        if item["id"] in existing:
+            index = existing[item["id"]]
+            prior = items[index]
+            if prior.get("newSuggestion") and prior["version"] == item["version"]:
+                for field in ("label", "note", "size", "page", "hidden"):
+                    if field in prior:
+                        item[field] = prior[field]
+                items[index] = item
+            continue
+        existing[item["id"]] = len(items)
+        items.append(item)
+    updated = dict(data, items=items)
+    validate(updated)
+    return updated
 
 
 def change_summary(current, previous, period, unit):
@@ -269,8 +316,15 @@ def guide_text(data, sources=None):
     parts = [
         "# Private dashboard guide",
         "**Open your offline copy in a browser.** Pick one number and select **Details** to see how it was counted.",
-        "For updates, say **Help me connect my dashboard**. A saved setup plan records your choices. "
-        "The assistant needs your approval to connect your records and check the results.",
+        "## Phase 7 · Continual KPI monitoring",
+        "Ask your assistant, “Check for new KPIs whenever we change a page.” "
+        "During that work, the assistant checks what the app records. In the updated copy, open the page you want. "
+        "Select **Add KPI → New suggestions**. Select **Add** to place a widget on that page. "
+        "To check your existing numbers, ask **Check my dashboard**.",
+        "## Optional · Build a live dashboard with AI",
+        "Say “Help me build a live dashboard using my current setup.” Your assistant can check your existing "
+        "app, sign-in and reports. It can ask for missing details one at a time and show you a plan. "
+        "You choose whether to connect your records.",
         "Keep this guide, your dashboard and any setup plan private. The dashboard file includes hidden numbers and suggestions. "
         "Use the sign-in screen for your service. Keep passwords out of chat.",
         text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
@@ -365,10 +419,10 @@ def guide_text(data, sources=None):
         "## Share a report or show live results",
         "For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. "
         "Protect that copy with sign-in and access checks.",
-        "For **live results**, select **Set up live data**. Choose where to host the dashboard. "
+        "To prepare a plan for **live results**, select **Set up live data**. Choose where to host the dashboard. "
         "Choose where each number comes from.",
-        "Select **Save setup plan**. Ask the assistant to help connect each number. "
-        "The plan leaves your app and your records unchanged.",
+        "Select **Save setup plan**. Keep **KPI-setup.json** private. The download shows a message you can copy "
+        "into your chat. After approval, check one refreshed total against your report before connecting the rest.",
         "1. Confirm the rule version and update time for each measure.\n"
         "2. List the server settings and read permissions for the chosen environment.\n"
         "3. After you authorize the connection, verify the user's role and account on the server before each read.\n"

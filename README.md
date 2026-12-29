@@ -1,6 +1,8 @@
 # Web KPI System
 
-**Turn a business question into a dashboard you can edit.** Use Codex or Claude Code to find the numbers that matter and check them against your records.
+**New page in your app? Find out what it can tell you.** Web KPI System helps you choose useful business numbers and turn them into dashboard widgets with Codex or Claude Code.
+
+**[Phase 7 · Continual KPI monitoring](#phase-7--continual-kpi-monitoring)** · **[Build a live dashboard with AI](#optional-build-a-live-dashboard-with-ai)**
 
 <a id="what-did-the-sales-report-miss"></a>
 <a id="what-a-recommendation-looks-like"></a>
@@ -16,15 +18,18 @@ Birch Paper, a fictional notebook store, took 20 more paid orders in June than i
 
 <a id="the-5-phases-of-a-guided-review"></a>
 <a id="the-6-phases"></a>
+<a id="the-six-phases"></a>
 <a id="how-it-works"></a>
 
-## The six phases
+## The seven phases
 
-Start with a question, a few notes or a report you already use. A key performance indicator (KPI) is a number that helps you decide what to do next.
+A key performance indicator (KPI) is a number that helps you decide what to do next. Start with a question or a report you already use.
 
-![The six phases. 1. Discover what the records show. 2. Choose your KPIs. 3. Build the count. 4. Check the totals. 5. Release for testing with approval. 6. Connect and verify the dashboard.](docs/assets/six-steps.png)
+**Phase 7 keeps going as your app grows.** When you include KPI checks in development, your assistant reviews new and updated pages. It adds useful discoveries to **Add KPI → New suggestions** in your updated dashboard. You choose which ones become widgets and where they go.
 
-Your assistant calls the first two phases **Discover** and **Choose**. It guides you through the remaining four under **Put it to work**.
+![1. Discover what the records show. 2. Choose your KPIs. 3. Build the count. 4. Check the totals. 5. Release for testing with approval. 6. Optionally connect and verify live results. 7. Continual KPI monitoring finds new widgets as you develop pages.](docs/assets/seven-steps.png)
+
+Start with **“Build my dashboard.”** You can keep the working sample, request a check of your totals or ask for help connecting your own records.
 
 <a id="make-the-dashboard-yours"></a>
 <a id="phases-1-and-2--find-the-right-numbers"></a>
@@ -47,30 +52,64 @@ With your approval, the assistant builds the calculation locally and checks it a
 
 **Missing records stay marked Unknown.** A zero means the records confirm there were none. [Check the store calculation](docs/CHART-EXAMPLES.md#check-the-orders-and-sales)
 
-<a id="bring-in-your-business-data"></a>
 <a id="phases-5-and-6--test-and-connect-your-dashboard"></a>
+<a id="put-your-dashboard-to-work"></a>
 
-### Put your dashboard to work
+### Make it yours
 
-You decide when to release a version for testing, where it runs and who can see it. Your dashboard can live in your existing app, on Azure, on Google Cloud or on Vercel.
+Try a different chart, rename a widget or give each team its own page. Save a copy to keep your changes. You can continue finding KPIs while the dashboard is still a sample.
 
 ![Phases 5 and 6. The editable store dashboard has Overview and Checkout pages. June shows 90 paid orders, 1,600 dollars in net sales and a 60 percent paid checkout rate.](docs/assets/store-dashboard.png)
 
-**Setup progress and live data have separate checks.** The sample below has all four setup questions reviewed. Its four live connections still need verification.
+<a id="when-your-app-grows"></a>
+<a id="phase-7--maintenance"></a>
 
-![The private setup plan uses Vercel, with three KPIs from Azure and one from activity logs. It shows 100 percent reviewed and zero of four connections verified.](docs/assets/connection-plan.png)
+## Phase 7 · Continual KPI monitoring
 
-With permission, the assistant connects each source, refreshes the dashboard and checks the results against your records. [See how to connect your numbers](docs/DASHBOARD.md#set-up-your-dashboard)
+> Check for new KPIs whenever we change a page.
 
-## When your app grows
+Ask once and agree where to save that instruction for future work. When your assistant works on a page, it checks what the app records, reuses existing KPIs and offers new ones. It flags changes that could affect an old total. Your layout and earlier choices stay in place.
 
 ![A new Returns page raises a question. How many returns need a refund? Review the new page and choose what to add.](docs/assets/new-pages.jpg)
 
-Ask for a review when you add a page. The assistant returns to **Phase 1** for the change and keeps earlier decisions that still apply.
+Birch Paper adds a Returns page. June started with no refunds waiting. The team approved 7 returns and refunded 4 in full. What should the store check first?
 
-> We added a Returns page. Keep my current KPI choices. Review the new page and show me any useful additions in an updated sample.
+> **Update my dashboard · 100% reviewed (1 of 1)**
+>
+> **3 returns still need a refund.** To see how long refunds take, we also need the approval and payment times.
 
-You choose which suggestions to add. Reviews run on request. The skill doesn’t monitor your repository in the background.
+![Add KPI shows two new suggestions for Returns. Returns awaiting refund is ready to try. Average time to refund needs setup.](docs/assets/kpi-picker.png)
+
+**Add the widget in three steps**
+
+1. Open the dashboard page you want or select **Add page**.
+2. Select **Add KPI** and look under **New suggestions**.
+3. Select **Add** beside **Returns awaiting refund**. The widget shows **3 returns**.
+
+Checks run during development with your assistant. If someone changes the app elsewhere, say **“Update my dashboard.”** No background service runs between sessions.
+
+**[Try the Returns example](docs/MAINTENANCE.md#try-a-suggestion)** · [Set up ongoing checks](docs/MAINTENANCE.md#check-every-page-change)
+
+<a id="optional-build-a-live-dashboard-with-ai"></a>
+<a id="bring-in-your-business-data"></a>
+
+## Optional · Build a live dashboard with AI
+
+> Help me build a live dashboard using my current setup.
+
+Your assistant checks what you already have permission to use. It looks for your existing app, sign-in, reports and hosting. It suggests where the dashboard should live and asks one question at a time about anything still missing.
+
+For example, your app might run on Vercel, with sales in Azure and activity in logs. The assistant can show you how to bring those numbers together on a private page. It can also work with Google Cloud or an existing reporting system.
+
+![The private setup plan uses Vercel, with three KPIs from Azure and one from activity logs. All four setup questions are reviewed. Zero of four live connections are verified.](docs/assets/connection-plan.png)
+
+In the sample, select **Set up live data**. Choose **Help me decide** if you’re unsure where to start. Select **Save setup plan** to get a private file and a message to copy into chat.
+
+![The download explains how to ask an AI assistant to review your current setup and show you a plan before making changes.](docs/assets/live-ai.png)
+
+**You decide when to connect.** With approval, the assistant helps build the first connection, refreshes one total and checks it against your records. Then it repeats the check for each selected KPI. Publishing needs your approval too.
+
+**[Follow the live dashboard guide](docs/LIVE-DASHBOARD.md)** · [See how to connect your numbers](docs/DASHBOARD.md#set-up-your-dashboard)
 
 ## What you keep
 

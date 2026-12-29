@@ -24,6 +24,8 @@ If you cannot confirm a number, say what is missing and how to check it. For the
 
 Keep exact field names, formulas and test records in the private register. Give the owner the supporting details on request.
 
+On an update, lead with the finding. For example, “3 returns still need a refund. Open **Add KPI** to try that number.” Explain **Needs setup** with the missing fact. Use “We need the payment time to work out the wait.” Keep [maintenance details](phase-7.md) in the private review.
+
 ## Select the terms
 
 1. Select 1 term for each concept in the project glossary.

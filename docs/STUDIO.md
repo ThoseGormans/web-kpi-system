@@ -28,6 +28,8 @@ python -B skills/web-kpi-system/scripts/refresh_dashboard.py ../studio-demo/plan
 
 June 2 has zero bookings, one sign-in and one account signing in. If you request June 4 instead, the result is **Unknown** because the log stops on June 3.
 
+If the studio adds a cancellation page, ask **“Update my dashboard. Can I see which classes lost bookings?”** The assistant [checks for useful new numbers](MAINTENANCE.md) and looks for saved cancellations. The daily totals above cannot tell you which classes lost bookings. A widget for cancellations by class needs a link between each cancellation and its class.
+
 The [example code](../examples/studio.py) uses small fictional records. It assumes the dates are complete. The [refresh adapter](../skills/web-kpi-system/references/refresh.md) also accepts JSON summaries from approved files or logs. For a connected dashboard, use the app's protected server and [hosting checks](../skills/web-kpi-system/references/hosting.md). The HTML file always stays offline.
 
 This example stops at a local test. For a test release, check the authorized version, the first complete update and who has access. Keep the earlier version available for recovery.

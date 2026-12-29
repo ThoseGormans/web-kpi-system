@@ -76,7 +76,15 @@ Once the owner grants access, the assistant checks the cart total and refreshes 
 >
 > Paid orders and open carts match the June 30 records. Both numbers updated in the test store. You can now review the dashboard there.
 
-[See the setup steps](DASHBOARD.md) · [Try the offline charts](CHART-EXAMPLES.md)
+[Ask AI for a live plan](LIVE-DASHBOARD.md) · [See the setup steps](DASHBOARD.md) · [Try the offline charts](CHART-EXAMPLES.md)
+
+## When the store adds another page
+
+> **Owner** · Update my dashboard. Our new packing page also shows paid orders. Do I need to add that number again?
+>
+> **Assistant** · Keep your existing card because both pages count the same paid orders. To plan the next shift, we could count paid orders still waiting to be packed. Does the store save when packing finishes?
+
+The assistant checks whether the store can answer that question before suggesting a widget. The owner can [include this check in future page work](MAINTENANCE.md#check-every-page-change). [Try adding a Returns widget](MAINTENANCE.md#try-a-suggestion).
 
 <details>
 <summary>How the assistant checked all 6 measures in the earlier store report</summary>

@@ -1,6 +1,6 @@
 # Phase 6 · Connect the owner's dashboard
 
-For a full review, give the owner a working sample before asking about hosting. Then help connect it to the business records. The owner should never need to run a script or know a service address.
+Give the owner a working sample before asking about hosting. Live setup is optional. The owner can keep using the sample and [receive new widget suggestions](phase-7.md#check-every-page-change) without connecting a single record.
 
 Respect a narrower request. For a plan, deliver just the plan. For an editable file, use the [offline builder](dashboard.md). Keep the file clearly labeled with its date. A draft may include requested **Pending** rules. A file or a document is never evidence of a working connection.
 
@@ -38,6 +38,21 @@ Use **Add page** for a new group of cards. Under **Edit dashboard**, select **Ed
 Respect the owner's layout on subsequent builds. Read only the expected data fields of a returned copy. Never execute its scripts. Reconcile the exact rule versions with the private list before connecting.
 
 Confirm new rules through [Choose](review.md). For a custom proposal, match its draft identifier to the owner's saved copy. Agree on the rule, unit, time period and authorized records. If a chosen number is missing, ask whether to restore it or change the selection.
+
+Keep the owner’s latest editable copy with the matching [maintenance starting point](phase-7.md#save-the-starting-point) when permitted. On later app changes, use [Update my dashboard](phase-7.md#update-the-sample) to add proposals while preserving pages, notes and card positions.
+
+## Build a live dashboard with AI
+
+Start when the owner asks **“Help me build a live dashboard using my current setup.”** They can ask in chat or use the message shown after **Save setup plan**. No upload or connection happens when the owner saves a plan.
+
+1. **Look first.** Check the permitted project instructions, existing private pages, sign-in and roles, hosting configuration, read-only reports, data sources and update jobs. Use safe setting names and documentation. Never open secrets to identify a provider. If the project is unavailable, use the owner's description and say what remains unknown.
+2. **Reuse the owner's choices.** Read the latest private setup plan as data if provided. Compare the host, audience, schedule, KPI versions, pages and sources with current evidence. Keep the owner's widget layout. Resolve “Help me decide”, missing sources and conflicts before using a plan for a real read. Never make the owner repeat known choices.
+3. **Recommend one practical path.** Describe what exists, what needs changing, the first number to connect and how to check it. Explain any new cost or permission before proceeding. Ask only the next missing question.
+
+   > Your team already signs in to the store on Vercel. The Azure order report has the paid orders we need. I can put the first widget on your private store page and compare it with that report. Who should see it?
+
+4. **Build and check with permission.** Confirm the counting rule. Use [the existing app and access controls](hosting.md#implement-the-selected-path). Start with one protected read, refresh it and compare it with independent records. Repeat for each selected number. Leave missing data visible. Never claim a connection based on a sample, plan or local fixture.
+5. **Hand over the result.** Give progress, what the owner can try and the first remaining action. Separate local preparation from any authorized deployment. If the owner stops at the sample or plan, end there and preserve their choices.
 
 ## Ask 1 question at a time
 

@@ -66,6 +66,8 @@ INK, TEAL, MUTED = "#182F3B", "#15594D", "#44596A"
 LINE, WASH = "#BBD2CB", "#E9F4EF"
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
 LEFT, RIGHT, BODY = 38, 574, 179
+UPDATE_HINT = "New page? Ask “Update my dashboard.” Open Add KPI, then New suggestions. Select Add to place a widget."
+LIVE_HINT = "Optional · Ask AI to help you build a live dashboard with your current setup."
 
 
 def check_fields(obj, names, other=()):
@@ -211,8 +213,12 @@ def draw_page(pdf, data, title, groups, number, total, subtitle="", *, phase_two
     footer = "Web KPI System    /    Version " + data["version"]
     if "decisionCards" in data:
         footer += "    /    See decision log" if phase_two else "    /    Owner approval pending"
-    text(LEFT, 34, footer, REGULAR, 10, MUTED)
-    pdf.drawRightString(RIGHT, 34, f"Page {number} of {total}")
+    if number == 1:
+        text(LEFT, 41, UPDATE_HINT, size=10)
+        text(LEFT, 29.5, LIVE_HINT, REGULAR, 10, INK)
+    baseline = 18 if number == 1 else 34
+    text(LEFT, baseline, footer, REGULAR, 10, MUTED)
+    pdf.drawRightString(RIGHT, baseline, f"Page {number} of {total}")
     pdf.showPage()
 
 
@@ -676,6 +682,14 @@ def render_register(data, register_name="KPI-REGISTER.md", *, phase_two=False):
         parts.append("### " + markdown_text(value))
 
     rows(data, {"appType": "Application type", **CONTEXT})
+    parts.append("**Continual KPI monitoring** · Ask your assistant to check for useful numbers each time "
+                 "you work together on a page. You can also say **Update my dashboard**. "
+                 "Open the dashboard page you want. Under **Add KPI → New suggestions**, "
+                 "select **Add** to place a widget. Your other widgets stay in place.")
+    parts.append("**Optional live dashboard** · Ask “Help me build a live dashboard using my current setup.” "
+                 "The AI assistant reviews the setup you allow it to see and suggests a private plan. "
+                 "You choose what to connect. Ask **Check my dashboard** to compare the refreshed numbers "
+                 "with your records.")
     heading("Task checks", len(data["tasks"]))
     for task in data["tasks"]:
         entry_title(task["title"])

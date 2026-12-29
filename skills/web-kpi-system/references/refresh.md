@@ -2,6 +2,8 @@
 
 Use this optional Python 3.9+ adapter for approved, whole UTC days. It makes a new offline HTML file and a matching Markdown guide. A dated file does not update itself. For a current view inside an app, follow the server steps below.
 
+A refresh loads new values for the current rules. Use [Update my dashboard](phase-7.md) to find new measures after an app change. Use [Check my dashboard](phase-7.md#check-my-dashboard) to compare results with records.
+
 ## Inputs
 
 1. Build a trusted [dashboard JSON plan](dashboard.md#dashboard-fields) from the current register. Include only permitted rules for this reader. Use Approved or Kept. Check export permission for hidden cards too. Copy approved layout choices from earlier edits. Use Unknown and Unverified for placeholder values. The adapter discards old numbers, notes, checks and manual edits.

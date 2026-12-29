@@ -8,7 +8,7 @@ Both dashboards use fictional monthly totals from January through June 2026. You
 
 ## Open a dashboard
 
-1. On the [repository page](https://github.com/ThoseGormans/web-kpi-system), select **Code → Download ZIP**.
+1. [Get the full project](INSTALL.md#get-the-files) for your version of the guide.
 2. Extract the ZIP file.
 3. Double-click `examples/store.html` or `examples/service.html` in the extracted folder.
 4. Select a chart to see every monthly value.
@@ -16,7 +16,7 @@ Both dashboards use fictional monthly totals from January through June 2026. You
 
 If you see code, use **Open with** to select your browser. See the [dashboard guide](DASHBOARD.md#edit-and-save-a-copy) to edit and save your copy.
 
-With **Both**, each card shows the June value and a chart for 6 months. **Checked** applies only to the arithmetic in the tables below.
+With **Both**, the starting cards show the June value and a chart for 6 months. **Checked** applies only to the arithmetic in the tables below.
 
 All rule decisions remain **Pending**. The examples cannot confirm what your app measures.
 
@@ -34,14 +34,20 @@ Open **Details** to compare the exact monthly values with the tables below.
 
 ## Add another number
 
-Select **Add KPI** on the page you want to change. Select **Add** beside a suggestion. Check its June value against the records below.
+Select **Add KPI** on the page you want to change. For the store’s monthly charts, look under **Other numbers**. Select **Add** beside a suggestion.
 
-| Dashboard | First suggestion | Second suggestion |
+| Dashboard | Count | Amount |
 | --- | --- | --- |
 | Birch Paper | **Unpaid checkouts** · 60 checkouts | **Item refunds** · 80 USD |
 | Elm Bulletin | **Refunded subscriptions** · 3 subscriptions | **Ad refunds** · 0 USD |
 
 Use **Save a copy** to keep the change. [Try adding a page for checkout](BEGINNERS-GUIDE.md#try-the-sample).
+
+### Why the Returns cards have no chart
+
+Birch Paper’s new Returns page has records for June only. The store started with no unpaid refunds, approved 7 returns and paid 4 in full. [Add the Returns awaiting refund widget](MAINTENANCE.md#try-a-suggestion) to see **3 returns** at the end of June. A trend needs at least two comparable periods.
+
+**Average time to refund** stays **Unknown** because the store lacks approval and refund times. The $80 in **Item refunds** tells you how much the store paid, without showing how long each customer waited.
 
 ## Online store · Birch Paper
 

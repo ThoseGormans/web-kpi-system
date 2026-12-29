@@ -26,6 +26,10 @@ Update the draft during discussion. At a meaningful approval or rule revision, s
 
 An owner can try a suggestion, hide a card or remove it from the sample. Keep the recorded choice until the owner confirms a change. [Match new proposals and missing cards](phase-6.md#build-the-sample) before connecting the dashboard.
 
+## Keep the page history
+
+For [maintenance](phase-7.md#save-the-review), map each page, action and source alias to its evidence version and KPI IDs. Record which changed, what stayed the same and where the next check belongs. Keep prior versions and owner decisions. Flag an old card when its source disappears. Do not record a missing page as an owner decline.
+
 ## Record details when they matter
 
 For a percentage, give both counts and the eligible denominator. For a duration, give start, finish, and how incomplete attempts appear. For a historical measure, give the first and last dates with adequate coverage. For a breakdown, identify who may see it. For a selected display change, name its page and audience. Include these details only when they affect the definition or requested work.

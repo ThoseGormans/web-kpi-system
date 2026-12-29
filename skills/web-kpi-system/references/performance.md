@@ -8,6 +8,8 @@ Choose the task in scope. Define the starting action and the visible or saved ou
 
 ## Choose the measures
 
+On a [new or changed page](phase-7.md), reuse the existing end-to-end measure if the outcome is the same. Check for new failure paths. Do not count a retried request as another customer action.
+
 | Owner question | Candidate | Evidence needed |
 | --- | --- | --- |
 | How often did a task fail? | Count of confirmed failures during the period | A final failed outcome and a key to distinguish a retry from another task. |

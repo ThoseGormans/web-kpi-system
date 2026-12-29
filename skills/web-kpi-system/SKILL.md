@@ -1,7 +1,7 @@
 ---
 name: web-kpi-system
 license: MIT
-description: Help an owner choose a starter set or review individual KPIs, check a report or continue a review. Build an editable dashboard with suggested KPIs and pages. Guide hosting, data connections and checks for each chosen number.
+description: Build, update or check a KPI dashboard. For continual KPI monitoring, review new and changed app pages during development and offer useful numbers as optional widgets. Guide live dashboard setup using the owner's existing app, sign-in, hosting and business records.
 ---
 
 # Web KPI System
@@ -17,15 +17,21 @@ A question, a report or a description of the business is enough. Use the permitt
 - **A direct question** gets a short answer with the date or period. For a requested comparison, [check the number](references/investigation.md#check-a-kpi). When the answer is complete, stop.
 - **“What should I track?”** gets 1 suggestion and the decision it helps with. Use the owner's business or [existing report](references/phase-6.md#reuse-a-document). If you know neither, ask “What does your business do?”
 - **Continue** restores the saved review. For a partial request, keep to the named work.
+- **“Build my dashboard”** starts the guided review below. Use the owner's existing decisions and offer the editable sample first.
+- **“Update my dashboard”** or a request to find KPIs for a changed page starts a [one-time review](references/phase-7.md), even if ongoing checks are off. For current values alone, use the existing [refresh](references/refresh.md).
+- **“Check my dashboard”** starts a [check of existing results](references/phase-7.md#check-my-dashboard). Explain any gap before proposing changes.
+- **“Check for new KPIs whenever we change a page”** turns on [continual KPI monitoring](references/phase-7.md#check-every-page-change) for this project. A one-time update leaves that preference unchanged.
+- **“Stop checking my page changes”** turns off that preference. Confirm the save. Keep the current task and dashboard unchanged.
+- **“Help me build a live dashboard using my current setup”** starts the [optional live setup](references/phase-6.md#build-a-live-dashboard-with-ai). Inspect permitted project evidence first. A saved plan is helpful but optional.
 
 If the owner gives no goal or context, ask “What do you want to find out?” Otherwise, ask only for a missing fact, choice or permission you need. If the owner says “I don’t know”, suggest a way to check. Keep the choice open.
 
-For a full review, guide the owner through **Discover → Choose → Put it to work**. Keep the 6 internal phases and their numbers out of ordinary owner messages and reports. Honor older phase requests by the named work. Preserve valid decisions, versions and scope. Never infer permission to edit, connect, grant access or release.
+For a first review, guide the owner through **Discover → Choose → Put it to work**. Only include ongoing checks when enabled for this review. Keep the 7 internal phases and their numbers out of ordinary owner messages and reports. Honor older phase requests by the named work. Preserve valid decisions, versions and scope. Never infer permission to edit, connect, grant access or release.
 
-A full review has 2 results. Honor requests for a sample, answer or report alone.
+Deliver the sample first. Live setup is optional. Honor requests for a sample, answer or report alone.
 
 1. **A working sample.** [Build an editable dashboard](references/phase-6.md#build-the-sample). Let the owner try a suggested number or change a page before asking where to host it.
-2. **A protected dashboard.** [Help connect the chosen numbers](references/phase-6.md#connect-each-chosen-measure). Tell the owner which totals match their records and which still need a check.
+2. **A protected dashboard, if requested.** [Help connect the chosen numbers](references/phase-6.md#connect-each-chosen-measure). Tell the owner which totals match their records and which still need a check.
 
 ## Keep the owner oriented
 
@@ -57,6 +63,12 @@ Finish with the owner's choices, what works, what needs changing and the next de
 
 Use [delivery](references/delivery.md) for authorized local changes (3), checks and fixes (4), and separately authorized release for testing (5). Scope each permission to its action and destination. Protect sign-in, account isolation and private data. Work blocked on release does not prevent permitted local preparation.
 
-Follow [guided dashboard setup](references/phase-6.md) (6) through handoff. Use **Set up live data** or take the same choices in chat. Reuse the owner's [saved setup choices](references/hosting.md#use-the-owners-setup-choices). Recommend the app's existing private page and the records already available. Ask only for a missing choice or action, 1 at a time.
+For live results, follow [guided dashboard setup](references/phase-6.md) (6) through handoff. Use **Set up live data** or take the same choices in chat. Reuse the owner's [saved setup choices](references/hosting.md#use-the-owners-setup-choices). Recommend the app's existing private page and the records already available. Ask only for a missing choice or action, 1 at a time.
 
 Map and [check the sources](references/sources.md). Test refresh and independently verify each result. A sample or saved setup plan cannot complete a live connection. End with the verified count, any gaps, the next action and who will take it.
+
+## Phase 7 · Continual KPI monitoring
+
+Save a private [starting point](references/phase-7.md#save-the-starting-point) with the first dashboard when permitted. The sample is enough. On page work, read the matching checkpoint. When `pageReviews` is true, include a [change review](references/phase-7.md#check-every-page-change) before handing the work back. Respect pauses and narrower requests. No background service runs.
+
+Follow [the maintenance procedure](references/phase-7.md). Reuse matching KPIs. Review changed rules and sources. Flag removed pages and broken connections. Put permitted proposals under **Add KPI → New suggestions** in an updated sample. Tell the owner which page to open and how to select **Add** to place a widget. Keep the owner's layout and decisions. Give the review percentage, what changed and one useful next step. Verify live results separately.

@@ -30,6 +30,7 @@ Label each new task when its count starts over. Explain changes to the total.
 | 4 | Put it to work · Check results | Required checks passed |
 | 5 | Put it to work · Release | Required release steps verified for the authorized version and destination |
 | 6 | Put it to work · Check dashboard connections | Verified connections out of all chosen measures |
+| 7 | Update my dashboard | Reviewed changes out of all affected pages, actions or sources in the [maintenance review](phase-7.md#save-the-review) |
 
 Report **Later** separately even at 100% reviewed. An explanation or requested change leaves a decision open.
 Keep unsuccessful, blocked and cancelled tasks out of the completed count. Say what remains.
@@ -86,14 +87,20 @@ These fictional updates illustrate separate calls in sequence.
 {"phase":5,"checks":{"release":true,"availability":true}}
 {"phase":6,"connections":{"O1":"connected"}}
 {"connections":{"O1":"verified"}}
+{"phase":7,"inventory":{"orders":{"version":"1","rules":{"O1":"1","C1":"1"}}},"checks":{"orders":true}}
+{"inventory":{"orders":{"version":"1","rules":{"O1":"1","C1":"1"}},"returns":{"version":"1","rules":{"R1":"1"}}}}
+{"checks":{"returns":true}}
 ```
 
 Use only phases in scope. Complete each real check before marking it true.
 List all applicable checks at task start, then send only changes. A save resumes unless `paused` is true.
 For a pause during an open choice, save `{"paused":true}`. Read before taking the next authorized action.
 
-- `rules` maps the stable ID to its version. Send new or changed entries in phase 1 or 2.
-  A changed version reopens only that decision and removes its prior connection.
+- In phase 7, send the full `inventory` once per comparison. Save only `checks` or `paused` to continue. The helper keeps unfinished checks, records removed entries and reports **No changes to review** for an empty comparison. A completed review can still have unverified connections.
+- For [continual monitoring](phase-7.md#check-every-page-change), save `{"pageReviews":true}` or `{"pageReviews":false}` alone at the latest revision. The default for new and older reviews is off. This preference preserves progress and pause state. It grants no access or publication rights. Use the returned revision for the next save.
+- The inventory maps each page, action or source alias to its evidence `version` and a `rules` map. Keep the current versions consistent across entries. Reconcile conflicts with the register. A changed source reopens dependent connections, shared checks and affected work. For independent checks use the KPI alias as the check key when possible. Removed proposals leave the active choice count. A chosen number stays on the connection list until its owner resolves it.
+- `rules` maps the stable ID to its version. Send new or changed entries in phase 1 or 2. Maintenance also records them from the reviewed inventory.
+  A changed version reopens the affected decision and removes its prior connection. Maintenance keeps Skip and Later until the owner reopens them.
   If the selected set changes, rebuild the phase 3–5 checklists from the revised plan. Carry over valid evidence.
 - `decisions` records `yes`, `later`, `skip` or `open` against the current version. Check the exact version first.
   Never reuse a version for a revised rule. Omitted entries remain unchanged.

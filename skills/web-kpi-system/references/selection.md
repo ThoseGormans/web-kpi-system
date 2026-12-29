@@ -88,6 +88,8 @@ For a subscription app, the owner may need paying subscriptions or fees collecte
 
 ## Expand one page on request
 
+During [maintenance](phase-7.md), compare the new outcome with saved rules before adding a proposal. A second route to the same paid order reuses its existing KPI. A return awaiting a refund answers a different question. Skip a static page with no decision to support.
+
 When the owner needs more detail, link the new rule or breakdown to the parent KPI ID and version. Check the denominator, source coverage and reader's access. Use Unknown for an unavailable group. In Phase 1, record the proposed detail in the baseline. In Phase 2, review it with the affected KPI. Reopen only definitions whose rules change.
 
 <a id="other-tasks-and-research"></a>

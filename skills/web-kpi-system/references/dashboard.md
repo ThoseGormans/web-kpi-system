@@ -5,6 +5,9 @@ Build a working sample before you help the owner [connect live data](phase-6.md)
 | The owner wants to… | Use |
 | --- | --- |
 | Try the dashboard | [Choose the starting page and suggestions](#choose-the-starting-page-and-suggestions) |
+| Find KPIs for changed app pages | [Update the sample](phase-7.md#update-the-sample) from the latest private review |
+| Include new pages in future reviews | Use [continual KPI monitoring](phase-7.md#check-every-page-change). The message under **Add KPI** explains what to ask. |
+| Use a live dashboard | [Check the existing setup first](phase-6.md#build-a-live-dashboard-with-ai). Use the message after **Save setup plan** or start in chat. |
 | Keep a layout and update the totals | [Refresh an existing file](#adjust-or-refresh-an-existing-file) |
 | Connect business records | [Review the setup choices](hosting.md#use-the-owners-setup-choices) |
 
@@ -91,6 +94,7 @@ Use these fields for each measure.
 | Optional `page` | Exact page name. The first page is the default. |
 | Optional `size` | `standard` or `wide`. The default is `standard`. |
 | Optional `suggested` | Set to `true` to offer this number under **Add KPI**. Omit it or use `false` to place the number. |
+| Optional `newSuggestion` | Set to `true` for a pending maintenance suggestion. **New suggestions** shows the app page, reason and sample status. Adding it to a page clears this marker. |
 | Optional `label`, `note`, `hidden` | Alternate display label, owner note, and Boolean visibility flag. Use `true` to hide the item. |
 | `meaning` | Add a brief explanation of the original result or gap in ordinary words. Older copies can omit it. Update it with the value. Keep independent evidence under Details. |
 | Optional `updated` | Last successful update with date, time and time zone. Keep the reporting period separate. |

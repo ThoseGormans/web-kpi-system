@@ -105,6 +105,14 @@ The example covers only 1 day, so **Numbers** fits the evidence. The assistant u
 
 Open `KPI-dashboard.html` to check the result. Read the private `IMPLEMENTATION.md` for local instructions. The draft does not change the app.
 
+## When the repair shop changes its form
+
+> Check my dashboard. The new form lets a customer try again. Can a second press add another job to the staffing total?
+
+Ask the assistant to [review the change](MAINTENANCE.md) against the saved requests. If a second press saves the same request, it still counts once under W2. If each press creates a separate request, the manager needs to check for duplicate jobs.
+
+The manager can [include this check whenever the form changes](MAINTENANCE.md#check-every-page-change). Before connecting a staffing widget, confirm which saved requests represent separate jobs.
+
 ## Findings review
 
 **High · Open.** The website rule overstates incoming work by 4 requests. Both queries match the supplied report values.

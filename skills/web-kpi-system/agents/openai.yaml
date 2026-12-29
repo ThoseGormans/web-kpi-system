@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
-  short_description: "Check your numbers and see what to do next"
-  default_prompt: "Use $web-kpi-system to suggest a starter set of numbers, show what I can measure today and explain where to keep the results."
+  short_description: "Build, update or check your KPI dashboard"
+  default_prompt: "Use $web-kpi-system to help me build or update my dashboard. Show me useful widgets for new pages and how I could use my existing setup for live results."

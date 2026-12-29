@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-z0Pckj73Ik+oTGbW/GK204Ky2DX27C9gtruyFXnTrg0='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-fON+NEXMFkfao9DD9REfKYIotNtuUa+WGEcw+BbXD7g='; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web KPI System</title>
 <!--
@@ -154,6 +154,7 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 .pages [aria-current], .quiet:hover, .pages button:hover { background:var(--light); color:var(--green) }
 .pages [aria-current] { box-shadow:inset 0 -3px var(--green) }
 .plus::before { content:"+"; font-size:1.15em; line-height:1; margin-right:.35em }
+.plus .tag { margin-left:.5rem; font-size:.8rem; white-space:nowrap }
 .wide { grid-column:1/-1 }
 .metrics:not(.rows):has(.wide) { grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)) }
 .setup { margin-top:1.25rem; background:var(--light); padding:1rem; border-radius:.7rem }
@@ -162,6 +163,7 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 .picker { width:min(94vw,36rem); padding:1.35rem }
 .picker h2 { font-size:1.42rem; letter-spacing:-.025em }
 .picker > p, .picker > label, .picker > .buttons, .picker > .line, .picker > form { margin-top:.9rem }
+.picker > .quiet { margin-top:.8rem }
 .picker form > * + *, .picker form label + label, .picker details > label, .picker details > p { margin-top:.8rem }
 .picker summary + p { margin-bottom:.6rem }
 .card .widget-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:.5rem }
@@ -172,12 +174,17 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 fieldset textarea { min-height:4rem }
 fieldset .remove { margin-top:.85rem; font-weight:400 }
 .picker .hint { color:var(--green); background:var(--light); padding:.75rem; border-radius:.55rem }
+.picker .prompt { user-select:all; -webkit-user-select:all; line-height:1.5; margin-top:.6rem; cursor:text }
+.ai-help > p { margin-top:.5rem }
 .option { padding:.85rem 0; border-bottom:1px solid var(--line) }
 .option > div { flex:1 1 13rem; min-width:0 }
-.option h3 { font-size:1.05rem }
+.library-heading { margin-top:1.1rem; color:var(--green); font-size:1.12rem }
+.option h3, .option h4 { margin:0; font-size:1.05rem }
+.option .tags { margin-bottom:.3rem }
 .option p { font-size:.94rem; margin-top:.2rem }
 .picker .buttons { padding-top:.35rem; background:white }
 .picker > .buttons { position:sticky; bottom:-1px; padding:.8rem 0 .25rem; border-top:1px solid var(--line) }
+.picker .ai-help ~ .buttons { position:static }
 .picker :is(input, textarea, select, button, summary) { scroll-margin-block:.8rem 6rem }
 .picker progress { margin-top:.5rem; width:100%; height:.55rem; accent-color:var(--green); display:block }
 .picker .danger, .danger { color:#943e29 }
@@ -208,6 +215,8 @@ fieldset .remove { margin-top:.85rem; font-weight:400 }
   .pagebar { gap:.25rem }
   .pagebar > .buttons { gap:.35rem }
   .pagebar button, .picker button { padding:.45rem .65rem }
+  .pagebar .plus { flex-grow:1 }
+  .option > div { flex-basis:10rem }
   .picker { padding:1rem }
   .setup button { width:100% }
 }
@@ -617,8 +626,8 @@ function show(focus) {
   if (!connected) {
     const step = add(content, "div", "", "line setup");
     const copy = add(step, "div");
-    add(copy, "strong", "Ready to use your business data?");
-    add(copy, "p", "Choose where to keep your dashboard and where the numbers come from.", "small");
+    add(copy, "strong", "Optional · Build a live dashboard with AI");
+    add(copy, "p", "Save your choices. Your assistant can use them to guide you through connecting your records.", "small");
     button(step, "Set up live data", () => setup());
   }
 }
@@ -663,7 +672,13 @@ function pageBar(focus) {
   const controls = add(bar, "div", "", "buttons");
   button(controls, "Page options", () => pageEditor(false), "quiet");
   if (data.pages.length < 20) button(controls, "Add page", () => pageEditor(true), "quiet");
-  button(controls, "Add KPI", library, "primary plus").setAttribute("aria-label", "Add KPI");
+  const choose = button(controls, "Add KPI", library, "primary plus");
+  choose.setAttribute("aria-label", "Add KPI");
+  const count = data.items.filter(item => item.newSuggestion).length;
+  if (count) {
+    add(choose, "span", count + " new", "tag").id = "suggestionCount";
+    choose.setAttribute("aria-describedby", "suggestionCount");
+  }
 }
 
 function openPicker(title, text) {
@@ -734,28 +749,49 @@ function pageEditor(create) {
 
 function addToPage(item) {
   const updated = {...item, page:currentPage, suggested:false, hidden:false};
+  delete updated.newSuggestion;
   const items = [...data.items.filter(other => other !== item), updated];
   picker.close();
   onlyPending = false;
   applyDashboard({...data, items}, currentPage, label(item) + " added to " + currentPage + ".");
 }
 
+function chatPrompt(parent, message) {
+  const prompt = add(parent, "p", message, "hint prompt");
+  prompt.tabIndex = 0;
+  prompt.onfocus = () => window.getSelection()?.selectAllChildren(prompt);
+}
+
 function library() {
   if (connected) return;
-  openPicker("Add a KPI", "Choose a number for " + currentPage + ". You can change your mind later.");
-  const options = [...data.items.filter(item => item.suggested),
+  openPicker("Add a KPI", "Choose a number to show as a widget on " + currentPage + ".");
+  const fresh = data.items.filter(item => item.newSuggestion);
+  const options = [...fresh, ...data.items.filter(item => item.suggested && !item.newSuggestion),
     ...data.items.filter(item => placed(item) && (item.hidden || item.page !== currentPage))];
   const search = options.length > 5 && input(picker, "Find a number", "", 100);
   const list = add(picker, "div");
   function display(query) {
     list.replaceChildren();
+    let heading;
     for (const item of options) {
       const name = displayName(item, label(item));
       if (!visibleName(name + " " + item.category + " " + item.name).toLowerCase().includes(query)) continue;
+      const title = item.newSuggestion ? "New suggestions" : "Other numbers";
+      if (fresh.length && heading !== title) {
+        add(list, "h3", title, "library-heading");
+        heading = title;
+      }
       const row = add(list, "div", "", "line option");
       const copy = add(row, "div");
-      add(copy, "h3", name);
-      add(copy, "p", item.suggested ? item.rule : (item.hidden ? "Hidden on " : "Move from ") + item.page);
+      if (item.newSuggestion) {
+        const tags = add(copy, "div", "", "tags");
+        add(tags, "span", item.category, "small");
+        const ready = item.check === "Match" && numeric(item.value);
+        add(tags, "span", ready ? "Ready to try" : "Needs setup", ready ? "tag match" : "tag warn");
+      }
+      add(copy, fresh.length ? "h4" : "h3", name);
+      const reason = item.newSuggestion ? item.action : item.rule;
+      add(copy, "p", item.suggested ? reason : (item.hidden ? "Hidden on " : "Move from ") + item.page);
       const verb = item.suggested ? "Add" : item.page === currentPage ? "Show" : "Move here";
       button(row, verb, () => addToPage(item)).setAttribute("aria-label", verb + " " + name);
     }
@@ -763,7 +799,12 @@ function library() {
   }
   if (search) search.oninput = () => display(visibleName(search.value).toLowerCase());
   display("");
-  if (data.items.length < 100) button(add(picker, "div", "", "buttons"), "Create a KPI", customKpi, "quiet");
+  if (data.items.length < 100) button(picker, "Create a KPI", customKpi, "quiet");
+  const updates = add(picker, "details");
+  add(updates, "summary", "How do I get suggestions for new pages?");
+  add(updates, "p", "Ask your assistant to include this check in future work on your app.");
+  chatPrompt(updates, "Check for new KPIs whenever we change a page.");
+  add(updates, "p", "Open the updated copy to see new suggestions. You choose which widgets to add.", "small");
 }
 
 function customKpi() {
@@ -900,11 +941,16 @@ function setup(step = 0) {
   else if (!duplicate) button(actions, "Save setup plan", () => {
     const file = new Blob([JSON.stringify(setupPlan(items), null, 2)], {type:"application/json"});
     download(file, "KPI-setup.json");
-    openPicker("Check your downloads", "Look for KPI-setup.json. Keep it private. Save a copy of your dashboard to keep your edits.");
-    add(picker, "p", "Tell your assistant where you saved the plan. " +
-      (needsHelp ? "Ask for help with the missing choices." : "Ask it to check the first source with you."), "hint");
-    add(picker, "p", "Keep your dashboard private. It includes hidden numbers and notes.", "small");
-    add(picker, "p", "Nothing has been published or connected.", "small");
+    openPicker("Check your downloads", "Look for KPI-setup.json. Keep it private. Nothing has been published or connected.");
+    const help = add(picker, "section", "", "ai-help");
+    add(help, "h3", "Build a live dashboard with AI", "library-heading");
+    add(help, "p", "Tell your assistant where to find the plan. Copy this into chat.");
+    // Use fixed wording. Private names, notes and other file content stay out of the prompt.
+    chatPrompt(help, "Help me build a live dashboard using my current setup. " +
+      "Review my app and KPI-setup.json. " +
+      (needsHelp ? "Ask one question at a time. " : "Help me check one total against my records. ") +
+      "Show me the plan before making changes.");
+    add(picker, "p", "Save a copy to keep your edits. It includes hidden numbers and notes.", "small");
     const done = add(picker, "div", "", "buttons");
     button(done, "Save a copy", () => { picker.close(); save(); }, "primary");
     button(done, "Back to dashboard", () => picker.close());

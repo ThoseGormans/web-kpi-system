@@ -14,6 +14,10 @@ For a formatted citation, select **Cite this repository** on the GitHub project 
 
 The [skill download](../downloads/web-kpi-system.zip) includes the license and citation file. **Save a copy** keeps the license notice in the dashboard. Keep that notice when you share or adapt the dashboard code.
 
-**Check the contents before sharing a dashboard.** A saved file can include hidden numbers, suggestions and notes. Your app, customer records, setup plan and private reports have their own access and sharing rules. For a public demonstration, use a [fictional example](EXAMPLES.md).
+**Check the contents before sharing a dashboard.** A saved file can include hidden numbers, suggestions and notes. After a [dashboard update](MAINTENANCE.md), check new page names and suggestions even if you left them off the dashboard.
+
+Your app, customer records, setup plan and private reports have their own access and sharing rules. For a public demonstration, use a [fictional example](EXAMPLES.md).
+
+If you share an example of [AI-guided setup](LIVE-DASHBOARD.md), replace business names, page labels and source choices with fictional ones. Keep your private review and setup file out of the example.
 
 The skill refers to ASD-STE100 Simplified Technical English. The standard and separately installed tools such as ReportLab have their own terms. [Official STE standard](https://asd-ste100.org/STE_downloads.html)

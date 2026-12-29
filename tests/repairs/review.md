@@ -2,7 +2,9 @@
 
 [Event records](events.csv) · [Saved requests](requests.csv)
 
-Use these notes with the 2 data files to review how build 18 handles repair requests. All records are fictional. All times use Coordinated Universal Time (UTC).
+Use these notes with the 2 data files to review how build 18 handles repair requests. Keep build 18 as the starting point for comparisons with a later form or report.
+
+All records are fictional. All times use Coordinated Universal Time (UTC).
 
 ## Owner note
 

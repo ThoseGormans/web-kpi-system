@@ -11,6 +11,10 @@ Start with **What we found**. Read the **Decision cards** to compare your choice
 - **Who and when** · Public catalog · August 4, 2026 · Coordinated Universal Time (UTC)
 - **What we examined** · Fictional evidence covers one minute of edge replies (E1), a controlled trace (E2), and the operator's settings (E3).
 
+**Continual KPI monitoring** · Ask your assistant to check for useful numbers each time you work together on a page. You can also say **Update my dashboard**. Open the dashboard page you want. Under **Add KPI → New suggestions**, select **Add** to place a widget. Your other widgets stay in place.
+
+**Optional live dashboard** · Ask “Help me build a live dashboard using my current setup.” The AI assistant reviews the setup you allow it to see and suggests a private plan. You choose what to connect. Ask **Check my dashboard** to compare the refreshed numbers with your records.
+
 ## Task checks (1)
 
 ### T1 · Open the public catalog

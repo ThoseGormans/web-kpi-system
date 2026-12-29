@@ -43,6 +43,8 @@ If a gap changes the definition, return that rule to Discover. If a source canno
 
 ## Implement and prove the path
 
+When [maintenance](phase-7.md) finds a new outcome, first check whether an approved source already records it. For a refund wait time, confirm that both approval and full payment have reliable times. A count of refunds alone cannot establish a duration.
+
 1. Reuse the approved project stack. Record the smallest allowed event after the outcome commits. Prefer a stable operation key, outcome, event time, received time and permitted scope. Add a scoped account key only when needed. Exclude secrets, free text, payloads and personal details.
 2. Make retries safe with a unique key per scope and operation. Keep failed attempts separate. Reconcile late events using the approved event clock. For a summary replace the affected period atomically by scope, rule version, interval and permitted dimensions. Never increment it again on a rerun.
 3. Read half-open periods from start inclusive to end exclusive in the approved time zone. Store unambiguous instants. Recompute rates from totals and unique counts from eligible keys. Publish only complete windows. Keep prior versions separate.

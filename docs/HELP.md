@@ -11,8 +11,9 @@
 | Choose several numbers at once | [Compare the starter sets](BEGINNERS-GUIDE.md#choose-a-set) |
 | Pick up where I left off | [Continue a review](#how-can-i-pause-or-check-progress) |
 | Change what I see | [Add a number](#how-do-i-add-a-number) · [Restore a chart](#why-is-my-chart-missing) |
+| Review an app change | [Check a new page](#what-if-we-added-a-page) · [Check future changes](#can-i-turn-page-checks-on-or-off) |
 | Keep my changes | [Save the right file](#which-file-should-i-keep) · [Find a missing edit](#why-did-my-dashboard-edits-disappear) |
-| Use my records | [Connect a number](DASHBOARD.md#set-up-your-dashboard) · [Check a missing result](#why-is-one-number-missing) |
+| Use my records | [Build a live dashboard with AI](LIVE-DASHBOARD.md) · [Check a missing result](#why-is-one-number-missing) |
 | Understand a difference | [Compare two totals](#why-do-the-website-and-app-show-different-totals) |
 
 ## What should I measure first?
@@ -44,6 +45,8 @@ A question you set aside counts as reviewed. Even at 100%, you can say **“Show
 ## Can I continue an older review?
 
 Point to your private review folder or share the saved summary. The assistant checks what changed and keeps choices that still apply.
+
+If there’s no earlier record of your app’s pages, the assistant can check what you have now. Tell it which changes you know about. Keep the new review for next time.
 
 <a id="where-are-my-phase-1-findings"></a>
 
@@ -83,6 +86,28 @@ In your sample, open the page you want. Select **Add KPI**. Choose a suggestion 
 
 Select **Save a copy** before closing the sample. The assistant checks any new counting rule with you before it becomes part of the live dashboard. [See how to change the layout](DASHBOARD.md#make-the-sample-yours).
 
+## What if we added a page?
+
+Tell the assistant **“Update my dashboard. We added a Returns page.”**
+
+Open the page you want in the updated sample. Select **Add KPI**. Under **New suggestions**, select **Add** to place a widget on that page. [Try the store example](MAINTENANCE.md#try-a-suggestion).
+
+If the app lost a page or a report changed, the assistant flags numbers that need a check. You decide whether to remove a card.
+
+## Can I turn page checks on or off?
+
+Say **“Check for new KPIs whenever we change a page.”** Your assistant saves this choice with your private review when it can. It checks changes during work with Web KPI System. It does not watch the project between sessions.
+
+To stop, say **“Stop checking my page changes.”** If you also approved a reminder in the project instructions, ask to remove it. [How continual monitoring works](MAINTENANCE.md#check-every-page-change)
+
+## Why are there no new suggestions?
+
+A new page may use a number you already track. The assistant also leaves out ideas you skipped or saved for later and numbers you may not see.
+
+Open the latest copy. Ask **“What did you find on the new page?”** You can also ask to see saved ideas.
+
+**Refresh** gets current totals on a connected dashboard. To look for new numbers, ask the assistant to [review changes to the app](MAINTENANCE.md).
+
 ## Where did a card go?
 
 Open the page where you last saw it. Clear **Only show numbers to check** if that box is checked.
@@ -97,7 +122,7 @@ On a live dashboard, ask the assistant to check the page and your access. A numb
 
 In **Set up live data**, select **I’m not sure** for the source. If you don’t know where the dashboard should run, select **Help me decide**. You can save a draft with those questions open.
 
-Tell the assistant **“I usually check this number on the Orders page.”** It can look for the records in the part of the project you let it read.
+Tell the assistant **“I usually check this number on the Orders page.”** It can look for the records in the part of the project you let it read. You can [ask AI to plan a live dashboard](LIVE-DASHBOARD.md) or keep using the sample.
 
 ## Which file should I keep?
 

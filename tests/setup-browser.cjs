@@ -53,6 +53,10 @@ async function run() {
     await click('Review plan');
     const [download] = await Promise.all([page.waitForEvent('download'), click('Save setup plan')]);
     assert.equal(download.suggestedFilename(), 'KPI-setup.json');
+    const help = page.getByRole('dialog');
+    assert.match(await help.innerText(), /Nothing has been published or connected/);
+    assert.match(await help.innerText(), /using my current setup/);
+    assert.doesNotMatch(await help.innerText(), /987654|Offline-only reminder|Missing request|Support/);
     const plan = await readFile(await download.path(), 'utf8');
     assert.doesNotMatch(plan, /987654|Offline-only reminder/);
 

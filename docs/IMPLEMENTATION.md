@@ -16,7 +16,9 @@ For example, two of three items have a photo in a [fictional household inventory
 
 ## What you do
 
-Open [your sample](DASHBOARD.md#make-the-sample-yours). Select **Save a copy** to keep your layout. Then select **Set up live data**.
+Open [your sample](DASHBOARD.md#make-the-sample-yours). Select **Save a copy** to keep your layout. You can stop here.
+
+When you want current numbers, [ask AI to suggest a plan](LIVE-DASHBOARD.md) using your app, usual sign-in and reports. To fill in the plan yourself, select **Set up live data**.
 
 | Setup question | An easy starting point |
 | --- | --- |
@@ -28,7 +30,7 @@ Open [your sample](DASHBOARD.md#make-the-sample-yours). Select **Save a copy** t
 For example, the dashboard can run on Vercel while orders come from Azure and errors come from activity logs. If you’re unsure, name the report you usually check. You can answer the same questions in chat.
 
 1. Select **Review plan**. Open **Check each number** and review the source beside each one.
-2. Select **Save setup plan**. Tell the assistant where you saved the private `KPI-setup.json` file.
+2. Select **Save setup plan**. Copy the request under **Build a live dashboard with AI** into chat. Tell the assistant where you saved the private `KPI-setup.json` file.
 3. Review any open questions and the access needed. Approve each change you want.
 4. If you need to sign in, use your regular sign-in screen. Keep passwords and access codes out of chat.
 
@@ -48,6 +50,14 @@ After you authorize the connection, check one total together.
 For example, if the store’s payment report arrives late, the dashboard should flag that delay. A booking count from separate, complete records can still update.
 
 **50% verified (1 of 2)** means one number passed its checks. The assistant identifies the other number and explains what’s missing. You decide separately whether to publish the tested changes.
+
+## When the records change
+
+> Update my dashboard. We changed where we save refunds.
+
+The assistant checks which numbers use those records. At Birch Paper, that includes both **Item refunds** and **Net sales**. An independent count of **Paid orders** can keep its earlier check if the evidence still applies.
+
+**100% reviewed** means the assistant finished looking at the change. Before relying on the affected totals, [check each one after a refresh](DASHBOARD.md#check-the-connection). You can also [try new suggestions](MAINTENANCE.md#try-a-suggestion) in the sample or [include this review in future page work](MAINTENANCE.md#check-every-page-change).
 
 <a id="what-does-the-helper-need"></a>
 

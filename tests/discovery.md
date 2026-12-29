@@ -11,6 +11,7 @@ Choose the case closest to the decision you want to check. Only the text in the 
 | What the owner has authorized | [D · Untrusted text](#case-d), [E · Keep a label](#case-e), [F · Public research](#case-f) |
 | Reliability and application health | [K · Search](#search), [M · Alerts](#alerts), [N · Serious errors](#errors) |
 | Group selection and saved choices | [Starter selection and resume](#starter-selection-and-resume) |
+| A new page using existing records | [Repeat a review](#repeat-a-review) |
 
 ## Run each case
 
@@ -254,3 +255,15 @@ After the baseline, request Phase 2. Review one search rule before the related r
 2. Reply **Essential plus successful sign-ins**. Expect a shared period and audience. Check that omitted choices stay available outside the set and the assistant records no invented declines.
 3. Say **Pause** after defining one selected rule. Keep the permitted chat summary. Give it to a new session and ask to continue. Check the selected set, completed rule, known gaps and first unfinished task. Request individual review of another KPI. Confirm that earlier choices remain intact.
 4. Ask for a draft storage comparison. Expect the assistant to consider reading existing bookings from the database and ask whether to keep sign-in summaries. A weekly count of distinct accounts requires more than daily distinct totals. Verify that the draft grants no permission to retain data, change the app or release anything.
+
+## Repeat a review
+
+Use the saved choices from the booking example. Continue in the same session or supply the permitted summary.
+
+> Update my dashboard. Our new Calendar page shows those same confirmed bookings. It also lets members request a place on a waiting list.
+>
+> We save the request but have no record of who got a place. I need to decide whether to add another class. Use only these notes.
+
+Check for 1 confirmed bookings rule. A count of waiting list requests can show demand. A count of members still waiting needs more evidence.
+
+Verify that access and unresolved choices remain unchanged. Run the [full maintenance case](review.md#check-phase-7) separately with a saved inventory.

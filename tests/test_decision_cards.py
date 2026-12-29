@@ -304,6 +304,15 @@ class DecisionCardTests(unittest.TestCase):
             self.assertTrue(all("Owner approval pending" not in page for page in pages))
             contents = register.read_text(encoding="utf-8")
             self.assertIn("Your tracking list", contents)
+            for artifact in (pages[0], contents):
+                self.assertIn("Update my dashboard", artifact)
+                self.assertIn("Add KPI", artifact)
+                self.assertIn("New suggestions", artifact)
+                self.assertIn("widget", artifact)
+                self.assertIn("Optional", artifact)
+                self.assertIn("live dashboard", artifact)
+            self.assertNotIn("Update my dashboard", " ".join(pages[1:]))
+            self.assertIn("Check my dashboard", contents)
             self.assertIn("owner authorized these local edits", contents)
             self.assertNotIn("Phase 1 stays open", contents)
             for card in self.data["decisionCards"]:

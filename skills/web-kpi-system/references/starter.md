@@ -73,6 +73,8 @@ For a web and iOS app, distinguish a local save from server confirmation. Count 
 
 ## Resume without repeating the interview
 
+When the app gains a page, use [maintenance](phase-7.md) to extend the current set. Reuse the earlier selection. Offer new measures separately and preserve any decisions to skip or wait.
+
 On pause, follow the [private checkpoint procedure](progress.md#automatic-checkpoints). Keep the details in the private register or existing private STATUS.md outside Git. Record the exact sets shown, the owner's reply, and the current phase, app, audience and evidence revision. For each selected KPI, save its card ID, KPI ID, rule version, settled definition, period, time zone, source and known gaps. Record exclusions, pending choices and the next unfinished task. Keep the checkpoint limited to aliases and progress. Then wait for the owner to resume.
 
 On resume, read the saved state and recheck evidence and access. Confirm the selected set and continue at the next unfinished task. If definitions are complete, continue with the report or its pending approval. Reopen only choices affected by a change. Give a changed rule a new version and keep earlier results with the original version.

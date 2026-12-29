@@ -30,3 +30,11 @@ python -B tests/test_cedar.py
 ```
 
 The checks cover the original records, weekly cutoffs, retries, the 24-hour window, incomplete data, exact 0% and 100% results and owner access. This example reads the source on each visit. The owner can choose whether to keep weekly summaries for a longer history.
+
+## If the booking form starts recording attempts
+
+Ask **“Update my dashboard. Can we calculate the booking completion rate now?”**
+
+[Review the change](MAINTENANCE.md) against B2. Check that each start can be matched to a confirmation and that the full 24 hours have passed. Keep earlier weeks with missing starts **Unknown**.
+
+If the completion rate already has a widget, check that one first. A new way to collect the same number does not need a second card.

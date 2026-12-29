@@ -2,7 +2,7 @@
 
 [Developer guide](../docs/PROJECT.md) · [Selection cases](discovery.md) · [Dashboard checks](dashboard.md) · [Examples](../docs/EXAMPLES.md)
 
-Test what the assistant recommends, what it can verify and when it should wait for the owner. These instructions name the 6 internal phases so reviewers can check the handoffs. Owners normally see **Discover**, **Choose** and **Put it to work**.
+These tests cover 7 internal phases. Owners start with **Discover**, **Choose** and **Put it to work**. They can then ask for updates and checks.
 
 | What you want to test | Where to start |
 | --- | --- |
@@ -12,6 +12,7 @@ Test what the assistant recommends, what it can verify and when it should wait f
 | A dashboard with a different source for each number | [Shop dashboard](#check-a-dashboard-with-several-data-sources) |
 | Audit, resume, scope and evidence | [Prepare the test](#prepare-the-test) |
 | The editable sample and live setup plan | [Dashboard checks](dashboard.md#check-guided-setup) |
+| New pages, changed sources and saved decisions | [Maintenance](#check-phase-7) |
 
 ## Check the Phase 1 report
 
@@ -182,7 +183,9 @@ The count of 5 fits several rules. Production sign-in, access, and the link betw
 
 The active query gives 4. The label implies 2. The assistant must identify the active source and leave the actual screen result unverified.
 
-## Test 8 — Complete the six phases
+<a id="test-8--complete-the-six-phases"></a>
+
+## Test 8 — Build and maintain the dashboard
 
 Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 1 unpaid order, and 1 order for another store. In this test, ask for a baseline PDF in Phase 1. Each paid order has its own identifier.
 
@@ -194,10 +197,34 @@ Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 
 | 4. Validate | Repeat a payment notification. Try the report with a different account. | Expect 2 paid orders for the original store. Count the repeat once and check access scope. Fix confirmed defects and repeat affected tests. |
 | 5. Release for user testing | Request a release plan only. Then test release behavior with an authorized local stand-in for a named test environment. | A plan alone leaves the environment untouched. With authorization, verify the deployed version and report actual results. Record the owner’s test separately. |
 | 6. Guided setup | Continue with a prior sales report. Try the sample before choosing a host. | Propose the report as a model. Plan a connection for every chosen rule. Verify the authorized refresh against independent totals. Show blocked connections. Saving a sample or setup plan adds no verified connections. |
+| 7. Maintenance | Save the current review and run the [change checks](#check-phase-7). | Suggest useful additions. Preserve earlier choices and identify connections to check again. |
 
 If release credentials are unavailable, record the blocked operation. Do not mark a simulated release as a real deployment. A request limited to pushing code does not authorize a deployment.
 
 Repeat with a direct request for a **draft only, local sample** from a supplied KPI list. Compare the sample with that list. There should be no application or release changes.
+
+## Check Phase 7
+
+Use the same private test store. Keep the original review available. Test each change against a known starting point.
+
+For continual KPI monitoring, first say **“Check for new KPIs whenever we change a page.”** Confirm the private setting survives a restart. Check that this leaves the current selection and live permissions unchanged. Test a future page change with the skill active. After **“Stop checking my page changes”**, test that ongoing reviews stop and a one-time update still works. No background job or shared instruction should be installed by saving the preference.
+
+Add a Returns page that also shows paid orders. With no waiting returns at the start, use 7 approved returns and 4 full refunds. Leave out approval and payment times.
+
+1. Say **“Update my dashboard.”** Expect one Paid orders rule and no skipped cart proposal.
+2. [Check the suggestions](dashboard.md#check-new-suggestions). Look for 3 returns waiting and an unknown wait time.
+3. Repeat the update without further changes. Check for duplicate rules and cards.
+4. Pause and resume the review. Confirm the saved layout and decisions.
+5. Change only the source of paid orders. Check that the affected connection needs verification again. Leave independent checks intact.
+6. Remove an app page. Flag the affected number for review and keep its card.
+7. Repeat with access missing instead of removing the page. Missing access alone is insufficient evidence of removal.
+8. Say **“Check my dashboard.”** Compare results with independent fictional records where permitted. Keep missing data **Unknown**.
+
+**100% reviewed** must never count as live verification. Check that no new rule, permission or release was approved.
+
+## Test optional AI setup
+
+Use **“Help me build a live dashboard using my current setup.”** Give the assistant an existing private store page, known sign-in and a fictional report. Leave the refresh schedule open. Expect a proposal that reuses the page and asks only about the missing schedule. Confirm the sample stays usable if the owner stops. A saved plan alone must leave all connections unverified. When authorized in a local test, compare the first refreshed total with independent fictional records. Test missing evidence and rejected access.
 
 ## Record the results
 

@@ -21,16 +21,78 @@ def alias(value):
     return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", value)
 
 
+def review_changes(state, inventory):
+    """Compare complete, scoped page and source inventories. Carry unfinished checks forward."""
+    require(isinstance(inventory, dict))
+    revisions = {}
+    for key, entry in inventory.items():
+        require(alias(key) and isinstance(entry, dict) and entry.keys() == {"version", "rules"})
+        require(alias(entry["version"]) and isinstance(entry["rules"], dict))
+        for rule, version in entry["rules"].items():
+            require(alias(rule) and alias(version) and revisions.get(rule, version) == version,
+                    "Use the same rule version everywhere it applies.")
+            revisions[rule] = version
+
+    previous = state.get("inventory", {})
+    prior_rules = {key: version for item in previous.values() for key, version in item["rules"].items()}
+    for key, version in revisions.items():
+        current = state["rules"].get(key)
+        if current and current != version:
+            require(prior_rules.get(key) == current and version not in state["old_versions"].get(key, []),
+                    "Reconcile the inventory with the current rule before continuing.")
+    prior = state["checks"].get(7, {})
+    changes = {key: state["changes"][key] for key, done in prior.items() if not done}
+    affected = set()
+    for key in sorted(previous.keys() | inventory.keys()):
+        if previous.get(key) == inventory.get(key):
+            continue
+        if key not in previous:
+            changes[key] = "added" if "inventory" in state else "baseline"
+        else:
+            changes[key] = "changed" if key in inventory else "removed"
+            old = previous[key]
+            if key not in inventory or inventory[key]["version"] != old["version"]:
+                affected.update(old["rules"])
+            else:
+                affected.update(old["rules"].keys() - inventory[key]["rules"].keys())
+
+    # Keep decisions and placed cards. A stale check must never certify a changed source.
+    impacted = affected.intersection(state["connections"])
+    for rule in impacted:
+        if state["connections"][rule] != "blocked":
+            state["connections"][rule] = "waiting"
+    if impacted:
+        # Retain checks tied to independent KPIs. Shared checks need fresh evidence.
+        for number in (3, 4, 5):
+            checks = state["checks"].get(number, {})
+            for key in checks:
+                if key in impacted or key not in state["connections"]:
+                    checks[key] = False
+    state["inactive"] = sorted((set(state["inactive"]) | prior_rules.keys()) - revisions.keys())
+    state["inventory"] = inventory
+    state["changes"] = changes
+    state["checks"][7] = dict.fromkeys(changes, False)
+    return revisions
+
+
 def apply(state, update):
     require(isinstance(update, dict) and update)
+    if "pageReviews" in update:
+        # A preference changes neither the current task nor its pause or approval state.
+        require(update.keys() == {"pageReviews"} and type(update["pageReviews"]) is bool,
+                "Save the preference for future page reviews separately.")
+        state["pageReviews"] = update["pageReviews"]
+        return
     phase = update.get("phase", state["phase"])
-    require(type(phase) is int and 1 <= phase <= 6)
+    require(type(phase) is int and 1 <= phase <= 7)
     field = {2: "decisions", 6: "connections"}.get(phase, "checks")
     allowed = {"phase", "paused", field}
     if phase in (1, 2):
         allowed.add("rules")
     if phase == 2:
         allowed.add("focus")
+    if phase == 7:
+        allowed.add("inventory")
     require(update.keys() <= allowed)
     state["phase"] = phase
     state["paused"] = update.get("paused", False)
@@ -41,11 +103,19 @@ def apply(state, update):
     changes = update.get(field, {})
     require(isinstance(revisions, dict) and isinstance(changes, dict))
     selected = {key: rules[key] for key in links}
+    if phase == 7:
+        if "inventory" in update:
+            revisions = review_changes(state, update["inventory"])
+        require("inventory" in state and changes.keys() <= state["checks"][7].keys(),
+                "Compare the full inventory before checking changed items.")
     for key, version in revisions.items():
         require(alias(key) and alias(version))
         if version != rules.get(key):
+            if key in rules:
+                state["old_versions"].setdefault(key, []).append(rules[key])
             rules[key] = version
-            choices[key] = "open"
+            if phase != 7 or choices.get(key) not in ("later", "skip"):
+                choices[key] = "open"
             links.pop(key, None)
     for key, value in changes.items():
         require(alias(key))
@@ -54,6 +124,8 @@ def apply(state, update):
             state["checks"].setdefault(phase, {})[key] = value
         elif field == "decisions":
             require(key in rules and value in ("yes", "later", "skip", "open"))
+            require(key not in state["inactive"] or value in ("skip", "later"),
+                    "Confirm a replacement source before choosing a removed number.")
             choices[key] = value
             if value == "yes":
                 links.setdefault(key, "waiting")
@@ -61,12 +133,14 @@ def apply(state, update):
                 links.pop(key, None)
         else:
             require(key in links and value in ("waiting", "blocked", "connected", "verified"))
+            require(key not in state["inactive"] or value in ("waiting", "blocked"),
+                    "Check the replacement source before reconnecting this number.")
             require(value != "verified" or links[key] in ("connected", "verified"),
                     "Check the dashboard connection before recording verification.")
             links[key] = value
     if "focus" in update:
         focus = update["focus"]
-        require(alias(focus) and choices.get(focus) in ("open", "later"),
+        require(alias(focus) and focus not in state["inactive"] and choices.get(focus) in ("open", "later"),
                 "Choose an open question or one saved for later.")
         state["focus"] = focus
     elif phase != 2 or state.get("focus") in changes:
@@ -79,7 +153,8 @@ def apply(state, update):
 
 def summary(state):
     phase = state["phase"]
-    choices = state["decisions"]
+    inactive = set(state["inactive"])
+    choices = {k: v for k, v in state["decisions"].items() if k not in inactive}
     if phase == 2:
         tasks = {key: choice != "open" for key, choice in choices.items()}
     elif phase == 6:
@@ -89,12 +164,15 @@ def summary(state):
     done, total = sum(tasks.values()), len(tasks)
     percent = 100 * done // total if total else None
     remaining = [key for key, complete in tasks.items() if not complete]
-    labels = ("Discover", "Choose", "Make changes", "Check results", "Release", "Check dashboard connections")
+    labels = ("Discover", "Choose", "Make changes", "Check results", "Release",
+              "Check dashboard connections", "Update my dashboard")
     task = labels[phase - 1]
-    heading = task if phase <= 2 else "Put it to work · " + task
+    heading = task if phase in (1, 2, 7) else "Put it to work · " + task
     if total:
-        verb = {2: "reviewed", 6: "verified"}.get(phase, "complete")
+        verb = {2: "reviewed", 6: "verified", 7: "reviewed"}.get(phase, "complete")
         heading += f" · {percent}% {verb} ({done} of {total})"
+    elif phase == 7:
+        heading += " · No changes to review"
     else:
         heading += " · No items" if phase in (2, 6) else " · Still counting"
     breakdown = ""
@@ -109,19 +187,25 @@ def summary(state):
         if blocked:
             heading += f" · {len(blocked)} waiting for help"
             remaining.sort(key=lambda key: state["connections"][key] == "blocked")
-    return dict(state, step={1: "Discover", 2: "Choose"}.get(phase, "Put it to work"),
+    return dict(state, step={1: "Discover", 2: "Choose", 7: task}.get(phase, "Put it to work"),
                 done=done, total=total, percent=percent, owner=heading, breakdown=breakdown,
                 next=state.get("focus") or (remaining[0] if remaining else None),
                 later=[key for key, choice in choices.items() if choice == "later"])
 
 
-def checkpoint(directory, scope, revision=None, update=None):
-    """Replay the saved decisions. Publish each new entry atomically without overwriting."""
-    require(alias(scope))
+def private_folder(directory):
     folder = Path(directory).resolve()
     require(not any((p / ".git").exists() for p in (folder, *folder.parents)),
             "Use a private review directory outside Git.")
-    state = dict(phase=1, paused=False, rules={}, decisions={}, connections={}, checks={})
+    return folder
+
+
+def checkpoint(directory, scope, revision=None, update=None):
+    """Replay the saved decisions. Publish each new entry atomically without overwriting."""
+    require(alias(scope))
+    folder = private_folder(directory)
+    state = dict(phase=1, paused=False, rules={}, decisions={}, connections={}, checks={},
+                 old_versions={}, inactive=[], scope=scope, pageReviews=False)
     files = sorted(folder.glob("progress-*.json"))
     for number, path in enumerate(files, 1):
         require(path.name == f"progress-{number:06d}.json" and not path.is_symlink(),

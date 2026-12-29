@@ -12,6 +12,8 @@ Record the reply against the listed IDs and versions. A selection starts definit
 
 ## Review one KPI
 
+For [maintenance suggestions](phase-7.md#update-the-sample), review only the rule the owner wants to use. Trying a card changes its position in the sample. Confirm the definition separately before changing collection or connecting it.
+
 Use **Choose** and show the [current percentage](progress.md). Accept ordinary replies such as “Let's review them.” Never require a phase name. Start with the most useful decision. One fictional example follows.
 
 > **Choose · 0% reviewed (0 of 2)**

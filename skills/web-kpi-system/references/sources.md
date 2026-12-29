@@ -36,6 +36,8 @@ When the project uses this API, check the existing authorized server read, docum
 
 ## Carry the findings through phases 2 to 6
 
+For [later updates](phase-7.md#find-what-changed), keep a stable alias for each source and list the rules that depend on it. A changed report filter, job schedule or timestamp can affect several pages. Check each affected result against its own reporting period.
+
 In Phase 2, take the proposed source and rule from the baseline for the KPI under review. Record the owner's decision. In Phase 3, use the approved rule and permitted source for the authorized change. Update the working plan when new evidence changes feasibility. A query, passing fixture, or stored output alone cannot confirm the live KPI. Use the [verification procedure](investigation.md#check-a-kpi).
 
 The dashboard source file uses these separate schema labels. Preserve them when reading older files. Trace each chosen measure during [guided setup](phase-6.md).

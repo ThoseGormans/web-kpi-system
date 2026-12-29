@@ -18,15 +18,15 @@ After you [install the skill](INSTALL.md), open your project or start a new chat
 
 **Codex**
 
-> Use $web-kpi-system for a full review. Make a sample dashboard. Then help me connect my numbers.
+> Use $web-kpi-system. Build my dashboard. Start with a sample.
 
 **Claude Code**
 
-> /web-kpi-system Give me a full review. Make a sample dashboard. Then help me connect my numbers.
+> /web-kpi-system Build my dashboard. Start with a sample.
 
 **Claude in a browser**
 
-> Use Web KPI System. Help me choose what to track from these notes. Make a sample dashboard and guide me through setup.
+> Use Web KPI System. Help me choose what to track from these notes. Make a sample dashboard.
 
 Use only notes and reports you may share. Keep customer details and passwords out of chat.
 
@@ -39,7 +39,7 @@ Use only notes and reports you may share. Keep customer details and passwords ou
 | Reuse a report | “Can we use the layout of my weekly sales report for the dashboard?” |
 | Get a short report | “Use only the files on my computer. Give me a summary and stop.” |
 
-A full review has three steps. You can pause after any one.
+Your first review has three steps. You can pause after any one.
 
 <a id="read-your-phase-1-findings"></a>
 
@@ -111,7 +111,7 @@ Once you choose a number, the assistant can make a working sample. You can try t
 
 1. Open `examples/store.html`. Select **Add page**.
 2. Name the page **Checkout**. Select **Create page**.
-3. Select **Add KPI**. Find **Unpaid checkouts** and select **Add**.
+3. Select **Add KPI**. Under **Other numbers**, find **Unpaid checkouts** and select **Add**.
 4. Look for **60 checkouts** in June. Of the 150 checkouts that started, 90 led to payment.
 5. Select **Save a copy** and open the downloaded file. Select **Checkout** to see the new card again.
 
@@ -121,7 +121,11 @@ Your sample uses fictional data. The assistant confirms any new rules with you b
 
 ## Put it to work
 
-When your own sample looks right, select **Set up live data**. Choose where to open it, who can see it, when it should update and which records to use.
+You can keep your sample offline. To use your own numbers, [ask AI to guide you](LIVE-DASHBOARD.md).
+
+> Help me build a live dashboard using my current setup.
+
+The assistant checks what you already use. If you prefer to choose settings yourself, select **Set up live data**. Choose where to open it, who can see it, when it should update and which records to use.
 
 Unsure where a number comes from? Tell the assistant which report you usually check. It asks one question at a time.
 
@@ -136,6 +140,14 @@ Back at the fictional bookstore, the assistant can check one of two connections.
 > Paid orders match your Orders page. Which report should I check for orders left to ship?
 
 [Follow the setup steps](DASHBOARD.md#set-up-your-dashboard) · [Check a connection](IMPLEMENTATION.md) · [Keep a private copy](DASHBOARD.md#edit-and-save-a-copy)
+
+## After your first dashboard
+
+**“Check for new KPIs whenever we change a page.”** Ask once to [include a check in future page work](MAINTENANCE.md#check-every-page-change). Your existing cards stay in place.
+
+**“Update my dashboard. We added a Returns page.”** For a single update, open the page you want in the updated sample. Select **Add KPI → New suggestions** and then **Add** beside a number. [Try the Returns widget](MAINTENANCE.md#try-a-suggestion).
+
+**“Check my dashboard. Are the order totals right?”** The assistant compares the totals with the records it can read. It explains what matches and what it still needs.
 
 ## Stop and resume
 

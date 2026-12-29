@@ -25,6 +25,8 @@ If part of the app or its code is unavailable, name it and label affected findin
 
 For a new guided review, prepare the [starter sets](starter.md#choose-the-starter-set) from this baseline. For an individual review, prepare [one recommendation at a time](review.md#review-one-kpi). Give both paths the same evidence, definition and report checks.
 
+Keep the page or action alias, evidence version and related KPI IDs in the private register. This lets [maintenance](phase-7.md#save-the-starting-point) find changes later without repeating the full review.
+
 ## Prepare the report
 
 Use **Discover** in the owner's copy. [Track progress](progress.md#what-the-owner-sees) by counting the agreed scope, journey, evidence and summary checks. Split large checks into named tasks. Record missing access explicitly. Completing the discovery of a gap does not verify the number.

@@ -8,6 +8,7 @@ Choose the export that fits the owner's request and the [recorded decisions](rev
 | Review with open or deferred choices | Use the [compact register](register.md) and its usual export. Keep undecided rules open. |
 | Detailed package after Phase 2 | Use this builder when each offered KPI has an approved definition or an explicit decline. |
 | Copy of an archived report | Reproduce the original format using the archived inputs. |
+| [Maintenance findings](phase-7.md) | On request, export a dated update with the changes, new proposals and open checks. Preserve the prior report and its decisions. |
 
 Never turn a deferral, an unanswered card or a missing feature into an owner decline.
 

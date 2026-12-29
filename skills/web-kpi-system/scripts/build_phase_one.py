@@ -1,4 +1,4 @@
-"""Build the private Phase 1 PDF and its matching KPI register."""
+"""Export a detailed KPI review, or reproduce an archived Phase 1 package."""
 
 import io
 import ipaddress
@@ -155,7 +155,7 @@ def page_layout(pdf, data, title, groups, subtitle):
     return header, top, sections, min(32, free / count)
 
 
-def draw_page(pdf, data, title, groups, number, total, subtitle=""):
+def draw_page(pdf, data, title, groups, number, total, subtitle="", *, phase_two=False):
     def text(x, y, value, font=BOLD, size=11, color=TEAL):
         pdf.setFont(font, size)
         pdf.setFillColor(color)
@@ -165,7 +165,8 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
         pdf.setStrokeColor(LINE)
         pdf.line(x1, y1, x2, y2)
 
-    text(LEFT, 748, "Phase 1    /    Key performance indicators (KPIs)")
+    phase = "Your choices" if phase_two else "Phase 1"
+    text(LEFT, 748, f"{phase}    /    Key performance indicators (KPIs)")
     pdf.drawRightString(RIGHT, 748, "Private   /   Fictional example" if data["fictional"] else "Private")
     line(LEFT, 736, RIGHT, 736)
 
@@ -209,7 +210,7 @@ def draw_page(pdf, data, title, groups, number, total, subtitle=""):
     line(LEFT, 52, RIGHT, 52)
     footer = "Web KPI System    /    Version " + data["version"]
     if "decisionCards" in data:
-        footer += "    /    Owner approval pending"
+        footer += "    /    See decision log" if phase_two else "    /    Owner approval pending"
     text(LEFT, 34, footer, REGULAR, 10, MUTED)
     pdf.drawRightString(RIGHT, 34, f"Page {number} of {total}")
     pdf.showPage()
@@ -505,10 +506,12 @@ def decision_sheets(data, choices, metrics):
     return sheets
 
 
-def report_sheets(data, metrics=None):
+def report_sheets(data, metrics=None, *, phase_two=False):
     """Validate the input and return the ordered content without creating a document."""
 
     with_cards = isinstance(data, dict) and "decisionCards" in data
+    if phase_two and not with_cards:
+        raise Invalid("A Phase 2 export needs the reviewed decision cards.")
     final_format = isinstance(data, dict) and "excluded" in data
     has_recommendations = isinstance(data, dict) and ("recommendations" in data or "appType" in data or final_format)
     text_fields = ("project", "version", *CONTEXT)
@@ -550,9 +553,12 @@ def report_sheets(data, metrics=None):
     for task in data["tasks"]:
         check_fields(task, ("title", *TRAIL, *FINDINGS))
         groups = (("", data, CONTEXT), ("What happened", task, TRAIL), ("What we know", task, FINDINGS))
-        choices = f"Selected for definition: {len(recommendations)}    /    Excluded: {len(excluded)}" if final_format else ""
-        if "starterSet" in data:
-            choices = data["starterSet"] + "    /    " + choices
+        choices = ""
+        if final_format:
+            label = "Reviewed definitions" if phase_two else "Selected for definition"
+            choices = f"{label}: {len(recommendations)}    /    Excluded: {len(excluded)}"
+            if "starterSet" in data:
+                choices = data["starterSet"] + "    /    " + choices
         sheets.append((task["title"], groups, choices))
     identifiers = set()
     for priority, kpi in enumerate(recommendations, 1):
@@ -606,16 +612,16 @@ def report_sheets(data, metrics=None):
     return sheets
 
 
-def render(data):
+def render(data, *, phase_two=False):
     from reportlab.pdfgen.canvas import Canvas
 
     output = io.BytesIO()
     pdf = Canvas(output, pagesize=(612, 792), invariant=1, pageCompression=1)
-    sheets = report_sheets(data, metrics=pdf)
-    pdf.setTitle("Web KPI System - Phase 1")
+    sheets = report_sheets(data, metrics=pdf, phase_two=phase_two)
+    pdf.setTitle("Web KPI System - Your choices" if phase_two else "Web KPI System - Phase 1")
     pdf.setAuthor("Web KPI System")
     for number, (title, groups, subtitle) in enumerate(sheets, 1):
-        draw_page(pdf, data, title, groups, number, len(sheets), subtitle)
+        draw_page(pdf, data, title, groups, number, len(sheets), subtitle, phase_two=phase_two)
     pdf.save()
     return output.getvalue()
 
@@ -629,16 +635,20 @@ def markdown_text(value):
     return f"{fence} {value} {fence}"
 
 
-def render_register(data, register_name="KPI-REGISTER.md"):
+def render_register(data, register_name="KPI-REGISTER.md", *, phase_two=False):
     """Return the private register for the same validated input as the current PDF."""
-    report_sheets(data)
+    report_sheets(data, phase_two=phase_two)
     if "decisionCards" not in data:
         raise Invalid("Use the current decision-card input to generate a matching register.")
     version = markdown_text(data["version"])
-    parts = [f"# {markdown_text(data['project'])} · Phase 1 KPI register",
-             f"Private · Report version {version} · Owner approval pending"]
+    approval = "See the decision log for approvals" if phase_two else "Owner approval pending"
+    title = "Your tracking list" if phase_two else "Suggested numbers to track"
+    parts = [f"# {markdown_text(data['project'])} · {title}",
+             f"Private · Report version {version} · {approval}"]
     if data["fictional"]:
-        parts.append("Fictional review. All results and examples are fictional.")
+        parts.append("This example uses fictional records.")
+    parts.append("Start with **What we found**. Read the **Decision cards** to compare your choices. "
+                 "Use **Selected definitions** to check how each number is counted.")
 
     if "starterSet" in data:
         parts.append("Starter set · " + data["starterSet"])
@@ -742,10 +752,16 @@ def render_register(data, register_name="KPI-REGISTER.md"):
                                     "history, and checks. Confirm coverage before reporting values for earlier dates.")
             parts.append("**Draft implementation prompt**")
             reference = markdown_text(f"{card['decisionId']} · {entry['id']} · {entry['title']} · Rule version {entry['version']}")
+            instructions = (
+                "Use the decision log for the approved rule and plan. "
+                "Confirm that the owner authorized these local edits."
+                if phase_two else
+                "Attach the Phase 1 approval recorded in STATUS.md or its project equivalent. "
+                "Attach the Phase 2 decision that permits this local change for this rule and scope."
+            )
             parts.append(
                 f"> Attach {markdown_text(register_name)} for {markdown_text(data['project'])}, report version {version}. "
-                f"Use {reference}. Attach the Phase 1 approval recorded in STATUS.md or its project equivalent. "
-                "Attach the Phase 2 decision that permits this local change for this rule and scope. "
+                f"Use {reference}. {instructions} "
                 "If an attachment or permission is missing, ask for it before editing.\n>\n"
                 f"> Use the selected calculation, source, time zone, and exclusions in that entry. "
                 f"Population: {markdown_text(entry['population'])} Audience: {markdown_text(entry['audience'])} "
@@ -757,14 +773,19 @@ def render_register(data, register_name="KPI-REGISTER.md"):
         card = cards[key]
         entry_title(f"{card['decisionId']} · {key} · {entry['title']}")
         rows(dict(entry, version=card["version"]), {"version": "Rule version", "reason": "Owner chose No"})
-    parts.append(f"Phase 1 stays open. Ask the owner to approve the PDF and register for report version {version}. "
-                 "Get separate permission for app changes, commits, pushes, or deployment.")
+    next_step = ("Plan a dashboard check for each chosen measure. Use the reviewed plan for authorized work." if phase_two else
+                 f"Phase 1 stays open. Ask the owner to approve the PDF and register for report version {version}.")
+    parts.append(f"{next_step} Get separate permission for app changes, commits, pushes, or deployment.")
     return ("\n\n".join(parts) + "\n").encode("utf-8")
 
 
 def main(args):
-    if len(args) not in (2, 3):
-        print("Run python build_phase_one.py INPUT.json NEW.pdf NEW.md. For an archived input, omit NEW.md.")
+    phase_two = args[:1] == ["--phase-2"]
+    if phase_two:
+        args = args[1:]
+    if len(args) not in (2, 3) or (phase_two and len(args) != 3):
+        print("Run python build_phase_one.py --phase-2 INPUT.json NEW.pdf NEW.md for a completed review. "
+              "For an archived report, omit --phase-2 and use its original output format.")
         return 0 if args in (["-h"], ["--help"]) else 2
     try:
         path = Path(args[1])
@@ -780,8 +801,8 @@ def main(args):
                 raise Invalid("Use a file name that ends in .md for the register.")
             if not register.name.isprintable():
                 raise Invalid("Use a printable register file name.")
-            outputs.append((register, render_register(data, register.name)))
-        outputs.append((path, render(data)))
+            outputs.append((register, render_register(data, register.name, phase_two=phase_two)))
+        outputs.append((path, render(data, phase_two=phase_two)))
         write_outputs(outputs)
     except Invalid as error:
         print(error, file=sys.stderr)

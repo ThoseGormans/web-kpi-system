@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-JLOtx9587e+EAm6Q51t2CSx8QgktvVij4Ph8hotGPVg='; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-z0Pckj73Ik+oTGbW/GK204Ky2DX27C9gtruyFXnTrg0='; style-src 'unsafe-inline'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web KPI System</title>
 <!--
@@ -66,13 +66,24 @@ button:hover { background:var(--light) }
 button.primary:hover { background:#103f35 }
 button:disabled { opacity:.55; cursor:default }
 :focus-visible { outline:3px solid #125caa; outline-offset:3px }
-button.link { text-decoration:underline; text-underline-offset:.19em; border:none; font-size:.92rem }
-.context { margin-top:.4rem; display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--muted) }
-.metrics { display:grid; gap:1rem; margin:1.5rem 0; grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr)) }
-.card, .steps, fieldset, dialog { background:white; border:1px solid var(--line); border-radius:.85rem; min-width:0 }
-.card { display:flex; flex-direction:column; gap:1rem; padding:1.25rem }
-.card h2 { margin-top:.3rem; font-size:1.12rem }
-.reading { margin-top:auto; color:var(--green); font-weight:600 }
+button.link { text-decoration:underline; text-underline-offset:.19em; border:none; font-size:.92rem; padding:.3rem 0 .3rem .45rem }
+.context { margin-top:.4rem; display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1.25rem; color:var(--muted) }
+.review-filter { display:flex; align-items:center; gap:.45rem; min-height:2rem; cursor:pointer; color:var(--green) }
+.review-filter input { accent-color:var(--green); margin:0 }
+.metrics { display:grid; gap:1rem; margin:1.25rem 0 .55rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,16.5rem),1fr)) }
+.card, fieldset, dialog { background:white; border:1px solid var(--line); border-radius:.85rem; min-width:0 }
+.card { display:grid; grid-template-rows:auto 1fr auto; gap:.85rem; padding:1.25rem }
+.summary { display:flex; flex-direction:column; gap:.85rem; min-width:0 }
+@supports (grid-template-rows:subgrid) {
+  .metrics:not(.rows) .card { grid-row:span 3; grid-template-rows:subgrid }
+}
+.card h2 { font-size:1.2rem; letter-spacing:-.015em }
+.eyebrow { margin-bottom:.3rem }
+.result { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem }
+.metrics:not(.rows) .summary:has(.chart) .result { display:grid }
+.reading { color:var(--green); font-weight:600 }
+.next { border-top:1px solid var(--line); padding-top:.25rem }
+.next strong { color:var(--green); font-size:.95rem }
 .number { display:inline; font-size:2.45rem; font-weight:700; line-height:1.12; letter-spacing:-.025em; font-variant-numeric:tabular-nums }
 .long { font-size:1.45rem }
 .unit { margin-left:.45rem; font-size:1rem; color:var(--muted) }
@@ -103,24 +114,28 @@ button.link { text-decoration:underline; text-underline-offset:.19em; border:non
 .note { white-space:pre-line; border-left:3px solid #b7cdbb; padding-left:.65rem }
 .rows { grid-template-columns:1fr; gap:.55rem }
 .rows .card { padding:.9rem 1.25rem }
-.steps { margin:.65rem 0 1.1rem; overflow:hidden }
-.step { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) 6rem; gap:.3rem 1rem;
-  align-items:center; padding:.55rem 1.1rem }
-.step+.step { border-top:1px solid var(--line) }
-.step.head { background:var(--light); font-weight:600; color:var(--muted); font-size:.9rem }
-.step b { font-size:.95rem; font-weight:600 }
 .status { border-top:1px solid var(--line); margin:0 var(--pad); padding:1rem 0; color:var(--muted); font-size:.9rem }
 #message { color:var(--green); font-weight:650 }
 dialog { color:var(--ink); padding:1.45rem; width:min(92vw,35rem); max-height:90vh; overflow:auto }
 dialog::backdrop { background:#102b26aa }
 dl div { padding:.65rem 0; border-bottom:1px solid var(--line) }
-dialog button { margin-top:1rem }
+.detail-result { margin:.8rem 0 .3rem; display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .8rem }
+.detail-result strong { color:var(--green); font-size:1.55rem; font-variant-numeric:tabular-nums }
+details { margin-top:.65rem }
+summary { color:var(--green); font-weight:600; cursor:pointer; padding:.5rem 0 }
+details dl { font-size:.94rem }
 .dialog-header { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8rem; align-items:center }
-.dialog-header button { margin:0 }
-fieldset { margin:1.2rem 0; padding:.8rem 1rem 1rem }
-legend, label { font-weight:600 }
-label { display:block; min-width:0 }
-legend { padding:0 .35rem; max-width:100% }
+fieldset { margin:.55rem 0; padding:.65rem 1rem; scroll-margin-bottom:5rem }
+fieldset:has([aria-expanded=true]) { border-color:var(--green); padding-bottom:1rem }
+label { display:block; min-width:0; font-weight:600 }
+.pick { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.8rem; align-items:center }
+.pick label { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,35%);
+  align-items:center; gap:.7rem; min-height:2.65rem; cursor:pointer }
+.pick input { margin:0 }
+.pick .reading { text-align:right; color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums }
+.pick + div { margin-top:.65rem; padding-top:.75rem; border-top:1px solid var(--line) }
+fieldset .buttons { margin-top:.75rem }
+form h2 { margin-top:1.35rem }
 input:not([type=checkbox]), textarea, select {
   display:block; width:100%; margin-top:.25rem; border:1px solid #778e80;
   padding:.55rem .65rem; background:white; border-radius:.42rem; font-weight:400
@@ -132,27 +147,75 @@ textarea { resize:vertical }
 form > .buttons { position:sticky; bottom:0; padding:.5rem 0; background:#f7f9f6 }
 form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 #download:not(:empty) { margin-top:.9rem; background:var(--light); padding:.75rem; border-radius:.55rem }
+.pagebar { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .8rem;
+  margin:.85rem 0 1rem; padding:.45rem 0; border-block:1px solid var(--line) }
+.pages { display:flex; flex-wrap:wrap; min-width:0; gap:.25rem; flex:1 1 auto }
+.pages button, .quiet { background:transparent; border-color:transparent; padding:.45rem .65rem }
+.pages [aria-current], .quiet:hover, .pages button:hover { background:var(--light); color:var(--green) }
+.pages [aria-current] { box-shadow:inset 0 -3px var(--green) }
+.plus::before { content:"+"; font-size:1.15em; line-height:1; margin-right:.35em }
+.wide { grid-column:1/-1 }
+.metrics:not(.rows):has(.wide) { grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)) }
+.setup { margin-top:1.25rem; background:var(--light); padding:1rem; border-radius:.7rem }
+.setup div { flex:1 1 16rem }
+.setup p, .picker p { color:var(--muted) }
+.picker { width:min(94vw,36rem); padding:1.35rem }
+.picker h2 { font-size:1.42rem; letter-spacing:-.025em }
+.picker > p, .picker > label, .picker > .buttons, .picker > .line, .picker > form { margin-top:.9rem }
+.picker form > * + *, .picker form label + label, .picker details > label, .picker details > p { margin-top:.8rem }
+.picker summary + p { margin-bottom:.6rem }
+.card .widget-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:.5rem }
+.widget-heading button { padding:0 .1rem; min-height:1.65rem; font-size:.92rem; color:var(--green) }
+.picker button { max-width:100% }
+.picker form > .buttons { position:static }
+.picker [role=alert]:empty { display:none }
+fieldset textarea { min-height:4rem }
+fieldset .remove { margin-top:.85rem; font-weight:400 }
+.picker .hint { color:var(--green); background:var(--light); padding:.75rem; border-radius:.55rem }
+.option { padding:.85rem 0; border-bottom:1px solid var(--line) }
+.option > div { flex:1 1 13rem; min-width:0 }
+.option h3 { font-size:1.05rem }
+.option p { font-size:.94rem; margin-top:.2rem }
+.picker .buttons { padding-top:.35rem; background:white }
+.picker > .buttons { position:sticky; bottom:-1px; padding:.8rem 0 .25rem; border-top:1px solid var(--line) }
+.picker :is(input, textarea, select, button, summary) { scroll-margin-block:.8rem 6rem }
+.picker progress { margin-top:.5rem; width:100%; height:.55rem; accent-color:var(--green); display:block }
+.picker .danger, .danger { color:#943e29 }
+.picker .plan { display:grid; grid-template-columns:1fr 1fr; gap:.4rem 1rem }
+.plan dd { text-align:right }
+.empty { grid-column:1/-1; padding:1.5rem; text-align:center; border:1px dashed #91ab9a; border-radius:.7rem }
+.empty p { margin:.5rem 0 1rem }
 @media(min-width:50rem) {
-  .rows .card { display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center }
-  .rows .reading { margin:0 }
-  .rows .card:has(.chart) { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr) }
-  .rows .chart { grid-area:1 / 3 / 3 / 4 }
-  .rows .card:has(.chart) .tags { grid-column:1/3 }
-  .rows .note { grid-column:1/-1 }
+  .rows .card { grid-template-rows:auto; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr); align-items:center }
+  .rows .summary { display:contents }
+  .rows .chart { grid-area:1 / 3 / 2 / 4 }
+  .rows .note, .rows .updated, .rows .card:has(.chart) .meaning { grid-column:1/-1 }
+  .rows .next { grid-column:1/-1; display:flex; align-items:center; gap:1rem }
+  .rows .next .line { display:contents }
+  .rows .next button { order:1; margin-left:auto }
+  .rows .next strong { flex:none }
 }
 @media(max-width:40rem) {
-  .editor,.editor.three,.step { grid-template-columns:1fr }
-  .step { padding:.85rem 1rem }
-  .step button { justify-self:start; padding:.35rem 0 }
-  .step.head { display:none }
+  .editor,.editor.three { grid-template-columns:1fr }
+  form > .editor.three { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  form > .editor.three label:first-child { grid-column:1/-1 }
+  fieldset { padding:.6rem .75rem }
+  .pick label { grid-template-columns:auto minmax(0,1fr); gap:0 .6rem }
+  .pick input { grid-row:1 / 3 }
+  .pick .reading { grid-column:2; text-align:left; font-size:.92rem }
   body { padding:.55rem }
   form button { padding:.48rem .65rem }
+  .pagebar { gap:.25rem }
+  .pagebar > .buttons { gap:.35rem }
+  .pagebar button, .picker button { padding:.45rem .65rem }
+  .picker { padding:1rem }
+  .setup button { width:100% }
 }
 @media print {
   body, main { padding:0; background:white; box-shadow:none }
   header { color:var(--ink); background:white }
-  .buttons, button:not(.chart), .status, #download { display:none }
-  .card, .step { break-inside:avoid }
+  .buttons, button:not(.chart), .status, #download, .setup { display:none }
+  .card { break-inside:avoid }
 }
 </style>
 </head>
@@ -160,12 +223,13 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 <main>
   <header><div class="brand"><span class="mark" aria-hidden="true"></span><span id="scope"></span></div><span id="kind"></span></header>
   <div id="content"><p>This dashboard could not open. Open a trusted copy in a browser that allows scripts.</p></div>
-  <footer class="status"><span>Offline copy · Values do not update automatically. Hidden measures stay in the file.</span><span role="status" id="message"></span></footer>
+  <footer class="status"><span>Offline copy · Numbers do not update automatically. Numbers you hide stay in this file.</span><span role="status" id="message"></span></footer>
 </main>
 <dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="picker" class="picker" aria-labelledby="pickerTitle"></dialog>
 <script id="dashboard-data" type="application/json">
 {
-  "title": "Daily staffing review",
+  "title": "How many requests came in?",
   "scope": "Alder Repairs",
   "audience": "Manager",
   "period": "May 4, 2026 · UTC",
@@ -175,24 +239,48 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
   "items": [
     {
       "id": "W2", "version": "1", "category": "Workload", "name": "New requests", "unit": "requests",
-      "rule": "Count each request the service saved during the selected day. Include saves from both clients.",
-      "source": "The mobile report and the saved request records both show 2. This check covers only the fictional records.",
-      "action": "Compare incoming work with the number of staff available.",
+      "rule": "Count each request saved on May 4 once. Include requests from the website and the app.",
+      "source": "The app and the repair list both show 2 new requests.",
+      "meaning": "Both requests are on the repair list. Use this number to plan staffing.",
+      "action": "Check who can take these jobs.",
       "period": "May 4, 2026 · UTC", "value": "2", "check": "Match", "approval": "Pending"
     },
     {
-      "id": "W1", "version": "1", "category": "Workload", "name": "Send request events", "unit": "event rows",
-      "rule": "Count each stored send_pressed event during the selected day. Include repeated rows from both clients.",
-      "source": "The website calls this count New requests. Its 6 rows match the query but represent 5 button presses. Only 2 requests were saved that day.",
-      "action": "Check repeated events before you use this count for staffing.",
+      "id": "W1", "version": "1", "category": "Workload", "name": "Website report", "unit": "entries",
+      "meaning": "People pressed Send 5 times. The report counted 1 press twice.",
+      "rule": "Count every record of a Send button press on May 4. Include repeated entries from the website and the app.",
+      "source": "The website calls these 6 entries new requests. The repair list shows only 2 saved requests.",
+      "action": "Check the extra entry in the website report.",
       "period": "May 4, 2026 · UTC", "value": "6", "check": "Difference", "approval": "Pending"
     },
     {
-      "id": "S1", "version": "1", "category": "Submission support", "name": "Tasks without a saved request", "unit": "task",
-      "rule": "Count each task with a press during the selected day and no saved request by the cutoff.",
-      "source": "Of 4 tasks, 3 had a saved request by the cutoff. No supplied report shows this proposed count.",
-      "action": "Check for a later save before you investigate a delay.",
+      "id": "S1", "version": "1", "category": "Support", "name": "Missing request", "unit": "task",
+      "rule": "Start with tasks where someone pressed Send on May 4. Count those still missing a request at 00:10 UTC on May 5.",
+      "source": "We found 4 tasks. Only 3 had a saved request. No other report confirms this count.",
+      "meaning": "Someone pressed Send. The request was still missing just after midnight.",
+      "action": "Check whether the request appeared later.",
       "period": "May 4, 2026 · UTC", "value": "1", "check": "Unverified", "approval": "Pending"
+    },
+    {
+      "id": "R1", "version": "1", "category": "Repairs", "name": "Jobs waiting", "unit": "jobs",
+      "rule": "Count all open jobs without an assigned technician at the end of each day.",
+      "source": "The repair list and the dispatch report both show 4 unassigned jobs.",
+      "meaning": "Four jobs still need a technician.",
+      "action": "Assign the oldest jobs first.", "suggested": true,
+      "period": "May 4, 2026 · UTC", "value": "4", "check": "Match", "approval": "Pending",
+      "series": [{"period":"May 1","value":"6"},{"period":"May 2","value":"3"},{"period":"May 3","value":"5"},{"period":"May 4, 2026 · UTC","value":"4"}]
+    },
+    {
+      "id": "R2", "version": "1", "category": "Repairs", "name": "Repairs finished", "unit": "jobs",
+      "rule": "Count each repair completed on May 4 once.", "source": "The completion log shows 8 finished jobs.",
+      "meaning": "The team finished 8 repairs.", "action": "Compare the total with the signed job sheets.",
+      "suggested": true, "period": "May 4, 2026 · UTC", "value": "8", "check": "Unverified", "approval": "Pending"
+    },
+    {
+      "id": "R3", "version": "1", "category": "Support", "name": "First reply time", "unit": "minutes",
+      "rule": "Average the minutes between a new request and the first staff reply for requests answered on May 4.",
+      "source": "The reply log and the support report agree.", "action": "Check which requests waited longest.",
+      "suggested": true, "period": "May 4, 2026 · UTC", "value": "24", "check": "Match", "approval": "Pending"
     }
   ]
 }
@@ -200,15 +288,42 @@ form :is(input, select, button, textarea) { scroll-margin-bottom:6rem }
 <script>
 "use strict";
 const byId = id => document.getElementById(id);
+const connected = document.querySelector("main").hasAttribute("data-connected");
+const canRefresh = connected && (location.protocol === "https:" || location.protocol === "http:");
+const unavailable = item => connected && (item.value === "Unknown" || item.value === "Late data");
 const shell = document.documentElement.cloneNode(true);
 let data = JSON.parse(byId("dashboard-data").textContent);
+data.pages ??= ["Overview"];
+for (const item of data.items) item.page ??= data.pages[0];
+const restoredPage = canRefresh && history.state?.kpiPage;
+let currentPage = Number.isInteger(restoredPage) && data.pages[restoredPage] || data.pages[0];
+const placed = item => !item.suggested;
+const picker = byId("picker");
 const content = byId("content"), message = byId("message"), dialog = byId("detail");
-let changed = false, editing = false;
+let previous = null, downloaded = null, readEdits = null;
+let savedKey = editKey(data), onlyPending = false;
+
+// Compare only editable values, including row order and implicit defaults.
+function editKey(view) {
+  return JSON.stringify([view.title.trim(), view.layout, view.display || "both", view.pages,
+    view.items.map(item => [item.id, item.version, (item.label || "").trim(), item.entered || "",
+      (item.note || "").trim(), !!item.hidden, item.chart || "bars", item.page, item.size || "standard", !!item.suggested])]);
+}
 const numeric = value => /^-?[0-9]+(\.[0-9]+)?$/.test(value) && value.length <= 24;
 const label = item => item.label || item.name;
+const checkLabel = {Match:"Checked", Difference:"Numbers differ", Unverified:"Needs a check"};
+const visibleName = text => text.trim().replace(/\s+/g, " ");
 function reference(item) {
-  return data.items.some(other => other.id === item.id && other.version !== item.version)
-    ? item.id + " · Version " + item.version : item.id;
+  if (data.items.some(other => other !== item && other.id === item.id))
+    return item.id + " · Version " + item.version;
+  const title = visibleName(label(item)), name = visibleName(item.name);
+  const duplicate = data.items.some(other => other !== item &&
+    (visibleName(label(other)) === title || visibleName(other.name) === name));
+  return duplicate ? item.id : "";
+}
+function displayName(item, name) {
+  const ref = reference(item);
+  return ref ? name + " · " + ref : name;
 }
 
 function add(parent, tag, text = "", style = "") {
@@ -233,7 +348,7 @@ function chartVisible(item) {
 function showChart(card, item) {
   const chart = button(card, "", () => details(item, true), "chart");
   const series = item.series;
-  chart.setAttribute("aria-label", "View values for " + reference(item) + " " + label(item));
+  chart.setAttribute("aria-label", "View values for " + displayName(item, label(item)));
   // Use numbers only for drawing. Keep the exact strings in the table and saved copy.
   const values = series.map(p => numeric(p.value) ? Number(p.value) : null);
   const min = Math.min(0, ...values);
@@ -311,105 +426,210 @@ function historyTable(item) {
   }
 }
 
+function nextStep(item) {
+  if (item.entered) return "Compare your entry with the original in Details.";
+  if (!unavailable(item)) return item.action;
+  return canRefresh ? "Select Refresh. If the number is still missing, check the source in Details."
+                    : "Open your app to check for updates.";
+}
+
 function details(item, chartFirst = false) {
   dialog.replaceChildren();
-  const top = item.series ? add(dialog, "div", "", "dialog-header") : dialog;
-  const heading = add(top, "h2", item.name);
+  const top = add(dialog, "div", "", "dialog-header");
+  const heading = add(top, "h2", displayName(item, item.name));
   heading.id = "detailTitle";
   heading.tabIndex = -1;
   heading.autofocus = true;
-  add(dialog, "p", item.category + " · " + item.id + " · Version " + item.version, "muted");
+  const result = add(dialog, "div", "", "detail-result");
+  const unit = numeric(item.value) ? " " + item.unit : "";
+  add(result, "strong", (item.entered ? "Original · " : "") + item.value + unit);
+  add(result, "span", checkLabel[item.check], item.check === "Match" ? "tag match" : "tag warn");
+  add(dialog, "p", item.period, "muted");
+  if (item.entered) add(dialog, "p", "My value · " + item.entered + " " + item.unit + " · Unverified");
   if (chartFirst) historyTable(item);
   const list = add(dialog, "dl");
-  function field(title, text) {
-    const group = add(list, "div");
+  function field(title, text, parent = list) {
+    const group = add(parent, "div");
     add(group, "dt", title);
     add(group, "dd", text);
   }
-  field("Counting rule", item.rule);
-  field("Rule decision", item.approval);
-  field("Period", item.period);
-  field("Unit", item.unit);
-  field("Original value · " + item.check, item.value);
-  if (item.entered) field("My value · Unverified", item.entered);
-  field("Source and check", item.source);
+  const meaning = item.changeText || item.meaning;
+  if (meaning) field(item.entered ? "What the original number means" : "What it means", meaning);
+  field("How we counted", item.rule);
+  field("What we checked", item.source);
+  if (item.updated) field("Last successful update", item.updated);
+  if (item.approval === "Pending") field("Your choice", "This is a suggestion. Tell the assistant if you want to count it this way.");
+  if (unavailable(item)) field("Once you confirm the number", item.action);
   if (item.series && !chartFirst) historyTable(item);
+  const more = add(dialog, "details");
+  add(more, "summary", "Reference details");
+  const referenceList = add(more, "dl");
+  field("Reference", item.category + " · " + item.id + " · Version " + item.version, referenceList);
+  field("Rule decision", item.approval, referenceList);
+  field("Unit", item.unit, referenceList);
+  field("Original value · " + item.check, item.value, referenceList);
+  if (item.entered) field("My value · Unverified", item.entered, referenceList);
   button(top, "Close", () => dialog.close(), "primary");
   dialog.showModal();
   dialog.scrollTop = 0;
 }
 
-function showItem(item, cards, steps) {
+function showItem(item, cards, draft) {
   const card = add(cards, "section", "", "card");
+  if (item.size === "wide") card.classList.add("wide");
   const heading = add(card, "div");
   const ref = reference(item);
-  add(heading, "div", item.category + " · " + ref, "eyebrow");
-  add(heading, "h2", label(item));
+  if (ref) add(heading, "div", item.category + " · " + ref, "eyebrow");
+  const title = connected ? heading : add(heading, "div", "", "widget-heading");
+  add(title, "h2", label(item));
+  if (!connected) {
+    const modify = button(title, "Edit", () => edit(item), "quiet");
+    modify.setAttribute("aria-label", "Edit " + displayName(item, label(item)));
+  }
   if (item.label && item.label !== item.name) add(heading, "p", item.name, "small");
   if (item.period !== data.period) add(heading, "p", item.period, "small");
-  const reading = add(card, "div", "", "reading");
+  const summary = add(card, "div", "", "summary");
+  const result = add(summary, "div", "", "result");
+  const reading = add(result, "div", "", "reading");
   const value = item.entered || item.value;
   const chart = chartVisible(item);
   const chartOnly = data.display === "charts" && chart && numeric(value);
   if (!chartOnly) add(reading, "span", value, value.length > 8 ? "number long" : "number");
   if (!chartOnly && numeric(value)) add(reading, "span", item.unit, "unit");
   else if (item.series) add(reading, "p", "Unit · " + item.unit, "small");
-  if (chart) showChart(card, item);
+  if (chart) showChart(summary, item);
   else if (data.display === "charts" && !item.series)
     add(reading, "p", "A chart needs at least 2 comparable periods.", "small");
   else if (data.display === "charts" && item.chart === "none")
     add(reading, "p", "Chart hidden. Choose Bars or Line to show it.", "small");
   else if (item.series && item.entered && item.chart !== "none" && data.display !== "numbers")
     add(reading, "p", "Clear My value to show the original chart.", "small");
-  const tags = add(card, "div", "", "tags");
+  const tags = add(result, "div", "", "tags");
   const check = item.entered ? "My value · Unverified" : item.check;
   const when = item.series && !item.entered ? "Latest · " : "";
-  add(tags, "span", when + check, check === "Match" ? "tag match" : "tag warn");
-  add(tags, "span", "Rule · " + item.approval, "small");
-  if (item.note) add(card, "p", item.note, "note");
-  const row = add(steps, "div", "", "step");
-  add(row, "b", ref + " · " + label(item));
-  add(row, "p", item.action);
-  const open = button(row, "Details", () => details(item), "link");
-  open.setAttribute("aria-label", "Details for " + ref + " " + label(item));
+  add(tags, "span", when + (checkLabel[check] || check), check === "Match" ? "tag match" : "tag warn");
+  if (!draft && item.approval === "Pending") add(tags, "span", "Suggested rule", "small");
+  const meaning = item.changeText || item.meaning;
+  if (meaning && !item.entered) add(summary, "p", meaning, "meaning");
+  else if (connected && value === "Unknown") add(summary, "p", "I couldn’t confirm this number.", "meaning");
+  else if (connected && value === "Late data") add(summary, "p", "The latest update is missing.", "meaning");
+  if (connected && item.updated) add(summary, "p", "Updated " + item.updated, "small updated");
+  if (item.note) add(summary, "p", item.note, "note");
+  const next = add(card, "div", "", "next");
+  const line = add(next, "div", "", "line");
+  add(line, "strong", "Next step");
+  const open = button(line, "Details", () => details(item), "link");
+  open.setAttribute("aria-label", "Details for " + displayName(item, label(item)));
+  add(next, "p", nextStep(item));
+}
+
+function applyDashboard(next, page = currentPage, feedback = "") {
+  if (connected) return;
+  const key = editKey(next);
+  if (key === editKey(data)) return show("edit");
+  previous = key === savedKey ? null : {data, page:currentPage};
+  data = next;
+  currentPage = page;
+  message.textContent = feedback || (previous ? "Select Save a copy to keep your changes." : "No unsaved changes.");
+  show(previous ? "save" : "edit");
 }
 
 function show(focus) {
-  editing = false;
+  readEdits = null;
   content.replaceChildren();
   byId("scope").textContent = data.scope;
-  byId("kind").textContent = data.audience + (data.fictional ? " · Fictional data" : " · Private copy");
+  const chosen = data.items.filter(placed);
+  const draft = chosen.every(item => item.approval === "Pending");
+  const kind = data.fictional ? "Fictional data" : connected ? "Private view" : "Private copy";
+  byId("kind").textContent = data.audience + (draft ? " · Draft · " : " · ") + kind;
   const bar = add(content, "div", "", "line");
   add(bar, "h1", data.title);
   const actions = add(bar, "div", "", "buttons");
-  const editButton = button(actions, "Edit dashboard", edit);
-  const saveButton = button(actions, "Save a copy", save, "primary");
+  if (connected) {
+    const checked = chosen.filter(item => item.check === "Match").length;
+    const total = chosen.length;
+    add(actions, "span", Math.floor(100 * checked / total) + "% of totals match · " + checked + " of " + total, "small");
+    if (canRefresh) {
+      button(actions, "Refresh", () => location.reload(), "primary");
+      document.querySelector("footer span").textContent = "Refresh to check for new numbers.";
+    } else {
+      document.querySelector("footer span").textContent = "Saved copy · Open your app to refresh these numbers.";
+    }
+  } else {
+    const editButton = button(actions, "Edit dashboard", () => edit());
+    const saveButton = button(actions, "Save a copy", save, "primary");
+    if (focus === "save") saveButton.focus();
+    if (focus === "edit") editButton.focus();
+  }
   const context = add(content, "div", "", "context");
-  add(context, "span", "Period · " + data.period);
-  add(context, "span", "Data as of · " + data.asOf);
-  if (changed) add(context, "strong", "Unsaved changes").id = "unsaved";
-  if (data.items.some(i => !i.hidden && chartVisible(i)))
-    add(content, "p", "Each chart has its own scale. Select a chart to see exact values for each period.", "small guidance");
+  add(context, "span", data.period);
+  add(context, "span", (connected ? "Report ends " : "Data as of ") + data.asOf);
+  if (editKey(data) !== savedKey) {
+    add(context, "strong", "Unsaved changes").id = "unsaved";
+    if (previous) button(context, "Undo last edit", () => {
+      data = previous.data;
+      currentPage = previous.page;
+      previous = null;
+      show("edit");
+      message.textContent = "Last edit undone.";
+    });
+  }
+  if (!connected || data.pages.length > 1) pageBar(focus);
+  const visible = chosen.filter(item => !item.hidden && item.page === currentPage);
+  const pending = visible.filter(item => item.entered || item.check !== "Match");
+  const guidance = add(content, "p", "", "small guidance");
+  guidance.setAttribute("aria-live", "polite");
   const notice = add(content, "div", "", "line");
   notice.id = "download";
   notice.setAttribute("aria-live", "polite");
+  if (downloaded === data) showDownload();
   const cards = add(content, "div", "", data.layout === "rows" ? "metrics rows" : "metrics");
-  add(content, "h2", "Next steps");
-  const steps = add(content, "div", "", "steps");
-  const head = add(steps, "div", "", "step head");
-  add(head, "span", "Measure");
-  add(head, "span", "Suggested action");
-  add(head, "span", "Rule & source");
-  for (const item of data.items) {
-    if (!item.hidden) showItem(item, cards, steps);
+  function display(items) {
+    const hints = [];
+    if (items === pending && !connected) hints.push("Saved copies still include all numbers.");
+    if (items.some(chartVisible)) hints.push("Each chart has its own scale. Select a chart to see the numbers.");
+    guidance.hidden = !hints.length;
+    guidance.textContent = hints.join(" ");
+    cards.replaceChildren();
+    for (const item of items) showItem(item, cards, draft);
+    if (!items.length) {
+      const empty = add(cards, "div", "", "empty");
+      add(empty, "h2", "No numbers on this page yet");
+      if (!connected) {
+        add(empty, "p", "Select Add KPI to choose a number or move one here.");
+        button(empty, "Choose a number", library, "primary");
+      }
+    }
   }
-  if (focus === "save") saveButton.focus();
-  if (focus === "edit") editButton.focus();
+  if (pending.length && pending.length < visible.length) {
+    const filter = add(context, "label", "", "review-filter");
+    const toggle = add(filter, "input");
+    toggle.type = "checkbox";
+    toggle.autocomplete = "off";
+    filter.append("Only show numbers to check (" + pending.length + ")");
+    toggle.checked = onlyPending;
+    toggle.onchange = () => {
+      onlyPending = toggle.checked;
+      display(onlyPending ? pending : visible);
+    };
+  } else onlyPending = false;
+  display(onlyPending ? pending : visible);
+  if (!connected) {
+    const step = add(content, "div", "", "line setup");
+    const copy = add(step, "div");
+    add(copy, "strong", "Ready to use your business data?");
+    add(copy, "p", "Choose where to keep your dashboard and where the numbers come from.", "small");
+    button(step, "Set up live data", () => setup());
+  }
 }
 
 function input(parent, title, value, limit, tag = "input") {
   const element = add(add(parent, "label", title), tag);
-  element.value = value || "";
+  // Browsers normalize line breaks. Keep the source text for untouched fields.
+  const original = value || "";
+  element.value = tag === "input" ? original.replace(/\r\n?|\n/g, " ") : original;
+  const initial = element.value;
+  element.readValue = () => element.value === initial ? original : element.value.trim();
   if (limit) element.maxLength = limit;
   return element;
 }
@@ -421,61 +641,388 @@ function choice(parent, title, names, value) {
   return control;
 }
 
-function edit() {
-  editing = true;
+function pageBar(focus) {
+  const bar = add(content, "div", "", "pagebar");
+  const pages = add(bar, "nav", "", "pages");
+  pages.setAttribute("aria-label", "Dashboard pages");
+  for (const page of data.pages) {
+    const tab = button(pages, page, () => {
+      if (currentPage === page) return;
+      currentPage = page;
+      if (canRefresh) history.replaceState({...history.state, kpiPage:data.pages.indexOf(page)}, "");
+      onlyPending = false;
+      message.textContent = "";
+      show("page");
+    });
+    if (page === currentPage) {
+      tab.setAttribute("aria-current", "page");
+      if (focus === "page") tab.focus();
+    }
+  }
+  if (connected) return;
+  const controls = add(bar, "div", "", "buttons");
+  button(controls, "Page options", () => pageEditor(false), "quiet");
+  if (data.pages.length < 20) button(controls, "Add page", () => pageEditor(true), "quiet");
+  button(controls, "Add KPI", library, "primary plus").setAttribute("aria-label", "Add KPI");
+}
+
+function openPicker(title, text) {
+  picker.replaceChildren();
+  const top = add(picker, "div", "", "dialog-header");
+  const heading = add(top, "h2", title);
+  heading.id = "pickerTitle";
+  heading.tabIndex = -1;
+  button(top, "Close", () => picker.close(), "quiet");
+  if (text) add(picker, "p", text);
+  if (!picker.open) picker.showModal();
+  heading.focus();
+  picker.scrollTop = 0;
+}
+
+function pickerForm(title, action) {
+  const form = add(picker, "form");
+  const fields = add(form, "div");
+  const error = add(form, "p", "", "danger");
+  error.setAttribute("role", "alert");
+  const actions = add(form, "div", "", "buttons");
+  add(actions, "button", title, "primary").type = "submit";
+  button(actions, "Cancel", () => picker.close());
+  form.onsubmit = event => {
+    event.preventDefault();
+    error.textContent = action() || "";
+  };
+  return fields;
+}
+
+function pageEditor(create) {
+  openPicker(create ? "Add a page" : "Page options", create
+    ? "Give this page a short name. You can add numbers to it next." : "Change the name or choose which page opens first.");
+  const fields = pickerForm(create ? "Create page" : "Apply changes", () => {
+    const page = name.value.trim();
+    if (!page || /\p{C}/u.test(page) || /[^\S ]/u.test(page)) return "Enter a page name using letters, numbers or symbols.";
+    const key = text => visibleName(text).toUpperCase();
+    if (data.pages.some(p => (create || p !== currentPage) && key(p) === key(page))) return "That name is in use. Choose another name.";
+    const pages = create ? [...data.pages, page] : data.pages.map(p => p === currentPage ? page : p);
+    if (first?.checked) pages.unshift(...pages.splice(pages.indexOf(page), 1));
+    const items = create ? data.items : data.items.map(item => item.page === currentPage ? {...item, page} : item);
+    picker.close();
+    onlyPending = false;
+    applyDashboard({...data, pages, items}, page);
+  });
+  const name = input(fields, "Page name", create ? "" : currentPage, 50);
+  name.placeholder = "For example, Customer service";
+  name.focus();
+  let first;
+  if (create || data.pages.length === 1) return;
+  if (currentPage !== data.pages[0]) {
+    const label = add(fields, "label");
+    first = add(label, "input");
+    first.type = "checkbox";
+    label.append(" Open this page first");
+  }
+  const pages = data.pages.filter(p => p !== currentPage);
+  const remove = add(picker, "details");
+  add(remove, "summary", "Remove page", "danger");
+  add(remove, "p", "All numbers on this page will move to " + pages[0] + ".");
+  button(remove, "Move numbers and remove page", () => {
+    const items = data.items.map(item => item.page === currentPage ? {...item, page:pages[0]} : item);
+    picker.close();
+    onlyPending = false;
+    applyDashboard({...data, items, pages}, pages[0]);
+  }, "danger");
+}
+
+function addToPage(item) {
+  const updated = {...item, page:currentPage, suggested:false, hidden:false};
+  const items = [...data.items.filter(other => other !== item), updated];
+  picker.close();
+  onlyPending = false;
+  applyDashboard({...data, items}, currentPage, label(item) + " added to " + currentPage + ".");
+}
+
+function library() {
+  if (connected) return;
+  openPicker("Add a KPI", "Choose a number for " + currentPage + ". You can change your mind later.");
+  const options = [...data.items.filter(item => item.suggested),
+    ...data.items.filter(item => placed(item) && (item.hidden || item.page !== currentPage))];
+  const search = options.length > 5 && input(picker, "Find a number", "", 100);
+  const list = add(picker, "div");
+  function display(query) {
+    list.replaceChildren();
+    for (const item of options) {
+      const name = displayName(item, label(item));
+      if (!visibleName(name + " " + item.category + " " + item.name).toLowerCase().includes(query)) continue;
+      const row = add(list, "div", "", "line option");
+      const copy = add(row, "div");
+      add(copy, "h3", name);
+      add(copy, "p", item.suggested ? item.rule : (item.hidden ? "Hidden on " : "Move from ") + item.page);
+      const verb = item.suggested ? "Add" : item.page === currentPage ? "Show" : "Move here";
+      button(row, verb, () => addToPage(item)).setAttribute("aria-label", verb + " " + name);
+    }
+    if (!list.childElementCount) add(list, "p", query ? "No matching numbers." : "All available numbers are already on this page.", "hint");
+  }
+  if (search) search.oninput = () => display(visibleName(search.value).toLowerCase());
+  display("");
+  if (data.items.length < 100) button(add(picker, "div", "", "buttons"), "Create a KPI", customKpi, "quiet");
+}
+
+function customKpi() {
+  openPicker("Create a KPI", "Give the number a name and tell us what to count. Use a sample value or leave it blank.");
+  const fields = pickerForm("Add to page", () => {
+    const title = name.readValue(), value = entered.readValue();
+    if (!title || !unit.readValue() || !rule.readValue()) return "Enter a name, a unit and what to count.";
+    if (value && !numeric(value)) return "Enter a number such as 12 or 2.5, or leave the value blank.";
+    // Independently created drafts must never share source choices after Undo.
+    const id = "DRAFT-" + crypto.randomUUID();
+    addToPage({id, version:"1", category:"Your suggestions", name:title, unit:unit.readValue(),
+      rule:rule.readValue(), source:"Waiting for a source.", action:"Choose a source during live setup.",
+      value:"Unknown", entered:value, check:"Unverified", approval:"Pending", period:data.period});
+  });
+  const name = input(fields, "KPI name", "", 100);
+  name.placeholder = "Orders to ship";
+  const unit = input(fields, "Unit", "", 100);
+  unit.placeholder = "orders";
+  const rule = input(fields, "What should we count?", "", 500, "textarea");
+  rule.placeholder = "Paid orders that have not shipped yet.";
+  const entered = input(fields, "Sample value (optional)", "");
+  name.focus();
+}
+
+function selectOptions(parent, title, options, value) {
+  const select = add(add(parent, "label", title), "select");
+  for (const [key, name] of options) add(select, "option", name).value = key;
+  select.value = value;
+  return select;
+}
+
+// These choices stay in this window. No account details or credentials enter the file.
+const hosts = {app:"My existing app", azure:"Microsoft Azure", gcp:"Google Cloud (GCP)",
+  vercel:"Vercel", other:"Another private site", unsure:"Help me decide"};
+const sources = {app:"My app or database", report:"A report or spreadsheet", logs:"Activity logs",
+  azure:"Microsoft Azure", gcp:"Google Cloud (GCP)", vercel:"Vercel", endpoint:"A KPI endpoint (API)", unsure:"I’m not sure"};
+const audiences = {me:"Only me", team:"My authorized team"};
+const schedules = {open:"When I open the dashboard", daily:"Once a day"};
+const preferences = {host:"app", access:"me", refresh:"open", common:"app", overrides:new Map()};
+const ruleKey = item => JSON.stringify([item.id, item.version]);
+const sourceFor = item => preferences.overrides.get(ruleKey(item)) || preferences.common;
+
+function setupPlan(items) {
+  return {format:"web-kpi-setup-v1", host:preferences.host, access:preferences.access, refresh:preferences.refresh,
+    layout:data.layout, display:data.display || "both", pages:data.pages,
+    items:items.map(item => ({id:item.id, version:item.version, page:item.page, size:item.size || "standard",
+      label:label(item).replace(/[\p{C}\p{Z}]/gu, " ").trim(), hidden:!!item.hidden,
+      chart:item.chart || "bars", source:sourceFor(item)}))};
+}
+
+function setup(step = 0) {
+  if (connected) return;
+  const items = data.items.filter(placed);
+  const duplicate = new Set(items.map(item => item.id)).size !== items.length;
+  const missing = items.filter(item => sourceFor(item) === "unsure");
+  const needsHelp = preferences.host === "unsure" || missing.length > 0;
+  const questions = [
+    ["Where should your dashboard live?", "If you already sign in to a business app, start there. Your numbers can come from somewhere else."],
+    ["Who can see it?", "Start with only you. Your team needs permission before anyone else can see the numbers."],
+    ["When should the numbers update?", "Choose how often you need new totals. We’ll check that your source can keep up."],
+    ["Where do your numbers come from?", "Choose the source most numbers use. You can change any one below."],
+    ["Check your setup", needsHelp ? "This is a draft. Your assistant can help fill in the gaps." :
+      "This plan helps connect your numbers. The dashboard is still offline."]
+  ];
+  openPicker(...questions[step]);
+  const percent = 25 * step;
+  const progress = add(picker, "p", "Setup questions · " + percent + "% reviewed (" + step + " of 4)", "small");
+  const track = add(picker, "progress");
+  track.setAttribute("aria-label", progress.textContent);
+  track.max = 100;
+  track.value = percent;
+  if (step < 4) {
+    const [key, title, names] = [
+      ["host", "Hosting", hosts], ["access", "Who can see it", audiences],
+      ["refresh", "Update schedule", schedules], ["common", "Main source", sources]
+    ][step];
+    const select = selectOptions(picker, title, Object.entries(names), preferences[key]);
+    select.onchange = () => { preferences[key] = select.value; };
+    if (step === 3) {
+      const separate = add(picker, "details");
+      add(separate, "summary", "Choose a different source for a KPI");
+      const choices = [];
+      for (const item of items) {
+        const id = ruleKey(item);
+        const option = selectOptions(separate, displayName(item, label(item)) + (item.hidden ? " (hidden)" : ""),
+          [["", "Use main source"], ...Object.entries(sources)], preferences.overrides.get(id) || "");
+        option.onchange = () => {
+          if (option.value) preferences.overrides.set(id, option.value);
+          else preferences.overrides.delete(id);
+        };
+        if (option.value) separate.open = true;
+        choices.push(option);
+      }
+      button(separate, "Use main source for all", () => {
+        preferences.overrides.clear();
+        for (const option of choices) option.value = "";
+      }, "quiet");
+      add(picker, "p", "Include hidden numbers too. Never enter a password or access key here.", "small");
+    }
+  } else {
+    const list = add(picker, "dl");
+    function pair(name, value) {
+      const row = add(list, "div", "", "plan");
+      add(row, "dt", name);
+      add(row, "dd", value);
+    }
+    pair("Hosting", hosts[preferences.host]);
+    pair("Access", audiences[preferences.access]);
+    pair("Updates", schedules[preferences.refresh]);
+    const counts = new Map();
+    for (const item of items) {
+      const source = sourceFor(item);
+      counts.set(source, (counts.get(source) || 0) + 1);
+    }
+    for (const [source, count] of counts) pair(sources[source], count + (count === 1 ? " KPI" : " KPIs"));
+    const breakdown = add(picker, "details");
+    add(breakdown, "summary", "Check each number");
+    const rows = add(breakdown, "dl");
+    for (const item of items) {
+      const row = add(rows, "div", "", "plan");
+      add(row, "dt", displayName(item, label(item)) + (item.hidden ? " (hidden)" : ""));
+      add(row, "dd", sources[sourceFor(item)]);
+    }
+    let next = "Save the plan. Ask your assistant to connect one number and compare it with your report.";
+    if (preferences.host === "unsure") next = "Ask your assistant to check where your app runs.";
+    else if (missing.length) next = "Ask your assistant to find the source for " + label(missing[0]) + ".";
+    if (duplicate) next = "Keep only one version of each number. Use Edit dashboard to remove the older version.";
+    add(picker, "p", "0 of " + items.length + " live connections verified here. " + next, "hint");
+    add(picker, "p", "The private plan includes names, pages and setup choices. It leaves out totals, notes and sign-in details.", "small");
+  }
+  const actions = add(picker, "div", "", "buttons");
+  if (step) button(actions, "Back", () => setup(step - 1));
+  if (step < 4) button(actions, step === 3 ? "Review plan" : "Next", () => setup(step + 1), "primary");
+  else if (!duplicate) button(actions, "Save setup plan", () => {
+    const file = new Blob([JSON.stringify(setupPlan(items), null, 2)], {type:"application/json"});
+    download(file, "KPI-setup.json");
+    openPicker("Check your downloads", "Look for KPI-setup.json. Keep it private. Save a copy of your dashboard to keep your edits.");
+    add(picker, "p", "Tell your assistant where you saved the plan. " +
+      (needsHelp ? "Ask for help with the missing choices." : "Ask it to check the first source with you."), "hint");
+    add(picker, "p", "Keep your dashboard private. It includes hidden numbers and notes.", "small");
+    add(picker, "p", "Nothing has been published or connected.", "small");
+    const done = add(picker, "div", "", "buttons");
+    button(done, "Save a copy", () => { picker.close(); save(); }, "primary");
+    button(done, "Back to dashboard", () => picker.close());
+  }, "primary");
+}
+
+function edit(selected) {
+  if (connected) return;
   content.replaceChildren();
   message.textContent = "";
   add(content, "h1", "Edit dashboard");
-  add(content, "p", "Apply your changes to see them. Then save a copy to keep them.", "context");
+  add(content, "p", "Apply changes, then save a copy.", "context");
   const form = add(content, "form");
   const top = add(form, "div", "", "editor three");
   const title = input(top, "Dashboard title", data.title, 100);
   const display = choice(top, "Display", ["Numbers", "Charts", "Both"], data.display || "both");
   const layout = choice(top, "Layout", ["Cards", "Rows"], data.layout);
-  add(form, "p", "Use Numbers for totals or Charts for trends. Choose Both to see totals and trends.");
-  add(form, "p", "Keep at least 1 measure visible. Hidden measures stay in the file.");
-  add(form, "p", "My value applies to the same period. It stays unverified. Clear it to restore the original.");
-  if (data.items.some(item => item.series))
-    add(form, "p", "My value hides the chart. Details keeps the original values for each period.");
+  add(form, "h2", "Numbers to show");
+  add(form, "p", "Check the numbers you want. Select Edit to change or move one.", "muted");
   const list = add(form, "div");
-  for (const item of data.items) {
+  let selectedButton;
+  for (const [index, item] of data.items.filter(placed).entries()) {
     const box = add(list, "fieldset");
-    add(box, "legend", reference(item) + " · " + item.name);
-    const bar = add(box, "div", "", "line");
+    const originalName = displayName(item, item.name);
+    box.setAttribute("aria-label", originalName);
+    const bar = add(box, "div", "", "pick");
     const toggle = add(bar, "label");
     const include = add(toggle, "input");
     include.type = "checkbox";
     include.checked = !item.hidden;
-    toggle.append(" Show");
-    const moves = add(bar, "div", "", "buttons");
-    box.up = button(moves, "Move up", () => move(box, -1));
-    box.down = button(moves, "Move down", () => move(box, 1));
-    const inputs = add(box, "div", "", item.series ? "editor three" : "editor");
+    const name = add(toggle, "span");
+    const reading = add(toggle, "span", "", "reading");
+    const panel = add(box, "div");
+    panel.id = "fields-" + index;
+    panel.hidden = true;
+    const expand = button(bar, "Edit", () => {
+      panel.hidden = !panel.hidden;
+      updateRow();
+      if (!panel.hidden) box.scrollIntoView({block:"nearest"});
+    });
+    expand.setAttribute("aria-controls", panel.id);
+    const inputs = add(panel, "div", "", item.series ? "editor three" : "editor");
     const shownLabel = input(inputs, "Display label", item.label, 100);
     shownLabel.placeholder = item.name;
     const entered = input(inputs, "My value", item.entered);
     entered.placeholder = item.value;
     entered.disabled = item.value === "No eligible records";
     const chart = item.series && choice(inputs, "Chart", ["Bars", "Line", "None"], item.chart || "bars");
-    add(box, "p", "Original · " + item.value + "   |   Unit · " + item.unit + "   |   " + item.period, "small");
-    const note = input(box, "Note", item.note, 300, "textarea");
-    box.readItem = () => ({...item, label:shownLabel.value.trim(), note:note.value.trim(),
-                          entered:entered.value.trim(), hidden:!include.checked, ...(chart ? {chart:chart.value} : {})});
-    box.numberInput = entered;
+    const original = item.value + (numeric(item.value) ? " " + item.unit : "");
+    const unitHint = numeric(item.value) ? "" : " · Unit · " + item.unit;
+    add(panel, "p", "Original · " + original + unitHint + " · " + item.period, "small");
+    if (!entered.disabled) add(panel, "p", "Clear My value to use the original." +
+      (item.series ? " Your entry hides the chart." : ""), "small");
+    const note = input(panel, "Note", item.note, 300, "textarea");
+    const placement = add(panel, "div", "", "editor");
+    const page = selectOptions(placement, "Page", data.pages.map(p => [p, p]), item.page);
+    const size = choice(placement, "Width", ["Standard", "Wide"], item.size || "standard");
+    add(panel, "p", "Wide fills a row in the Cards layout.", "small");
+    const moves = add(panel, "div", "", "buttons");
+    box.up = button(moves, "Move up", () => move(box, -1));
+    box.down = button(moves, "Move down", () => move(box, 1));
+    const remove = add(panel, "label", "", "remove");
+    const back = add(remove, "input");
+    back.type = "checkbox";
+    remove.append(" Remove from page");
+    add(panel, "p", "You can add it back with Add KPI.", "small");
+    function updateRow() {
+      const value = entered.value.trim();
+      const custom = shownLabel.value.trim();
+      name.textContent = custom && visibleName(custom) !== visibleName(item.name)
+        ? custom + " (" + originalName + ")" : originalName;
+      const preview = !value ? original : numeric(value) ? value + " " + item.unit + " · My value" : "Check your entry";
+      reading.textContent = back.checked ? "Removed" : data.pages.length > 1 ? page.value + " · " + preview : preview;
+      include.setAttribute("aria-label", "Show " + name.textContent);
+      expand.textContent = panel.hidden ? "Edit" : "Close";
+      expand.setAttribute("aria-label", expand.textContent + " " + name.textContent);
+      expand.setAttribute("aria-expanded", String(!panel.hidden));
+    }
+    shownLabel.oninput = entered.oninput = updateRow;
+    box.positionPage = () => include.checked && !back.checked ? page.value : null;
+    page.onchange = back.onchange = include.onchange = () => {
+      updateRow();
+      updateMoves();
+    };
+    updateRow();
+    box.readItem = () => ({...item, label:shownLabel.readValue(), note:note.readValue(),
+                          page:page.value, size:size.value, suggested:back.checked,
+                          entered:entered.readValue(), hidden:!include.checked, ...(chart ? {chart:chart.value} : {})});
+    if (selected === item) selectedButton = expand;
+    box.showError = () => {
+      if (panel.hidden) expand.click();
+      error(entered, "Enter a number such as 12 or 2.5. Use up to 24 characters. Leave out the unit.");
+    };
   }
   function updateMoves() {
+    const last = new Map();
     for (const box of list.children) {
-      box.up.disabled = !box.previousElementSibling;
-      box.down.disabled = !box.nextElementSibling;
+      const page = box.positionPage();
+      box.above = last.get(page);
+      box.below = null;
+      box.up.disabled = !box.above;
+      box.down.disabled = true;
+      if (!page) continue;
+      if (box.above) {
+        box.above.below = box;
+        box.above.down.disabled = false;
+      }
+      last.set(page, box);
     }
   }
   function move(box, direction) {
-    if (direction < 0) box.previousElementSibling.before(box);
-    else box.nextElementSibling.after(box);
+    if (direction < 0) box.above.before(box);
+    else box.below.after(box);
     updateMoves();
     const target = direction < 0 ? box.up : box.down;
     (target.disabled ? (direction < 0 ? box.down : box.up) : target).focus();
-    message.textContent = reference(box.readItem()) + " moved to position " + (Array.from(list.children).indexOf(box) + 1) + ".";
+    const rows = Array.from(list.children).filter(row => row.positionPage() === box.positionPage());
+    message.textContent = box.getAttribute("aria-label") + " moved to position " + (rows.indexOf(box) + 1) + " on " + box.positionPage() + ".";
   }
   updateMoves();
   const actions = add(form, "div", "", "buttons");
@@ -483,50 +1030,70 @@ function edit() {
   apply.type = "submit";
   button(actions, "Cancel", () => { message.textContent = ""; show("edit"); });
   function error(control, text) {
+    control.focus();
     control.setCustomValidity(text);
     control.reportValidity();
     control.setCustomValidity("");
     message.textContent = text;
   }
+  readEdits = () => {
+    let index = 0;
+    return {...data, title:title.readValue(), display:display.value, layout:layout.value,
+      items:data.items.map(item => placed(item) ? list.children[index++].readItem() : item)};
+  };
   form.onsubmit = event => {
     event.preventDefault();
-    if (!title.value.trim()) return error(title, "Enter a dashboard title.");
-    const items = [];
-    for (const box of list.children) {
+    const next = readEdits();
+    if (!next.title) return error(title, "Enter a dashboard title.");
+    const invalid = Array.from(list.children).findIndex(box => {
       const item = box.readItem();
-      if (item.entered && !numeric(item.entered))
-        return error(box.numberInput, "Enter a number such as 12 or 2.5. Use up to 24 characters. Leave out the unit.");
-      items.push(item);
-    }
-    if (items.every(item => item.hidden)) return error(list.querySelector("input"), "Show at least 1 measure.");
-    data = {...data, title:title.value.trim(), display:display.value, layout:layout.value, items};
-    changed = true;
-    message.textContent = "Select Save a copy to keep your changes.";
-    show("save");
+      return item.entered && !numeric(item.entered);
+    });
+    if (invalid >= 0) return list.children[invalid].showError();
+    if (next.items.every(item => item.hidden || item.suggested))
+      return error(list.querySelector("input"), "Show at least 1 number. Keep it on a page.");
+    const moved = selected && next.items.find(item => item.id === selected.id && item.version === selected.version);
+    const destination = moved && !moved.suggested && !moved.hidden ? moved.page : currentPage;
+    if (destination !== currentPage) onlyPending = false;
+    applyDashboard(next, destination);
   };
-  title.focus();
+  if (selectedButton) {
+    selectedButton.focus();
+    selectedButton.click();
+  } else title.focus();
+}
+
+function download(file, name) {
+  const url = URL.createObjectURL(file);
+  const link = add(document.body, "a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
 function save() {
+  if (connected) return;
   // Preserve the original shell. Only replace its inert, HTML-safe data.
   shell.querySelector("#dashboard-data").textContent = JSON.stringify(data).replace(/[<>&\u2028\u2029]/g,
     char => "\\u" + char.charCodeAt(0).toString(16).padStart(4, "0"));
   const file = new Blob(["<!doctype html>\n", shell.outerHTML], {type:"text/html;charset=utf-8"});
-  const url = URL.createObjectURL(file);
-  const link = add(document.body, "a");
-  link.href = url;
-  link.download = "KPI-dashboard.html";
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  download(file, "KPI-dashboard.html");
+  downloaded = data;
+  showDownload();
+}
+
+function showDownload() {
   const notice = byId("download");
   notice.replaceChildren();
   message.textContent = "";
   add(notice, "span", "Check Downloads. Open the new copy before you close this file.");
-  if (changed) {
+  if (byId("unsaved")) {
     byId("unsaved").textContent = "Check your copy";
     button(notice, "I checked my copy", () => {
-      changed = false;
+      savedKey = editKey(data);
+      previous = downloaded = null;
       show("save");
       message.textContent = "Use your new copy for further changes.";
     });
@@ -534,7 +1101,7 @@ function save() {
 }
 
 window.addEventListener("beforeunload", event => {
-  if (changed || editing) {
+  if (editKey(data) !== savedKey || (readEdits && editKey(readEdits()) !== savedKey)) {
     event.preventDefault();
     event.returnValue = true;
   }

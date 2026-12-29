@@ -1,4 +1,4 @@
 interface:
   display_name: "Web KPI System"
-  short_description: "Choose and define KPIs for business decisions"
-  default_prompt: "Use $web-kpi-system to help me understand how my app is doing. Recommend a starter set, show what I can measure today and suggest where to keep the data."
+  short_description: "Check your numbers and see what to do next"
+  default_prompt: "Use $web-kpi-system to suggest a starter set of numbers, show what I can measure today and explain where to keep the results."

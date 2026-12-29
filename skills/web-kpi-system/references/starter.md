@@ -23,7 +23,8 @@ Label each task Confirmed, Inferred or Unknown. Combine matching rows below and 
 
 ### Example with fictional records
 
-> **1 of 6 · Discover**
+> **Choose · 0% reviewed (0 of 7)**
+>
 > Your booking app lets members reserve a class. The booking records show completed bookings and cancellations. The sign-in log covers only the past two days.
 >
 > For the studio owner, I suggest last week in London time, excluding staff tests.
@@ -34,7 +35,9 @@ Label each task Confirmed, Inferred or Unknown. Combine matching rows below and 
 >
 > Which set would you like?
 
-Record the exact list shown and the reply in private notes. Set `starterSet` to the chosen set in the report input. Use Custom for a changed list. Set `offered` to false for candidates outside the set unless explicitly declined. Selecting Essential puts only its names in scope. Record other candidates as outside this set in the audit, without inventing declines. Use decision cards for selected and explicitly declined measures only. Preserve the choice and its basis in the register. Prepare the same [complete definitions and report](phase-1.md#prepare-the-report) for selected rules. Resolve shared questions once. Selection authorizes definition only. Obtain approval for the exact checked report before Design.
+Record the exact list shown and the reply in private notes. Selecting Essential puts only its names in scope. Keep other suggestions available for later without inventing declines. Resolve shared questions once. Selection authorizes definition work only. Confirm the [completed rules](review.md#choose-a-starter-set) before planning changes. Honor any required report approval. Keep the PDF optional.
+
+For a requested [detailed export](illustrated-pdf.md), set `starterSet` to the chosen set. Use Custom for a changed list. Set `offered` to false for candidates outside the set unless explicitly declined. Include decision cards for selected and explicitly declined measures only. For an individual review, omit `starterSet`.
 
 ## Catalog by decision
 
@@ -70,6 +73,6 @@ For a web and iOS app, distinguish a local save from server confirmation. Count 
 
 ## Resume without repeating the interview
 
-On pause, save the review in the private STATUS.md. Record the exact sets shown, the owner's reply, and the current phase, app, audience and evidence revision. For each selected KPI, save its card ID, KPI ID, rule version, settled definition, period, time zone, source and known gaps. Record exclusions, pending choices and the next unfinished task. Link to private files with these details if the project keeps them separately. Then wait for the owner to resume.
+On pause, follow the [private checkpoint procedure](progress.md#automatic-checkpoints). Keep the details in the private register or existing private STATUS.md outside Git. Record the exact sets shown, the owner's reply, and the current phase, app, audience and evidence revision. For each selected KPI, save its card ID, KPI ID, rule version, settled definition, period, time zone, source and known gaps. Record exclusions, pending choices and the next unfinished task. Keep the checkpoint limited to aliases and progress. Then wait for the owner to resume.
 
 On resume, read the saved state and recheck evidence and access. Confirm the selected set and continue at the next unfinished task. If definitions are complete, continue with the report or its pending approval. Reopen only choices affected by a change. Give a changed rule a new version and keep earlier results with the original version.

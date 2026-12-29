@@ -63,6 +63,23 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual((item["label"], item["hidden"], item["check"]), ("Reach", True, "Unverified"))
         self.assertFalse({"entered", "note"} & item.keys())
 
+    def test_refresh_discards_stale_results_and_compares_only_with_history(self):
+        plan = refresh(self.plan, self.path, DAYS[-1], 3)
+        plan["items"][0].update(comparePrevious=True, chart="line", changeText="Up 9",
+                                meaning="Ten new bookings", updated="Last week")
+        for count, end, has_history in [(1, DAYS[-1], False), (3, "2025-06-06", False),
+                                        (2, DAYS[-1], True)]:
+            with self.subTest(count=count, end=end):
+                result = refresh(plan, self.path, end, count)
+                item = result["items"][0]
+                self.assertFalse({"updated", "meaning", "changeText"} & item.keys())
+                if has_history:
+                    self.assertTrue(item["comparePrevious"])
+                    self.assertEqual(item["chart"], "line")
+                    self.assertEqual([p["value"] for p in item["series"]], ["0", "1"])
+                else:
+                    self.assertFalse({"series", "chart", "comparePrevious"} & item.keys())
+
     def test_mismatches(self):
         for field in ("rule", "unit", "approval"):
             self.plan = studio.plan()

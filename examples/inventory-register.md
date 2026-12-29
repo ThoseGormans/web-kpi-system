@@ -1,8 +1,8 @@
-# Maple Home · Phase 1 register
+# Maple Home · What does the inventory report count?
 
-[Illustrated report](inventory-findings.pdf) · [All 6 phases](../tests/inventory/review.md)
+[All examples](../docs/EXAMPLES.md) · [Illustrated report](inventory-findings.pdf) · [Dashboard guide](inventory-guide.md) · [Check the calculations](../tests/inventory/review.md)
 
-**The household report shows 3 active items and 66.7% photo coverage.** Both values match independent calculations. A success message cannot confirm that the owner can read the export.
+**Two of the three active items have a photo.** That explains the report’s 66.7% photo coverage. The owner can check which item needs a picture. One question remains open. Can the owner open the exported file?
 
 This initial register lists 2 existing key performance indicators (KPIs). **P1.3** identifies the review version. The original rules and their versions are **Unknown**.
 

@@ -1,50 +1,47 @@
 # Install or update Web KPI System
 
-[Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
+[Web KPI System](../README.md) · [All guides](README.md) · [First review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Help](HELP.md)
 
-On GitHub, sign in with an account that has access to this project. Open the [skill ZIP](../downloads/web-kpi-system.zip) and select **Download raw file**.
+**Want to see a dashboard first?** [Try a sample](#get-the-files) in your browser. You can explore it before installing anything.
 
-For Codex or Claude Code, extract the ZIP. Copy the whole `web-kpi-system` folder to the [location for your assistant](#choose-where-to-install-the-skill).
+## Get the skill
 
-For Claude in a web browser, use the [upload steps](#use-claude-in-a-web-browser). For examples, open the [findings report](../examples/booking-findings.pdf) or [get the full project](#get-the-files).
+Open the [Web KPI System ZIP](../downloads/web-kpi-system.zip). On GitHub, select **Download raw file**. Sign in if GitHub asks you to.
+
+| Where you work | What to do with the ZIP |
+| --- | --- |
+| Codex or Claude Code | Extract it. [Copy the skill folder](#choose-where-to-install-the-skill) to your computer or project. |
+| Claude in a browser | Keep it zipped. [Upload it in Claude](#use-claude-in-a-web-browser). |
+| Another assistant | [Give it the complete skill folder](#use-another-assistant). |
+| You already have the skill | [Update the copy you use](#update-an-existing-installation). |
 
 ## What the assistant needs
 
-In phase 1, you receive a private report in Portable Document Format (PDF). The supplied PDF tool requires Python 3 and ReportLab. The assistant can also use another trusted local PDF tool.
+Start with a question, a few notes or a report you have permission to share. You decide which records and project files the assistant can read. Keep customer details and passwords private.
 
-The assistant needs a tool to open and inspect each page. You receive the report (`KPI-FINDINGS.pdf`) and the list of measures (`KPI-REGISTER.md`). See [help with missing files](HELP.md#where-are-my-phase-1-findings).
+<details>
+<summary>Tools for optional files</summary>
 
-In phase 6, the assistant uses Python 3 to build the optional dashboard. You can open the finished file in your browser.
+The standard review needs no PDF tool. For an illustrated PDF, the assistant uses [Python 3 and ReportLab](../skills/web-kpi-system/references/illustrated-pdf.md). For an editable offline dashboard, the assistant uses Python 3. You can open the finished file in your browser.
 
-## Get the files
-
-Use the full project ZIP for the examples, tests, and guides.
-
-1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system).
-2. Select **Code → Download ZIP** on `main`.
-3. Extract the archive.
-4. If you want to install the skill, open the `skills` folder in the extracted repository.
-
-To try the [chart examples](CHART-EXAMPLES.md), open `examples/store.html` or `examples/service.html` in your browser. Both files work offline. The `examples`, `tests`, and `docs` folders are outside the skill.
-
-For a household inventory, open `examples/inventory.html`. The [sample guide](../examples/inventory-guide.md) explains where the totals came from.
+</details>
 
 ## Choose where to install the skill
 
-Choose the personal folder if you use the skill in several projects on your computer. For 1 project, install it in that project's folder.
+**Codex and Claude Code** use a folder called `web-kpi-system`. Choose the personal location to use it in several projects. Choose the project location to use it in just one.
 
 | Assistant | Personal folder | Folder in the project |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` |
 
-The symbol `~` means your home folder. On Windows, enter `%USERPROFILE%` in the File Explorer address bar to open that folder.
+The symbol `~` means your home folder. On Windows, type `%USERPROFILE%` in the File Explorer address bar and press **Enter**.
 
-1. If the destination already contains this skill, use the [update procedure](#update-an-existing-installation).
-2. If the destination folder does not exist, create it.
-3. Copy the complete `web-kpi-system` folder into the destination. Keep `LICENSE` and `CITATION.cff` with the skill.
-4. Open the copied folder. Make sure that `SKILL.md`, `agents`, `assets`, `references`, and `scripts` are inside it.
-5. Open your project in a new session.
+1. Extract the skill ZIP. Open the folder that contains `SKILL.md`.
+2. Open the location from the table. Create any missing folders. If the skill is already there, follow the [update steps](#update-an-existing-installation).
+3. Copy the entire `web-kpi-system` folder there. Keep `LICENSE` and `CITATION.cff` with it.
+4. Check that the copied folder contains `SKILL.md`, `agents`, `assets`, `references` and `scripts`.
+5. Open your project in a new session and [test the skill](#test-the-installation).
 
 For a project installation, the instruction file has one of these paths.
 
@@ -65,9 +62,7 @@ In **Claude Code**, type this command in the chat.
 
 > /web-kpi-system Suggest 1 KPI for a fictional booking app. Explain what to count. Use the example only.
 
-A key performance indicator (KPI) measures progress toward a goal. In this test, the assistant should suggest a measure such as confirmed bookings and explain what to count. Your app should stay closed.
-
-When you are ready to examine a project, start with the [app description and phase 1 review](BEGINNERS-GUIDE.md#start-the-guided-review).
+**What success looks like** · The assistant suggests a useful number, such as confirmed bookings, and explains what counts. Your app stays closed. You’re ready for your [first guided review](BEGINNERS-GUIDE.md#start-the-guided-review).
 
 If the assistant cannot find the skill, check whether `web-kpi-system` contains another folder with the same name. Correct the path to `SKILL.md` before restarting the assistant.
 
@@ -78,7 +73,7 @@ If the assistant cannot find the skill, check whether `web-kpi-system` contains 
 3. Select **+ → Create skill → Upload a skill**.
 4. Upload `web-kpi-system.zip`.
 5. Turn on the skill.
-6. In a new chat, ask **Use Web KPI System. Suggest 1 KPI for a fictional booking app. Explain what to count.**
+6. In a new chat, ask **“Use Web KPI System. Suggest one number to track for a fictional booking app. Explain what to count.”**
 
 For a project review in a web chat, share only the files or notes you may upload. To examine files on your computer, open the local project in Codex or Claude Code.
 
@@ -102,3 +97,22 @@ Use the location your assistant already reads. For example, an earlier Codex ins
 If the check fails, move the new copy out of the skill directory. Restore the old folder from your backup.
 
 Keep only 1 active copy for each assistant. An update leaves your previous decisions in effect for their recorded scope.
+
+## Get the files
+
+The full project includes the examples, tests and guides. These are separate from the small skill ZIP.
+
+1. Open the [project on GitHub](https://github.com/ThoseGormans/web-kpi-system) and select **Code → Download ZIP** on `main`.
+2. Extract the ZIP. Open the extracted project folder.
+3. Open a sample in your browser. If you see code, right-click the file and choose **Open with** followed by your browser.
+
+| Try this | File inside the project |
+| --- | --- |
+| [Add a number to a store dashboard](BEGINNERS-GUIDE.md#try-the-sample) | `examples/store.html` |
+| [Compare six months of subscription payments](CHART-EXAMPLES.md) | `examples/service.html` |
+| [Check an inventory total](../examples/inventory-guide.md) | `examples/inventory.html` |
+| [Find out why two reports disagree](EXAMPLE.md) | `skills/web-kpi-system/assets/dashboard.html` |
+
+The examples use fictional records and work offline. To install from this download, open the `skills` folder and [copy the skill](#choose-where-to-install-the-skill).
+
+[Start a review](BEGINNERS-GUIDE.md#start-the-guided-review) · [See all examples](EXAMPLES.md)

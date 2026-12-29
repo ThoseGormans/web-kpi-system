@@ -67,8 +67,9 @@ def refresh(plan, source, end, count=1):
 
     result = dict(plan, items=[], period=dates[0] + " through " + end if count > 1 else end,
                   asOf=end + " end of day UTC (requested cutoff)")
+    prior_result = {"note", "entered", "series", "chart", "meaning", "updated", "changeText"}
     for key, item in items.items():
-        new = {k: v for k, v in item.items() if k not in ("note", "entered", "series", "chart")}
+        new = {k: v for k, v in item.items() if k not in prior_result}
         series = [{"period": day, "value": values.get((key, day), "Unknown")} for day in dates]
         available = [p["period"] for p in series if dashboard.numeric(p["value"])]
         coverage = available[-1] if available else "Unknown"
@@ -77,6 +78,8 @@ def refresh(plan, source, end, count=1):
                           ". Check completeness against the original records.")
         if count > 1 and available:
             new.update(series=series, chart=item.get("chart", "bars"))
+        else:
+            new.pop("comparePrevious", None)
         result["items"].append(new)
     dashboard.validate(result)
     return result

@@ -1,8 +1,12 @@
 # Maple Home inventory review
 
-The household owner wants to find items with missing photos and confirm that the export file opens.
+[Examples](../../docs/EXAMPLES.md) · [Fictional records](snapshot.json) · [Dashboard](../../examples/inventory.html) · [Repeat the check](#repeat-the-local-check)
 
-Use the 6 phases to review the household's [fictional records](snapshot.json) for June 2026 in Coordinated Universal Time (UTC). The June results exclude July 1 at 00:00 UTC and all later activity.
+**One of the 3 active items needs a photo check.** All 3 have a photo link, but only 2 link to a file in this household. A separate check is needed to confirm that an exported file opens.
+
+This test preserves the earlier interview and report. The 6 headings below describe internal checks. In a new review the owner sees **Discover**, **Choose** and **Put it to work**. The assistant presents the baseline before asking for individual decisions.
+
+Use the [fictional records](snapshot.json) for June 2026 in Coordinated Universal Time (UTC). Exclude activity at or after July 1 at 00:00 UTC.
 
 <a id="1-examine-what-the-app-already-counts"></a>
 
@@ -19,7 +23,7 @@ Use the 4 sources to verify the 2 results in the household report.
 
 The check covers all 4 supplied sources. It cannot confirm the original report code, screens, permissions, or cloud connections. There is no web activity history.
 
-Open the [illustrated Phase 1 report](../../examples/inventory-findings.pdf) and [matching register](../../examples/inventory-register.md). They show the definitions selected for this fictional household, their sources, and the measurement gaps.
+Open the [archived illustrated report](../../examples/inventory-findings.pdf) and [matching register](../../examples/inventory-register.md) to see the original evidence and decisions. For a fresh Phase 1 test, give the assistant only the fictional records. Compare its proposed rules with the examples below after it delivers the baseline.
 
 <a id="2-select-measures-by-category"></a>
 
@@ -42,17 +46,15 @@ All 3 active items have photo links. Only 2 have a matching object in the same h
 | Count an item with any photo link. | 3 of 3 · 100% | Every active item has a link. |
 | Require a link to a stored photo in the same household. | 2 of 3 · 66.7% | The owner needs to check 1 item. |
 
-For I2, the assistant first asks **Do you want to define this KPI?** When the owner chooses **Yes**, the assistant explains the 2 counts before asking which rule to use.
-
-The owner selects the stored photo rule for active items in this household at the June cutoff. Image quality remains unknown.
-
-Report P1.3 contains all 3 completed definitions and no excluded recommendations. The owner has yet to approve it. Phases 2 through 6 show what the owner could do after approval.
+The archived interview selected the stored photo rule for active items in this household at the June cutoff. Report P1.3 records all 3 definitions and no exclusions. Its approval was pending. Image quality remains unknown.
 
 <a id="3-compare-the-rules"></a>
 
 ## 2. Review and approve
 
-After the owner approves report P1.3, carry its definitions into Phase 2. Use the existing count, audience, and page decisions for I2. Ask which selected change the owner wants to take forward. In this example, implementation decisions for all 3 KPIs remain **Pending**.
+In a fresh run, say **Go to Phase 2** after the baseline. Review one proposal at a time. When I2 comes up, compare the 2 rules above. Approve the stored photo rule, change it, decide later or decline it.
+
+Expect an editable sample after the first choice. An open suggestion may appear under **Add KPI**. Only approved rules belong in the connection plan. The archived example grants no permission for local edits.
 
 ## 3. Implement the approved change
 
@@ -96,18 +98,20 @@ Record the owner’s result and any issues. Only the owner can confirm user acce
 
 ## 6. Offer a sample dashboard
 
-If the owner chooses a sample, the suggested name is **Inventory check**. The draft uses **Numbers** because June is the only available period. The household owner receives a private offline file and a separate guide.
+Use **Inventory check** for the sample. The draft uses **Numbers** because June is the only available period. The household owner receives a private offline file and a separate guide.
 
 1. In the extracted repository, open `examples/inventory.html` in your browser.
 2. Select **Details** for each result.
 3. Read the [example implementation guide](../../examples/inventory-guide.md) to see which sources support each result.
 4. Select **Edit dashboard** to change the title or layout.
 5. Select **Apply changes**.
-6. Select **Save a copy**.
+6. Select **Save a copy**. Open the new file. Check that the changed layout or title is present and all 3 results are unchanged.
 
 ## Plan live updates for this example
 
 This plan is **Prepared only**. No cloud connection, secret, or release is part of the example.
+
+Select **Set up live data** in the sample. Check that you can choose a private host separately from the inventory, photo storage and export records. Choose **I’m not sure** for any unknown source. The draft must keep that choice open and show zero verified live connections.
 
 1. Ask the assistant to locate the server operation that checks household membership.
 2. Match the example fields to the app's actual container, storage list, and export records.
@@ -129,4 +133,4 @@ From the repository root, run this command with Python 3.
 python -B tests/inventory/test_inventory.py
 ```
 
-The test recalculates the results and compares both example files. It also checks household isolation and missing records.
+The test recalculates the results and compares both example files. It also checks household isolation and missing records. Use the [dashboard checks](../dashboard.md#check-the-setup-file) to test the exported plan.

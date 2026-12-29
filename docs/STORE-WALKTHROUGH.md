@@ -1,18 +1,87 @@
-# Which numbers should an online store track?
+# I got 3 payment alerts. Did I get 3 orders?
 
-> Which carts need attention? How many orders did we receive? How many customers were active in the last 30 days?
+[Web KPI System](../README.md) · [All examples](EXAMPLES.md) · [First review](BEGINNERS-GUIDE.md)
 
-This fictional store has a public cart and checkout. Its private pages are Carts, Orders, and Customers. The owner may see totals for this store.
+**Your customers paid for 2 orders on June 30.**
 
-## Phase 1 · Define and audit
+The store received 2 messages for the first order and 1 for the second. If you count the messages, you overestimate the day’s orders by 1.
 
-The assistant asks **What do people use your app to do?** Here, the owner already said that shoppers can buy products. The assistant can start the store review.
+This walkthrough follows a single day at a fictional store. Times use Coordinated Universal Time (UTC). For the separate six-month notebook store example, [open Birch Paper](EXAMPLES.md#try-the-store).
 
-The fictional order summary counts successful payment messages. The cart page shows individual carts. The customer page lists enabled accounts.
+## Discover
 
-The owner wants high-level key performance indicators (KPIs) on the 3 private pages. The owner and assistant defined each measure in a separate conversation.
+> **Owner** · I keep a report for orders, carts and customers. Can I use it for my dashboard?
+>
+> **Assistant** · **Discover · 100% (3 of 3 sections checked)**
+>
+> I suggest keeping those 3 groups. Shall I use that layout?
+>
+> **Owner** · Yes. Let’s check paid orders first.
 
-Report version 2 uses counting rule version 1 for each measure. All times use Coordinated Universal Time (UTC).
+The assistant uses the document as a starting point. It checks what the store actually saved before recommending a rule.
+
+| Your question | What the records show |
+| --- | --- |
+| How many orders did shoppers pay for on June 30? | **2 orders.** Use the order number to avoid counting the same payment twice. |
+| How many carts still had items at the end of June 30? | **2 carts.** The shopper last changed 1 of them 30 hours earlier. |
+| How many customer accounts changed a cart or paid in the last 30 days? | **2 of 5.** The other 3 had no recorded activity of either kind. |
+
+## Choose
+
+The owner wants to review 2 measures first. The others can wait.
+
+> **Choose · 0% reviewed (0 of 2)**
+>
+> **Assistant** · I suggest counting each order once on the day you first receive payment. That gives **2 paid orders**. The Orders page needs a change to count orders instead of messages.
+>
+> Would you like to use that rule?
+>
+> **Owner** · What happens if 1 customer pays for 2 orders?
+>
+> **Assistant** · **Choose · 0% reviewed (0 of 2)**
+>
+> That counts as 2 orders. An extra confirmation for either order adds nothing. Would you like to use this rule?
+>
+> **Owner** · Yes.
+>
+> **Assistant** · **Choose · 50% reviewed (1 of 2)**
+>
+> I saved your choice for paid orders. Your app is unchanged. Next, let’s look at open carts.
+
+## Put it to work
+
+The owner also chooses open carts. The assistant makes a sample that follows the weekly report. The owner puts **Paid orders** on the Orders page and **Open carts** on the Carts page. **Save a copy** keeps that layout.
+
+Now the owner wants updates in the store’s app. The assistant asks who should see the dashboard.
+
+> **Owner** · Only I can see this store’s totals.
+>
+> **Assistant** · I’ll plan a private dashboard in your store. Should it update when you open it?
+>
+> **Owner** · Yes.
+>
+> **Assistant** · Your Orders page counts payment alerts. I suggest counting paid orders from the order list instead. I can check open carts against the saved cart list.
+
+With permission, the assistant connects the dashboard to the records and checks for updates. The owner compares each result with the store records for the same day. Publication needs separate permission.
+
+If the orders check succeeds but the cart check still needs access, the owner sees the remaining work.
+
+> **Put it to work · Check dashboard connections · 50% (1 of 2 checked)**
+>
+> The 2 orders match. Can you give the dashboard permission to read the store’s cart totals?
+
+Once the owner grants access, the assistant checks the cart total and refreshes the test store’s dashboard.
+
+> **Put it to work · Check dashboard connections · 100% (2 of 2 checked)**
+>
+> Paid orders and open carts match the June 30 records. Both numbers updated in the test store. You can now review the dashboard there.
+
+[See the setup steps](DASHBOARD.md) · [Try the offline charts](CHART-EXAMPLES.md)
+
+<details>
+<summary>How the assistant checked all 6 measures in the earlier store report</summary>
+
+The [illustrated report](../examples/store-findings.pdf) covers a separate, complete review. It uses report version 2 and counting rule version 1. The store owner chose the 24-hour and 30-day periods for that review.
 
 | ID and category | KPI and definition | Owner page and action |
 | --- | --- | --- |
@@ -25,7 +94,7 @@ Report version 2 uses counting rule version 1 for each measure. All times use Co
 
 For U1 and U2, include customer accounts open at the start and still enabled at the cutoff. Exclude staff, tests, and guests. Count by account across devices.
 
-The fictional owner selected the 24-hour and 30-day windows during Phase 1. An idle cart can still become an order.
+An idle cart can still become an order.
 
 ### Who and what to include
 
@@ -108,16 +177,4 @@ Use exact intervals of less than 24, at least 24 but less than 48, and at least 
 
 Record the new view under C2. Keep its audience, eligible population, and cutoff. Ask for a decision before adding the groups to the page.
 
-## Phases 2 to 6
-
-The fictional owner can now review the PDF and this register. Phase 1 stays open until the owner approves report version 2. The owner can then decide which changes to make.
-
-| Phase | What happens next |
-| --- | --- |
-| 2 · Review and approve | Use the approved rules, windows, pages, and audiences. Record which changes the owner wants to implement. Ask separately for permission to edit the app. |
-| 3 · Implement | Apply the selected prompts to the store app. Add approved server calculations and show the results on the selected private pages. |
-| 4 · Validate | Check the 6 expected results, threshold boundaries, missing data, and a second store with matching keys. Fix and retest confirmed bugs. |
-| 5 · Release for user testing | Release the tested version to the authorized test store. Give the owner the pages, inputs, and expected values. Record their response. |
-| 6 · Offer a sample dashboard | Ask if the owner wants a sample. Use the chosen rules and the source findings to build the dashboard and its connection guide. |
-
-The [illustrated store report](../examples/store-findings.pdf) uses this register and its fictional acceptance tests. For an editable chart, see the [store sample](CHART-EXAMPLES.md).
+</details>

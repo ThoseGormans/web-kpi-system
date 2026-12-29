@@ -1,8 +1,10 @@
 # Private dashboard guide
 
-Open the dashboard file in your browser. Start with 1 result.
+**Open your offline copy in a browser.** Pick one number and select **Details** to see how it was counted.
 
-Keep both files private. The dashboard keeps the data for hidden measures.
+For updates, say **Help me connect my dashboard**. A saved setup plan records your choices. The assistant needs your approval to connect your records and check the results.
+
+Keep this guide, your dashboard and any setup plan private. The dashboard file includes hidden numbers and suggestions. Use the sign-in screen for your service. Keep passwords out of chat.
 
 ~~~text
 Dashboard  Daily shop measures
@@ -14,6 +16,10 @@ Display  Numbers
 ~~~
 
 This example uses fictional data. Use it for practice.
+
+Select **Add page** to group related numbers together.
+
+For a new number, select **Add KPI**. Select **Create a KPI**. Describe what you want to count.
 
 ## Compare a result with your records
 
@@ -73,6 +79,7 @@ Identifier  H1
 Version  1
 Category  Service reliability
 Visibility  Shown
+Page  Overview
 Current setup  E1 contains the five final replies for a controlled minute. The
     | operator currently searches the gateway log by hand.
 Source and fields  Use the gateway's restricted final-response export. Select the
@@ -132,6 +139,7 @@ Identifier  O1
 Version  1
 Category  Sales operations
 Visibility  Shown
+Page  Overview
 Current setup  The operator can count headers in the order ledger. E2 confirms 3
     | creations for the full UTC day.
 Source and fields  Read the shop's order records in SQL Server. Each record gives the
@@ -191,6 +199,7 @@ Identifier  A1
 Version  1
 Category  Customer activity
 Visibility  Shown
+Page  Overview
 Current setup  E3 contains immutable shopping actions in Cosmos DB. The operator
     | verified the day against the shop's activity receipts.
 Source and fields  Read customer activity records in Azure Cosmos DB. Each record
@@ -256,6 +265,7 @@ Identifier  F1
 Version  1
 Category  Catalog imports
 Visibility  Shown
+Page  Overview
 Current setup  E4 contains three uploads and one success manifest. The operator
     | currently reconciles worker receipts with the manifest list.
 Source and fields  Read the worker's completion manifests in Azure Blob Storage. Each
@@ -292,7 +302,7 @@ Dashboard access  The shared reporting reader checks the signed-in operator's sh
 ## Save an offline copy
 
 1. Select **Edit dashboard**.
-2. Make your changes.
+2. Select **Edit** beside a number to change it. Clear its checkbox to hide it.
 3. Select **Apply changes**.
 4. Select **Save a copy**.
 5. Open the download to see your edits.
@@ -303,7 +313,9 @@ The file shows fixed results. Ask the assistant to update it when you have new t
 
 For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. Protect that copy with sign-in and access checks.
 
-For **live results**, ask the assistant to use the source details above to plan updates for each app page.
+For **live results**, select **Set up live data**. Choose where to host the dashboard. Choose where each number comes from.
+
+Select **Save setup plan**. Ask the assistant to help connect each number. The plan leaves your app and your records unchanged.
 
 1. Confirm the rule version and update time for each measure.
 2. List the server settings and read permissions for the chosen environment.

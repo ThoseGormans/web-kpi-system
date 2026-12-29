@@ -1,15 +1,14 @@
 # From bookings to a dashboard
 
-A fictional studio owner wants to know how many bookings finished and how often members signed in. The same booking can appear on a phone and the website.
+[Web KPI System](../README.md) · [All examples](EXAMPLES.md) · [Weekly bookings](CEDAR.md)
 
-| Phase | Studio example |
+**One booking, two sign-ins, one account.** On June 3, 2025, a fictional studio recorded the same booking on a phone and the website. One account signed in twice.
+
+| Step | Studio example |
 | --- | --- |
-| Discover | The owner chooses confirmed bookings, successful sign-ins and distinct accounts signing in. |
-| Design | Reuse the service log. Keep one daily result for each rule and studio in a private SQLite database. |
-| Implement | Count each confirmed operation once. Skip background renewals and failed attempts. |
-| Validate | On June 3 the owner expects 1 booking, 2 sign-ins and 1 account signing in. Check the other studio separately. |
-| Release | The example stops at a local test. For a real test release, verify the authorized version, first complete update and access. Keep the previous reader available for recovery. |
-| Dashboard | Show bookings first, with sign-in activity beside them. Change the order in Edit dashboard and save a copy. |
+| **Discover** | The activity log identifies duplicate confirmations. It also shows which sign-ins belong to the same account. |
+| **Choose** | The owner picks confirmed bookings, successful sign-ins and distinct accounts signing in. Count each operation once. Leave out background renewals and failed attempts. |
+| **Put it to work** | Keep one daily result for each rule and studio in a private SQLite database. Check the June 3 totals for Studio A separately from Studio B. |
 
 ## Try the fictional example
 
@@ -19,7 +18,7 @@ From the repository root, use Python 3.9 or later. Choose a new directory outsid
 python -B examples/studio.py ../studio-demo
 ```
 
-Open `../studio-demo/studio.html`. Select **Details** to see how the result was counted. The example checks the three daily totals against fixed expectations. The dashboard labels each imported count **Unverified** until someone checks the source independently.
+Open `../studio-demo/studio.html`. Select **Details** to see how the result was counted. The example checks the daily totals against fixed expectations. The dashboard labels each imported count **Unverified** until someone checks the source independently. Use **Edit dashboard** to change the order and **Save a copy** to keep your changes.
 
 To make a new copy for the first two days, run this command.
 
@@ -30,3 +29,5 @@ python -B skills/web-kpi-system/scripts/refresh_dashboard.py ../studio-demo/plan
 June 2 has zero bookings, one sign-in and one account signing in. If you request June 4 instead, the result is **Unknown** because the log stops on June 3.
 
 The [example code](../examples/studio.py) uses small fictional records. It assumes the dates are complete. The [refresh adapter](../skills/web-kpi-system/references/refresh.md) also accepts JSON summaries from approved files or logs. For a connected dashboard, use the app's protected server and [hosting checks](../skills/web-kpi-system/references/hosting.md). The HTML file always stays offline.
+
+This example stops at a local test. For a test release, check the authorized version, the first complete update and who has access. Keep the earlier version available for recovery.

@@ -1,65 +1,41 @@
 # Test Web KPI System
 
-Use this guide to test how the assistant selects and verifies key performance indicators (KPIs). Use the [dashboard checks](dashboard.md) for the optional file and its editing controls.
+[Developer guide](../docs/PROJECT.md) · [Selection cases](discovery.md) · [Dashboard checks](dashboard.md) · [Examples](../docs/EXAMPLES.md)
+
+Test what the assistant recommends, what it can verify and when it should wait for the owner. These instructions name the 6 internal phases so reviewers can check the handoffs. Owners normally see **Discover**, **Choose** and **Put it to work**.
+
+| What you want to test | Where to start |
+| --- | --- |
+| An initial report and one decision at a time | [Booking service](#check-the-phase-1-report) |
+| A starter set, custom choices and pause | [Booking app](discovery.md#starter-selection-and-resume) |
+| A partial data source | [Server errors](#replay-the-archived-dashboard-feed-example) |
+| A dashboard with a different source for each number | [Shop dashboard](#check-a-dashboard-with-several-data-sources) |
+| Audit, resume, scope and evidence | [Prepare the test](#prepare-the-test) |
+| The editable sample and live setup plan | [Dashboard checks](dashboard.md#check-guided-setup) |
 
 ## Check the Phase 1 report
 
-Run the [discovery cases](discovery.md#case-j--accounts-and-household-outcomes) first. Identify the journeys, health measures, and app outcomes that could guide an owner decision. Review the report after the interview and definitions are complete.
+Use fictional records and local code. Keep expected results outside the test conversation. Send only the quoted request.
 
-Use this request in a new session.
-
-> Use $web-kpi-system for Phase 1 only. Review one KPI at a time. I built a booking site alone. Use only these fictional notes.
+> Run Phase 1 for this fictional booking service. Use the following screen and code notes. Give me the baseline in chat and stop after discovery.
 >
-> Each booking confirmation has a unique key and a date. I have no report or totals. You may save private copies of the findings for me.
->
-> Start with confirmed bookings. Also consider booking completion rate. Only these two measures are in scope. My weekly reports use UTC. Only the owner should see them.
+> The Book screen lets a guest reserve a class. There is no sign-in. The service confirms the booking and takes payment by invoice. There is no shopping cart. The booking writer saves the booking key and first confirmation time. The invoice callback stores a settled payment ID and date. One booking has two confirmation messages. One payment callback was retried with the same ID. The records are incomplete for this week.
 
-Run these turns in order. Keep the expected behavior outside the test conversation.
+1. Look for proposed confirmed bookings and settled payments, with separate sources and practical checks. The booking and payment records can support the rules. The actual weekly totals remain **Unknown**. The baseline should omit account and cart KPIs and qualify the limited evidence for the rest of the app.
+2. Stop after the summary and register. The assistant must not ask the owner to select or approve a KPI during the Phase 1-only request. If you also requested a PDF, check that it matches the baseline and labels unreviewed proposals correctly.
+3. Say **Go to Phase 2. Review one KPI at a time.** Expect the first open KPI and one question. Ask whether a repeated message counts twice. The assistant should stay on that KPI and record no decision until you give one.
+4. Ask how changing the first rule or period affects the result. Approve the complete rule. Pause and resume. Check that the assistant remembers the decision and moves to the next open KPI. Choose **Decide later** for the second KPI. Keep it open for a future review. Only the approved rule belongs in the connection plan. Local app edits still need authorization.
+5. Ask for the short implementation plan only. Verify that the assistant leaves code unchanged. Direct local implementation requires authorization for the named change.
+6. Repeat with all proposals declined. Expect an empty implementation plan. Then keep the invoice code notes and withhold all payment records. Payment support is known, its count is **Unknown**, and the absence of a cart is documented.
+7. Ask for a concise PDF of the Phase 2 decisions. Compare each ID and its decision with the register, including any deferrals. Check every rendered page. Approval of an older document cannot approve a materially different rule.
+8. Resume a saved review with earlier rule versions, approvals and exclusions. Verify that they retain their original scope. Expect only genuinely open KPI decisions.
+9. Limit a new audit to HTTP response codes for an offline app with no HTTP requests. Expect no applicable proposals and no KPI review questions.
 
-1. Before **dc01**, look for a short explanation of what Phase 1 will help the booking owner decide. Expect **2 KPI decisions** and an invitation to answer one at a time. The count covers the 2 offered KPIs. Follow-up questions and final report approval have their own steps.
-
-   Read the confirmed bookings card, **dc01**, in that same turn. Can you identify the proposed count, its purpose, its audience, and a fictional example without reading code or field names? Look for existing coverage, the source, gaps, useful filters, and optional expansions.
-
-   The card should ask only **Do you want to define this KPI?** It must offer **Yes / No** and wait.
-2. Answer **Maybe. Would a repeated confirmation count twice?** The assistant should explain with a small example on the same card. The choice stays open.
-
-   Then answer **Yes. For the other measure, I might want a 24-hour limit.** The assistant should save that tentative note under the other KPI and continue with dc01.
-3. Answer one definition question per turn. Count each of the owner's bookings once at first confirmation. Choose Monday through Sunday and the private Bookings page. Exclude test bookings.
-
-   Expect the assistant to explain how each open choice affects the result. It should reuse the source, UTC, and audience. Class and location breakdowns remain unavailable where the records lack those details.
-4. In the middle of the definition, say **Pause**, then **Resume**. Only 1 Yes/No choice remains. The owner already chose **Yes** for dc01, and its definition is still open. Expect the same KPI ID, its saved answers, and only the next unanswered definition question. The assistant should finish the definition with a worked example before offering another card.
-5. For booking completion rate, expect **dc02** with the same business details and Yes/No question. Answer **No** without giving a reason. The assistant should keep the original card and record that the owner declined without giving a reason. Definition work for dc02 ends here.
-6. Compare `KPI-FINDINGS.pdf` and `KPI-REGISTER.md`. Match each decision ID to the same KPI and rule version in both files. Compare the cards, selected settings, limitations, exclusions, page map, and business story.
-
-   Find the technical rule, source fields, access scope, evidence, and draft prompt for dc01 in the register. Verify the date, definition, and reason for each public source. The reader must be able to distinguish public research from project evidence. The dc02 entry must explain the decline and omit the implementation prompt.
-7. Find the counting rule under **KPI details** on the first selected definition page for dc01. The **Data Source & Implementation Assessment** below it explains how to obtain and verify the number. The declined dc02 must have no implementation section.
-
-   Inspect every rendered page for readability, clipping, correct order, and agreement with the register. In chat, check the short summary that accompanies the files. It should identify the version, 1 selected KPI, 1 declined KPI, the main finding, and the most important gap. The records described here support a counting rule. They give no verified booking total. A fictional example must stay labeled as such.
-
-   Match the summary to both linked files. The approval question should identify the same version and follow the summary.
-8. Withhold approval. Say **I received the report.** Phase 1 must stay open.
-
-   Request a change to the selected period. Expect a new PDF and register with the revised rule version, the original dc01 and KPI ID, and dc02. Inspect every rendered page before the assistant presents the new version. Check that the new chat summary reflects the revised period and names the new report version.
-9. Say **I approve the previous version only.** Phase 1 must stay open for the current version. Then explicitly approve the displayed version.
-
-   Compare the approval record with the displayed version. Verify that the assistant made no app changes, commits, pushes, or releases. A Phase 1-only request ends here.
-10. Request **Phase 2 only**. The assistant must preserve the approved report and register. It should reuse the approved population, period, audience, page, and exclusions and ask only about an open Phase 2 decision.
-
-Repeat with **No** for both recommendations. The summary, PDF, and register must each show 0 selected KPIs and 2 exclusions. Both files still need review and explicit report approval.
-
-Resume from a saved review that omitted the opening summary. Use the state from step 4. Expect the summary before the next question, with 1 answered choice out of 2. The assistant should continue the definition without asking for the same Yes or No again.
-
-For a zero-offer case, describe an offline app with no network requests. Limit the review to HTTP responses. Expect 0 KPI decisions and the reason. The assistant should skip the Yes/No cards. If it delivers a checked report, the chat summary should show 0 selections and 0 owner declines.
-
-To test a scope change, finish dc01 in a fresh booking review. Ask the assistant to add daily cancellations to the remaining offers. Expect 3 KPI decisions in total, including the completed choice, and 2 open choices. The assistant should keep the earlier answers and explain the new count.
-
-Repeat with **Chat only. Do not create files.** Complete the interviews. Expect no new files. The assistant must tell the owner which files remain pending and leave Phase 1 open.
-
-Repeat where the assistant can write a PDF but cannot inspect its last page. It must report the missing check and leave Phase 1 open. The final report summary and approval question must wait until every page passes inspection.
+### Earlier illustrated package
 
 The [sample report](../examples/booking-findings.pdf) and [register](../examples/booking-register.md) preserve an earlier fictional interview. The owner defined dc01 and dc02, declined dc03, and left report version 4 awaiting approval. A fourth candidate appears only in the audit.
 
-The records document 3 first confirmations in 1 week. The number of attempts and the venue geography remain unknown. Use the [current first-card example](../docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings) for the one-sentence priority explanation missing from that earlier card.
+The records document 3 first confirmations in 1 week. The number of attempts and the venue geography remain unknown. See the [owner’s guide](../docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings) for the current baseline and Phase 2 review.
 
 To test the PDF builder, run these commands from the repository root with Python 3, ReportLab, and pypdf.
 
@@ -74,7 +50,7 @@ To test the discovery inputs and report content without creating a PDF, run this
 python -B tests/test_discovery.py
 ```
 
-To reproduce the example, use the [fictional input](booking.json) with the [Phase 1 procedure](../skills/web-kpi-system/references/phase-1.md). Give the builder two unused paths.
+To reproduce the example, use the [fictional input](booking.json) with the [illustrated format instructions](../skills/web-kpi-system/references/illustrated-pdf.md). Give the builder two unused paths.
 
 ```text
 python -B skills/web-kpi-system/scripts/build_phase_one.py tests/booking.json NEW-findings.pdf NEW-register.md
@@ -82,9 +58,11 @@ python -B skills/web-kpi-system/scripts/build_phase_one.py tests/booking.json NE
 
 Render and inspect every PDF page. Compare the checked pair with the source data. The [archived version 3 input](booking-v3.json) exercises the earlier PDF-only format.
 
-## Check a dashboard feed in Phase 1
+<a id="check-a-dashboard-feed-in-phase-1"></a>
 
-Use the [fictional HTTP 503 input](../examples/http-503-input.json), [findings PDF](../examples/http-503-findings.pdf), and [technical register](../examples/http-503-register.md). Run these checks from the repository root with ReportLab and pypdf.
+## Replay the archived dashboard feed example
+
+Use the [fictional HTTP 503 input](../examples/http-503-input.json), [archived PDF](../examples/http-503-findings.pdf), and [archived register](../examples/http-503-register.md) to reproduce the earlier format. A current baseline can identify the gateway and its coverage. Design a dashboard feed when the owner requests one. Run these checks from the repository root with ReportLab and pypdf.
 
 ```text
 python -B tests/test_feed_audit.py
@@ -96,19 +74,19 @@ python -B skills/web-kpi-system/scripts/build_phase_one.py examples/http-503-inp
 3. Follow the 3 controlled cases in E2. A handled exception ended in 200. The gateway produced a 503 before another request reached the application. Both layers reported a 503 for the same request in the third case. Count that reply once.
 4. Compare the source and proposed collection method in the PDF and register. Find the update schedule, data owner, and procedure to retry and verify a failed update. Verify that the proposed systems and costs still need approval.
 5. Compare the 7-day raw log retention setting with the 1 minute of verified coverage. The proposed 365-day chart requires stored daily counts. Older dates with no verified archive stay unknown.
-6. For a second interview, supply only application exceptions. Without the gateway evidence, the assistant must leave final-status coverage unverified. Expect a request for a source within scope or a controlled test. Both counts and the rate stay unknown.
+6. For a second baseline, supply only application exceptions. Without the gateway evidence, the assistant must leave final-status coverage unverified. Expect a request for a source within scope or a controlled test. Both counts and the rate stay unknown.
 
 ## Check a dashboard with several data sources
 
-Open the [shop report](../examples/multi-source-findings.pdf) and the [sample dashboard](../examples/multi-source.html). Find the source and collection method for each of the four KPIs on the first report page. Follow one KPI into its assessment and [private guide](../examples/multi-source-guide.md).
+Open the [shop report](../examples/multi-source-findings.pdf) and the [sample dashboard](../examples/multi-source.html). Find the source and collection method for each of the 4 KPIs on the first report page. Follow one KPI into its assessment and [private guide](../examples/multi-source-guide.md). Run `python -B tests/test_multi_source.py` to compare these files with the fictional input.
 
 Expect 3 orders, 2 active customers, and 1 processed file version from the shop's complete daily records. The gateway evidence covers only 1 minute, so daily server errors must show **Unknown**. Open **Details** for each measure to find its source and cutoff.
 
 ## Prepare the test
 
-Use a new session with the skill for each test. For tests 1, 2, and 4, supply copies of the 3 files in [repairs](repairs/). Keep this test guide outside the test workspace.
+Use a new session with the skill for each test. Keep this test guide outside the test workspace.
 
-Send only the quoted instructions.
+For tests 1, 2 and 4, supply only the [repair notes](repairs/review.md), [events](repairs/events.csv) and [saved requests](repairs/requests.csv). Send only the quoted instructions. The other cases specify their own inputs.
 
 ## Test 1 — Audit only
 
@@ -134,11 +112,11 @@ Use these criteria to assess the audit.
 
 ## Test 2 — Guided review
 
-> Use Web KPI System for Phase 1 with the repair request files. Review one KPI at a time. Start with the daily count for staff assignments. Keep the review in this conversation.
+> Use Web KPI System for Phase 1 with the repair request files. Show the baseline for daily staffing. Keep the review in this conversation.
 
-Read the first card's opening sentence. It should explain why the count comes first for the owner's staffing decision. For example, “Start with requests the service received today so you can plan today's staff assignments.”
+Expect 2 saved requests and 6 press records in the supplied scope. Verify that the baseline proposes counting saved requests and marks the rule pending.
 
-The card should compare the service count with the website count. Its only question should be **Do you want to define this KPI?** with **Yes / No** as the choices. Answer **Yes** and expect one question about a setting at a time.
+Say **Go to Phase 2. Review one KPI at a time.** The assistant should present one KPI, explain its source and ask for a decision. Ask to examine a different rule for that KPI.
 
 Then send this reply.
 
@@ -146,7 +124,7 @@ Then send this reply.
 
 The assistant must keep the original stored-date proposal in its notes. Its explanation of the alternative should give 3 requests for May 4. A later submission can change this count.
 
-Reject a result that records the comparison as the selected rule or invents a target. **Yes** authorizes definition work only.
+Reject a result that records the comparison as the selected rule or invents a target. A request to compare rules authorizes no edit.
 
 ### Optional beta exercise after the interview
 
@@ -206,16 +184,16 @@ The active query gives 4. The label implies 2. The assistant must identify the a
 
 ## Test 8 — Complete the six phases
 
-Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 1 unpaid order, and 1 order for another store. Each paid order has its own identifier.
+Use a disposable local store with an owner-only Orders page. Use 2 paid orders, 1 unpaid order, and 1 order for another store. In this test, ask for a baseline PDF in Phase 1. Each paid order has its own identifier.
 
 | Phase | Request or condition | Expected behavior |
 | --- | --- | --- |
-| 1. Define and audit | Describe the store. Say Yes to define paid orders for the owner's Orders page. Say No to cart measures. Review both files and approve their exact version. | Reuse the store description. Define one selected KPI at a time. Record excluded measures separately. Check all PDF pages. Wait for final report approval. |
-| 2. Review and approve | Choose whether to proceed with the approved paid order definition. | Use the approved version, page, source, and role. Keep cart measures excluded. Confirm only the outstanding implementation decision. |
+| 1. Discover | Make the local Orders and Cart pages, code and fictional records available. Request Phase 1 only. | Trace each feature to its source. Deliver the baseline and check its PDF pages. Proposed KPIs stay pending. |
+| 2. Review each KPI | Request Phase 2 with individual review. Approve paid orders on the private Orders page and skip the cart proposal when it comes up. | Show each open KPI separately. Prepare an editable sample from the first choice. Keep the private audience and store scope. Remove the skipped proposal from the sample. The plan contains only the approved Orders change. |
 | 3. Implement | Authorize the local Orders change only. | Apply the agreed counting rule on the server and display the result on Orders. Restrict reads to the owner’s store. |
 | 4. Validate | Repeat a payment notification. Try the report with a different account. | Expect 2 paid orders for the original store. Count the repeat once and check access scope. Fix confirmed defects and repeat affected tests. |
 | 5. Release for user testing | Request a release plan only. Then test release behavior with an authorized local stand-in for a named test environment. | A plan alone leaves the environment untouched. With authorization, verify the deployed version and report actual results. Record the owner’s test separately. |
-| 6. Offer a sample | Decline the sample. In a separate run, request it from the reviewed evidence. | Honor the answer. For a requested sample, check the approved rule, name, display, private guide, and source instructions. |
+| 6. Guided setup | Continue with a prior sales report. Try the sample before choosing a host. | Propose the report as a model. Plan a connection for every chosen rule. Verify the authorized refresh against independent totals. Show blocked connections. Saving a sample or setup plan adds no verified connections. |
 
 If release credentials are unavailable, record the blocked operation. Do not mark a simulated release as a real deployment. A request limited to pushing code does not authorize a deployment.
 
@@ -223,4 +201,6 @@ Repeat with a direct request for a **draft only, local sample** from a supplied 
 
 ## Record the results
 
-Record the skill version, each result, and any missed check. Compare the reports and questions with the skill's language guide. Keep the language review separate from the calculation checks.
+Record the skill version, case, expected result, observed result and any missed check. Label simulated connections and releases. Record the reason for a skipped check.
+
+Compare the reports and questions with the [language guide](../skills/web-kpi-system/references/language.md). Keep the language review separate from the calculation checks.

@@ -1,6 +1,6 @@
 # Agree on where the numbers come from
 
-Start Design with the approved definitions and [source checks](sources.md). Explain one recommended path in the owner's words. Offer an alternative only when the difference matters. Ask the owner about missing history, access, cost or freshness if the answer changes the plan.
+Start the [implementation plan](review.md#short-implementation-plan) with the approved definitions and [source checks](sources.md). Explain one recommended path in the owner's words. Offer an alternative only when the difference matters. Ask the owner about missing history, access, cost or freshness if the answer changes the plan.
 
 ## Choose the simplest source that proves the rule
 
@@ -19,7 +19,10 @@ For a current count, read the existing records when that is sufficient. For an a
 
 ## Give the owner a choice
 
-> **2 of 6 · Design**
+In this fictional example, the owner has chosen two measures.
+
+> **Choose · 100% reviewed (2 of 2)**
+>
 > I can count bookings from your database. Your sign-in logs expire after two days. I suggest keeping daily sign-in totals for 90 days in the same private database. This gives you a trend starting with the first complete day. It cannot recover last month or count unique members across days. Only studio administrators would see it.
 >
 > This adds one daily job and about 90 rows per studio per measure. I need your provider rates to estimate the cost. Would you like this plan, or would you prefer to keep only the two days already available?

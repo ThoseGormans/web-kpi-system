@@ -2,153 +2,66 @@
 
 ## Establish the scope
 
-Start with the owner's description and the evidence you may read. Ask what people use the app to do only if the purpose remains unclear.
+Use the owner's description, prior decisions, project instructions, and permitted evidence. Ask about the app's purpose only if it remains unclear. Identify the role, task, and record that matters to the owner. Keep a service update or fictional exercise within that scope.
 
-Read the project instructions, approved definitions, and available reports. Identify the environment, source version, clients, user roles, and tasks.
+In Phase 1, inspect both sides of the app. Read the permitted pages, screens or walkthrough to learn what people can do. Follow those actions through the current code to the records or services that confirm success. Start with the main journeys and use safe references to the files or screens checked. A description, an installed payment library or a page label alone is insufficient proof of an active payment flow.
 
-Map the people who use the app and the people who operate it. List the units the app can count. For example, one person may use several accounts. Several accounts may share one household and its properties. Check the keys and access scope before joining records.
-
-For each main journey, trace the first action to the intended result. Find evidence that the user could use the result or that the service saved it. Include journeys that have no dashboard tile.
-
-Compare current tracking with [measures from research](selection.md) and [user experience measures](performance.md).
-
-Prefer permitted local evidence and fictional test data. Phase 1 can identify missing measurements without changing the app. Obtain applicable authorization before installing tools, changing instrumentation, or starting hosted tests. If an action could affect real records, examine the evidence without submitting it.
-
-For a full review, compare routes in the source code with navigation in the running application. Include dialogs, alternate paths, and role restrictions that affect a task.
-
-For a limited review, name the screens, roles, or sources you could check. Identify anything outside that sample.
+If the app or code is unavailable, identify the missing evidence and limit the findings to what you could check. Use the remaining evidence and mark uncertain features **Unknown**. Ask about an unresolved fact only when its answer changes the baseline. Leave KPI choices and rule preferences for Phase 2.
 
 ## Select the evidence
 
-Use the permitted sources. A review can use the graphical user interface (GUI), source code, supplied material, or a combination. Sign-in is optional.
+For each applicable [baseline measure](selection.md), check the smallest permitted source that can establish the result. An existing application record, read-only report or log is often sufficient. Use the [source guide](sources.md) to check what it records and which dates it covers.
 
-| Source | What it can show | What still needs a separate check |
+| Evidence | What it supports | Limit |
 | --- | --- | --- |
-| GUI | Visible labels, filters, actions, and results for the current role | Hidden rules and saved records |
-| Source code | Rules, data sources, and access checks in a specific version | Whether the application runs that version and uses that rule |
-| Supplied notes or images | What the material shows | Current behavior and the origin of any unexplained value |
-
-## Inventory application alerts and dashboards
-
-Find every application alert, dashboard, report, and relevant panel in the permitted sources. Check the web client, application services, and iOS client in scope. Look for saved definitions in the project and views in the tools the owner permits you to inspect.
-
-Include operator dashboards, in-app reports, error alerts, and existing iOS analytics or diagnostics reports. Look for alerts that customers receive, such as a product recall. Record what triggered an alert and who should act on it.
-
-Include disabled or muted rules. A rule in source code needs separate evidence that it runs in the reviewed environment. A notification, an alert delivery, and the user's response can have separate records.
-
-For each item, record the following details when available.
-
-- Name, type, environment, client or release, and affected task.
-- Measure, source, filters, counting unit, time window, and last update.
-- For an alert, its trigger, threshold, window, active state, receiving role, and expected action.
-- For a dashboard, its audience and the measures each panel shows. Link repeated measures to the same rule.
-- Evidence checked, exact scope, and gaps. Use a safe reference and role names.
-
-Mark restricted or unseen items **Blocked** or **Unexamined**. Give the number examined and the number identified, when known. If no item was found, name the sources checked and the limits of the search.
-
-Keep each existing item in the audit, even if its KPI is declined or outside the recommended set. Use only the application panels from a mixed dashboard. Omit host, cluster, database capacity, and network monitoring.
-
-## Inspect signed-in screens when authorized
-
-1. Confirm the selected site, environment, and permitted role.
-2. Use an authorized session or the application's normal sign-in screen.
-3. If the owner must sign in, follow the project's secure browser handoff procedure.
-4. Confirm the active role, account scope, and selected filters without recording private identifiers.
-5. Bring each relevant panel into view.
-6. Check the result after loading finishes.
-7. Compare each summary with its detail view under the same filters.
-
-Record how the reviewer obtained access. Distinguish an observed provider sign-in, an existing session, a simulated sign-in, and a supplied screen. A supplied screen alone cannot prove sign-in.
-
-Use a test provider only in an authorized test environment. A simulated sign-in cannot verify the real provider. Never request credentials in chat or copy session data.
-
-Do not create accounts, change permissions, or bypass access controls to finish a review. When access is unavailable, continue the permitted checks. Leave unseen screens and results unverified.
-
-## Review the code
-
-Trace the active screen and report to the calculation, the data query, and the access check. Identify unused or older rules separately. Record the version, file, and relevant lines.
-
-Compare labels with units and eligibility rules. Check server permissions, duplicate events, error handling, and private data in logs. Follow events to storage before you describe trends or outcomes across sessions.
-
-Review the applicable tests. Run safe local checks when permitted. Distinguish a failed test from a confirmed error in the application.
-
-If the screen and code versions or data scopes differ, report each result separately. If you cannot link them, leave the comparison unverified.
-
-For each finding, report the severity, impact, evidence, and next check. A review alone does not authorize repairs.
+| Screen or screenshot | Visible label, filters, and result for the observed role | A displayed total alone cannot establish the underlying calculation. |
+| Source code | Counting rule, producing operation, access checks for that version | A code path alone cannot prove execution in a particular environment. |
+| Saved records or logs | Outcomes, times, or attempts within their known coverage | Missing entries have no reliable meaning when collection is incomplete. |
 
 ## Follow each task in both directions
 
-1. On each screen, identify the goal, the action, and the result that the person sees.
-2. Follow the request through the permission check and the processing rule to the evidence of completion.
-3. Find the data that the browser and the application send to the analytics service.
-4. Check which events the service receives.
-5. For each dashboard, report, or alert, trace the value through its filters, query, and source records.
-6. Compare the 2 paths.
-7. Identify the source that can confirm the outcome.
-8. Explain any difference between the displayed label and the calculation.
+For the selected task, find what the app records on success. Where a number already exists, trace it back to its query and source. Distinguish a click, a request, and a confirmed completion. Count a retried operation once when its stable record key proves one outcome. Use a completion timestamp for new completions and a cutoff for current totals.
 
-The web layer includes public pages and browser actions. The application layer includes task screens, services, and stored records.
+For example, a backup request proves an attempt. A recorded successful finish can support a count of completed backups. Testing restore or repairing backup creation is a separate task.
 
-The same browser can show both layers. A client is the browser or application that sends a request. Identify the client when this distinction matters.
+## Inventory application alerts and dashboards
 
-Use separate evidence for an action, a request, a saved result, and a displayed value. A function in the code might never run. A successful response might precede a failed background task.
+Use an existing alert or report as evidence when it contains a relevant rule. A report can also [guide the sample layout](phase-6.md#reuse-a-document). Check its calculation independently, even if the owner wants to keep the design.
 
-A dashboard can calculate a KPI without a tracking event.
+Inventory all application views only for a requested audit of those views. Keep the inventory within the permitted clients, roles, and sources.
 
-Read the saved record separately when possible. If retries affect the count, report event rows, distinct actions, distinct tasks, and confirmed results separately. A missing record alone cannot explain why a task did not finish.
+For an alert, distinguish its configured trigger, an actual notification, and the user's response. For a dashboard, record the counting rule, audience, time window, and source of the relevant number. For a requested inventory, retain the existing entries even if their KPIs were declined. List restricted views and the limits of the search. A basic KPI review does not require dashboard design or an infrastructure inventory.
+
+## Inspect signed-in screens when authorized
+
+Use an authorized session only if it supplies evidence the review needs. Follow project rules for sign-in. Keep credentials, session data, private identifiers, and customer content out of review files. Respect access limits. Continue independent checks when a screen or source is unavailable.
+
+## Review the code
+
+For each main journey, inspect the entry point, handler, and record writer or service response. Check which paths and feature settings apply to the reviewed version. Where a KPI already exists, trace its reader, calculation and access filter. A payment button wired only to test code does not establish customer payments in the reviewed environment. Record the limits of the inspection. Report unrelated defects separately.
 
 ## Record coverage
 
-Use 1 row for each task, page or screen, role, and relevant state. Include reports that have no page. Identify the layer, client, evidence, related KPI, and inspection result.
-
-Use **Examined**, **Partial**, **Blocked**, or **Unexamined**. Give the reason for each gap.
-
-Keep every affected page when several pages use the same calculation. Identify tasks that need no separate KPI.
-
-Give each source an evidence identifier (ID). Record the source type, version or date, and a safe location. Use a file and line, a query name, a report reference, or a sanitized screenshot.
-
-Identify observations and inferences separately. For a screenshot, record the environment, version, browser, screen size, role, state, and test data.
-
-Use the [source procedure](sources.md) for each existing calculation. Include the sources you cannot examine. Mark a source from an unused configuration as unconfirmed.
-
-Report how many entries you examined out of the total you found. If the total is unknown, say so.
-
-Use these findings to prepare the [Phase 1 interview and report](phase-1.md). In the final report, include the existing measures, completed definitions, and separate list of excluded recommendations. Link each selected KPI to its page, source, proposed change, and expected test result.
-
-With only a public URL, report visible actions and labels. Leave hidden calculations, saved outcomes, and private dashboards unverified.
+For each recommendation, put the source, coverage, limits, and one practical check in the [register](register.md). Record the period, scope, and evidence that support the result. Describe a missing field, missing history, or restricted source before planning a change. Record unseen pages only when they affect the result or the requested audit.
 
 ## Check a KPI
 
-1. Identify the rule version and whether it is current, proposed, or approved.
-2. Match the source records, access scope, filters, period, time zone, and update time.
-3. Calculate the expected result from the source records with an independent method.
-4. Compare the expected and observed values with the specified rounding rule or tolerance.
-5. If the values differ, locate the first step where the difference occurs.
-6. Record the result, evidence IDs, and limits.
+For a single question, first decide if the records can answer it. If a link is missing, name the gap and what would settle it. Keep a different measure separate.
 
-For a percentage, show both counts. A second run of the same query cannot confirm that its counting rule is correct.
+For example, visit totals alone leave returning customers **Unknown**. Ask whether the app can recognize the same customer across visits. Do not ask for their names or identifiers. Confirm what “returned” means and check coverage of earlier visits before counting distinct customers. If matching is impossible, offer the visit count under its own name.
 
-Check the arithmetic and the meaning separately. A chart can match its query and still give the wrong count for the stated goal.
+1. Match the rule version, reporting period or cutoff, filters, and permitted account scope.
+2. Obtain an independent expected count from suitable source evidence. Compare it with the observed result for that scope.
+3. Record the result and the evidence used. If the counts differ, trace the first difference locally.
 
 | Result | When to use it |
 | --- | --- |
-| Match | Both values agree for the stated rule, records, and period. |
-| Difference | Comparable values disagree, or the counting rule conflicts with the stated goal. Identify which check failed. |
-| Unverified | Evidence is missing or the scope differs. A worked example alone cannot verify a dashboard. |
+| Match | Comparable values agree with the rule for the stated records and period. Name the environment or fictional case. |
+| Difference | Comparable values disagree or the current rule counts a different outcome. State which check failed. |
+| Unverified | Evidence is missing, values are Unknown, or the scopes differ. Explain the limit. |
 
-If supplied test records agree with a supplied report value, record a match for that test. Leave live behavior unverified.
-
-Without an approved definition, you can check the current calculation. Leave the check against an approved definition unverified.
+A second run of the same query can repeat its error. A storage readback can confirm that a write persisted. Fixtures can check arithmetic. A verified live measurement needs permitted evidence of the actual outcome and comparable result in the stated environment. Leave live verification open when that evidence is unavailable.
 
 ## Select relevant test cases
 
-| Case | What to check |
-| --- | --- |
-| Retry, cancellation, or failure | Count attempts separately from confirmed outcomes. Check delayed success after an error. |
-| Multiple clients or duplicate records | Use a shared task or record key for 1 outcome. If the link is uncertain, leave the combined count unverified. |
-| Access limits | Use the same account or organization scope for both counts. Exclude records the role cannot access. |
-| Time limits | Check period boundaries, time zones, late records, and incomplete observation periods. |
-| Percentages and totals | Use the correct population. Calculate the total from its records. Do not average group percentages without the correct weights. |
-| No data | Distinguish a confirmed zero from missing data and an empty population. Do not divide by zero. |
-
-Use only the fields that the check requires. Keep raw keys in the authorized environment. Remove private data from screenshots, logs, paths, and examples.
+Choose the smallest check that could expose a wrong count. For example, a repeated confirmation for one booking should still give one completed booking. Add relevant boundary and access checks when a change affects dates or customer isolation. Follow the project's required checks. For a rate, check both counts and an empty denominator. Use **0** only for a complete source with no qualifying outcomes. Use **Unknown** for a gap.

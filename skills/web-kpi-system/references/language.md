@@ -4,17 +4,25 @@ Use ASD-STE100 Simplified Technical English (STE) for all text you write. This i
 
 ## Write for the app owner
 
-Start with the result or the decision the owner needs to make. Use words that the owner sees in the app. Explain a technical term the first time the reader needs it.
+Speak to the owner as a colleague. Use “you” and the names they see in the app. Skip jargon, acronyms and filler. If a technical term matters, explain it when you first use it.
 
-When you suggest a key performance indicator (KPI), explain what it measures and which decision it could support. Present proposed settings as choices.
+When you suggest a key performance indicator (KPI), explain what it counts and how it helps. For example, “Count tomorrow morning’s appointments so you can plan the morning shift.” Present proposed settings as choices.
 
-When you report a result, give the KPI name, meaning, period, unit, and next action. If the result is unknown, explain why. A record, check, permission, or rule decision may still be missing.
+Start with the result, including the unit and date or period. Explain what it means. Give the next useful action directly. Ask a question only when you need an answer to continue.
 
-For example, a store report can say, “Orders shows 3 payment messages for June 30. The store had 2 paid orders. The store received 2 messages for 1 order.”
+In this fictional example, the owner asks how many orders the team must pack.
 
-Then give the action. “Review the proposed rule. It counts each paid order once.”
+> **2 orders still need packing.** At closing time on June 30, 5 orders were paid and 3 were already packed.
+>
+> Open the packing list to see which 2 orders are left.
 
-Keep exact field names, formulas, and test records in the register for the person who implements the change.
+If you cannot confirm a number, say what is missing and how to check it. For the same example with only a payment report, say this instead.
+
+> **Orders left to pack on June 30 · Unknown.** The report shows 5 paid orders. It does not show which ones you packed.
+>
+> Check the packing list for June 30.
+
+Keep exact field names, formulas and test records in the private register. Give the owner the supporting details on request.
 
 ## Select the terms
 
@@ -32,13 +40,23 @@ A glossary entry alone does not make a term correct in STE. For instructions, na
 - Use the command form for instructions. Give 1 command per sentence. Put a necessary condition first.
 - Ask 1 question at a time. Use an answer the owner already gave. Explain a choice when its effect is unclear.
 - Use the same metric name in the register and on the chart. Show the unit. Put the counting rule in the help text.
-- Use the same KPI name and version in the findings, change prompt, user test, and optional dashboard.
+- Use the same KPI name and version in the findings, change prompt, user test, and dashboard.
 - Include source text only when the reader may receive a copy. Keep permitted labels, identifiers, queries, and formulas exact. Explain their meaning separately.
 - Omit sensitive values. Mark each omission.
 
 For example, a source can contain the event name `save_clicked`. If the event records only a click, use “Clicks on Save” as the label. The event alone cannot show that the application saved the item.
 
 ## Additional rules for this skill
+
+Use **your tracking list** for the register, **where you stand today** for the baseline, and **what needs to change** for the implementation plan. Say **check the numbers** or **compare with your records**. Use **Continue where I left off** to resume. Keep evidence and technical names available on request.
+
+Use the control names on the [sample dashboard](dashboard.md#check-and-deliver). Match the instruction to what the owner wants to keep.
+
+| Owner's goal | Suggested wording |
+| --- | --- |
+| Keep an edited sample | Select **Save a copy**. Open the downloaded file to check your edits. |
+| Keep setup choices | Select **Save setup plan**. The plan lists your choices. Your sample stays offline. |
+| Check a connected number | Select **Refresh**. Compare the total with your report for the same day. |
 
 Put the answer first. Limit each sentence to 20 words and each paragraph to 3 sentences. Use digits for quantities.
 

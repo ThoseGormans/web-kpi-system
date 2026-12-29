@@ -1,6 +1,8 @@
 # Cedar Classes weekly booking summary
 
-Cedar Classes is a fictional booking service. Its local owner view reads one complete reporting week from in-memory SQLite.
+[Web KPI System](../README.md) · [All examples](EXAMPLES.md) · [Studio dashboard](STUDIO.md)
+
+**Cedar Classes confirmed three bookings. What share of booking attempts succeeded?** The fictional service knows the booking total. It lacks records of how many bookings people started, so the percentage stays **Unknown**.
 
 ## Run the example
 
@@ -10,16 +12,16 @@ From the repository root, run with Python 3.9 or later.
 python -B examples/cedar.py
 ```
 
-Open the localhost address printed in the terminal. Sign in as `owner` with the temporary password from that run. Reload the page to read the source again. Stop the server with Ctrl+C.
+Open the local address printed in the terminal. Sign in as `owner` with the temporary password from that run. Keep the password private. Reload the page to read the source again. Stop the server with **Ctrl+C**.
 
-The fixture clock shows the week of **June 1–7, 2026, UTC**. The confirmation source covers that week through the exclusive cutoff at **June 8, 00:00 UTC**.
+The report covers **June 1–7, 2026, UTC**. A confirmation at **June 8, 00:00 UTC** belongs to the next week.
 
 | Measure | Result | Counting rule |
 | --- | --- | --- |
 | B1 v1 · Weekly confirmed bookings | **3 bookings** | Count each of the owner's bookings once in the week it was first confirmed. |
 | B2 v1 · Booking completion rate | **Unknown** | Count the owner's eligible starts in the week. Find the share with a linked confirmation in 24 hours. The fixture has no booking starts. |
 
-The server binds to localhost and uses a temporary credential for the fictional owner. The source queries use the authenticated owner's scope. The page shows aggregates and coverage. A live app can adopt the read with its own verified owner session and source checks.
+The example runs only on your computer. It reads the signed-in owner’s records from an in-memory SQLite database and displays totals and coverage. A live app needs its own sign-in, access and [source checks](IMPLEMENTATION.md).
 
 ## Check the results
 
@@ -27,4 +29,4 @@ The server binds to localhost and uses a temporary credential for the fictional 
 python -B tests/test_cedar.py
 ```
 
-The checks cover the original records, weekly cutoffs, retries, the 24-hour window, incomplete data, and the owner read. Weekly summary storage remains an option if the owner needs longer history. The current example reads the source on each visit.
+The checks cover the original records, weekly cutoffs, retries, the 24-hour window, incomplete data, exact 0% and 100% results and owner access. This example reads the source on each visit. The owner can choose whether to keep weekly summaries for a longer history.

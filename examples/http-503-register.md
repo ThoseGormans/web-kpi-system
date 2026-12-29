@@ -1,8 +1,10 @@
-# Birch Library · Phase 1 KPI register
+# Birch Library · Suggested numbers to track
 
 Private · Report version 2 · Owner approval pending
 
-Fictional review. All results and examples are fictional.
+This example uses fictional records.
+
+Start with **What we found**. Read the **Decision cards** to compare your choices. Use **Selected definitions** to check how each number is counted.
 
 - **Application type** · Library catalog
 - **What we found** · Two of four catalog replies returned HTTP 503 in the checked minute. The full day's rate is unknown.

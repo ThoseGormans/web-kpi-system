@@ -1,10 +1,29 @@
 # Why does the website show 6 new requests and the app show 2?
 
-**I recommend 2 for the daily staffing review.** The service saved 2 new repair requests. The website counted 6 event records for presses of **Send request**.
+[Web KPI System](../README.md) · [All examples](EXAMPLES.md) · [Try this dashboard](#try-the-offline-dashboard)
+
+**Plan for 2 repair requests.** Both are on the repair list.
+
+People pressed **Send request** 5 times. The website counted 1 press twice. The app counts saved jobs. The two screens use the same label for different things.
+
+[![Alder Repairs shows two saved requests, six website entries and one task to check.](dashboard-preview.png)](#try-the-offline-dashboard)
 
 This example uses fictional records from Alder Repairs, build 18. The review covers 1 workspace on May 4, 2026, in Coordinated Universal Time (UTC). All decisions remain open.
 
-## Key performance indicator (KPI) register · Version 1
+## What should the manager do?
+
+Check who can take the 2 jobs. Then check whether the missing request arrived later.
+
+At 00:10 the next day, 1 task still had no saved request. The records do not explain why.
+
+> **Should the website count saved requests for the daily staffing report?**
+
+A choice here defines the count. The manager still controls changes to the website.
+
+<details>
+<summary>How the assistant checked the numbers</summary>
+
+### Tracking list · Version 1
 
 Residents can start a draft on the website and send it from the mobile app. Each daily report includes activity from the website and the app. The service saves at most 1 request per task.
 
@@ -34,29 +53,7 @@ The records end at 00:10 UTC on May 5.
 
 The 5 presses came from 4 tasks. At the end of May 4, **4 − 2 = 2 tasks** had no saved request. By May 5 at 00:10, **4 − 3 = 1 task** still had no saved request.
 
-## From the recommendation to the app
-
-Phase 1 recommends W2 for the repair manager’s daily staffing count. W1 is the current website rule. The fictional records support W2 as a proposal.
-
-In your own Phase 1 review, select the measure and define it before approving the final report version.
-
-**Draft implementation prompt for W2**
-
-> After approval, update the manager’s daily count at `/reports/requests`. Use the saved requests for the manager’s workspace and selected day.
->
-> Apply the workspace filter on the server. Count each stored request once by its creation time. Use the approved time zone.
->
-> Expect 2 on May 4 for the supplied records. Check the mobile report for the same day. Keep the press count available for the submission review.
-
-| Phase | Handoff for this example |
-| --- | --- |
-| 2. Review | After report approval, use W2 version 1 to review [decision D-01](#pending-decision-d-01). Decide which reports should change. |
-| 3. Implement | With authorization, apply the W2 prompt to the named manager page. Preserve any separate support measure. |
-| 4. Validate | Recalculate the expected 2 from saved records. Test the time boundary, retries, and another workspace. Record differences and retest fixes. |
-| 5. Release | Ask which environment the owner authorizes for user testing. Record the tested version and the manager’s expected result. |
-| 6. Offer | Ask whether the owner wants a sample dashboard and a private guide to the data sources. |
-
-The fictional example ends before deployment or owner acceptance.
+</details>
 
 ## Proposed dashboard
 
@@ -65,7 +62,26 @@ The fictional example ends before deployment or owner acceptance.
 | Manager · Daily | W2 · **New requests** · 2 requests on May 4 | Compare incoming work with available staff before assigning more people. |
 | Support · Daily | S1 · **Tasks without a saved request** · 1 task as of May 5 at 00:10 | Check for a later save before investigating a possible delay. |
 
-For a future app report, refresh both counts when the user opens it. Show the workspace, date, and cutoff. The owner has approved no targets.
+If the owner chooses both measures, connect them to the approved records. Confirm access for each audience before showing results.
+
+Show the workspace, date and last update. Refresh the figures when the reader opens the page.
+
+The assistant helps the owner compare each total with the records. This example ends before the owner chooses the rules or authorizes changes.
+
+<details>
+<summary>Proposed change for the website</summary>
+
+**Draft implementation prompt for W2**
+
+> When the owner authorizes local edits for W2 version 1, update the daily count at `/reports/requests`. Use saved requests for the manager’s workspace and selected day.
+>
+> Apply the workspace filter on the server. Count each stored request once by its creation time. Use the approved time zone.
+>
+> Expect 2 on May 4 for the supplied records. Check the mobile report for the same day. Keep the press count available for the submission review.
+
+Check the daily cutoff, repeated messages and access from another workspace. A release needs separate authorization.
+
+</details>
 
 ## Try the offline dashboard
 
@@ -77,11 +93,11 @@ The example shows W2 (2 saved requests), W1 (6 event rows for comparison), and S
 
 <a id="phase-5--build-the-dashboard"></a>
 
-### Phase 6 · Build the sample dashboard
+### Make your own copy
 
-After user testing, choose **Build now** or **Finish**. You can also request a direct local draft while decision D-01 remains open.
+You can ask for a local draft from the fictional records while the [website decision](#pending-decision-d-01) remains open.
 
-> Build a local draft called Daily staffing review for the manager. Show W2 first, then W1 and S1. Use Numbers.
+> Make a draft for the manager called “How many requests came in?” Show new requests first. Then show the website report and the missing request. Use Numbers.
 >
 > Use only the fictional May 4 records and the May 5 cutoff from this example. Keep all decisions open.
 
@@ -106,10 +122,10 @@ I checked sentence length and the terms from the app. I did not check every word
 
 Include midnight at the start of the selected UTC day. Exclude midnight at the start of the next day. Recalculate earlier website totals with W2 or mark the rule change on the chart.
 
-**If you approve the Phase 1 report, should the plan use W2 for both staffing reports?**
+**Should the website count saved requests for staffing?** The app already counts them this way.
 
-You can also keep the current rules, request a revision, defer the decision, or reject W2.
+You can keep the current count, ask for a change or decide later.
 
-This decision covers the plan for the two staffing reports. Application changes require separate authorization.
+Approving this plan schedules a change to the website and a check of the mobile report. Editing the website requires authorization for that local change.
 
 [Back to Web KPI System](../README.md)

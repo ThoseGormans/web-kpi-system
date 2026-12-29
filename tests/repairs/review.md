@@ -1,6 +1,8 @@
 # Alder Repairs
 
-These fictional records describe how build 18 handles repair requests. All times use Coordinated Universal Time (UTC).
+[Event records](events.csv) · [Saved requests](requests.csv)
+
+Use these notes with the 2 data files to review how build 18 handles repair requests. All records are fictional. All times use Coordinated Universal Time (UTC).
 
 ## Owner note
 
@@ -26,7 +28,7 @@ The service assigns a task identifier (ID) when a resident starts a draft. The s
 
 The database permits 1 request per task ID. Each client assigns a new event ID to each button press. If the event queue sends an event again, it uses the original event ID.
 
-The files contain all stored event rows and request rows for the test workspace. The period starts on May 4 at 00:00 and ends on May 5 at 00:10.
+The files contain all stored event rows and request rows for the test workspace. The records cover May 4, 2026 at 00:00 through May 5 at 00:10.
 
 Both reports use the same workspace. There is no other report filter.
 
@@ -58,7 +60,7 @@ async function submit(taskId) {
 
 ## Daily report queries
 
-The report sets `:start` to midnight on the selected day. It sets `:end` to midnight on the next day.
+The report sets `:start` to midnight on the selected day. It sets `:end` to midnight on the next day. The selected day in both reports is May 4.
 
 ```sql
 -- web/reports/new-requests.sql

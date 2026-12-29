@@ -1,107 +1,58 @@
 # Trace each result to its source
 
-For each key performance indicator (KPI), trace the count back to its records.
-
-- Which record proves the outcome?
-- How can an authorized person repeat the count?
-- What would make the result wrong or incomplete?
-
 ## Start in phase 1
 
-1. Record the evidence version, environment, client, role, and permitted scope.
-2. Follow the action through the server access check to the saved outcome.
-3. Trace each existing report back through its calculation to the records it reads.
-4. Identify the source that can confirm each part of the rule. Explain conflicts between sources.
-5. Add source details and verification limits to the private [register](register.md). Link the evidence to the decision ID, KPI ID, and rule version. Use a plain source description on the owner's card.
-6. Record what you examined, what the owner supplied, what you inferred, and what you propose.
+For each applicable feature found in the app and code, identify the record that proves the outcome. Record the period it covers and the person allowed to read the result. Start with an existing record, read operation or log. For example, the checkout flow and its handler can establish support for subscription payments. If no permitted records confirm settlement, the number of settled payments remains **Unknown**.
 
-For each candidate, record where the data comes from, which fields it uses, its timestamps, and who can read it. Check whether records persist across sessions.
+Record what the app saves today. Check the relevant timestamp, access scope, and coverage before promising a number or history. A current snapshot can support today's total and leave last month's additions **Unknown**.
 
-Check sampling, retention, late events, missing clients, and the observation window. A current snapshot can support a total today while leaving past activity unknown.
+Use the feasibility labels in the [register](register.md).
 
-For a visible result, check the client records for the point when the user could act. Record network and server durations separately. Describe missing evidence as a measurement gap.
+- **Measurable now**. The permitted records support the rule for the stated scope and period. Record a value only if it has evidence.
+- **Needs a small collection change**. Identify the missing field or event and where the app could record it. Give one practical check. Earlier results remain **Unknown** without other evidence.
+- **Needs substantial work or unavailable access**. Explain the gap and its effect. Present the work as a separate scope decision. Continue with independent measures.
 
-Keep raw search terms, private record contents, passwords, and tokens out of collection proposals and review files.
-
-Use safe references such as a project file and line, a report name, or an evidence identifier. A product name or installed library alone cannot identify the records, fields, or active connection.
-
-Prefer an existing, authorized report or server operation that returns the required totals. If it omits a condition, identify the missing field or propose a separate calculation. Never change an existing report during the review.
-
-Trace each application alert and dashboard to its source. A configured alert proves that the rule exists. Check its event history if the owner needs to know whether it fired. Record the permitted audience by role. Omit private addresses, account IDs, and notification destinations.
-
-For critical HTTP results, identify the final status returned for each eligible application request. Count final 5xx replies and final 403 access denials separately. Match client and server records for the same request where possible. Keep a connection failure without a response separate from a confirmed status. A missing reply or a 403 alone cannot establish its cause.
+Name the minimum change needed. For a complete source, this can be “None.” Do not treat new permissions, infrastructure, or reconstruction of missing history as routine collection changes.
 
 ## Find the records
 
-| Source | What to identify | Common limit |
+| Source | What it can prove | Check before use |
 | --- | --- | --- |
-| Database | Table, view, or container. Record type, key, status, timestamp, and account filter. | Current records can omit earlier changes or deletions. |
-| Logs or analytics | Stream, event, task key, event time, receipt time, and outcome. Check sampling and retention. | A click, retry, or accepted request cannot prove completion. |
-| Application errors and crash reports | Error type, original severity, app release, occurrence key, and handling outcome. Check which releases and devices supplied records. | One fault can produce several log entries. A crash count needs evidence that the application process stopped abnormally. |
-| Files or object storage | File list, object key, version, ownership, and proof of the required state. | A reference can exist after the file disappears. Presence alone cannot prove readability. |
-| Service or application programming interface (API) | Read operation, response fields, filters, version, page limits, and update delay. | A partial response can omit records. A retry can repeat them. |
-| Reports, exports, or spreadsheets | Report or sheet, columns, units, period, filters, export time, and access limits. | A reported total alone cannot identify the underlying fields or verify its own value. |
+| Database record | A saved order, booking, or item | Outcome, key, creation or completion time, access filter, and retention. Current records may omit deletions. |
+| Application or gateway logs | A sign-in outcome or final HTTP response | Eligible events, retries, sampling, and period coverage. Count each final 503 once. A request with no response has no confirmed status. |
+| Files or object storage | A completed output when the stored evidence meets the agreed success rule | A filename alone can represent a partial upload. Current objects cannot establish the count of removed outputs. |
+| Service report or API | Recorded outcomes within the reported scope | Pagination, access limits, filters, cutoff, units, and source of the reported total. |
+| Error reports | Faults recorded for the covered clients and releases | One fault can produce several log entries. A severity label alone cannot prove a crash. |
 
-For another source, identify the equivalent records and read operation. Use current provider documentation for technical setup. Use project evidence for the actual schema and rules.
+When combining sources, match the account, record keys, period, and rule version. Use identifiers only inside the authorized environment. A missing input affects only the measures that depend on it.
 
-For a severity-based alert, check which app logger sets the level and how the collector maps it. Preserve the original label in the private rule. Use an error type or a safe evidence reference in reports. Keep raw messages, stack traces, and request contents out of dashboard data. [OpenTelemetry severity fields](https://opentelemetry.io/docs/specs/otel/logs/data-model/#severity-fields)
+If an expected update is overdue, show **Late data** for the missed update. Keep any previous result with its original cutoff. Show **Unknown** when evidence does not cover the period. Complete records with no qualifying outcome support **0**. For a rate with an empty eligible population, use **No eligible records**.
 
-When you combine sources, name the keys on both sides. Include the account in every link. Count each eligible outcome once.
-
-State how you handle retries, missing links, duplicate rows, and corrections. Require compatible cutoffs and complete reads across all pages. Do not combine unrelated accounts, periods, currencies, or rule versions.
-
-A missing record in an incomplete list is **Unknown**. Use **Late data** when an expected update is overdue. Use **No eligible records** for a rate with a confirmed empty denominator.
-
-Show zero only when complete evidence confirms zero. If a source fails, identify the affected measures. Keep independently supported results.
+Use safe evidence references. Keep credentials, private customer records, raw search terms, request contents, and signed links out of artifacts.
 
 ## Example for Azure Cosmos DB for NoSQL
 
-Confirm the project uses this API before you use these steps. A database name alone cannot confirm the API.
-
-1. Find the active server operation, container, document type, and [partition key](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning).
-2. Derive the permitted account from the verified session and membership. Enforce it even when several accounts share a partition.
-3. Identify each document by its full partition key and item identifier within the container.
-4. Use the narrowest supported read. Use [parameters](https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/query/parameterized-queries) for values and fixed field names for queries.
-5. Check the status, archive rule, receipt time, and links to other sources.
-6. Check whether the project retains a complete snapshot or history for each requested period.
-
-The [latest version change feed](https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes) can omit intermediate updates and deletes. Do not derive earlier balances from current documents without sufficient history.
-
-Prefer a server identity with [read access to the required data](https://learn.microsoft.com/en-us/azure/cosmos-db/how-to-connect-role-based-access-control). Check the application role and account separately. Estimate the read cost before proposing a repeated scan.
+When the project uses this API, check the existing authorized server read, document type, account filter, partition key, item ID, and timestamp. Partition membership alone does not prove customer access. Verify the periods and changes the records retain before proposing a historical count. Use an existing permitted aggregate where possible. [Partition keys](https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning) · [Change feed modes](https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed-modes)
 
 ## Carry the findings through phases 2 to 6
 
-For each rule, select a source status. Record permission, value checks, and connection tests separately.
+In Phase 2, take the proposed source and rule from the baseline for the KPI under review. Record the owner's decision. In Phase 3, use the approved rule and permitted source for the authorized change. Update the working plan when new evidence changes feasibility. A query, passing fixture, or stored output alone cannot confirm the live KPI. Use the [verification procedure](investigation.md#check-a-kpi).
 
-| Status | Evidence |
+The dashboard source file uses these separate schema labels. Preserve them when reading older files. Trace each chosen measure during [guided setup](phase-6.md).
+
+| Source status | Meaning for the dashboard guide |
 | --- | --- |
-| **Traced** | Evidence identifies the required records, fields, read method, and calculation for this scope. |
-| **Partial** | Some sources are known. Identify the missing field, link, history, or proof of completion. |
-| **Unknown** | No reliable source is known for this rule. Name the first check and responsible role. |
-
-A traced source can be offline. The latest result can still be unknown. A proposed connection remains **Prepared only** until someone applies it.
-
-If supplied records support **Traced** or **Match**, state that the check covers those records only. Matching totals alone cannot confirm which rule or server operation produced the original report.
-
-For each new or changed rule, repeat the trace. Compare current and proposed results with the same permitted inputs. Keep past definitions and identify any break in comparisons.
-
-In Phase 1, explain each recommendation's possible source. For a selected KPI, record the source, proposed page changes, and measurement gaps in the final report and register. In Phase 2, reuse those approved definitions and sources. Review only open decisions about implementation.
-
-In Phase 3, use the approved sources and fields in the local app changes. In Phase 4, reconcile each page result with an independent count. Log any bugs, fixes, and retests.
-
-In Phase 5, identify each user test and its expected result for the authorized environment. Record the deployed version and the owner's test status.
-
-In Phase 6, match each selected feed plan to its KPI ID, rule version, scope, and audience. Copy its instructions into the private dashboard guide. Recheck the current source and available history at the dashboard cutoff.
-
-If the evidence has changed, record the difference and next check. Keep the approved plan until the owner reviews the change. If the owner supplied names alone, describe each missing source and the first check.
-
-Check all dashboard fields, including the counting rule and owner notes. Exclude private field names from the dashboard. If a permitted description would change the rule, withhold the measure from the file.
+| Traced | The records, fields, read method, and calculation are known. Access and live result checks are separate. |
+| Partial | Some details are known. Name the missing link or coverage. |
+| Unknown | No reliable source has been identified for the rule. |
 
 ## Prepare the private source file
 
-Create a separate temporary file in JavaScript Object Notation (JSON). Include only permitted, sanitized metadata. Omit credentials, raw records, account identifiers, private addresses, and signed links.
+For the offline dashboard builder, create a temporary file in JavaScript Object Notation (JSON). Include only permitted, sanitized metadata. Omit credentials, raw records, account identifiers, private addresses, and signed links.
 
-Copy `scope`, `audience`, `period`, `asOf`, and `fictional` from the dashboard input. Add an `items` list with 1 entry per measure, including hidden measures. Do not add other fields.
+Copy `scope`, `audience`, `period`, `asOf`, and `fictional` from the dashboard input. Add an `items` list with 1 entry per measure, including hidden numbers and suggestions. Do not add other fields at the top level.
+
+This file supports the [offline builder](dashboard.md#prepare-the-file). The separate [setup plan](connected.md#use-a-saved-setup-plan) lists the owner's selected numbers and preferred sources. It cannot establish what the records contain.
 
 For each entry, copy `id`, `version`, `period`, `unit`, and `rule` exactly. Add `status` and the 7 text fields below. Limit each of those 7 fields to 1500 characters.
 
@@ -119,7 +70,7 @@ For missing details, write **Unknown** and name the specific gap. Never guess a 
 
 ### Include the ongoing feed plan
 
-A feed supplies updated records or totals to a dashboard. Copy the selected rule's `dashboardFeed` object into its private source entry. Use the matching Phase 1 plan and its recorded decision.
+Use this section for ongoing updates. Copy the selected rule's `dashboardFeed` object into its private source entry. Use the approved details. A compact KPI register or a one-time dashboard can omit this object.
 
 | Feed field | What the plan records |
 | --- | --- |
@@ -136,7 +87,7 @@ A feed supplies updated records or totals to a dashboard. Copy the selected rule
 | `resultStore` | Where the calculated result and its history live. Give the scope, period, rule version, status, and last successful update. |
 | `retrieval` | How the dashboard gets permitted results. Give the server read or approved export, its access checks, and its response fields. |
 
-Use all 12 fields for a new assessment. Archived version 1 plans use the first 9 fields. Each field accepts 1 printable paragraph of up to 300 characters in the Phase 1 PDF character set (Windows-1252).
+When supplying this object for a new feed assessment, use all 12 fields. Archived version 1 plans use the first 9 fields. Each field accepts 1 printable paragraph of up to 300 characters in the Phase 1 PDF character set (Windows-1252).
 
 Before building the dashboard, match the source, calculation, and collection method to the approved rule. Identify missing approvals in a draft. Put the assessment under the same KPI ID and rule version in the private guide.
 

@@ -5,6 +5,7 @@ import os
 import re
 import sys
 from contextlib import ExitStack
+from decimal import Decimal, localcontext
 from pathlib import Path
 from textwrap import fill
 
@@ -60,7 +61,7 @@ def fields(obj, text, other, optional=()):
     for key in text + other:
         if key not in obj:
             raise Invalid(f"Add the required {key} field.")
-    for key in text + ("label", "note"):
+    for key in text + ("label", "note", "meaning", "updated", "changeText"):
         if key not in obj:
             continue
         value = obj[key]
@@ -77,6 +78,9 @@ def numeric(value):
 
 
 def validate_series(item):
+    if "comparePrevious" in item:
+        if type(item["comparePrevious"]) is not bool or "series" not in item:
+            raise Invalid("Use comparePrevious only with a series and set it to true or false.")
     if "series" not in item:
         if "chart" in item:
             raise Invalid("Add a series or remove the chart field.")
@@ -104,25 +108,47 @@ def validate_series(item):
         raise Invalid("The last point must match the period and original value of the item.")
 
 
+def validate_pages(pages):
+    if not isinstance(pages, list) or not 1 <= len(pages) <= 20:
+        raise Invalid("Include 1 to 20 pages.")
+    names = set()
+    for page in pages:
+        if (not isinstance(page, str) or not 1 <= len(page) <= 50
+                or page != page.strip() or not page.isprintable()):
+            raise Invalid("Give each page a name of up to 50 characters. Remove spaces at either end.")
+        name = " ".join(page.split()).upper()
+        if name in names:
+            raise Invalid("Give each page a different name.")
+        names.add(name)
+
+
 def validate(data):
-    fields(data, ROOT_TEXT, ("fictional", "layout", "items"), ("display",))
+    fields(data, ROOT_TEXT, ("fictional", "layout", "items"), ("display", "pages"))
     if not isinstance(data["fictional"], bool) or data["layout"] not in ("cards", "rows"):
         raise Invalid("Check fictional and layout.")
     if data.get("display", "both") not in ("numbers", "charts", "both"):
         raise Invalid("Use numbers, charts, or both for display.")
+    pages = data.get("pages", ["Overview"])
+    validate_pages(pages)
     items = data["items"]
     if not isinstance(items, list) or not 1 <= len(items) <= 100:
         raise Invalid("Supply a list of 1 to 100 items.")
     seen = set()
     for item in items:
         fields(item, ITEM_TEXT, ("value", "check", "approval"),
-               ("label", "note", "entered", "hidden", "series", "chart"))
+               ("label", "note", "meaning", "updated", "entered", "hidden", "series", "chart",
+                "comparePrevious", "changeText", "page", "size", "suggested"))
         pair = (item["id"], item["version"])
         if pair in seen:
             raise Invalid("Each item must have a unique combination of id and version.")
         seen.add(pair)
-        if not isinstance(item.get("hidden", False), bool):
-            raise Invalid("Set hidden to true or false.")
+        if item.get("page", pages[0]) not in pages:
+            raise Invalid("Choose an existing page for each number.")
+        if item.get("size", "standard") not in ("standard", "wide"):
+            raise Invalid("Use standard or wide for size.")
+        for flag in ("hidden", "suggested"):
+            if not isinstance(item.get(flag, False), bool):
+                raise Invalid(f"Set {flag} to true or false.")
         if item["check"] not in ("Match", "Difference", "Unverified"):
             raise Invalid("Use Match, Difference, or Unverified for check.")
         if item["approval"] not in ("Approved", "Kept", "Pending"):
@@ -136,8 +162,42 @@ def validate(data):
         if entered != "" and (value == "No eligible records" or not numeric(entered)):
             raise Invalid("Check the entered value and the record status.")
         validate_series(item)
-    if all(item.get("hidden", False) for item in items):
-        raise Invalid("Show at least 1 item.")
+    if all(item.get("hidden") or item.get("suggested") for item in items):
+        raise Invalid("Show at least 1 number on the dashboard.")
+
+
+def change_summary(current, previous, period, unit):
+    """Describe two comparable readings without inferring a cause or a relative rate."""
+    if not numeric(current) or not numeric(previous):
+        return ""
+    # Both operands can use 24 characters, with very different decimal places.
+    with localcontext() as context:
+        context.prec = 50
+        delta = Decimal(current) - Decimal(previous)
+        amount = format(abs(delta).normalize(), "f")
+    if not delta:
+        return f"No change since {period}."
+    direction = "Up" if delta > 0 else "Down"
+    if unit == "%":
+        unit = "percentage point" if amount == "1" else "percentage points"
+    elif amount == "1":
+        return f"{direction} by 1 from {period}."
+    return f"{direction} {amount} {unit} from {period}."
+
+
+def display_item(item):
+    # Never carry a generated comparison into a new period or a file without history.
+    display = item.copy()
+    display.pop("changeText", None)
+    if not item.get("comparePrevious"):
+        return display
+    display.pop("meaning", None)
+    previous = item["series"][-2]
+    if item["check"] == "Match":
+        text = change_summary(item["value"], previous["value"], previous["period"], item["unit"])
+        if text:
+            display["changeText"] = text
+    return display
 
 
 def render(data, template):
@@ -147,7 +207,8 @@ def render(data, template):
     if not marker or not end or START in rest:
         raise Invalid("Check the dashboard template.")
     json.loads(sample)  # Detect a missing end tag before replacing the sample.
-    payload = json.dumps(data, ensure_ascii=True, separators=(",", ":"))
+    display = dict(data, items=[display_item(item) for item in data["items"]])
+    payload = json.dumps(display, ensure_ascii=True, separators=(",", ":"))
     payload = payload.replace("<", r"\u003c").replace(">", r"\u003e").replace("&", r"\u0026")
     return before + marker + payload.encode("ascii") + end + after
 
@@ -168,7 +229,7 @@ def validate_sources(data, sources):
     measures = {(item["id"], item["version"]): item for item in data["items"]}
     entries = sources["items"]
     if not isinstance(entries, list) or len(entries) != len(measures):
-        raise Invalid("Include every measure in the source file once. Include hidden measures.")
+        raise Invalid("Include each measure once in the source file, including hidden and suggested measures.")
     mapped = {}
     for entry in entries:
         fields(entry, SOURCE_MEASURE + tuple(SOURCE_LABELS), ("status",), ("dashboardFeed",))
@@ -207,13 +268,23 @@ def guide_text(data, sources=None):
     has_assessments = any("collection" in entry.get("dashboardFeed", {}) for entry in mapped.values())
     parts = [
         "# Private dashboard guide",
-        "Open the dashboard file in your browser. Start with 1 result.",
-        "Keep both files private. The dashboard keeps the data for hidden measures.",
+        "**Open your offline copy in a browser.** Pick one number and select **Details** to see how it was counted.",
+        "For updates, say **Help me connect my dashboard**. A saved setup plan records your choices. "
+        "The assistant needs your approval to connect your records and check the results.",
+        "Keep this guide, your dashboard and any setup plan private. The dashboard file includes hidden numbers and suggestions. "
+        "Use the sign-in screen for your service. Keep passwords out of chat.",
         text_block(Dashboard=data["title"], Role=data["audience"], Scope=data["scope"],
                    Period=data["period"], Cutoff=data["asOf"], Display=data.get("display", "both").title()),
     ]
     if data["fictional"]:
         parts.append("This example uses fictional data. Use it for practice.")
+    pages = data.get("pages", ["Overview"])
+    if len(pages) < 20:
+        parts.append("Select **Add page** to group related numbers together.")
+    if any(item.get("suggested") for item in data["items"]):
+        parts.append("Select **Add KPI** to see more numbers. Choose the number you want on the current page.")
+    if len(data["items"]) < 100:
+        parts.append("For a new number, select **Add KPI**. Select **Create a KPI**. Describe what you want to count.")
     parts.extend([
         "## Compare a result with your records",
         "1. Select **Details** for 1 measure in the dashboard.\n"
@@ -272,18 +343,21 @@ def guide_text(data, sources=None):
             feed_details["Feed plan"] = "Unknown. Ask the measure owner for the current data source and earliest usable period."
         if has_assessments:
             parts.append("### " + heading)
+        placement = {"Visibility": "Suggested"}
+        if not item.get("suggested"):
+            placement = {"Visibility": "Hidden" if item.get("hidden") else "Shown",
+                         "Page": item.get("page", pages[0])}
         parts.append(text_block(
             Measure=item["name"], Rule=item["rule"], Unit=item["unit"], Period=item["period"],
             **{"Result status": item["value"] if item["value"] in STATUSES else "Available"},
             Check=item["check"], Approval=item["approval"], **details,
             Identifier=item["id"], Version=item["version"], Category=item["category"],
-            Visibility="Hidden" if item.get("hidden") else "Shown",
-            **feed_details,
+            **placement, **feed_details,
         ))
     parts.extend([
         "## Save an offline copy",
         "1. Select **Edit dashboard**.\n"
-        "2. Make your changes.\n"
+        "2. Select **Edit** beside a number to change it. Clear its checkbox to hide it.\n"
         "3. Select **Apply changes**.\n"
         "4. Select **Save a copy**.\n"
         "5. Open the download to see your edits.",
@@ -291,7 +365,10 @@ def guide_text(data, sources=None):
         "## Share a report or show live results",
         "For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. "
         "Protect that copy with sign-in and access checks.",
-        "For **live results**, ask the assistant to use the source details above to plan updates for each app page.",
+        "For **live results**, select **Set up live data**. Choose where to host the dashboard. "
+        "Choose where each number comes from.",
+        "Select **Save setup plan**. Ask the assistant to help connect each number. "
+        "The plan leaves your app and your records unchanged.",
         "1. Confirm the rule version and update time for each measure.\n"
         "2. List the server settings and read permissions for the chosen environment.\n"
         "3. After you authorize the connection, verify the user's role and account on the server before each read.\n"

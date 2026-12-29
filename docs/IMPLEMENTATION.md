@@ -1,21 +1,59 @@
-# How to use your implementation guide
+# How your dashboard gets its numbers
 
-[Overview](../README.md) · [Dashboard guide](DASHBOARD.md) · [Instructions for the assistant](../skills/web-kpi-system/references/hosting.md)
+[Web KPI System](../README.md) · [All guides](README.md) · [Dashboard setup](DASHBOARD.md) · [Help](HELP.md)
 
-Start with 1 number on your dashboard. Can you get the same number from your records?
+**Start with one number you can check yourself.** Pick a complete day and a report you trust. The assistant can help you find the records behind it.
 
-In Phase 6, you can ask for 2 private files. Open `KPI-dashboard.html` in your browser. Use `IMPLEMENTATION.md` to find the records for each number.
+For example, two of three items have a photo in a [fictional household inventory](../examples/inventory-guide.md). After a refresh, the dashboard should show **2 of 3 items (66.7%)**. If the photo list is unavailable, the result is **Unknown**.
 
-If you need help choosing what to measure, [start your first review](BEGINNERS-GUIDE.md#start-the-guided-review).
+| What you have | What it tells you |
+| --- | --- |
+| A sample dashboard | How the pages and charts will look. The sample uses fictional numbers. |
+| A saved setup plan | Where you want to open the dashboard and which records you want to use. |
+| A verified connection | The dashboard read the permitted records, refreshed and matched an independent check for the same period. |
+
+[Choose your settings](#what-you-do) · [Check the result](#what-the-assistant-does) · [Find a source](#find-the-source-of-a-kpi)
+
+## What you do
+
+Open [your sample](DASHBOARD.md#make-the-sample-yours). Select **Save a copy** to keep your layout. Then select **Set up live data**.
+
+| Setup question | An easy starting point |
+| --- | --- |
+| Where should your dashboard live? | Choose **My existing app** if you already have a private page there. Otherwise, choose **Help me decide**. |
+| Who can see it? | Start with **Only me**. Review access before adding a team. |
+| When should the numbers update? | Choose **When I open the dashboard** or **Once a day**. The assistant checks what the source supports. |
+| Where do your numbers come from? | Pick the **Main source**. Use **Choose a different source for a KPI** for exceptions. |
+
+For example, the dashboard can run on Vercel while orders come from Azure and errors come from activity logs. If you’re unsure, name the report you usually check. You can answer the same questions in chat.
+
+1. Select **Review plan**. Open **Check each number** and review the source beside each one.
+2. Select **Save setup plan**. Tell the assistant where you saved the private `KPI-setup.json` file.
+3. Review any open questions and the access needed. Approve each change you want.
+4. If you need to sign in, use your regular sign-in screen. Keep passwords and access codes out of chat.
+
+> Use my saved plan. Help me connect one number and check it against my report.
+
+## What the assistant does
+
+The assistant follows each chosen number from its original records to your dashboard. It confirms how to count it, what dates the records cover and who may see it.
+
+After you authorize the connection, check one total together.
+
+1. Open the dashboard with your usual account. Select **Refresh**.
+2. Check the date of the latest update.
+3. Compare the number with your report for the same account, period and filters.
+4. If the totals differ, open **Details**. Ask the assistant to explain what each source counted.
+
+For example, if the store’s payment report arrives late, the dashboard should flag that delay. A booking count from separate, complete records can still update.
+
+**50% verified (1 of 2)** means one number passed its checks. The assistant identifies the other number and explains what’s missing. You decide separately whether to publish the tested changes.
+
+<a id="what-does-the-helper-need"></a>
 
 ## Find the source of a KPI
 
-1. Open **Details** for 1 key performance indicator (KPI).
-2. Find the same measure and rule version in your guide.
-3. Read **Source status** to see which records you can use.
-4. If a field or source is missing, follow **Next check**.
-5. Under **How to test**, calculate the result from the sample records.
-6. Compare your result with the expected result.
+In an offline copy, open **Details** for a key performance indicator (KPI). If the assistant supplied a private `IMPLEMENTATION.md` guide, find the same number there. Check **Source status**.
 
 | Source status | What it means |
 | --- | --- |
@@ -23,9 +61,10 @@ If you need help choosing what to measure, [start your first review](BEGINNERS-G
 | **Partial** | The review found a possible source. A field or step is missing. |
 | **Unknown** | The review could not identify a reliable source. |
 
-The item and photo lists show that 2 of 3 active items have photos (66.7%). A log entry alone cannot show whether an exported file opens. [Fictional inventory guide](../examples/inventory-guide.md)
+**How to test** gives you a check. **When to update** explains when to get new records. A guide describes a connection. It cannot prove that a dashboard reads current records.
 
-**When to update** tells you when to get new records. The guide uses the sources from the [Phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings). Keep technical source details in the private guide and register.
+<details>
+<summary>How updates and history work</summary>
 
 ### Data Source & Implementation Assessment
 
@@ -45,7 +84,7 @@ If a payment update is overdue, mark the affected result **Late data**. Keep a v
 
 ## Find out when a dashboard can show history
 
-If Phase 1 includes a feed plan, your private guide shows how each selected measure can receive new data.
+Use the rules you chose to plan how each measure will receive new data.
 
 - **Current setup** and **Past coverage** identify what you can calculate today and the first period with reliable records.
 - **Proposed changes** and **Systems needed** describe the work required for ongoing updates. Check which changes you approved.
@@ -56,16 +95,7 @@ Suppose you approve keeping 365 days of daily totals and collection starts on Mo
 
 If the guide says **Unknown**, follow **Next check** to find the missing evidence. An older guide can list a source without an ongoing feed plan.
 
-## Add the approved KPI to an app page
-
-| Phase | What you do |
-| --- | --- |
-| 1 · Define and audit | Define each selected KPI. Check the rule, page, and permitted users. Approve the final report version. |
-| 2 · Review | Use those answers to choose which changes to make. Specify which edits the assistant can make locally. |
-| 3 · Implement | Ask the assistant to apply the approved change on that page. |
-| 4 · Validate | Compare the result with an independent count. Test access. Fix and retest confirmed problems. |
-| 5 · User test | Authorize the version and test environment. Try the agreed user account after release. Record your decision. |
-| 6 · Dashboard | Choose whether you want a sample dashboard. You can also request one directly from a saved review. |
+</details>
 
 ## Choose how people see the results
 
@@ -75,11 +105,12 @@ If the guide says **Unknown**, follow **Next check** to find the missing evidenc
 | Share a fixed report | Create a dated copy with only the data each reader may receive. Protect it with sign-in and access checks. |
 | Show current results in your app | Ask for a dashboard screen. The server verifies who can read each total before it sends the result. |
 
-An online copy still shows fixed results. **Save a copy** saves personal edits to your computer.
+A fixed report keeps the same results even if you put it online. A connected dashboard reads new totals from the approved records. Use **Save a copy** on the editable sample to keep personal edits on your computer.
 
-Confirm that you may copy each file. A hidden measure stays in the file. If you cannot export the data, ask for a fictional example and a plan for a protected app screen.
+Confirm that you may copy each file. Hidden numbers, suggestions and notes stay in the download. If you cannot export data, ask for a fictional example and a plan for a protected app screen.
 
-<a id="what-does-the-helper-need"></a>
+<details>
+<summary>Connection example and instructions for your developer</summary>
 
 ## Plan a change to your app
 
@@ -88,6 +119,16 @@ Tell the assistant which app, pages, rule versions, and users the plan covers. N
 > Plan a live dashboard for my app. Show where each total comes from. Tell me which permissions I need.
 
 A rule decision covers its definition. Approve local changes, new tracking, paid services, and access changes separately when they apply.
+
+### Use the saved setup plan
+
+Treat the file as preferences. Confirm every selected number against the approved rule and version for this account. Resolve new ideas and missing selections with the owner.
+
+The dashboard host can differ from its sources. For example, a dashboard on Google Cloud could show orders from a private app and errors from logs. Use trusted server settings to identify each read.
+
+See the [connection instructions](../skills/web-kpi-system/references/connected.md) for the server checks. A saved plan cannot grant access, create a daily update or publish a dashboard.
+
+For a chart, use only the history this viewer may see. Check that the last point matches the current result and period. If history is missing or unreliable, show the checked total alone.
 
 <a id="example-handoff-for-elm-bulletin"></a>
 
@@ -121,8 +162,8 @@ Give the server identity only the access it needs. Keep passwords and access key
 
 ## Test and release
 
-1. Compare the test screen with the offline example.
-2. Compare the totals with an independent count.
+1. Compare the test screen with the agreed layout for this audience.
+2. Check each total against an independent count after a refresh.
 3. Test access without sign-in, with the wrong role, and from another account.
 4. Record how to restore the previous version or disable the new dashboard.
 5. After the checks pass, ask the owner to authorize the exact version and destination.
@@ -138,3 +179,7 @@ Give the server identity only the access it needs. Keep passwords and access key
 > Show me the version, destination, test results, and recovery plan. Wait for my release decision.
 
 Give separate permission to connect a source, change a secret, or publish a dashboard. If the assistant lacks access, it tells you which step still needs permission.
+
+</details>
+
+[Dashboard guide](DASHBOARD.md) · [Instructions for the assistant](../skills/web-kpi-system/references/hosting.md) · [All guides](README.md)

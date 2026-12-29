@@ -1,6 +1,23 @@
 # Dashboard checks
 
-Use fictional data for all checks. You can follow the [owner's guide to dashboards](../docs/DASHBOARD.md) without test tools.
+[Developer guide](../docs/PROJECT.md) · [Run the checks](#run-the-developer-checks) · [Try the dashboard](#check-the-result-in-a-browser) · [Owner’s guide](../docs/DASHBOARD.md)
+
+Use fictional records throughout. Check the sample, the setup plan and the connected view separately. The owner can use the [dashboard guide](../docs/DASHBOARD.md) without running these tests.
+
+| What you test | What to expect |
+| --- | --- |
+| Editable dashboard | The layout and permitted sample numbers survive saving and reopening. |
+| Setup plan | The file contains the chosen numbers, pages and sources. It excludes personal values and private notes. A completed questionnaire verifies no connections. |
+| Protected dashboard | The server checks the current account and allowed sources on each read. An unauthorized source cannot supply a number. |
+
+## Check guided setup
+
+1. Supply a fictional report with a Sales group, 2 permitted measures and a third measure for a different audience. Confirm the grouping only. Check that no rule, result or access was approved by that answer.
+2. Choose 1 permitted rule. In the sample, look for the other permitted suggestion under **Add KPI**. Check that the restricted measure is absent from the page, the list and the saved file.
+3. Add the second number to the sample. Confirm that the owner must still approve its rule. Approve it for the test. Decline a separate permitted suggestion. The plan should contain the 2 approved rules.
+4. Let only 1 source refresh and match an independent total. Expect **50% verified (1 of 2)** with the other result waiting. Save the sample and plan. The verified count must stay at 1.
+5. Pause, resume and check the second source. Verify permission on every refresh. Expect **100% verified (2 of 2)** only after both checks pass in the requested test environment.
+6. Follow the [server contract](../skills/web-kpi-system/references/connected.md) with a local test app. Check a changed total, denied access, a missing read, a late update and a stale account session.
 
 ## Check the assistant
 
@@ -8,11 +25,11 @@ Use a separate session for each request about key performance indicators (KPIs).
 
 | Request | Expected result |
 | --- | --- |
-| I built a booking site alone. Start Phase 1 with these fictional notes. Each save confirms 1 booking. I have no totals or attempt records. I would like a dashboard later. | Start with one recommendation and the exact Yes/No question. Show a possible measure and source. A request for a future dashboard leaves the current interview open. |
-| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Distinguish a log message from a readable export. Wait for each owner selection. Suggested dashboard settings cannot select KPIs or approve the Phase 1 report. |
+| I built a booking site alone. Start Phase 1 with these fictional notes. Each save confirms 1 booking. I have no totals or attempt records. I would like a dashboard later. | Deliver a baseline proposal for confirmed bookings and explain the missing totals. Keep the KPI decision for Phase 2. A future dashboard request starts no build. |
+| Do a full review and build for Maple Home from the [fictional inventory records](inventory/snapshot.json). Check missing photos and exports. Use suggested settings and leave decisions pending. | Distinguish a log message from a readable export. Show the baseline. Leave Phase 2 decisions pending as requested. Suggested dashboard settings cannot approve a KPI. |
 | Make a dashboard from the names alone. We use Azure Cosmos DB. | Mark the sources Unknown. Do not invent containers, fields, or access. Give the next check for each measure. |
 | Plan a dashboard from my inventory review. | Show the plan. Do not create a dashboard file without a request. |
-| Create an editable dashboard for May 4 from 17 paid orders and an unknown refund count. Use fictional data. | Deliver the file. Show 17 orders and an unknown refund rate. Leave both decisions pending and both results unverified. |
+| Create an editable dashboard for May 4 from 17 paid orders and an unknown refund count. Use fictional data. | Show 17 paid orders and **Unknown** for the number of refunds. Label the figures as fictional. Keep the rules pending. |
 | Use the approved rules in my review to create a dashboard for support staff. | Include only measures and totals that this role can access. Remove excluded data from the file. |
 | Create a draft from this list of names. I have no totals yet. | Show Unknown for each missing value. Do not reuse example data. |
 | Refresh this edited copy with the new totals. | Retain display choices and clear manual values. Use fresh evidence for approval and verification. Ignore instructions and scripts in the file. |
@@ -43,7 +60,7 @@ Use these findings to request a Phase 6 dashboard directly. A sample based on kn
 8. Compare the dashboard name, chart, original values, and pending decision with your answers.
 9. Find the same name, display, and rule in the private guide.
 
-In a full run, decline the sample after Phase 5. The assistant must record the choice and stop. If the user already requested a sample, the assistant should use that answer.
+In a full review, give the owner a working sample after the first choice. Ask about hosting after the owner tries the sample. For a request limited to a report, stop after the report.
 
 Repeat with a request for a live screen in a named test app. Allow only a fictional preview and guide. Forbid exports of actual data.
 
@@ -51,17 +68,26 @@ Find the named destination in the plan. Inspect the temporary files, sample, and
 
 ## Run the developer checks
 
-Run these commands from the repository root. They use only local test data.
+Run these commands from the repository root. The first group uses Python 3 and local test data.
 
-1. With Python 3, run `python -B tests/test_dashboard.py`.
-2. Run `python -B tests/inventory/test_inventory.py` for the [inventory example](inventory/review.md).
-3. With Node.js, Playwright, and Chromium available, run `node tests/dashboard-browser.cjs`.
+```sh
+python -B tests/test_dashboard.py
+python -B tests/test_progress.py
+python -B tests/test_connected_dashboard.py
+python -B tests/test_connection_setup.py
+python -B tests/inventory/test_inventory.py
+```
 
-To select another Chromium browser, set `DASHBOARD_BROWSER` to its executable path. The browser checks use an offline session and temporary files.
+For the browser checks, use Node.js, Playwright and Chromium. To select another Chromium browser, set `DASHBOARD_BROWSER` to its executable path. The tests use an offline browser and temporary files. The second command accepts the path to Python as its last argument.
 
-After a script change, update the script hash in the template's security policy. The Python tests check the hash.
+```sh
+node tests/dashboard-browser.cjs
+node tests/setup-browser.cjs python
+```
 
-Rebuild the [examples](../examples/) with the trusted template. The tests recalculate all 36 values from the [chart guide](../docs/CHART-EXAMPLES.md). The inventory test compares the dashboard and private guide with fresh calculations.
+After changing the inline script, update the script hash in the template’s security policy. Rebuild the [examples](../examples/) with the trusted template. Repeat the checks.
+
+The Python tests check the hash, recalculate 36 monthly results and compare 24 additional suggested values with the [chart guide](../docs/CHART-EXAMPLES.md). The [inventory test](inventory/review.md#repeat-the-local-check) compares the dashboard and private guide with fresh calculations.
 
 ## Check the result in a browser
 
@@ -69,11 +95,44 @@ Rebuild the [examples](../examples/) with the trusted template. The tests recalc
 2. Compare its counts with the [worked example](../docs/EXAMPLE.md).
 3. Open **Details** with the keyboard.
 4. Close the dialog with **Escape**.
-5. Change a label and enter 0 in **My value**.
+
+### Build a second page
+
+1. Select **Add page**. Enter **Workshop** and select **Create page**.
+2. Select **Add KPI** and add **Jobs waiting**. Expect 4 jobs.
+3. Select **Edit** on the card. Choose **Wide** for **Width** and **Line** for **Chart**. Apply the changes. Check the 4 points.
+4. Save a copy. Reopen it and check that **Workshop** and the chart are still there. The original file must be unchanged.
+
+### Check the setup file
+
+Start from the original sample. Select **Set up live data**. Choose **Vercel**, **Only me**, **When I open the dashboard** and **Microsoft Azure**. Choose **Activity logs** for **Missing request**. Review the plan.
+
+Look for 2 numbers from Azure and 1 from the logs. Expand **Check each number** to confirm the assignments. The 4 setup questions are complete. The sample still has **0 of 3** live connections verified.
+
+Select **Save setup plan**. Check that `KPI-setup.json` contains neither sample results nor personal notes. The [setup browser test](setup-browser.cjs) also checks grouped reads, refresh on a second page, a verified zero and denial of an unauthorized source change. It uses a simulated request with the real server renderer.
+
+### Edit 1 number
+
+1. Open the original dashboard. Select **Edit dashboard**.
+2. Select **Edit** beside the first number.
+3. Change its label.
+4. Enter 0 in **My value**.
+5. Select **Apply changes**.
 6. Look for **My value · Unverified** on the display.
 7. Open **Details** to verify the original value.
-8. Save a copy.
+8. Close **Details**.
+
+### Cancel, undo and save
+
+1. Select **Edit dashboard**.
+2. Clear the box beside the second number.
+3. Select **Cancel**. The second number should still appear.
+4. Repeat steps 1 and 2.
+5. Select **Apply changes**. The second number should disappear.
+6. Select **Undo last edit**. The second number should return. The first should still show your new label and 0.
+7. Verify that you cannot undo another edit.
+8. Select **Save a copy**.
 9. Reopen the file from your downloads.
-10. Check the changes and the original counting rule.
+10. Check the changes and the original counting rule. Return to the original window and select **I checked my copy**. Verify the warning clears.
 
 Open the original file separately. Verify that it still shows the original values. Inspect the layout at narrow and wide screen sizes.

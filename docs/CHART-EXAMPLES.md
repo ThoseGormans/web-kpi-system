@@ -1,8 +1,8 @@
 # Try 2 dashboards with monthly charts
 
-[Overview](../README.md) · [Dashboard guide](DASHBOARD.md)
+[Web KPI System](../README.md) · [All examples](EXAMPLES.md) · [Dashboard guide](DASHBOARD.md)
 
-**Can orders rise while the paid checkout rate falls?** In the store example, orders increased, but checkout starts grew faster. In the service example, payments from more subscriptions offset a drop in ad payments.
+**Can paid orders rise while the checkout success rate falls?** [Birch Paper](#online-store--birch-paper) shows how. At [Elm Bulletin](#subscription-service--elm-bulletin), an unchanged total hides a shift in how the business earns money.
 
 Both dashboards use fictional monthly totals from January through June 2026. You can open them offline without installing the skill or signing in to an app.
 
@@ -16,7 +16,7 @@ Both dashboards use fictional monthly totals from January through June 2026. You
 
 If you see code, use **Open with** to select your browser. See the [dashboard guide](DASHBOARD.md#edit-and-save-a-copy) to edit and save your copy.
 
-With **Both**, each card shows the June value and a chart for 6 months. **Match** applies only to the arithmetic in the tables below.
+With **Both**, each card shows the June value and a chart for 6 months. **Checked** applies only to the arithmetic in the tables below.
 
 All rule decisions remain **Pending**. The examples cannot confirm what your app measures.
 
@@ -24,17 +24,30 @@ All rule decisions remain **Pending**. The examples cannot confirm what your app
 
 1. Select **Edit dashboard**.
 2. Under **Display**, choose **Numbers**, **Charts**, or **Both**.
-3. Select **Apply changes**.
+3. Select **Apply changes** to preview your edits.
+
+To change 1 chart, select **Edit** beside its number before you apply your changes. Under **Chart**, choose **Bars**, **Line**, or **None**.
 
 **Numbers** hides the graphs and keeps the history. **Charts** shows the graph first. If a measure has no chart, you see its value or data status.
 
 Open **Details** to compare the exact monthly values with the tables below.
 
+## Add another number
+
+Select **Add KPI** on the page you want to change. Select **Add** beside a suggestion. Check its June value against the records below.
+
+| Dashboard | First suggestion | Second suggestion |
+| --- | --- | --- |
+| Birch Paper | **Unpaid checkouts** · 60 checkouts | **Item refunds** · 80 USD |
+| Elm Bulletin | **Refunded subscriptions** · 3 subscriptions | **Ad refunds** · 0 USD |
+
+Use **Save a copy** to keep the change. [Try adding a page for checkout](BEGINNERS-GUIDE.md#try-the-sample).
+
 ## Online store · Birch Paper
 
 ![The store dashboard shows paid orders, net sales, and the paid checkout rate from January through June.](store-preview.png)
 
-**Paid orders rose from 70 in May to 90 in June.** Checkout starts rose from 100 to 150. The paid checkout rate fell from 70% to 60%.
+**Paid orders rose from 70 in May to 90 in June.** Checkout starts rose from 100 to 150. The share that led to payment fell from 70% to 60%. That is a drop of 10 percentage points.
 
 Check where buyers stopped before you change the payment process. The figures alone cannot explain why they stopped.
 
@@ -100,7 +113,7 @@ In both examples, refunds occur in the same month as the original payment. The a
 
 ## Ask for your own charts
 
-Start **Phase 6 · Sample dashboard** with your reviewed measures or monthly totals. The sample uses your selected periods and counting rules.
+Ask for an offline chart with your chosen measures or monthly totals. The sample uses your selected periods and counting rules.
 
 > Use $web-kpi-system to create a local dashboard called Monthly sales for the store owner. Use only the attached monthly totals. Choose Both.
 >

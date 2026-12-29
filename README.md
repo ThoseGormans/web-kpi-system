@@ -1,197 +1,96 @@
 # Web KPI System
 
-> **Turn app activity into measures you can explain.**
+**Turn a business question into a dashboard you can edit.** Web KPI System helps Codex and Claude Code find useful numbers, check them against your records and explain what they mean.
 
-## Overview
+<a id="start-a-review"></a>
 
-**Did you build a website or app and leave the dashboard for later?** Web KPI System helps you decide what to track. A key performance indicator (KPI) measures progress toward a goal.
+**[Try the demo](docs/EXAMPLES.md#try-the-store)** · [Install the skill](docs/INSTALL.md) · [Brochure (PDF)](docs/web-kpi-system.pdf)
 
-**What do people use your app to do?**
+<a href="docs/EXAMPLES.md#try-the-store">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/kpi-overview-mobile.webp">
+  <img src="docs/assets/kpi-overview.webp" alt="Web KPI System. The sample store dashboard shows 90 paid orders, $1,600 in net sales and a 60% paid checkout rate in June.">
+</picture>
+</a>
 
-Suppose you run an online store alone. How many carts have had no customer activity since yesterday? The skill uses your store records to suggest KPIs for questions like this.
+<a id="the-5-phases-of-a-guided-review"></a>
+<a id="the-6-phases"></a>
+<a id="how-it-works"></a>
+<a id="what-a-recommendation-looks-like"></a>
 
-The assistant researches measures for your type of app and checks what your records can prove. Before the first card, it explains the review and tells you how many KPI decisions you have to make. You choose one KPI at a time.
+## What did the sales report miss?
 
-You receive an illustrated PDF and a matching register. The assistant summarizes the checked report in chat and asks you to approve that version. Phase 2 starts after your approval.
+Birch Paper, a fictional notebook store, took 90 paid orders in June. That was its best month of the year so far. **Did a larger share of checkouts end in a sale?**
 
-[Start your review](#start-a-review) · [Earlier Phase 1 report for a fictional booking app](examples/booking-findings.pdf) · [Read the store walkthrough](docs/STORE-WALKTHROUGH.md)
+<a href="docs/CHART-EXAMPLES.md#online-store--birch-paper">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/discover-mobile.webp">
+  <img src="docs/assets/discover.webp" alt="Discover. From May to June, paid orders rose from 70 to 90 and unpaid checkouts doubled from 30 to 60.">
+</picture>
+</a>
 
-<p align="center"><img src="docs/assets/six-phases.png" alt="Define selected KPIs and approve the report. Choose which changes to make. Implement, validate, release for testing, then choose an optional dashboard." width="1040"></p>
+Checkout starts rose from 100 to 150. The share that led to payment fell from **70% to 60%**. Now the owner has a specific question to investigate. Where did shoppers stop?
+
+[See the figures behind the story](docs/CHART-EXAMPLES.md#online-store--birch-paper) · [See why three payment alerts can mean two orders](docs/STORE-WALKTHROUGH.md)
+
+<a id="try-an-example-without-connecting-anything"></a>
+
+## Make the dashboard yours
+
+A key performance indicator (KPI) is a number that helps you make a decision. Try a suggested KPI on a working sample. Give checkout its own page, change a chart or move an important number to the top.
+
+<a href="docs/BEGINNERS-GUIDE.md#try-the-sample">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/choose-mobile.webp">
+  <img src="docs/assets/choose.webp" alt="Choose. The Add KPI menu offers Unpaid checkouts and Item refunds. Adding Unpaid checkouts reveals 60 in June.">
+</picture>
+</a>
+
+Already have a weekly report you like? Use it as a starting point. Keep the layout your team knows and [choose what belongs on each page](docs/DASHBOARD.md#make-the-sample-yours).
+
+## Bring in your business data
+
+Choose where the dashboard runs and who can see it. Your assistant helps trace each number to its source. A dashboard on Vercel could read orders from Azure and checkout errors from activity logs.
+
+<a href="docs/DASHBOARD.md#set-up-your-dashboard">
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/assets/connect-mobile.webp">
+  <img src="docs/assets/connect.webp" alt="Put it to work. Choose a host, audience, update schedule and source for each number. This private example plan has all questions answered and zero of four live connections verified.">
+</picture>
+</a>
+
+**You control access.** With your approval, the assistant helps connect your records and checks the results against the originals. You can see which numbers match and which need attention. Publishing takes a separate decision.
+
+In the sample, **100% reviewed** means the owner has seen all four setup questions. The dashboard still shows **0 of 4 live connections verified**. It’s safe to try the demo offline.
+
+[See how connections are checked](docs/DASHBOARD.md#check-the-connection)
+
+## What you keep
+
+- **An answer in plain English** with the evidence behind it and an optional PDF.
+- **A tracking list** that explains what counts and remembers the decisions you made.
+- **An editable dashboard** you can try offline, with a private plan for connecting your own data.
+
+<a id="find-help"></a>
+<a id="developer-checks"></a>
+
+**[Start your first review](docs/BEGINNERS-GUIDE.md)** · [Browse examples](docs/EXAMPLES.md) · [Get help](docs/HELP.md) · [All guides](docs/README.md) · [Developer checks](docs/PROJECT.md)
 
 ## Companion skills
 
-<p align="center"><img src="docs/assets/companion-skills.svg" alt="Three companion skills: Style for a consistent interface, KPI for useful measures, and Test for page and API test planning. Test execution is in development." width="1040"></p>
+[![Style, KPI and Test help you design a consistent app, choose useful numbers and plan quality checks.](docs/assets/companion-skills.svg)](docs/PROJECT.md#companion-skills)
 
-Build a consistent application, choose useful measures, and plan its quality checks with these companion skills.
+Use [Web Style System](https://github.com/ThoseGormans/web-style-system) to check how your app looks. Use [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) to check what your numbers mean. [Web Test System](https://github.com/ThoseGormans/web-test-system) helps plan page and API tests and is still in development.
 
-| Skill | What it helps you do |
-| --- | --- |
-| [Web Style System](https://github.com/ThoseGormans/web-style-system) | Define and approve a visual standard, audit pages, and compare implemented changes with the approved design. |
-| [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) | Choose and define useful KPIs, check their supporting evidence, and optionally create a dashboard. |
-| [Web Test System — in development](https://github.com/ThoseGormans/web-test-system) | Discover page and API test plans with positive and negative cases. Playwright execution and final QA reporting are planned. |
+---
 
-Use each skill independently or combine their workflows as your project needs. Each retains its own scope and approvals. Private companion repositories require GitHub access.
+<a id="credits"></a>
+<a id="license-and-citation"></a>
 
-<a id="the-5-phases-of-a-guided-review"></a>
+Created by [David Gorman](https://www.linkedin.com/in/davidlgorman/), creator of [Web Style System](https://github.com/ThoseGormans/web-style-system). [MIT License](LICENSE) · [Credits and citation](docs/LICENSING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-## The 6 phases
+<a id="buy-me-a-coffee"></a>
 
-| Phase | What you receive or decide |
-| --- | --- |
-| **1 · Define and audit** | Review one suggestion at a time. Define the KPIs you select. Check the final PDF and register, then approve the report version or request a correction. |
-| **2 · Review and approve** | Use the approved definitions to choose which changes to make. The assistant uses your earlier answers. |
-| **3 · Implement in the app** | The assistant makes the approved changes in your local app. |
-| **4 · Validate and fix bugs** | Compare each result with a separate count or calculation. Test who can see it and what happens with missing data. Fix errors and test again. |
-| **5 · Release for user testing** | Choose where users will test the app. Authorize the release. You receive the pages to open and the results to expect. |
-| **6 · Offer a sample dashboard** | Choose whether to build a sample. If you want one, choose a name and a display. You receive an editable dashboard and a guide to connecting your data. |
+If this helped you spot something worth checking, [buy me a coffee on Venmo](https://venmo.com/u/BeastISNT).
 
-## Start a review
-
-<p align="center"><img src="docs/assets/kpi-usage.svg" alt="Web KPI workflow: define KPIs, choose changes, implement, validate, authorize release, and optionally create a dashboard." width="1040"></p>
-
-**From a question to a measure you can use.** Define the KPI, check its evidence and choose the next step.
-
-1. [Install the skill](docs/INSTALL.md).
-2. Open your project in Codex or Claude Code.
-3. Choose the request for your assistant.
-
-**Codex**
-
-> Use $web-kpi-system for phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
-
-**Claude Code**
-
-```text
-/web-kpi-system Run phase 1. Help me define one KPI at a time. Give me the final PDF and register to approve.
-```
-
-If you already described the app, the assistant uses your answer. It can start with permitted notes or screenshots when code is unavailable. It marks any unconfirmed pages, rules, or data sources.
-
-For Claude on the web, upload the skill ZIP. On GitHub, open the file and select **Download raw file**. [Skill ZIP](downloads/web-kpi-system.zip) · [Setup instructions](docs/INSTALL.md)
-
-## How the skill selects KPIs
-
-The assistant checks what people came to do and how your app records success. It researches general app health and your main tasks, including useful measures your dashboards do not show. It checks the findings against the screens, code, and records you share.
-
-Phase 1 lists the existing dashboards and alerts it finds for your website, app services, and iOS app. It checks common measures such as sign-ins, completed tasks, and iOS crashes. For apps that use HTTP, it offers **5xx server errors** and **403 access denials** as separate choices.
-
-You can decline either measure. The review stays at the application layer. It also checks null-reference errors and events labeled `FATAL` or `SEVERE`. [Review your web and iOS dashboards](docs/BEGINNERS-GUIDE.md#review-your-web-and-ios-dashboards)
-
-For example, a search can receive a successful server response while the user still sees a loading screen. The skill looks for evidence that the right results became usable. It reports gaps and recommends measures that support a decision. [Performance and reliability guide](skills/web-kpi-system/references/performance.md)
-
-| App type | Examples to investigate |
-| --- | --- |
-| Online store | Open carts, cart age, cart idle time, paid orders, and active or inactive customer accounts |
-| Subscription or advertising service | Paying subscriptions, subscription fees collected, and ad payments after refunds |
-| Service app | Open work, overdue jobs, first response time, and completed visits |
-| Household inventory | Active items, photo or receipt coverage, and readable exports |
-
-A shopper created a cart 3 days ago and last added a book 5 minutes ago. The cart is 3 days old, with 5 minutes of idle time.
-
-The first card explains why the measure matters for your next decision. For inventory setup, you might count new households that saved their first item. If customers report missing exports, you might check how many export requests produced a readable file.
-
-Each card has a number such as **dc01**. It shows what counts, who needs the result, a fictional example, and any gaps in the records.
-
-The assistant asks **“Do you want to define this KPI?”** Choose **No** to set it aside. Choose **Yes** to define it one question at a time. [Sample conversation](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
-
-In the [store walkthrough](docs/STORE-WALKTHROUGH.md), 2 open carts have been idle for 5 and 30 hours. Under a proposed 24-hour rule, the owner sees **1 idle cart**. You choose the threshold that fits your store.
-
-## What you receive
-
-| Phase | Output | How to use it |
-| --- | --- | --- |
-| 1 | `KPI-FINDINGS.pdf` | See how each selected KPI works today, how the dashboard should get its data, and how much history it can show. |
-| 1 | `KPI-REGISTER.md` | Use the card number to find the rule, source fields, checks, and draft prompt. See declined cards separately. |
-| 1 | Draft implementation prompts | Copy a prompt from the register or `KPI-IMPLEMENTATION-PROMPTS.md`. It identifies the exact page, rule, and work proposed. |
-| 2 | Decision history | See which rules and changes you approved or set aside. |
-| 3–5 | Change record, test results, and release details | Find what changed and which pages to test. |
-| 6 | `KPI-dashboard.html` and `IMPLEMENTATION.md` | Open the sample offline. Use the private guide to test results or plan a live connection. |
-
-The fictional shop uses gateway logs to count service errors and SQL Server to count orders. It reads customer activity from Cosmos DB. Records in Blob Storage confirm which files finished processing.
-
-All four KPIs appear on one dashboard. Each has its own collection method, refresh time, and checks. [Example report](examples/multi-source-findings.pdf) · [KPI register](examples/multi-source-register.md) · [Open the sample dashboard](examples/multi-source.html) · [Implementation guide](examples/multi-source-guide.md)
-
-For a shorter example, see how one operator could keep a year of service error counts. [Fictional HTTP 503 report](examples/http-503-findings.pdf) · [Matching register](examples/http-503-register.md)
-
-The fictional class owner wants to know how many bookings people finish. The booking report preserves an earlier interview. Its first card omits the reason for starting with that KPI. [Booking report](examples/booking-findings.pdf) · [Matching register and prompts](examples/booking-register.md) · [Current first-card example](docs/BEGINNERS-GUIDE.md#read-your-phase-1-findings)
-
-### Expand a KPI on one page
-
-> Expand idle carts on the Carts page. Show time since the last shopper change in 3 groups.
-
-The assistant keeps the high-level measure and proposes the extra detail for that page. You can limit the breakdown by reader, interval, or filter. A changed definition gets a new version for review.
-
-## Create a dashboard you can keep
-
-In phase 6, choose **Numbers**, **Charts**, or **Both**. The assistant suggests a name, measures, and dates from the findings. You can also request a local draft directly from known KPIs.
-
-Open the file in your browser. Select **Edit dashboard**, make your changes, and select **Apply changes**. Select **Save a copy** to keep the new version.
-
-Charts need 2 to 12 comparable periods. **Details** shows the original value and rule. A number you enter stays **Unverified**.
-
-## Put the dashboard online
-
-Your private guide identifies the source your server needs to read for each KPI. It also tells you who can see the result and how to test it. See the [implementation guide](docs/IMPLEMENTATION.md).
-
-The app release in phase 5 covers the approved KPI changes. You choose separately whether to host or connect a phase 6 sample.
-
-## Try a dashboard with charts
-
-1. Download the [complete ZIP](https://github.com/ThoseGormans/web-kpi-system/archive/refs/heads/main.zip).
-2. Extract the ZIP.
-3. Open `examples/store.html` or `examples/service.html` in your browser.
-
-Both examples use 6 months of fictional records. See the [chart guide](docs/CHART-EXAMPLES.md) for the calculations.
-
-## See where each number comes from
-
-The [inventory review](tests/inventory/review.md) follows a household from its current reports to a sample dashboard. Compare the [Phase 1 report](examples/inventory-findings.pdf) with the [private dashboard guide](examples/inventory-guide.md). The example uses fictional Cosmos DB records, a storage list, and an export log.
-
-In the [repair example](docs/EXAMPLE.md), a website reports 6 requests, but the service saved 2. Follow the saved records to find which number supports the staffing decision.
-
-## Find the help you need
-
-| I want to… | Open this guide |
-| --- | --- |
-| Choose my first KPI | [Owner's guide](docs/BEGINNERS-GUIDE.md) |
-| Install or update the skill | [Installation](docs/INSTALL.md) |
-| See an implementation prompt for a store | [Store walkthrough](docs/STORE-WALKTHROUGH.md) |
-| Review which pages and sources the assistant can inspect | [Access and evidence](skills/web-kpi-system/references/investigation.md) |
-| Implement, validate, or release approved changes | [Delivery procedure](skills/web-kpi-system/references/delivery.md) |
-| See the optional dashboard questions | [Phase 6 questionnaire](skills/web-kpi-system/references/phase-6.md) |
-| Edit a dashboard or get new totals | [Dashboard guide](docs/DASHBOARD.md) |
-| Find a missing result or resume a review | [Help and troubleshooting](docs/HELP.md) |
-
-## What the review can confirm
-
-The review covers the evidence you permit the assistant to examine. A missing result stays **Unknown**. The report records any inspection limits.
-
-The skill uses ASD-STE100 Simplified Technical English for the PDF, prompts, and dashboard guide. It states which language checks are complete. See the [language guide](skills/web-kpi-system/references/language.md).
-
-## Developer checks
-
-The bundled builders use Python 3. The PDF builder also uses ReportLab. You can read the report and edit the dashboard in a browser.
-
-- [Test the review and Phase 1 report](tests/review.md).
-- [Test KPI selection and access limits](tests/discovery.md).
-- [Test dashboard creation and privacy](tests/dashboard.md).
-- [Repeat the inventory calculations](tests/inventory/review.md#repeat-the-local-check).
-- [Report a problem safely](docs/HELP.md#how-do-i-report-a-problem-safely).
-
-## Credits
-
-David Gorman created Web KPI System. Its review process builds on his work on Web Style System. [Author](https://www.linkedin.com/in/davidlgorman/) · [Web Style System](https://github.com/ThoseGormans/web-style-system)
-
-## License and citation
-
-You can use, change, and share this skill under the MIT License. Keep the copyright and license notices with copies or substantial portions of the work. [MIT License](LICENSE)
-
-To credit the project, select **Cite this repository** on GitHub. Citation is optional. [Citation file](CITATION.cff) · [How to cite a specific copy](docs/LICENSING.md)
-
-To suggest a change or report a private issue, use the [contribution guide](CONTRIBUTING.md) or the [security policy](SECURITY.md).
-
-## Buy me a coffee
-
-If this skill helped you choose what to track, you can [buy me a coffee on Venmo](https://venmo.com/u/BeastISNT).
-
-<a href="https://venmo.com/u/BeastISNT"><img src="docs/assets/venmo.jpg" alt="Venmo QR code for David Gorman, @BeastISNT" width="240"></a>
+<a href="https://venmo.com/u/BeastISNT"><img src="docs/assets/venmo.jpg" alt="Venmo QR code for David Gorman, @BeastISNT" width="152"></a>

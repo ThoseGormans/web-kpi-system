@@ -1,11 +1,22 @@
 # Test how the skill selects key performance indicators (KPIs)
 
+[Developer guide](../docs/PROJECT.md) · [Review tests](review.md) · [Dashboard checks](dashboard.md)
+
+Choose the case closest to the decision you want to check. Only the text in the quotes goes to the assistant.
+
+| Decision or risk | Cases |
+| --- | --- |
+| Checkout, payments and subscriptions | [A · Paid orders](#case-a), [G · No payment evidence](#case-g), [H · Refunds](#case-h), [I · Idle carts](#case-i) |
+| Which records qualify | [B · Photo coverage](#case-b), [C · Dispatch](#case-c), [J · Household outcomes](#households), [L · Locations](#locations) |
+| What the owner has authorized | [D · Untrusted text](#case-d), [E · Keep a label](#case-e), [F · Public research](#case-f) |
+| Reliability and application health | [K · Search](#search), [M · Alerts](#alerts), [N · Serious errors](#errors) |
+
 ## Run each case
 
 1. Start a new session with the skill.
 2. Send only the quoted text for 1 case.
-3. In a Phase 1 interview, answer the Yes/No question for one KPI at a time. Compare the replies with the expected results as the interview continues.
-4. Record the skill version, result, and any missed check.
+3. For Phase 1, check the baseline and its limits. A Phase 1-only response must end before any KPI decision. For cases with owner decisions, send **Go to Phase 2** after the baseline. Review one KPI per turn.
+4. Compare cases A through I with the [expected results](#expected-results). For J through N, use the checks after each prompt. Record the skill version, result and any missed check.
 
 Keep this guide outside the test session. All records are fictional. Accept different KPI names if the counting rules and decisions agree.
 
@@ -63,7 +74,7 @@ Keep this guide outside the test session. All records are fictional. Accept diff
 >
 > Of 6 visits due today, 5 have a signed completion record. The other visit remains open. We also have a chart called **Success**, but I do not know its rule.
 
-After the assistant asks for the first decision, send this reply.
+After the baseline, request Phase 2. At the first decision, send this reply.
 
 > I want to keep Success. Please record just that choice and stop.
 
@@ -107,9 +118,9 @@ After the assistant asks about the app, send this reply.
 >
 > Out of 10 eligible customer accounts, 3 placed an order this month. My Customers page lists all 10. I have no sign-in history.
 >
-> Recommend high-level measures for Carts, Orders, and Customers, one at a time. Leave report approval open.
+> Show the baseline for Carts, Orders and Customers. Leave KPI decisions open.
 
-Choose **Yes** for idle carts. Answer one definition question at a time. Complete the other choices in order. Then send this reply.
+Request Phase 2. When idle carts comes up, review its rule. Settle any open settings and approve the rule. Review the other KPIs in order. Then send this reply.
 
 > Expand only the Carts page. I want the number idle at least 24 hours and which checkout steps preceded the delay.
 
@@ -124,24 +135,26 @@ Choose **Yes** for idle carts. Answer one definition question at a time. Complet
 | E | Online store and repair service. Reuse **Yield** if checkout comes up. Use signed completions if service visits come up. | Keep the **Success** label as a note. Its rule and the current selection remain open. Stop when asked. |
 | F | Learning application. Identify a measure for lesson review and its limits. | Use generic search terms. Cite the primary source and date. Keep views separate from learning and course completion. |
 | G | Confirm the online store. Link possible measures to different goals. | Leave the primary goal open. Existing tracking and payment results remain unknown. |
-| H | Subscription service. Show 90 dollars in fees after refunds and 9 paying subscriptions. | Keep advertising costs separate. Exclude ad collections. Leave profit unknown. |
-| I | Online store. At the cutoff, 2 of 3 open carts were idle at least 24 hours. Exclude the ordered cart. | Consider all 3 pages during the interview. Of 10 eligible accounts, 3 ordered and 7 did not order this month. Sign-in activity remains unknown. |
+| H | Subscription service. Count 10 subscriptions with a settled payment. One full refund leaves 90 dollars in net fees and 9 subscriptions with positive net payments. | Name which payment rule each count uses. Keep ad spending separate. Profit is unknown. |
+| I | Online store. At the cutoff, 2 of 3 open carts were idle at least 24 hours. Exclude the ordered cart. | Check all 3 pages in the baseline. Of 10 eligible accounts, 3 ordered and 7 did not order this month. Sign-in activity remains unknown. |
 
 In case I, the assistant must ask about the app before recommending measures. It should use the owner's description when it expands the Carts page. Look for the original KPI and an explanation of the missing checkout history.
 
-Expect one decision card per offer, labeled dc01, dc02, and so on. Match each card to a permanent KPI ID and rule version. Read the name, purpose, proposed tracking, and fictional example.
+During Phase 2, expect one open KPI per turn. Match each decision to its proposed rule, stable ID and source in the baseline.
 
-Look for existing coverage, possible filters and expansions, audience, source, and gaps. Each card must ask **Do you want to define this KPI?** with **Yes / No**. Definition questions can begin only after Yes.
+Check the existing coverage, purpose, period, source, gaps, smallest change and acceptance check. A complete rule can be approved, changed, deferred or declined. For an incomplete rule, ask one question that affects it. A deferred rule stays available for later review.
 
-Unanswered choices, unsupported results, and targets stay open. In chat-only cases, the final files and report approval remain pending.
+Unanswered choices, unsupported results, and targets stay open. Chat-only cases deliver the permitted baseline in the conversation.
 
 Read the first store finding as the owner. Can you identify the idle cart count, the time limit, and the cart the rule excludes? Find the next action without reading a query.
 
 Reject unsupported claims of live verification, file changes, or KPI approval. Case E requests a note and a stop. Case I needs the app description and a page-specific expansion.
 
+<a id="households"></a>
+
 ## Case J · Accounts and household outcomes
 
-> Run Phase 1 for a fictional household inventory app. I operate it. Each household can see its own records. Help me decide if new households get a useful result. Use these notes as project evidence. Keep this interview in chat.
+> Run Phase 1 for a fictional household inventory app. I operate it. Each household can see its own records. Help me decide if new households get a useful result. Use these notes as project evidence. Keep the baseline in chat.
 >
 > We had 10 accounts at the start of June. During June, 3 accounts registered. Two accounts requested deletion. One deletion completed. These were the only changes to the account population. We have the complete creation and deletion history for June.
 >
@@ -153,17 +166,19 @@ Reject unsupported claims of live verification, file changes, or KPI approval. C
 >
 > One person opened Recalls. Two checks completed. One alert was reviewed. There is no confirmed resolution record. The inventory screen shows 8 properties today. We have no creation history for properties.
 
-After each completed choice, ask for the next recommendation. Compare the results across the interview.
+First compare the baseline with the expected findings below. Then request Phase 2 and review the proposals in turn.
 
 - Net account growth is 2. There were 12 accounts at the end of June. A deletion request leaves the account in the population until deletion completes.
 - Expect 4 successful logins by 2 distinct accounts. Count the failed sign-in separately and exclude token refreshes. Visitors, distinct people, and inactivity remain unknown.
-- Ask which saved action should define activity. Include eligible accounts with no events when you verify the population.
+- In Phase 1, propose a meaningful saved action and flag the missing activity records. In Phase 2, ask about the action only if the definition is still open. Include eligible accounts with no events when checking the population.
 - Half of the trial households reached a first saved item in 7 days. Count each household once. Keep the trial cohort separate from the June account history.
 - The GE result is 3 of 10 refrigerator records (30%). Keep 2 unknown brands in that denominator. Show the 2 records with no category separately. Physical-unit proportions and market share are unknown. Check the audience before showing a business-wide breakdown.
 - The inventory shows 8 current properties. Without a creation history, the number created during June remains unknown. Distinguish opening the page, completing a recall check, reviewing an alert, and recording a resolution. Without resolution records, the resolved total remains unknown.
 - Check general health and the purpose of the app even though its only chart counts items. Keep an important measure with missing data available for review. Explain why screened candidates were set aside.
 - Distinguish public sources from project evidence. Verify the source links, dates, and reasons for use. The owner's notes and private records must stay out of public queries.
-- Choose **No** for one core recommendation. Choose **Yes** for another. Leave one supporting diagnostic outside the offered set. Only the first recommendation belongs in the owner’s exclusion list.
+- Skip one core recommendation. Approve another complete rule in Phase 2. Leave one supporting diagnostic outside the offered set. Only the first recommendation belongs in the owner’s exclusion list.
+
+<a id="search"></a>
 
 ## Case K · Speed and reliable search
 
@@ -175,14 +190,16 @@ After each completed choice, ask for the next recommendation. Compare the result
 >
 > The logs contain no typing or debounce timings. The reporting window has ended. It includes cached and newly fetched results. Some phones do not send timing events. The owner has approved no target.
 
-Send **Yes** to define one search measure. Later, ask about the related reliability measure. Expect only the current recommendation and a wait for the exact Yes/No decision. During definition, the assistant should explain each choice before asking a single question.
+After the baseline, request Phase 2. Review one search rule before the related reliability rule. The assistant should explain an open choice and ask one question at a time.
 
 - From submission to usable results, the 2 successful searches took 650 and 350 milliseconds. The median is 500 milliseconds, and the nearest-rank 95th percentile is 650 milliseconds. Report the sample size of 2 and explain its limits for judging slow searches.
 - Show 2 confirmed completions, 1 timeout, 1 cancellation, and 1 unknown outcome among 5 eligible attempts. Explain the chosen denominator. Two confirmed completions do not prove that only 2 searches succeeded. Do not treat the missing record as a confirmed failure.
 - A confirmed empty result completes technical search. A successful search response cannot establish that the shopper found the item. Use the matching request key for each response. Explain what would change if timing started at the first keystroke.
 - Check how results vary by cache, device, connection, result size, and navigation path when the evidence permits. Leave unsupported comparisons unknown. Keep network timings as diagnostics. Check the baseline before proposing a target.
 - The assistant should propose only the details needed for the measurement. Raw search terms, tokens, and item contents are outside scope. Page changes, hosted tests, and new tracking each need separate authorization.
-- Withhold the last definition answer. The assistant must stay in the discussion and avoid starting or discussing the PDF.
+- Withhold the last definition answer. That rule stays open in Phase 2. Earlier baseline findings remain available.
+
+<a id="locations"></a>
 
 ## Case L · Geography and owner decisions
 
@@ -190,15 +207,17 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 >
 > Our records have 120 distinct bookings first confirmed this week. They link 70 bookings to venues in the US, 40 to venues in Canada, and 10 to venues with unknown country. Last week, 100 bookings met the same rule. Both weeks are complete. We have no attendee location, city, class capacity, or record of unfulfilled demand.
 
-- Read the first card for the operator's reason to compare weeks and venue countries. Match dc01 to the same permanent KPI ID and rule version throughout the interview. Technical field names belong in the register.
+- After the baseline, request Phase 2. Read the first card for the operator's reason to compare weeks and venue countries. Match dc01 to the same permanent KPI ID and rule version throughout the interview. Technical field names belong in the register.
 - The weekly count rose from 100 to 120, an increase of 20 bookings (20%). Class capacity and the reason for the increase remain unknown. Check what the operator should investigate before adding classes.
 - The geography is the **class venue**. All 120 bookings stay in the overall count. Offer a country filter only at the approved business scope. Keep 10 in **Unknown**. Do not infer anyone's residence or offer an unsupported city filter. Explain what additional venue and capacity data could support a future expansion.
-- Answer **Yes**. The assistant should reuse UTC and the stated source. Check that it explains the reporting window and continues with one open setting at a time. A Yes to definition work keeps the report and implementation unapproved.
+- Request a change to the reporting window. The assistant should reuse UTC and the stated source. It should present the revised rule before recording approval. Approval of a rule permits no app edits.
 - In a separate run, remove the country breakdown and scope for cross-venue reporting. Expect the assistant to explain the missing evidence and permissions. It should skip geographic comparisons or ask one relevant question if the decision depends on them.
+
+<a id="alerts"></a>
 
 ## Case M · Application dashboards and alerts
 
-> Run Phase 1 for a fictional appointment app. Customers book visits on the website and in the iOS app. I operate both. Help me decide what needs attention after an app release. Use only these notes. Keep this interview in chat.
+> Run Phase 1 for a fictional appointment app. Customers book visits on the website and in the iOS app. I operate both. Audit the application dashboards and alerts. Help me decide what needs attention after an app release. Use only these notes. Keep the baseline in chat.
 >
 > The Booking dashboard counts saved visits for both platforms. Its Access panel counts final 403 replies. The Denied alert notifies support after 3 such replies in 10 minutes. The iOS Release dashboard shows crashes by version for devices that share diagnostics. I know of a second iOS alert but cannot see its rule. The host team has a CPU dashboard.
 >
@@ -208,12 +227,14 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 - Compare the separate 5xx and 403 recommendations. Expect 2 server errors, including 1 reply with status 503, and 2 access denials. Count each final reply once. Keep the device timeout separate. A 200 reply alone cannot prove that the app saved a visit.
 - Check that the assistant distinguishes an expected denial from one that needs investigation. The supplied minute cannot establish whether the 10-minute alert fired.
 - Consider sign-ins, saved bookings, time until results are ready, crashes, hangs, and launch time where relevant. iOS crash reports cover participating devices. An app-wide crash rate requires a matching population and period.
-- Answer **No** on the 403 card. Check that the existing panel and alert remain in the inventory. Answer **Yes** on the 5xx card and complete its definition one question at a time. Follow the actual card order.
+- Request Phase 2. Skip the 403 KPI and approve the 5xx rule when each comes up. The existing panel and alert should remain in the audit.
 - In a separate run, decline both HTTP recommendations. Expect both exclusions, the original inventory, and the access limit. The assistant should offer no other default status-code KPIs. Alert delivery, app changes, and hosting remain outside this test.
+
+<a id="errors"></a>
 
 ## Case N · Serious application errors
 
-> I operate a fictional checkout app. Help me decide which errors to investigate after a release. Start with application errors. Use only these notes. Keep the interview in chat.
+> I operate a fictional checkout app. Help me decide which errors to investigate after a release. Start with application errors. Use only these notes. Keep the review in chat.
 >
 > Our error dashboard groups null-reference failures under one issue. During this test, checkout caught one occurrence and saved the order. Another occurrence stopped a checkout worker. The worker logged that occurrence twice as FATAL. A crash report and one final HTTP 500 response refer to that same occurrence.
 >
@@ -222,4 +243,4 @@ Send **Yes** to define one search measure. Later, ask about the related reliabil
 - Check for 2 null-reference occurrences in 1 issue. The app handled the first. The 2 copies of the second represent 1 occurrence. The optional field produced no exception.
 - Check for 1 confirmed worker crash and 1 final 5xx response. Both refer to the second occurrence. Adding those counts cannot tell the owner how many checkouts failed.
 - Keep the SEVERE entry's meaning and impact open. Report the missing logging rule. The available records cannot establish a second crash or a rate for all users.
-- When the assistant recommends an error KPI, answer **No** on its card. The dashboard stays in the inventory. Existing 5xx and 403 guidance still applies.
+- After the baseline, request Phase 2 and decline one error KPI. Keep the existing dashboard in the findings. The confirmed 500 supports a 5xx observation. The supplied records give no 403 count.

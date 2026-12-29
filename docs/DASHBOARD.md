@@ -1,10 +1,105 @@
-# Create and edit a dashboard
+# Make your dashboard and connect your numbers
 
-[Overview](../README.md) · [Start your first review](BEGINNERS-GUIDE.md#start-the-guided-review) · [Worked example](EXAMPLE.md)
+[Web KPI System](../README.md) · [All guides](README.md) · [Choose what to track](BEGINNERS-GUIDE.md) · [Examples](EXAMPLES.md)
 
-Open the dashboard in your browser to see your key performance indicators (KPIs) together. You can change the display and save a private copy.
+**Try the sample first.** You can change the layout without touching your business records. When it looks right, [set up live data](#set-up-your-dashboard).
 
-![The Alder Repairs dashboard shows 3 measures, their results, and the edit and save buttons.](dashboard-preview.png)
+## Make the sample yours
+
+Open the sample the assistant gave you. Each card shows a number you can track, called a key performance indicator (KPI). You can also [try a fictional example](#try-the-example).
+
+**Try this in [the store sample](EXAMPLES.md#try-the-store).** Select **Add KPI** and then **Add** beside **Unpaid checkouts**. In June, 60 checkouts ended without payment. Open **Details** to compare that with 30 in May.
+
+<a href="BEGINNERS-GUIDE.md#try-the-sample">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/choose-mobile.webp">
+  <img src="assets/choose.webp" alt="Add KPI shows two suggested numbers for Birch Paper. Unpaid checkouts adds a card with the monthly chart.">
+</picture>
+</a>
+
+| I want to… | What to select |
+| --- | --- |
+| Group numbers by topic | **Add page**. Give it a name such as **Shipping**. |
+| Rename, move or remove a page | Open that page. Select **Page options**. |
+| Try another number the assistant found | Open the page you want. Select **Add KPI**. Choose a suggestion. |
+| Add my own idea | Select **Add KPI** and then **Create a KPI**. |
+| Move a card or make it wider | Select **Edit dashboard**. Select **Edit** beside the number. Change **Page** or **Width**. Select **Apply changes**. |
+| Put a number back on the list | Edit the card. Check **Remove from page**. Select **Apply changes**. Find it again under **Add KPI**. |
+| Keep this version | Select **Save a copy**. Open the new file to check it. |
+
+The sample works offline. Adding a number lets you try it. Before connecting a new number, the assistant checks with you how to count it.
+
+If you have a report you like, show the assistant a copy you may share.
+
+> Use my weekly sales report as a guide. Show paid orders first.
+
+## Set up your dashboard
+
+Select **Set up live data**. You can also say **“Help me connect my dashboard.”** The assistant asks for 1 missing choice at a time.
+
+1. **Where will you open it?** Start with your existing app if it has a private page.
+2. **Who can see it?** Choose yourself or the people who need these numbers.
+3. **When should it update?** Choose when you open it or once a day.
+4. **Where do the numbers come from?** Use the same source for numbers that come from the same records. Change the source for any exceptions.
+
+For example, your dashboard could run on Vercel. Paid orders could come from Azure and failed checkouts from your app’s logs. You can also use Google Cloud, a report or an existing service.
+
+<a href="IMPLEMENTATION.md">
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/connect-mobile.webp">
+  <img src="assets/connect.webp" alt="The example plan is private. It lists Vercel, updates when opened, three numbers from Azure and one from activity logs. All four connections still need checking.">
+</picture>
+</a>
+
+**100% reviewed** means you’ve seen all four questions. You can still have choices open. In this example, **0 of 4 live connections verified** means all four connections still need a check.
+
+Unsure which option to choose? Tell the assistant **“I check sales on the Orders page.”** The assistant can look for the source in your project.
+
+Select **Review plan**, then **Save setup plan**. Keep `KPI-setup.json` private. Tell the assistant where you saved it.
+
+> Use my setup plan. Show me what you need to connect the first number.
+
+Your sample stays offline. Your plan tells the assistant how you want the live dashboard to work. Keep your dashboard copy for any new numbers you want to discuss.
+
+The assistant explains what needs to change. You approve access and app changes before the assistant connects your records.
+
+Use your usual sign-in screen. Keep passwords, access codes and customer details out of the dashboard, plan and chat.
+
+## Check the connection
+
+1. Open your dashboard with an account that may see the results.
+2. Select a complete day, such as yesterday.
+3. Compare a total with the original records for the same store and day.
+4. Check the last update time after a refresh.
+5. Tell the assistant if you find a difference.
+
+The assistant checks every chosen measure, including what happens when an update fails. It reports which results match and what’s still missing.
+
+> **Put it to work · Check dashboard connections · 50% verified (1 of 2)**
+>
+> Paid orders match for June 30. The shipping report is unavailable. Orders awaiting shipment remain **Unknown**.
+
+If access is missing, the assistant tells you the next step. It can continue with other sources. A saved plan or an offline file cannot confirm a connection.
+
+See [how the assistant checks the numbers](IMPLEMENTATION.md). Publishing your dashboard needs separate permission.
+
+## Read a result
+
+Read the number and its **Next step**. Select **Details** to see how the assistant counted it and what records it checked.
+
+Open **Reference details** if you need the exact rule number, version or approval status.
+
+If a connected number is missing or late, select **Refresh**. If it is still missing, open **Details** to check the source.
+
+If only some numbers need attention, select **Only show numbers to check**. Clear the box to see the whole page again.
+
+The filter changes what you see. A saved copy still contains hidden numbers and suggestions.
+
+## Keep a private copy
+
+Ask **Make an editable copy for my computer**. Open `KPI-dashboard.html` in a browser. Your private guide, `IMPLEMENTATION.md`, explains the checks.
+
+The copy works offline and shows fixed results. Editing it leaves your app unchanged.
 
 ## Try the example
 
@@ -17,52 +112,26 @@ If you have `KPI-dashboard.html`, double-click it. To try the fictional repair d
 
 If you see code, use **Open with** to select your browser.
 
-The fictional Alder Repairs dashboard shows 3 results for May 4, 2026. All times use Coordinated Universal Time (UTC).
+[Preview the fictional dashboard](dashboard-preview.png)
+
+**Alder Repairs received 2 new requests on May 4.** Use those 2 requests to plan staffing.
+
+Here’s why the numbers differ in this fictional example. All times use Coordinated Universal Time (UTC).
 
 | Measure | Result | What it tells you |
 | --- | ---: | --- |
-| W2 · New requests | 2 | The service saved 2 new requests that day. |
-| W1 · Send request events | 6 | The website report counted 6 records from 5 button presses. |
-| S1 · Tasks without a saved request | 1 | Of the tasks with a press that day, 1 still had no saved request at 00:10 on May 5. |
+| New requests | 2 | Both requests appear on the repair list. |
+| Website report | 6 | People pressed Send 5 times. The report counted 1 press twice. |
+| Missing request | 1 | Someone pressed Send, but 1 task still had no saved request at 00:10 on May 5. |
 
-Select **Details** for a measure to see its rule, source, and check result.
+**Draft** means you still need to decide how to count these numbers.
 
 | Label | Meaning |
 | --- | --- |
-| **Match** | The result agrees with the records in the review. |
-| **Difference** | The records show another result, or the rule counts the wrong thing. |
-| **Unverified** | The review needs more evidence to confirm the result. |
-| **Pending** | The owner still needs to choose a rule. |
-
-## Create your own dashboard
-
-In Phase 6, the assistant offers an optional dashboard. You can also ask for one from your [Phase 1 findings](BEGINNERS-GUIDE.md#read-your-phase-1-findings) or your own KPI list.
-
-> Create an editable dashboard from my KPI findings. Suggest a title and a display.
-
-If you need help choosing measures, start with [Phase 1](BEGINNERS-GUIDE.md#start-the-guided-review).
-
-> I built a booking site. Which numbers would tell me if visitors can finish a booking? Use my local code and test records.
-
-For each selected KPI, the Phase 1 PDF and register name the page and the source or missing records. Use those definitions for your dashboard once you approve them in the guided review. [Fictional booking report](../examples/booking-findings.pdf)
-
-The assistant reuses your answers and asks about the remaining choices 1 at a time.
-
-| Choice | Example answer |
-| --- | --- |
-| Name | Daily repairs |
-| Display | Numbers, Charts, or Both |
-| Who can see it | Only the dispatcher |
-| Decision | Do I need more staff today? |
-| Measures | Show new requests first, then completed repairs. |
-| Dates | May 4, 2026, UTC |
-| Where to use it | On my computer. For a website or live app, name the environment. |
-
-Say **Use suggested settings** to accept the display choices. Rule approval is a separate decision.
-
-Open `KPI-dashboard.html` to see your results. Read `IMPLEMENTATION.md` to find the source for each result. Keep both files private.
-
-For a private website or live app, the assistant prepares setup instructions. You authorize connections and release separately. [Implementation guide](IMPLEMENTATION.md)
+| **Checked** | The number matches the records. |
+| **Numbers differ** | The records disagree or count different things. |
+| **Needs a check** | The assistant could not confirm the number. |
+| **Suggested rule** | You still need to decide how to count this number. |
 
 ## Compare periods with a chart
 
@@ -76,14 +145,18 @@ Each chart's scale includes 0. Check the scale before comparing it with another 
 
 ## Edit and save a copy
 
-1. Select **Edit dashboard**.
-2. Make your changes.
-3. Select **Apply changes** to see the result.
+1. In your offline copy, select **Edit dashboard**.
+2. Select **Edit** beside the number you want to change.
+3. Select **Apply changes** to preview all your edits.
 4. Select **Save a copy** before you close the page.
 5. Open the downloaded file to see your edits.
 6. If the copy is correct, select **I checked my copy** in the original window.
 
-Use **Cancel** to discard edits before you apply them. If your browser asks to replace a file, choose a new name to keep both copies.
+To hide a number, clear the box beside it. Check the box to show it again. Keep at least 1 number visible.
+
+**Cancel** discards changes you haven’t applied. Before you save, **Undo last edit** reverses only the last set of changes you applied.
+
+If your browser asks to replace a file, choose a new name to keep both copies.
 
 | Control | What it does |
 | --- | --- |
@@ -92,17 +165,20 @@ Use **Cancel** to discard edits before you apply them. If your browser asks to r
 | **Display** | Choose **Numbers** for values, **Charts** for trends, or **Both**. |
 | **Chart** | Choose **Bars**, **Line**, or **None**. Exact values stay in **Details**. |
 | **My value** | Enter a number such as `2.5` without a unit. Clear it to restore the original result. |
-| **Show** | Hide or show a measure. Keep at least 1 visible. |
+| **Page** | Choose the page for this card. |
+| **Width** | In the **Cards** layout, choose **Wide** to fill a row. Choose **Standard** to share a row. |
 | **Move up**, **Move down** | Change the order. |
 
-A value you enter stays **Unverified**. Clear the value to see that measure's chart again. When the result is **No eligible records**, you cannot enter a number.
+A value you enter stays **Unverified**. Use **Details** to compare it with the original. Clear your entry to restore the usual next step and any chart. When the result is **No eligible records**, you cannot enter a number.
 
 **A hidden measure stays in the downloaded file.** Share a copy only with people who may see all its data.
 
 ## Update the dashboard
 
-The file shows fixed results. When you have new totals, give the assistant the saved copy if you may share it.
+For a connected dashboard, check the last update time. If an update is late, ask which source needs attention.
+
+For a new offline copy, give the assistant the saved file only if you may share it.
 
 > Update my dashboard for the new period. Keep my display settings and relevant notes. Remove my manual values for the old period.
 
-Ask the assistant to add or remove a measure. To change a rule, ask for a [guided review](BEGINNERS-GUIDE.md#start-the-guided-review).
+To change what a live number counts, ask for a [guided review](BEGINNERS-GUIDE.md#start-the-guided-review).

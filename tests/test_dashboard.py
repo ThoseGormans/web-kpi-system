@@ -105,6 +105,47 @@ class DashboardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 builder.validate(dict(DATA, display=display))
 
+    def test_dashboard_pages_and_optional_measures(self):
+        sales = "Sales </script> & returns"
+        suggested = dict(ITEM, id="A3", suggested=True, approval="Approved", name="Return visits")
+        data = dict(DATA, pages=["Today", sales], items=[ITEM, dict(ITEM, id="A2", page=sales, size="wide"),
+                                                        suggested])
+        page = builder.render(data, builder.TEMPLATE.read_bytes())
+        payload = page.split(builder.START)[1].split(builder.END)[0]
+        self.assertEqual(json.loads(payload), data)
+        self.assertNotIn(b"<", payload)
+        guide = builder.guide_text(data)
+        self.assertIn("Page  Today", guide)
+        self.assertIn("Page  " + sales, guide)
+        self.assertIn("Visibility  Suggested", guide)
+        self.assertIn("**Add KPI**", guide)
+        self.assertIn("**Set up live data**", guide)
+        incomplete = dict(SOURCES, items=[ENTRY, dict(ENTRY, id="A2")])
+        with self.assertRaises(builder.Invalid):
+            builder.guide_text(data, incomplete)
+        optional = dict(ENTRY, id="A3", status="Unknown")
+        complete = dict(SOURCES, items=incomplete["items"] + [optional])
+        self.assertIn("Source status  Unknown", builder.guide_text(data, complete))
+        self.assertNotIn(ENTRY["records"].encode(), page)
+
+    def test_page_names_limits_and_placement(self):
+        pages = [str(i) for i in range(19)] + ["x" * 50]
+        builder.validate(dict(DATA, pages=pages, items=[dict(ITEM, page=pages[-1], size="standard")]))
+        builder.validate(dict(DATA, items=[dict(ITEM, page="Overview", suggested=False)]))
+        for names in (None, "Sales", [], pages + ["Extra"], [12], [""], [" "], [" Sales"],
+                      ["Sales "], ["x" * 51], ["Net sales", "NET  SALES"], ["a\nb"], ["\u200b"]):
+            with self.subTest(names=names), self.assertRaises(builder.Invalid):
+                builder.validate(dict(DATA, pages=names))
+        for patch in (dict(page="Other"), dict(page=None), dict(size="large"), dict(size=[]),
+                      dict(suggested=1), dict(suggested="false"), dict(suggested=True, approval="Rejected"),
+                      dict(suggested=True, endpoint="private"), dict(suggested=True, dashboardFeed=FEED)):
+            with self.subTest(patch=patch), self.assertRaises(builder.Invalid):
+                builder.validate(dict(DATA, items=[ITEM, dict(ITEM, id="B1", **patch)]))
+        suggestion = dict(ITEM, suggested=True)
+        for items in ([suggestion], [suggestion, dict(ITEM, id="A2", hidden=True)]):
+            with self.subTest(items=items), self.assertRaises(builder.Invalid):
+                builder.validate(dict(DATA, items=items))
+
     def test_private_guide(self):
         hostile = "First\r\n~~~\n<img src=x>\u2028![link](x)\n~~~"
         item = dict(ITEM, rule=hostile, value="998877", entered="887766",
@@ -310,6 +351,51 @@ class DashboardTests(unittest.TestCase):
         for unsafe in ("<", ">", "&", "\u2028", "\u2029"):
             self.assertNotIn(unsafe.encode(), payload)
 
+    def test_comparisons_respect_units_coverage_and_precision(self):
+        def explanation(previous="70", value="60", **options):
+            points = [dict(period="April", value="21"), dict(period="May", value=previous),
+                      dict(period="June", value=value)]
+            item = dict(ITEM, period="June", series=points, value=value, unit="%", comparePrevious=True)
+            item.update(options)
+            page = builder.render(dict(DATA, items=[item]), builder.TEMPLATE.read_bytes())
+            saved = json.loads(page.split(builder.START)[1].split(builder.END)[0])["items"][0]
+            return saved.get("changeText") or saved.get("meaning")
+
+        self.assertIn("Down 10 percentage points", explanation())
+        self.assertIn("Up 1 percentage point from", explanation("0", "1"))
+        self.assertIn("No change", explanation("0.00", "0"))
+        self.assertIn("Up 0.01 USD", explanation("9007199254740993.08", "9007199254740993.09", unit="USD"))
+        self.assertIn("Up by 1 from", explanation("1", "2", unit="orders"))
+        self.assertEqual(explanation(comparePrevious=False, meaning="Owner note."), "Owner note.")
+        for previous in builder.STATUSES:
+            self.assertIsNone(explanation(previous))
+        for check in ("Unverified", "Difference"):
+            self.assertIsNone(explanation(check=check))
+        self.assertIsNone(explanation(comparePrevious=False))
+        with self.assertRaises(builder.Invalid):
+            explanation(comparePrevious="false")
+
+    def test_reopened_dashboard_recomputes_changes_and_removes_stale_text(self):
+        template = builder.TEMPLATE.read_bytes()
+        def reopen(data):
+            page = builder.render(data, template)
+            return json.loads(page.split(builder.START)[1].split(builder.END)[0])
+
+        item = dict(ITEM, value="90", comparePrevious=True, period="June",
+                    series=[dict(period="May", value="70"), dict(period="June", value="90")])
+        data = reopen(dict(DATA, items=[item]))
+        for value, check, expected in [("65", "Match", "Down 5 visits from May."),
+                                       ("Unknown", "Unverified", None), ("91", "Difference", None)]:
+            saved = data["items"][0]
+            saved.update(value=value, check=check)
+            saved["series"][-1]["value"] = value
+            self.assertEqual(reopen(data)["items"][0].get("changeText"), expected)
+            self.assertIn("Up 20", saved["changeText"])
+        for key in ("series", "comparePrevious"):
+            saved.pop(key)
+        saved.update(value="65", check="Match")
+        self.assertNotIn("May", json.dumps(reopen(data)))
+
     def test_series_limits_and_chart_choices(self):
         points = [dict(period=str(i).zfill(60), value="0") for i in range(11)]
         for chart in ("bars", "line", "none"):
@@ -363,6 +449,10 @@ class DashboardTests(unittest.TestCase):
                 self.assertEqual([rows[k][i] for k in ("E1", "E2", "E3")], [paid, sales, rate])
                 self.assertEqual([rows[k][i] for k in ("P1", "P2", "P3")], [paying * fee, ads, paying])
 
+        suggestions = {
+            "store": {"E4": "Unpaid checkouts", "E5": "Confirmed item refunds (USD)"},
+            "service": {"P4": "Subscriptions with a full refund", "P5": "Confirmed ad refunds (USD)"},
+        }
         template = builder.TEMPLATE.read_bytes().replace(b"\r\n", b"\n")
         before, tail = template.split(builder.START)
         _, after = tail.split(builder.END, 1)
@@ -375,12 +465,15 @@ class DashboardTests(unittest.TestCase):
                 data = json.loads(payload, object_pairs_hook=builder.unique_keys)
                 builder.validate(data)
                 self.assertTrue(data["fictional"])
-                self.assertCountEqual([item["id"] for item in data["items"]], ids)
+                self.assertCountEqual([item["id"] for item in data["items"] if not item.get("suggested")], ids)
+                self.assertCountEqual([item["id"] for item in data["items"] if item.get("suggested")],
+                                      suggestions[name])
                 for item in data["items"]:
                     self.assertEqual((item["check"], item["approval"]), ("Match", "Pending"))
                     self.assertFalse(item.get("entered") or item.get("hidden") or item.get("chart") == "none")
+                    row = suggestions[name].get(item["id"], item["id"])
                     self.assertEqual(item["series"], [dict(period=month + " 2026", value=str(value))
-                                                      for month, value in zip(months, rows[item["id"]])])
+                                                      for month, value in zip(months, rows[row])])
 
     def test_cli_rejects_duplicates_and_preserves_files(self):
         with tempfile.TemporaryDirectory() as directory:

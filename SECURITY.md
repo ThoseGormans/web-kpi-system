@@ -1,9 +1,19 @@
 # Report a security issue
 
-Send security reports to David Gorman in private. If GitHub offers private reporting, use the [private report form](https://github.com/ThoseGormans/web-kpi-system/security/advisories/new).
+[Web KPI System](README.md) · [All guides](docs/README.md) · [Report a general problem](CONTRIBUTING.md#report-a-problem)
 
-If the form is unavailable, ask the maintainer how to send a private report. Send the issue details only through that private channel. [Project maintainer](https://github.com/ThoseGormans)
+**Report a possible data leak or access problem privately to David Gorman.** Use the [private report form](https://github.com/ThoseGormans/web-kpi-system/security/advisories/new) if GitHub offers it.
 
-In your report, give the commit or download date. Name the affected file. Explain how the issue affects the user.
+If the form is unavailable, ask the [project maintainer](https://github.com/ThoseGormans) for a private way to send the report. Wait for that channel before sharing details.
 
-Use fictional records in the example. Keep passwords, access keys, and private reports out of it.
+## What to include
+
+- The commit or download date, the assistant you used and the affected file or screen.
+- What the user should have been able to see or do and what actually happened.
+- A short example with fictional records. State whether it involves an offline copy, a setup plan or a connected dashboard.
+
+## What to keep private
+
+Leave out passwords, access codes, keys, customer records and private reports. Never attach a real dashboard or setup plan to a public issue.
+
+An offline copy can contain hidden numbers, suggestions and notes. A setup plan can identify the business through page names, labels and source choices. Use a fictional example even if the screen hides the sensitive fields.

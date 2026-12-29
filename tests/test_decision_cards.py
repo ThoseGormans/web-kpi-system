@@ -259,6 +259,30 @@ class DecisionCardTests(unittest.TestCase):
             self.assertIn(data["excluded"][0]["reason"], text)
             self.assertIn(data["discovery"]["researchLimit"], text)
 
+    def test_reviewed_export_keeps_the_phase_two_decisions_and_phase_three_authority(self):
+        archive = json.loads((ROOT / "tests/store-findings.json").read_text(encoding="utf-8"))
+        with self.assertRaises(builder.Invalid):
+            builder.render(archive, phase_two=True)
+        with tempfile.TemporaryDirectory() as folder:
+            report = Path(folder) / "review.pdf"
+            register = Path(folder) / "review.md"
+            cli = [sys.executable, "-B", str(SCRIPTS / "build_phase_one.py"), "--phase-2", str(BOOKING), str(report)]
+            self.assertNotEqual(subprocess.run(cli, capture_output=True).returncode, 0)
+            self.assertFalse(report.exists())
+            subprocess.run([*cli, str(register)], capture_output=True, check=True)
+            pages = pdf_pages(report)
+            self.assertIn("Reviewed definitions: 2", pages[0])
+            self.assertTrue(all("Your choices" in page and "Phase 2" not in page for page in pages))
+            self.assertTrue(all("Owner approval pending" not in page for page in pages))
+            contents = register.read_text(encoding="utf-8")
+            self.assertIn("Your tracking list", contents)
+            self.assertIn("owner authorized these local edits", contents)
+            self.assertNotIn("Phase 1 stays open", contents)
+            for card in self.data["decisionCards"]:
+                self.assertIn(card["decisionId"], contents)
+            for excluded in self.data["excluded"]:
+                self.assertIn(excluded["reason"], contents)
+
     def test_cli_writes_the_matching_pair_and_preserves_an_existing_output(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder)

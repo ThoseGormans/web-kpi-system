@@ -1,7 +1,9 @@
 # Phase 5 · Release for user testing
 
-Use the [release procedure](delivery.md) to publish the tested app changes to the authorized environment. Record the version, user checks, and reported results.
+Use the [release procedure](delivery.md#phase-5--release-for-user-testing) when the project authorizes a release. Record the destination, tested version, result and outstanding user checks.
+
+For a dashboard, [check the version and access](hosting.md#release-only-the-authorized-version). Report release status separately from [verification of the numbers](phase-6.md#verify-and-hand-over). A working link alone cannot confirm the totals.
 
 ## Ask 1 question at a time
 
-Older dashboard guides link here. For the optional sample dashboard, open the [Phase 6 questionnaire](phase-6.md#ask-1-question-at-a-time).
+Older dashboard guides link here. Use the [guided setup](phase-6.md#ask-1-question-at-a-time) for dashboard decisions.

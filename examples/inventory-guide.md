@@ -1,8 +1,10 @@
 # Private dashboard guide
 
-Open the dashboard file in your browser. Start with 1 result.
+**Open your offline copy in a browser.** Pick one number and select **Details** to see how it was counted.
 
-Keep both files private. The dashboard keeps the data for hidden measures.
+For updates, say **Help me connect my dashboard**. A saved setup plan records your choices. The assistant needs your approval to connect your records and check the results.
+
+Keep this guide, your dashboard and any setup plan private. The dashboard file includes hidden numbers and suggestions. Use the sign-in screen for your service. Keep passwords out of chat.
 
 ~~~text
 Dashboard  Inventory check
@@ -14,6 +16,10 @@ Display  Numbers
 ~~~
 
 This example uses fictional data. Use it for practice.
+
+Select **Add page** to group related numbers together.
+
+For a new number, select **Add KPI**. Select **Create a KPI**. Describe what you want to count.
 
 ## Compare a result with your records
 
@@ -59,6 +65,7 @@ Identifier  I1
 Version  1
 Category  Inventory
 Visibility  Shown
+Page  Overview
 ~~~
 
 ~~~text
@@ -90,6 +97,7 @@ Identifier  I2
 Version  1
 Category  Data quality
 Visibility  Shown
+Page  Overview
 ~~~
 
 ~~~text
@@ -120,12 +128,13 @@ Identifier  I3
 Version  1
 Category  Reliability
 Visibility  Shown
+Page  Overview
 ~~~
 
 ## Save an offline copy
 
 1. Select **Edit dashboard**.
-2. Make your changes.
+2. Select **Edit** beside a number to change it. Clear its checkbox to hide it.
 3. Select **Apply changes**.
 4. Select **Save a copy**.
 5. Open the download to see your edits.
@@ -136,7 +145,9 @@ The file shows fixed results. Ask the assistant to update it when you have new t
 
 For a **private report**, name who can read each measure. Ask for a copy with only their permitted data. Protect that copy with sign-in and access checks.
 
-For **live results**, ask the assistant to use the source details above to plan updates for each app page.
+For **live results**, select **Set up live data**. Choose where to host the dashboard. Choose where each number comes from.
+
+Select **Save setup plan**. Ask the assistant to help connect each number. The plan leaves your app and your records unchanged.
 
 1. Confirm the rule version and update time for each measure.
 2. List the server settings and read permissions for the chosen environment.

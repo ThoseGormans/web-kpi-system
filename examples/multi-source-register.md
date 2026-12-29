@@ -1,8 +1,10 @@
-# Bracken Paper Shop · Phase 1 KPI register
+# Bracken Paper Shop · Suggested numbers to track
 
 Private · Report version 1 · Owner approval pending
 
-Fictional review. All results and examples are fictional.
+This example uses fictional records.
+
+Start with **What we found**. Read the **Decision cards** to compare your choices. Use **Selected definitions** to check how each number is counted.
 
 - **Application type** · Online stationery shop
 - **What we found** · The operator needs four daily totals. Each comes from a different record. The shop has no shared history of these results.

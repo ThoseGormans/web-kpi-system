@@ -12,12 +12,7 @@ Every example here uses fictional data. The dashboards open in a browser and wor
 2. Open the downloaded `store.html` in your browser. From the full project, open `examples/store.html`.
 3. Select **Add KPI**. Next to **Unpaid checkouts**, select **Add**.
 
-<a href="BEGINNERS-GUIDE.md#try-the-sample">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/choose-mobile.webp">
-  <img src="assets/choose.webp" alt="A store owner selects Unpaid checkouts from the Add KPI menu. The new card shows 60 unpaid checkouts in June.">
-</picture>
-</a>
+![Add KPI offers Unpaid checkouts or Item refunds. Select Add next to Unpaid checkouts.](assets/kpi-picker.png)
 
 **June had 60 unpaid checkouts.** Of the 150 checkouts that started, 90 led to payment. In May, 70 of 100 did. The store took more orders in June while a smaller share of checkouts ended in a sale.
 

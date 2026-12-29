@@ -1,15 +1,10 @@
 # Web KPI System guides
 
-[Web KPI System](../README.md) · [Printable brochure](web-kpi-system.pdf) · [Help](HELP.md)
+[Web KPI System](../README.md) · [Six phases](../README.md#the-six-phases) · [Help](HELP.md)
 
 **New here?** [Try the store dashboard](EXAMPLES.md#try-the-store). You can add a number, change a chart and save your own copy using fictional data.
 
-<a href="EXAMPLES.md#try-the-store">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/kpi-overview-mobile.webp">
-  <img src="assets/kpi-overview.webp" alt="Explore the Birch Paper store dashboard, with monthly charts for paid orders, net sales and the share of checkouts that led to payment.">
-</picture>
-</a>
+![Birch Paper shows 90 paid orders, 1,600 dollars in net sales and a 60 percent paid checkout rate.](store-preview.png)
 
 ## Start with your business
 

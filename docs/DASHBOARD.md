@@ -10,12 +10,7 @@ Open the sample the assistant gave you. Each card shows a number you can track, 
 
 **Try this in [the store sample](EXAMPLES.md#try-the-store).** Select **Add KPI** and then **Add** beside **Unpaid checkouts**. In June, 60 checkouts ended without payment. Open **Details** to compare that with 30 in May.
 
-<a href="BEGINNERS-GUIDE.md#try-the-sample">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/choose-mobile.webp">
-  <img src="assets/choose.webp" alt="Add KPI shows two suggested numbers for Birch Paper. Unpaid checkouts adds a card with the monthly chart.">
-</picture>
-</a>
+![Add KPI offers Unpaid checkouts or Item refunds. Select Add next to Unpaid checkouts.](assets/kpi-picker.png)
 
 | I want to… | What to select |
 | --- | --- |
@@ -44,12 +39,7 @@ Select **Set up live data**. You can also say **“Help me connect my dashboard.
 
 For example, your dashboard could run on Vercel. Paid orders could come from Azure and failed checkouts from your app’s logs. You can also use Google Cloud, a report or an existing service.
 
-<a href="IMPLEMENTATION.md">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/connect-mobile.webp">
-  <img src="assets/connect.webp" alt="The example plan is private. It lists Vercel, updates when opened, three numbers from Azure and one from activity logs. All four connections still need checking.">
-</picture>
-</a>
+![The private plan lists Vercel, updates when opened, three KPIs from Azure and one from activity logs. All four connections still need checking.](assets/connection-plan.png)
 
 **100% reviewed** means you’ve seen all four questions. You can still have choices open. In this example, **0 of 4 live connections verified** means all four connections still need a check.
 

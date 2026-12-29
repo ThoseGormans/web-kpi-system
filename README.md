@@ -1,98 +1,103 @@
 # Web KPI System
 
-**Turn a business question into a dashboard you can edit.** Web KPI System helps Codex and Claude Code find useful numbers, check them against your records and explain what they mean.
+**Turn a business question into a dashboard you can edit.** Use Codex or Claude Code to find the numbers that matter and check them against your records.
+
+<a id="what-did-the-sales-report-miss"></a>
+<a id="what-a-recommendation-looks-like"></a>
+
+![Birch Paper, a fictional notebook store. From May to June, paid orders rose from 70 to 90 and unpaid checkouts doubled from 30 to 60.](docs/assets/checkout-story.jpg)
 
 <a id="start-a-review"></a>
+<a id="try-an-example-without-connecting-anything"></a>
 
-**[Try the demo](docs/EXAMPLES.md#try-the-store)** · [Install the skill](docs/INSTALL.md) · [Brochure (PDF)](docs/web-kpi-system.pdf)
+**[Try the demo](docs/EXAMPLES.md#try-the-store)** · **[Install the skill](docs/INSTALL.md)**
 
-<a href="docs/EXAMPLES.md#try-the-store">
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/kpi-overview-mobile.webp">
-  <img src="docs/assets/kpi-overview.webp" alt="Web KPI System. The sample store dashboard shows 90 paid orders, $1,600 in net sales and a 60% paid checkout rate in June.">
-</picture>
-</a>
+Birch Paper, a fictional notebook store, took 20 more paid orders in June than in May. Yet the share of checkouts that ended in a sale fell from **70% to 60%**. Where did shoppers stop?
 
 <a id="the-5-phases-of-a-guided-review"></a>
 <a id="the-6-phases"></a>
 <a id="how-it-works"></a>
-<a id="what-a-recommendation-looks-like"></a>
 
-## What did the sales report miss?
+## The six phases
 
-Birch Paper, a fictional notebook store, took 90 paid orders in June. That was its best month of the year so far. **Did a larger share of checkouts end in a sale?**
+Start with a question, a few notes or a report you already use. A key performance indicator (KPI) is a number that helps you decide what to do next.
 
-<a href="docs/CHART-EXAMPLES.md#online-store--birch-paper">
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/discover-mobile.webp">
-  <img src="docs/assets/discover.webp" alt="Discover. From May to June, paid orders rose from 70 to 90 and unpaid checkouts doubled from 30 to 60.">
-</picture>
-</a>
+![The six phases. 1. Discover what the records show. 2. Choose your KPIs. 3. Build the count. 4. Check the totals. 5. Release for testing with approval. 6. Connect and verify the dashboard.](docs/assets/six-steps.png)
 
-Checkout starts rose from 100 to 150. The share that led to payment fell from **70% to 60%**. Now the owner has a specific question to investigate. Where did shoppers stop?
+Your assistant calls the first two phases **Discover** and **Choose**. It guides you through the remaining four under **Put it to work**.
 
-[See the figures behind the story](docs/CHART-EXAMPLES.md#online-store--birch-paper) · [See why three payment alerts can mean two orders](docs/STORE-WALKTHROUGH.md)
+<a id="make-the-dashboard-yours"></a>
+<a id="phases-1-and-2--find-the-right-numbers"></a>
 
-<a id="try-an-example-without-connecting-anything"></a>
+### Find the right number
 
-## Make the dashboard yours
+Birch Paper already tracks paid orders. The owner wants to see how often a checkout ends without payment. That number is waiting under **Add KPI**.
 
-A key performance indicator (KPI) is a number that helps you make a decision. Start with **Essential** for a few key numbers, **Recommended** for a wider view or **Custom** to pick your own. You can review one suggestion at a time and come back later.
+![Phases 1 and 2. Adding Unpaid checkouts reveals 60 in June, up 30 from May.](docs/assets/add-a-number.png)
 
-Try your choices on a working sample. Give checkout its own page, change a chart or move an important number to the top.
+Try a suggestion, give checkout its own page or move a chart to the top. You can [edit and save a copy](docs/DASHBOARD.md#edit-and-save-a-copy) before connecting any business data.
 
-<a href="docs/BEGINNERS-GUIDE.md#try-the-sample">
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/choose-mobile.webp">
-  <img src="docs/assets/choose.webp" alt="Choose. The Add KPI menu offers Unpaid checkouts and Item refunds. Adding Unpaid checkouts reveals 60 in June.">
-</picture>
-</a>
+<a id="phases-3-and-4--build-and-check-the-count"></a>
 
-Already have a weekly report you like? Use it as a starting point. Keep the layout your team knows and [choose what belongs on each page](docs/DASHBOARD.md#make-the-sample-yours).
+### Know what counts
 
-## Bring in your business data
+With your approval, the assistant builds the calculation locally and checks it against the original records. For Birch Paper, each checkout counts once, even if the store gets two payment alerts.
 
-Choose where the dashboard runs and who can see it. Your assistant helps trace each number to its source. A dashboard on Vercel could read orders from Azure and checkout errors from activity logs.
+![Phases 3 and 4. In June, 150 checkouts started and 90 reached full payment. That leaves 60 unpaid, or 40 percent.](docs/assets/check-a-number.png)
 
-<a href="docs/DASHBOARD.md#set-up-your-dashboard">
-<picture>
-  <source media="(max-width: 600px)" srcset="docs/assets/connect-mobile.webp">
-  <img src="docs/assets/connect.webp" alt="Put it to work. Choose a host, audience, update schedule and source for each number. This private example plan has all questions answered and zero of four live connections verified.">
-</picture>
-</a>
+**Missing records stay marked Unknown.** A zero means the records confirm there were none. [Check the store calculation](docs/CHART-EXAMPLES.md#check-the-orders-and-sales)
 
-**You control access.** With your approval, the assistant helps connect your records and checks the results against the originals. You can see which numbers match and which need attention. Publishing takes a separate decision.
+<a id="bring-in-your-business-data"></a>
+<a id="phases-5-and-6--test-and-connect-your-dashboard"></a>
 
-In the sample, **100% reviewed** means the owner has seen all four setup questions. The dashboard still shows **0 of 4 live connections verified**. It’s safe to try the demo offline.
+### Put your dashboard to work
 
-[See how connections are checked](docs/DASHBOARD.md#check-the-connection) · [Follow a booking from a log to a dashboard](docs/STUDIO.md) · [Check one week of bookings](docs/CEDAR.md)
+You decide when to release a version for testing, where it runs and who can see it. Your dashboard can live in your existing app, on Azure, on Google Cloud or on Vercel.
+
+![Phases 5 and 6. The editable store dashboard has Overview and Checkout pages. June shows 90 paid orders, 1,600 dollars in net sales and a 60 percent paid checkout rate.](docs/assets/store-dashboard.png)
+
+**Setup progress and live data have separate checks.** The sample below has all four setup questions reviewed. Its four live connections still need verification.
+
+![The private setup plan uses Vercel, with three KPIs from Azure and one from activity logs. It shows 100 percent reviewed and zero of four connections verified.](docs/assets/connection-plan.png)
+
+With permission, the assistant connects each source, refreshes the dashboard and checks the results against your records. [See how to connect your numbers](docs/DASHBOARD.md#set-up-your-dashboard)
+
+## When your app grows
+
+![A new Returns page raises a question. How many returns need a refund? Review the new page and choose what to add.](docs/assets/new-pages.jpg)
+
+Ask for a review when you add a page. The assistant returns to **Phase 1** for the change and keeps earlier decisions that still apply.
+
+> We added a Returns page. Keep my current KPI choices. Review the new page and show me any useful additions in an updated sample.
+
+You choose which suggestions to add. Reviews run on request. The skill doesn’t monitor your repository in the background.
 
 ## What you keep
 
-- **An answer in plain English** with the evidence behind it and an optional PDF.
-- **A tracking list** that explains what counts and remembers the decisions you made.
-- **An editable dashboard** you can try offline, with a private plan for connecting your own data.
+- **A short summary** of what you learned and what to check next.
+- **A private tracking list** with your decisions and the rules behind each number.
+- **An editable dashboard** with your pages, charts and a plan for live updates.
+
+**[Start your first review](docs/BEGINNERS-GUIDE.md)** · [Continue a review](docs/BEGINNERS-GUIDE.md#stop-and-resume) · [Explore more examples](docs/EXAMPLES.md)
+
+## Companion skills
+
+![Style keeps the design consistent, KPI tracks what matters and Test helps plan quality checks.](docs/assets/companion-tools.png)
+
+Use [Web Style System](https://github.com/ThoseGormans/web-style-system) to review your design. [Web Test System](https://github.com/ThoseGormans/web-test-system) helps plan tests for pages and APIs and is still in development.
+
+---
 
 <a id="find-help"></a>
 <a id="developer-checks"></a>
 
-**[Start your first review](docs/BEGINNERS-GUIDE.md)** · [Browse examples](docs/EXAMPLES.md) · [Get help](docs/HELP.md) · [All guides](docs/README.md) · [Developer checks](docs/PROJECT.md)
-
-## Companion skills
-
-[![Style, KPI and Test help you design a consistent app, choose useful numbers and plan quality checks.](docs/assets/companion-skills.svg)](docs/PROJECT.md#companion-skills)
-
-Use [Web Style System](https://github.com/ThoseGormans/web-style-system) to check how your app looks. Use [Web KPI System](https://github.com/ThoseGormans/web-kpi-system) to check what your numbers mean. [Web Test System](https://github.com/ThoseGormans/web-test-system) helps plan page and API tests and is still in development.
-
----
+[All guides](docs/README.md) · [Help](docs/HELP.md) · [Developer checks](docs/PROJECT.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 <a id="credits"></a>
 <a id="license-and-citation"></a>
 
-Created by [David Gorman](https://www.linkedin.com/in/davidlgorman/), creator of [Web Style System](https://github.com/ThoseGormans/web-style-system). [MIT License](LICENSE) · [Credits and citation](docs/LICENSING.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+Created by [David Gorman](https://www.linkedin.com/in/davidlgorman/) · [MIT License](LICENSE) · [Credits and citation](docs/LICENSING.md)
 
 <a id="buy-me-a-coffee"></a>
 
-If this helped you spot something worth checking, [buy me a coffee on Venmo](https://venmo.com/u/BeastISNT).
-
-<a href="https://venmo.com/u/BeastISNT"><img src="docs/assets/venmo.jpg" alt="Venmo QR code for David Gorman, @BeastISNT" width="152"></a>
+If this helped you spot something worth checking, [buy me a coffee on Venmo](https://venmo.com/u/BeastISNT) or [open the QR code](docs/assets/venmo.jpg).

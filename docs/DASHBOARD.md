@@ -4,6 +4,8 @@
 
 **Try the sample first.** You can change the layout without touching your business records. Keep your sample offline or [ask AI to help you build a live dashboard](LIVE-DASHBOARD.md).
 
+The [reviews and search demo](EXAMPLES.md#try-reviews-and-search) has its own controls. Select **3D** to change the look of the charts. Select **Use my own numbers** for help planning a connection. The setup form below belongs to the standard dashboard.
+
 ## Make the sample yours
 
 Open the sample the assistant gave you. Each widget is a card that shows a number you can track, called a key performance indicator (KPI). You can also [try a fictional example](#try-the-example).

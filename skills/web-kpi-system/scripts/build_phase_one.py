@@ -67,7 +67,7 @@ LINE, WASH = "#BBD2CB", "#E9F4EF"
 REGULAR, BOLD = "Helvetica", "Helvetica-Bold"
 LEFT, RIGHT, BODY = 38, 574, 179
 UPDATE_HINT = "New page? Ask “Update my dashboard.” Open Add KPI, then New suggestions. Select Add to place a widget."
-LIVE_HINT = "Optional · Ask AI to help you build a live dashboard with your current setup."
+LIVE_HINT = "Optional · Ask AI to show the offline Reviews & SEO sample or help build a live dashboard with your current setup."
 
 
 def check_fields(obj, names, other=()):

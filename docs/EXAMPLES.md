@@ -4,6 +4,26 @@
 
 Every example here uses fictional data. The dashboards open in a browser and work offline.
 
+[Reviews and search](#try-reviews-and-search) · [Store checkouts](#try-the-store) · [Returns](#try-a-new-returns-page)
+
+## Try reviews and search
+
+**Which customer reviews need a reply? How often do people click a search result for the store?** Try both questions in a separate Birch Paper sample.
+
+Download the [reviews and search dashboard](../skills/web-kpi-system/assets/visibility.html). If GitHub shows code, select **Download raw file**. Open `visibility.html` in your browser.
+
+![Birch Paper sample with search clicks, review totals, average rating and a breakdown by review source.](assets/reviews-and-search.jpg)
+
+1. On **Overview**, start with **30 days**. June had **32 reviews**. Select Google, Shop or Yelp to see reviews from that source.
+2. Open **Reviews** from the menu and select **Needs reply**. Five reviews are waiting. Select the **2** in the rating breakdown to find the customer who ordered lined notebooks and received blank pages. **Mark as replied** changes only the sample and sends no message.
+3. Open **Search & SEO**. The store appeared in search results **199,545 times** and received **11,988 clicks**. Select **3 issues**, then **All notebooks** to see a suggested page title.
+
+Try **7 days** or **90 days** to compare periods. Switch **3D** on or off.
+
+**Make a page for your team.** Select **Add page**, enter **Team** and select **Create page**. Open **Add KPI** and select **Add** beside **Needs a reply**. Repeat for **Search clicks**. Use **Edit** to move or remove cards and **Save a copy** to keep your changes.
+
+This sample uses fictional numbers. It reads no customer accounts or live search reports. For your own business, [choose what to track](../skills/web-kpi-system/references/reviews-and-search.md) or [try the standard editable dashboard](#try-the-store).
+
 ## Try the store
 
 **How many checkouts ended without payment?** Try finding the answer at Birch Paper.

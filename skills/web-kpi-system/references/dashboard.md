@@ -5,6 +5,7 @@ Build a working sample before you help the owner [connect live data](phase-6.md)
 | The owner wants to… | Use |
 | --- | --- |
 | Try the dashboard | [Choose the starting page and suggestions](#choose-the-starting-page-and-suggestions) |
+| Track customer reviews or search results | [Choose useful measures and try the optional visual sample](reviews-and-search.md) |
 | Find KPIs for changed app pages | [Update the sample](phase-7.md#update-the-sample) from the latest private review |
 | Include new pages in future reviews | Use [continual KPI monitoring](phase-7.md#check-every-page-change). The message under **Add KPI** explains what to ask. |
 | Use a live dashboard | [Check the existing setup first](phase-6.md#build-a-live-dashboard-with-ai). Use the message after **Save setup plan** or start in chat. |

@@ -1,0 +1,52 @@
+# Keep real business data outside the repository, even when Git ignores it.
+private/
+PRIVATE/
+PRIVATE_DIR/
+studio-demo/
+
+# Local credentials and private keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Saved dashboards, setup plans, reports and review checkpoints
+KPI-setup*.json
+KPI-dashboard*.html
+KPI-FINDINGS*.pdf
+KPI-REGISTER*.md
+progress-*.json
+pages-[0-9]*.json
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+
+# Inputs and outputs from the documented commands, run here or in the skill
+/INPUT.json
+/SOURCES.json
+/FINDINGS.json
+/PLAN.json
+/IMPLEMENTATION.md
+/CURRENT.html
+/UPDATED.html
+/REPORT.html
+/skills/web-kpi-system/INPUT.json
+/skills/web-kpi-system/SOURCES.json
+/skills/web-kpi-system/FINDINGS.json
+/skills/web-kpi-system/PLAN.json
+/skills/web-kpi-system/IMPLEMENTATION.md
+/skills/web-kpi-system/CURRENT.html
+/skills/web-kpi-system/UPDATED.html
+/skills/web-kpi-system/REPORT.html
+
+# Local development tools
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/

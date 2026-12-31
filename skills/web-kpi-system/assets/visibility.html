@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-J7CrsdRNDu2n7QcTTOOB1OlK2xMbGe351ca879wT8aQ='; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birch Paper · Reviews and search · Web KPI System</title>
+<!--
+MIT License
+
+Copyright (c) 2026 David Gorman
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#142248;--muted:#536481;--line:#dce3f2;--blue:#2456df;--deep:#142454;--radius:20px;--side:216px;--space:20px;--top:76px;--pad:clamp(21px,2.2vw,38px);font:15px/1.45 'Segoe UI Variable','Segoe UI',system-ui,sans-serif;color:var(--ink);background:#101e49;font-variant-numeric:tabular-nums}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#2d4f9d73,transparent 40%),radial-gradient(ellipse at 0% 76%,#233e8857,transparent 32%),linear-gradient(137deg,#192e68,#0d193d 84%);background-attachment:fixed;min-height:100vh}
+h1,h2,h3,p,figure{margin:0}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;font-weight:600;padding:0;text-align:left;line-height:1.3;transition:background-color .18s,color .18s,box-shadow .18s,transform .2s}button:disabled{opacity:.47;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #265af2;outline-offset:3px}header button:focus-visible,aside button:focus-visible,.night button:focus-visible{outline-color:#7de8ff}button:active:not(:disabled){transform:translateY(1px)}
+svg{display:block;flex:none}button svg{pointer-events:none}
+.row,.between,.btn,.iconBtn,.nav,.link,.flag,.pill,.avatar,.brand,.metricHead,.metricNum{display:flex;align-items:center;gap:9px}
+.between{justify-content:space-between;gap:12px}.center,.btn,.iconBtn,.avatar{justify-content:center}
+.small,small{font-size:.84rem;color:var(--muted);font-weight:500}.strong,b,strong{font-weight:650}.grow{flex:1;min-width:0}.stack{display:grid;gap:14px}.wrap{flex-wrap:wrap}
+h1{font-size:clamp(1.8rem,2.25vw,2.45rem);font-weight:700;letter-spacing:-.045em;line-height:1.14;overflow-wrap:anywhere}
+h2{font-size:1.2rem;letter-spacing:-.035em;line-height:1.25;font-weight:680}h3{font-size:1rem;letter-spacing:-.015em;font-weight:650}
+.top{height:var(--top);display:flex;align-items:center;gap:14px;padding:0 29px 0 calc(var(--side) + 9px);color:white;max-width:2000px}
+.search{display:flex;gap:10px;align-items:center;padding:0 12px 0 14px;background:#0a17396b;border:1px solid #ffffff29;color:#d6e2ff;font-size:.91rem;font-weight:450;height:42px;border-radius:13px;box-shadow:inset 0 3px 6px #0b1d4c40;max-width:470px;flex:1}
+.search kbd{margin-left:auto;font:inherit;font-size:.78rem;background:#ffffff12;border:1px solid #ffffff24;padding:2px 7px;border-radius:6px}
+.top .spacer{flex:1}.topAction{font-size:.9rem;color:#f0f4ff;border:1px solid #ffffff34;background:#ffffff0d;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;height:40px}
+.topAction:hover,.search:hover,.nav:hover,.mobile:hover{background-color:#ffffff1b}.switch{border-radius:24px;padding:3px;width:33px;background:#6a7694}.switch:before{content:"";display:block;background:white;width:14px;height:14px;border-radius:50%;transition:transform .22s;box-shadow:0 1px 3px #0e1e5480}
+[aria-checked=true] .switch{background:#4276ff}[aria-checked=true] .switch:before{transform:translateX(13px)}
+.mobile{display:none}.avatar{border-radius:50%;width:37px;height:37px;flex:none;font-weight:700;background:#e2e9ff;color:#284eaf;font-size:.8rem}
+.top .avatar{background:linear-gradient(135deg,#ffe1bc,#ffb38a);color:#59311e;box-shadow:0 0 0 3px #ffffff20;border:1px solid #fff9}
+.rail{width:var(--side);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:0 15px 18px;color:#fff;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}
+.brand{height:var(--top);flex-shrink:0;gap:10px;padding:0 7px;letter-spacing:-.02em}
+.brand strong{font-size:1.18rem;letter-spacing:-.03em;line-height:1.1;display:block}.brand small{font-size:.72rem;letter-spacing:.02em;color:#c1d1ef;display:block;margin-top:3px}
+.logo{filter:drop-shadow(0 6px 9px #0b195188)}
+.navGroup{font-size:.69rem;letter-spacing:.145em;font-weight:700;text-transform:uppercase;color:#a5b9e0;margin:24px 12px 11px}
+.nav{border-radius:12px;gap:11px;width:100%;color:#e0eaff;min-height:44px;font-size:.94rem;padding:10px 12px;margin:4px 0;font-weight:520;overflow-wrap:anywhere}
+.nav span:first-of-type{flex:1;min-width:0}.nav[aria-current=page]{color:white;font-weight:650;background:linear-gradient(105deg,#4d83ff,#2852e5);box-shadow:inset 0 1px 1px #ffffff54,0 5px 18px #0b206370}.bubble{font-size:.76rem;min-width:22px;padding:2px 6px;text-align:center;background:#ffffff21;border-radius:7px;color:white}
+.railBottom{margin-top:auto;padding-top:40px}.offline{border-radius:16px;padding:16px 14px;border:1px solid #ffffff25;box-shadow:inset 0 2px 3px #ffffff07;background:linear-gradient(125deg,#6c94fe24,#bfd1ff08)}
+.offline strong{font-size:.94rem}.offline p{color:#d2dffc;font-size:.82rem;line-height:1.5;margin:7px 0 14px}.offline button{color:white;font-size:.85rem}.dot{display:inline-block;width:9px;height:9px;flex:none;border-radius:50%;background:var(--c,#749cff)}
+main{margin:0 14px 14px var(--side);border-radius:26px;padding:var(--pad);min-height:calc(100vh - var(--top) - 14px);max-width:1880px;background:radial-gradient(ellipse at 95% 3%,#d5e9ff 0%,transparent 42%),linear-gradient(140deg,#dee6ff,#f4f7ff 55%,#e2ecff);box-shadow:inset 0 1px 0 white,0 10px 32px #06123529}
+#page{display:grid;gap:var(--space);min-width:0}
+.intro{padding:1px 0 5px;flex-wrap:wrap}.intro p{color:var(--muted);margin-top:6px;font-size:.9rem}
+.tools{flex-wrap:wrap;gap:10px}.seg{display:flex;align-items:center;background:#293d7e10;box-shadow:inset 0 1px 3px #33499717;padding:4px;border-radius:12px;gap:2px}
+.seg button{color:#41547a;font-weight:600;font-size:.85rem;min-height:32px;padding:0 11px;border-radius:9px;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.seg button:hover{color:var(--blue)}.seg [aria-pressed=true]{box-shadow:0 2px 6px #1c357b20,0 0 0 1px #384e7d0c;background:#fff;color:#143fbd}
+.btn,.iconBtn{min-height:40px;font-size:.9rem;font-weight:600;white-space:nowrap;padding:0 14px;border-radius:11px;background:#ffffffde;box-shadow:0 2px 4px #152d680b;border:1px solid #233c861f}
+.iconBtn{width:38px;min-height:38px;flex:none;padding:0}.iconBtn:hover,.btn:hover{background:#eef3ff;border-color:#afbef7}.btn.main{background:linear-gradient(145deg,#427bff,#214ce0);box-shadow:0 4px 12px #1547d738,inset 0 1px 2px #ffffff54;color:white;border-color:#2953db}.btn.main:hover{background:#194ace}
+.link{color:#204ed2;font-size:.86rem;gap:5px}.link:hover{text-decoration:underline}.link.danger{color:#a8304a}
+.panel{background:linear-gradient(148deg,#fffffffa,#f8faffef);box-shadow:0 10px 26px #20498b0c,0 2px 5px #1b35780a,inset 0 1px 0 white;border-radius:var(--radius);border:1px solid #ffffff;min-width:0;padding:21px 23px}
+.cards{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(12px,1.2vw,20px)}
+.card{position:relative;font-weight:500;display:flex;flex-direction:column;gap:11px;padding:17px 18px 15px;overflow:hidden;isolation:isolate}
+.card:hover{box-shadow:0 8px 22px #2245891c,0 0 0 2px #658bff90}.card .go{margin-left:auto;color:#8795b2;opacity:0;transition:.2s}.card:hover .go,.card:focus-visible .go{opacity:1}
+.metricHead{font-size:.93rem;color:#425477;font-weight:600;width:100%;line-height:1.18}.symbol{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--tone)}
+.metricNum{font-size:clamp(1.65rem,2.1vw,2.45rem);font-weight:700;letter-spacing:-.045em;gap:5px;line-height:1.05}.metricNum small{font-size:.92rem;letter-spacing:0;align-self:flex-end}
+.spark{position:absolute;right:0;bottom:0;width:45%;height:49px;z-index:-1}
+.card .flag{align-self:flex-start}.flag{color:#126848;background:#dcf6eb;gap:3px;line-height:1.4;font-weight:650;font-size:.8rem;padding:3px 7px;border-radius:8px}.down{color:#ac3048;background:#ffe7eb}.neutral{background:#e9eff9;color:#445572}
+.columns{display:grid;gap:var(--space);grid-template-columns:minmax(0,1.92fr) minmax(295px,1fr)}
+@media(min-width:851px){.columns.reviewLayout{grid-template-columns:minmax(278px,1fr) minmax(0,1.92fr)}}
+.ratings{align-self:start}
+.panelTitle{gap:8px;margin-bottom:16px}.panelTitle small{display:block;margin-top:4px}
+.plot{position:relative;min-height:215px;flex:1;display:grid;align-items:stretch}.plot svg{width:100%;height:100%;overflow:visible;position:absolute;inset:0}
+.chartPanel{display:flex;flex-direction:column;min-height:343px}.chartPanel .seg button{min-width:33px;padding:0 8px;min-height:28px}.chartPanel .panelTitle{margin-bottom:10px}
+.chartNum{font-size:1.7rem;line-height:1.15;font-weight:700;letter-spacing:-.04em}.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);font-weight:510}.legend span{display:flex;align-items:center;gap:6px}
+.tip{position:absolute;pointer-events:none;max-width:190px;z-index:3;transform:translate(-50%,-100%);padding:10px 12px;border-radius:12px;background:#10204b;color:#fff;box-shadow:0 8px 20px #0a194033;font-size:.81rem;min-width:135px}.tip small{color:#c7d4f8;display:block}.tip:empty{display:none}.tip b{display:block;margin-bottom:3px}
+.night{color:#fff;background:radial-gradient(ellipse at 23% 105%,#3154b8b0,transparent 72%),linear-gradient(132deg,#1c3470,#101e49 70%);border-color:#4966a7;box-shadow:0 8px 20px #1a337c26,inset 0 1px 2px #a6bbff48;display:flex;flex-direction:column}
+.night .small,.night small{color:#c9d9ff}.night .link{color:#eef4ff}.night .panelTitle{margin:0}
+.donut{display:flex;justify-content:center;min-height:158px;flex:1;align-items:center;position:relative}
+.donut svg{position:absolute;height:100%;width:100%;max-height:211px;filter:drop-shadow(0 12px 9px #08122e59)}
+.sourceList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sourceList button{color:white;font-size:.85rem;line-height:1.35;text-align:center;display:grid;justify-items:center;gap:4px;border-radius:9px;padding:5px 0}.sourceList button:hover{background-color:#ffffff14}.sourceList b{font-size:1.1rem}.sourceList small{font-size:.77rem}.sourceList .row{gap:6px}
+[data-depth=true] .card{box-shadow:0 4px 0 #ccd8f280,0 13px 18px #3348860f,inset 0 -3px 4px #e4edf95e}
+[data-depth=true] .card:hover{transform:translateY(-4px);box-shadow:0 6px 0 #bdcdf0a6,0 18px 24px #263b7a22}
+[data-depth=true] .symbol{box-shadow:inset 0 2px 2px #ffffffa8,0 2px 2px #14205615,inset 0 -2px 1px #1c3d9921}
+[data-depth=false] .panel{box-shadow:none}
+
+.listRow{display:flex;align-items:center;width:100%;gap:12px;padding:14px 1px;min-width:0;font-size:.95rem;font-weight:500;border-top:1px solid var(--line)}
+.listRow:hover b,.listRow:hover strong{color:var(--blue)}.listRow:first-child{border-top:0}.listRow>svg{color:#6a799a}
+.listRow .comment{display:block;font-size:.88rem;color:var(--muted);font-weight:450;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:5px}
+.stars{display:inline-flex;color:#eb9713;gap:2px;vertical-align:middle}.stars .dim{color:#c5cde0}.reviews .panelTitle{margin-bottom:4px}
+.pill{padding:5px 9px;border-radius:8px;background:#e4f6ec;color:#126748;font-size:.78rem;line-height:1.35;white-space:nowrap;font-weight:600;gap:4px}.pill.warn{background:#fff0d9;color:#884509}.pill.lav{background:#e8ebff;color:#4147bc}
+.progress{height:8px;background:#e3e9f6;overflow:hidden;border-radius:10px}.progress i{display:block;height:100%;background:var(--fill,#4375f7);border-radius:inherit}
+.seoCheck .listRow{gap:10px}.seoCheck .listRow b{font-size:.9rem}.seoCheck .symbol{background:#e5edff;color:#355acc}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 8px}
+.filter{border-radius:9px;color:var(--muted);padding:8px 11px;border:1px solid var(--line);font-size:.84rem;font-weight:550;background:white}
+.filter[aria-pressed=true]{background:#e7efff;color:#1b49cb;border-color:#b4c7ff}.filter:hover{border-color:#6184df}
+.reviewList{max-height:740px;overflow:auto;padding-right:6px;scrollbar-width:thin}.reviewList .listRow{align-items:flex-start;padding:17px 2px}.reviewList .comment{white-space:normal;line-height:1.5;color:#394c6b}
+.dist{width:100%;margin:12px 0;padding:4px 0;gap:12px;font-size:.9rem}.dist .progress{--fill:#f8b432;flex:1}.dist small{min-width:22px;text-align:right}
+.dist:hover{color:#214bd9}.dist[aria-pressed=true]{outline:2px solid #8fabff;outline-offset:4px;border-radius:4px}
+.reviewLayout .reviews{scroll-margin-top:12px}.seoCheck button.pill{gap:1px}.seoCheck button.pill:hover{text-decoration:underline}
+@media(min-width:701px){.panelTitle .scrollHint{display:none}}
+.tableWrap{max-width:100%;overflow:auto;max-height:450px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:.89rem}
+th{color:var(--muted);font-size:.82rem;font-weight:600;background:#f3f6ff;position:sticky;top:0}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:12px}th:first-child,td:first-child{text-align:left}
+td button{color:var(--blue)}td button:hover{text-decoration:underline}
+.empty{color:var(--muted);text-align:center;padding:34px 16px}.empty .btn{margin:15px auto 0}
+footer{text-align:center;color:var(--muted);font-size:.83rem;padding-top:var(--space)}footer button{font-size:inherit;color:var(--blue);text-decoration:underline}
+dialog{color:var(--ink);border:0;border-radius:22px;box-shadow:0 24px 100px #0c194366;padding:0;width:min(94vw,500px);max-width:94vw;max-height:88dvh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#07143791;backdrop-filter:blur(5px)}dialog[open]{animation:show .18s ease-out}
+dialog>section{padding:22px 24px 24px}.dialogContent{margin-top:16px;color:#394866;overflow-wrap:anywhere}dialog h2{font-size:1.35rem}
+dialog h3{color:var(--ink)}dialog .iconBtn{min-height:34px;width:34px}dialog .listRow{cursor:pointer}
+dialog .field{display:block;font-size:.92rem;font-weight:600}.field input,.field select{display:block;width:100%;padding:11px 13px;border:1px solid #bdcbe0;background:white;color:var(--ink);border-radius:11px;margin-top:7px;font-weight:450;font-size:16px}
+.note{padding:14px 16px;font-size:.91rem;background:#edf3ff;border-radius:12px;color:#304674;line-height:1.55}
+.note b{display:block;color:#182e5d;margin-bottom:4px}.quote{font-size:1.08rem;color:var(--ink);line-height:1.65}
+.editRow{gap:6px;padding:7px 0}.editRow .small{display:block}
+.editRow .iconBtn{width:33px}.editRow .link{margin:0 2px}
+.extra{margin-top:14px}.spaced{margin-bottom:18px}.error{color:#ac2646}
+[hidden]{display:none!important}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111f46;color:white;font-weight:500;padding:12px 22px;box-shadow:0 9px 30px #17275055;border-radius:13px;text-align:center;max-width:95%;z-index:5}
+.toast:empty{display:none}
+.backdrop{display:none}
+@keyframes show{from{opacity:.15;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.arrive>*{animation:show .28s ease-out backwards}.arrive>:nth-child(2){animation-delay:45ms}.arrive>:nth-child(3){animation-delay:90ms}.arrive>:nth-child(4){animation-delay:135ms}
+@media(min-width:1600px){:root{--side:244px;--space:24px;font-size:16px}.chartPanel{min-height:385px}.card{padding:21px 23px}.night .donut svg{max-height:245px}}
+@media(max-width:1279px){:root{--side:196px;--space:16px;font-size:14px}.panel{padding:18px}.card{padding:15px}.spark{height:38px}.rail{padding-inline:12px}.columns{grid-template-columns:minmax(0,1.8fr) minmax(272px,1fr)}.go{display:none}.chartPanel{min-height:324px}.intro .tools{gap:7px}}
+@media(max-width:1110px){:root{--side:0px;--top:66px}.rail{width:228px;display:none;z-index:21;background:#14295c;color:white}.menuOpen .rail{display:flex}.menuOpen .backdrop{display:block;background:#07142d88;position:fixed;inset:0;z-index:20}.top{padding-inline:20px;gap:10px}.mobile{display:flex;align-items:center;justify-content:center;min-height:40px;min-width:38px;border-radius:9px}.rail .brand{padding-right:0}.top .brand{padding:0}.top .search{margin-left:12px}.search{max-width:280px}.search kbd{display:none}main{margin:0 10px 10px;min-height:calc(100dvh - var(--top) - 10px)}.top .brand small{display:none}.top .brand strong{font-size:1.14rem}.card .spark{width:40%}}
+@media(max-width:850px){:root{--pad:17px}.intro p{font-size:.82rem}.seg button{padding:0 8px}.btn{padding-inline:11px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards .card:only-child{grid-column:1/-1}.columns{grid-template-columns:1fr}.night{min-height:250px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:10px 20px}.night .panelTitle{grid-column:1/-1}.night .donut{height:200px}.night .sourceList{grid-template-columns:1fr}.sourceList button{display:flex;gap:14px;justify-content:space-between;text-align:left;padding:10px}.sourceList .row{flex:1}.search{flex:none;min-width:38px;padding:0 10px}.search span{display:none}.chartPanel{min-height:310px}.intro h1{font-size:1.85rem}.panel{border-radius:17px}}
+@media(max-width:630px){:root{--space:13px;--pad:14px;--top:60px}.top{gap:7px;padding-inline:9px}.top .brand{gap:5px}.top .brand .logo{width:27px}.top .brand strong{font-size:1.02rem}.top .avatar,.topAction .saveLabel{display:none}.topAction{padding:0 9px;min-height:37px;height:37px}.topAction svg[data-icon=cube]{display:none}.search{height:37px;min-width:36px;padding:0 8px}.top .search{margin:0}.switch{width:28px}.switch:before{width:12px;height:12px}[aria-checked=true] .switch:before{transform:translateX(10px)}
+main{margin:0;min-height:calc(100dvh - var(--top));border-radius:20px 20px 0 0;padding-top:20px}.intro{gap:14px;padding-bottom:1px}.tools{width:100%;gap:8px}.tools .seg{flex:1}.seg button{flex:1}.tools .btn{min-height:38px;padding:0 10px}.tools .editLabel{display:none}.tools .btn:first-of-type{width:39px}.intro p{font-size:.84rem;line-height:1.55}.metricHead{gap:7px;font-size:.87rem}.metricNum{font-size:1.78rem}.card{padding:12px;gap:9px}.symbol{height:27px;width:27px;border-radius:8px}.symbol svg{width:16px}.cards{gap:11px}.card .spark{height:32px;width:42%}.flag{font-size:.77rem}.panel:not(.card){padding:16px}.chartPanel{min-height:293px}.plot{min-height:180px}.chartLabel{align-items:start;gap:8px}.legend{font-size:.77rem;gap:8px}.chartNum{font-size:1.35rem}
+.night{display:flex;min-height:0;align-items:stretch;gap:2px}.night .donut{height:179px}.night .sourceList{grid-template-columns:repeat(3,1fr)}.night .sourceList button{display:grid;padding:3px 0;gap:4px;justify-items:center}
+.listRow{gap:9px}.listRow .avatar{display:none}.listRow .pill{font-size:.75rem}.row.revInfo{gap:5px;flex-wrap:wrap}.reviews .panelTitle{gap:6px}.panelTitle h2{font-size:1.11rem}.listRow .stars svg{width:12px}.listRow>svg{display:none}.panelTitle small{font-size:.78rem}
+dialog>section{padding:18px}dialog{border-radius:18px}dialog .editRow .symbol{display:none}.editRow .small{font-size:.8rem}
+}
+@media(max-width:399px){:root{--pad:11px}.intro .tools{gap:5px}.tools .btn{gap:4px;font-size:.83rem;padding-inline:7px}.tools .seg button{padding:0 5px;font-size:.79rem}.metricHead{font-size:.81rem}.card{padding:11px}.card .spark{height:28px;width:37%}.top .brand .logo{display:none}.panel:not(.card){padding:13px}.night .sourceList .row{font-size:.82rem}.editRow .iconBtn{width:30px}}
+@media(forced-colors:active){.spark{display:none}.plot svg,.donut svg,.progress,.stars,.dot{forced-color-adjust:none}.plot svg{background:white}.donut svg{background:#142248;border-radius:12px}.filter[aria-pressed=true],.seg [aria-pressed=true],.nav[aria-current]{outline:2px solid Highlight}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header id="top" class="top"></header>
+<button class="backdrop" aria-label="Close menu" data-do="unmenu" tabindex="-1"></button>
+<aside class="rail" id="rail"></aside>
+<main>
+<div id="page"></div>
+<footer id="foot">Fictional data · Offline sample · <button data-do="connect">Use my own numbers</button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="notice" class="toast" role="status"></div>
+<noscript>This offline dashboard needs JavaScript. Open it in a browser with JavaScript enabled.</noscript>
+<script type="application/json" id="preferences">{}</script>
+<script>
+
+'use strict';
+const $=id=>document.getElementById(id);
+class Fragment{constructor(markup){this.markup=markup}}
+function encode(value){
+  if(value instanceof Fragment)return value.markup;
+  if(Array.isArray(value))return value.map(encode).join('');
+  if(value==null || value===false)return '';
+  return String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+}
+function html(strings,...args){
+  return new Fragment(strings.reduce((out,s,i)=>out+encode(args[i-1])+s,''));
+}
+function display(target,fragment){
+  if(!(fragment instanceof Fragment))throw Error('Expected dashboard content');
+  target.innerHTML=fragment.markup;
+}
+const icons={
+ home:'M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z',
+ review:'M21 14a3 3 0 0 1-3 3H9l-5 4v-4a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3ZM7 8h9M7 12h6',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ seo:'M3 20h18M5 16v-3m6 3V9m6 7V6M3 9l6-5 4 2 7-4',
+ plus:'M12 5v14M5 12h14',close:'M6 6l12 12M6 18 18 6',menu:'M3 6h18M3 12h18M3 18h18',
+ arrow:'M5 12h14m-6-6 6 6-6 6',right:'m9 6 6 6-6 6',up:'m6 14 6-6 6 6',down:'m6 10 6 6 6-6',
+ rising:'M5 18 18 5M6 5h12v12',falling:'m5 6 13 13H6m12 0V7',
+ star:'M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z',
+ cube:'m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',bars:'M4 20V9h3v11ZM11 20V4h3v16ZM18 20V12h3v8Z',
+ line:'M3 18 9 9l4 4 8-9M3 21h18',table:'M3 4h18v16H3ZM3 10h18M3 15h18M11 10v10',
+ sliders:'M3 7h7m4 0h7M3 17h12m4 0h2M10 4v6m8 4v6',
+ click:'m9 9 12 4-5 2 4 5-2 2-4-5-2 4ZM3 3l2 2M2 10h3M10 2v3M16 4l-2 2M4 16l2-2',
+ eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
+ reply:'m10 5-7 6 7 6v-4c6 0 9 1 11 6 0-9-4-11-11-11Z',
+ check:'m4 12 5 5L20 6',file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4',
+ percent:'M5 19 19 5M9 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm10 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ remove:'M4 12h16',connect:'m9 15 6-6m-4 9-1 1a5 5 0 0 1-7-7l3-3a5 5 0 0 1 7 0m0-3 1-1a5 5 0 0 1 7 7l-3 3a5 5 0 0 1-7 0',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4 3l-1 2m0 3v.1',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2'
+};
+function icon(key,size=18,filled=false){
+  return html`<svg data-icon="${key}" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${filled?'currentColor':'none'}" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[key]}"/></svg>`;
+}
+const logo=html`<div class="brand"><svg class="logo" aria-hidden="true" width="35" height="39" viewBox="0 0 36 40">
+ <path fill="#658eff" d="m1 23 17-9 17 9v6l-17 9-17-9z"/><path fill="#3664ff" d="m18 32 17-9v6l-17 9z"/>
+ <path fill="#94bfff" d="m1 17 17-9 17 9-17 10z"/><path fill="#effaff" d="m1 11 17-9 17 9-17 10z"/>
+ <path fill="#b3d1ff" d="m18 13 17-2-17 10z"/></svg>
+ <div><strong>Birch Paper</strong><small>Business dashboard</small></div></div>`;
+const {days,reviews,pages}=sampleData();
+const metrics={
+ clicks:['Search clicks','click',0,'Clicks from unpaid search results to the store. A click does not confirm a sale.'],
+ impressions:['Impressions','eye',1,'How often the store appeared in search results. One person can see more than one result.'],
+ reviews:['New reviews','review',2,'Customer reviews posted during the selected dates, counted once each.'],
+ rating:['Average rating','star',3,'Total stars divided by the number of new reviews, on a scale of 1 to 5.'],
+ awaiting:['Needs a reply','reply',3,'Reviews from these dates with no reply marked yet. This count changes when you mark a reply.'],
+ answered:['Reply rate','check',0,'The share of new reviews marked as replied to.'],
+ rate:['Click rate','percent',2,'Total search clicks divided by total impressions. Also called click-through rate.'],
+ position:['Avg. position','seo',3,'Where the store appeared in search, averaged by impressions. A smaller number is better.'],
+ low:['1–2 star reviews','star',1,'Reviews with one or two stars. Read them to see what went wrong.'],
+ five:['5-star reviews','star',0,'Reviews with the highest possible score.']
+};
+const tones=[['#325efa','#e0eaff'],['#7953e7','#eae4ff'],['#008d85','#d5f7f2'],['#ca7504','#fff0cb']];
+const platforms=['Google','Shop','Yelp'];
+const searchKeys=['clicks','impressions','rate','position'];
+const initial=[
+ {name:'Overview',cards:['clicks','impressions','reviews','rating']},
+ {name:'Reviews',cards:['rating','reviews','awaiting','answered']},
+ {name:'Search & SEO',cards:searchKeys}
+];
+const state={range:30,depth:true,tab:0,chart:'clicks',view:'bars',boards:structuredClone(initial),answered:[],checked:[]};
+function restore(){
+  const saved=JSON.parse($('preferences').textContent);
+  if(!saved.boards)return;
+  if(!Array.isArray(saved.boards)||saved.boards.length<3||saved.boards.length>15)return;
+  const good=saved.boards.every((b,i)=>b&&typeof b.name==='string'&&b.name.trim()&&b.name.length<=36
+    &&(i>=3||b.name===initial[i].name)&&Array.isArray(b.cards)&&new Set(b.cards).size===b.cards.length
+    &&b.cards.every(k=>typeof k==='string'&&Object.hasOwn(metrics,k)));
+  if(!good)return;
+  state.boards=saved.boards.map(({name,cards})=>({name,cards}));
+  if([7,30,90].includes(saved.range))state.range=saved.range;
+  if(Number.isInteger(saved.tab)&&state.boards[saved.tab])state.tab=saved.tab;
+  if(searchKeys.includes(saved.chart))state.chart=saved.chart;
+  if(['bars','line'].includes(saved.view))state.view=saved.view;
+  state.depth=saved.depth!==false;
+  for(const key of ['answered','checked'])if(Array.isArray(saved[key]))state[key]=[...new Set(saved[key].filter(Number.isInteger))];
+}
+try{restore()}catch{ /* A damaged preference block falls back to the sample. */ }
+const number=n=>n.toLocaleString('en-US');
+const date=(s,full=false)=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{month:full?'long':'short',day:'numeric',timeZone:'UTC'});
+const period=ds=>date(ds[0].date)+' – '+date(ds.at(-1).date);
+const sum=(list,key)=>list.reduce((n,d)=>n+d[key],0);
+const replied=r=>r.replied||state.answered.includes(r.id);
+function totals(ds){
+ const list=reviews.filter(r=>r.date>=ds[0].date&&r.date<=ds.at(-1).date);
+ const awaiting=list.filter(r=>!replied(r)).length, count=list.length;
+ const clicks=sum(ds,'clicks'),impressions=sum(ds,'impressions');
+ return {ds,list,clicks,impressions,rate:impressions?100*clicks/impressions:null,
+   position:impressions?ds.reduce((n,d)=>n+d.position*d.impressions,0)/impressions:null,
+   reviews:count,rating:count?sum(list,'stars')/count:null,awaiting,
+   answered:count?100*(count-awaiting)/count:null,low:list.filter(r=>r.stars<3).length,five:list.filter(r=>r.stars===5).length};
+}
+function fmt(k,n){
+ if(n==null)return '—';
+ if(k==='rate'||k==='answered')return n.toFixed(k==='rate'?2:1)+'%';
+ if(k==='rating'||k==='position')return n.toFixed(1);
+ return number(n);
+}
+let now,prev,filter='all',stars=0,platform='',draft,backFocus;
+function calc(){
+ now=totals(days.slice(-state.range));
+ prev=totals(days.slice(-state.range*2,-state.range));
+}
+const navTitle=()=>state.boards[state.tab].name;
+const action=(task,key='')=>html`data-do="${task}" data-key="${key}"`;
+const iconBtn=(task,label,symbol,key='',disabled=false)=>html`<button class="iconBtn" ${action(task,key)} aria-label="${label}" title="${label}" ${disabled&&html`disabled`}>${icon(symbol)}</button>`;
+const link=(task,label,key='')=>html`<button class="link" ${action(task,key)}>${label}${icon('arrow',16)}</button>`;
+const dot=color=>html`<i class="dot" style="--c:${color}"></i>`;
+function change(k){
+ const a=now[k],b=prev[k];
+ if(a===null||b===null)return html`<span class="flag neutral">No comparison</span>`;
+ const absolute=['rating','position','rate','answered'].includes(k)||!b;
+ const delta=absolute?a-b:100*(a-b)/b;
+ const amount=+Math.abs(delta).toFixed(k==='rate'?2:1);
+ if(!amount)return html`<span class="flag neutral">No change</span>`;
+ const good=(delta>0)!==['position','low','awaiting'].includes(k);
+ const unit=!absolute?'%':k==='answered'||k==='rate'?' pts':'';
+ return html`<span class="flag ${good?'':'down'}" aria-label="${delta>0?'Up':'Down'} ${amount}${unit}">${icon(delta>0?'rising':'falling',14)}${amount}${unit}</span>`;
+}
+function header(){
+ display($('top'),html`<button class="mobile" aria-label="Open navigation" ${action('menu')}>${icon('menu',22)}</button><div class="mobile">${logo}</div>
+ <button class="search" aria-label="Search dashboard" ${action('search')}>${icon('search',18)}<span>Search reviews, pages and KPIs</span><kbd>Ctrl K</kbd></button>
+ <div class="spacer"></div><button class="topAction" role="switch" aria-label="3D" aria-checked="${String(state.depth)}" ${action('depth')}>${icon('cube')}3D<span class="switch"></span></button>
+ <button class="topAction" aria-label="Save a copy" title="Save a copy" ${action('save')}>${icon('save')}<span class="saveLabel">Save a copy</span></button>
+ <span class="avatar" aria-label="Birch Paper">BP</span>`);
+ const item=(b,i)=>html`<button class="nav" ${action('go',i)} ${i===state.tab&&html`aria-current="page"`}>${icon(['home','review','seo'][i]||'file',19)}<span>${b.name}</span>${i===1&&now.awaiting>0&&html`<span class="bubble" aria-label="${now.awaiting} need a reply">${now.awaiting}</span>`}</button>`;
+ display($('rail'),html`<div class="between">${logo}<button class="mobile" aria-label="Close navigation" ${action('unmenu')}>${icon('close')}</button></div>
+ <nav aria-label="Dashboard pages"><div class="navGroup">Workspace</div>${state.boards.slice(0,3).map(item)}
+ <div class="navGroup">My pages</div>${state.boards.slice(3).map((b,i)=>item(b,i+3))}
+ <button class="nav" ${action('new')}>${icon('plus',19)}Add page</button></nav>
+ <div class="railBottom"><button class="nav" ${action('help')}>${icon('help')}How it works</button>
+ <div class="offline extra"><strong class="row">${dot('#77e5da')}Sample data</strong><p>Try the dashboard with fictional numbers.</p>
+ <button class="row" ${action('connect')}>Connect my data ${icon('arrow',16)}</button></div></div>`);
+}
+function heading(){
+ return html`<div class="between intro"><div><h1 id="title" tabindex="-1">${navTitle()}</h1>
+ <p>Sample · ${period(now.ds)}, 2026 · vs ${period(prev.ds)}</p></div>
+ <div class="row tools"><div class="seg" role="group" aria-label="Date range">${[7,30,90].map(n=>html`<button aria-pressed="${String(n===state.range)}" ${action('range',n)}>${n} days</button>`)}</div>
+ <button class="btn" aria-label="Edit dashboard" title="Edit dashboard" ${action('edit')}>${icon('sliders',17)}<span class="editLabel">Edit</span></button>
+ <button class="btn main" ${action('add')}>${icon('plus',18)}Add KPI</button></div></div>`;
+}
+
+function sampleData() {
+  let seed = 612;
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+
+  // The sample ends on June 30, 2026. All dates are UTC.
+  const weekday = [0.81, 1.11, 1.15, 1.12, 1.08, 0.97, 0.76];
+  const days = Array.from({ length: 180 }, (_, i) => {
+    const day = new Date(Date.UTC(2026, 0, 2 + i));
+    const date = day.toISOString().slice(0, 10);
+    const variation = 1 + 0.04 * Math.sin(i / 4) + 0.12 * (random() - 0.5);
+    const impressions = Math.round((4300 + 14 * i) * weekday[day.getUTCDay()] * variation);
+    const position = Math.round(10 * (10.9 - 0.017 * i + 0.23 * Math.cos(i / 6) + random() - 0.5)) / 10;
+    const clicks = Math.round(impressions * (0.06 + (8 - position) * 0.003 + (random() - 0.5) * 0.006));
+    return { date, clicks, impressions, position };
+  });
+
+  // Day in June, stars, source and comment, newest first.
+  const june = [
+    [30, 5, "Google", "The green notebook stays open on my desk even when I’m writing on the first page."],
+    [30, 2, "Shop", "I ordered two lined notebooks and both arrived with blank pages."],
+    [29, 5, "Yelp", "The clerk let me try my fountain pen on a sample page before I bought one."],
+    [28, 3, "Google", "The paper feels lovely, but the top corner arrived bent."],
+    [28, 5, "Shop", "I can finally write on both sides without seeing yesterday’s notes through the page."],
+    [27, 5, "Google", "The pocket notebook fits right beside my phone in my apron."],
+    [26, 4, "Shop", "I love the stitching and would buy a wider version for sketching."],
+    [25, 5, "Google", "My daughter filled her first one with stories and asked for the same blue cover again."],
+    [24, 5, "Shop", "The dot grid is faint enough to disappear under my drawings."],
+    [23, 4, "Google", "The cover looks darker in person but the paper is just right."],
+    [23, 5, "Google", "I called ahead and my order was already wrapped when I got there."],
+    [22, 5, "Shop", "My left hand stays clean because the ink dries so quickly."],
+    [21, 5, "Yelp", "I found a simple lined journal here after trying three other stores."],
+    [20, 5, "Google", "The elastic still holds everything together after a month in my backpack."],
+    [19, 3, "Shop", "The notebook is sturdy but it arrived a day after the graduation party."],
+    [18, 5, "Shop", "A handwritten gift note in the parcel made my sister’s day."],
+    [17, 4, "Google", "I like the generous margins but wish the pages had numbers."],
+    [16, 5, "Google", "My pen glides across this paper without catching on the fibers."],
+    [15, 5, "Shop", "I bought one for garden plans and the little squares make spacing plants easy."],
+    [15, 5, "Yelp", "The staff helped me find the same size I used last year."],
+    [14, 5, "Shop", "Even the first and last sheets take ink right up to the binding."],
+    [13, 4, "Google", "I got the color I wanted on my second visit."],
+    [12, 5, "Shop", "The back pocket keeps my train tickets from slipping out."],
+    [11, 5, "Google", "The plain kraft cover took my rubber stamp perfectly."],
+    [10, 5, "Google", "There’s room for a full recipe on one page in my big handwriting."],
+    [9, 5, "Shop", "Everything came in a snug cardboard mailer with no plastic wrap."],
+    [8, 4, "Yelp", "Pickup was quick once I found the side entrance."],
+    [7, 5, "Google", "I can read my pencil notes in bright sunshine without glare."],
+    [5, 5, "Shop", "The rows line up across both pages for my weekly schedule."],
+    [4, 4, "Google", "The ribbon is a little short but I use it every day."],
+    [3, 5, "Shop", "I ordered another for my dad after he borrowed mine on a fishing trip."],
+    [1, 5, "Google", "My first notebook survived a whole semester of bike commutes."],
+  ];
+  const awaiting = new Set([0, 1, 3, 4, 6]);
+  const reviews = june.map(([day, stars, source, text], i) => ({
+    date: days[149 + day].date, stars, source, text, replied: !awaiting.has(i),
+  }));
+
+  const earlier = [];
+  function comments(stars, texts) {
+    for (const text of texts) earlier.push({ stars, text });
+  }
+  comments(5, [
+    "My grocery lists finally stay in one place.",
+    "The paper is thick enough for my brush pens.",
+    "My first order arrived two days early.",
+    "I filled one of these on a trip through the mountains.",
+    "The gray lines are easy to ignore when I want to draw.",
+    "Our book club uses these for reading journals.",
+    "The little red one is easy to spot in my work bag.",
+    "I can erase the same spot several times without tearing it.",
+    "A friend gave me one and now I’m buying my own.",
+    "They wrapped each notebook separately for my students.",
+    "The narrow ruling fits a surprising amount of writing.",
+    "The spine bends without cracking.",
+    "I use the last few pages as an index for my lectures.",
+    "My gel pen hasn’t skipped once.",
+    "The gift arrived without a receipt just as I asked.",
+    "I love how quiet the cream pages look next to black ink.",
+    "The store had every cover color out to compare.",
+    "They replaced my damaged order in two days.",
+    "The dots make it easy to draw neat tables by hand.",
+    "Our kid carries the small one everywhere to draw birds.",
+    "No loose sheets after six months on a job site.",
+    "I got a quick answer when I asked about the paper weight.",
+    "The plain pages are great for quick portraits on the bus.",
+    "My ballpoint leaves no dents on the next sheet.",
+    "The pocket size slips into my jacket without adding bulk.",
+    "My order was waiting for me at the counter.",
+    "The green looks exactly like the photo.",
+    "A wide page gives me room for notes beside my sketches.",
+    "The bookmark ribbon saves me a lot of flipping around.",
+    "I’ve been keeping a daily journal since I got this.",
+    "These are my favorite notebooks for taking meeting notes.",
+    "I had the shipping address corrected in minutes.",
+    "My son’s teacher loved the blue one.",
+    "The soft cover rolls back easily on a crowded train.",
+    "My pencil sketches blend well on this paper.",
+    "I’m halfway through and the binding still feels new.",
+    "A rainy walk home left the pages dry inside the cover.",
+    "I was able to pick up my order on my lunch break.",
+    "The notebook looks tidy on my desk even with sticky tabs.",
+    "The first page has a spot for my contact information.",
+    "The dotted pages make habit tracking easy.",
+    "The package fit through my mail slot.",
+    "It’s the right size to tuck into my camera bag.",
+    "My new journal came with a sweet thank you note.",
+    "The sturdy back cover works as a writing board.",
+    "My watercolor pencils look bright against this paper.",
+    "I found the refill size I needed with one phone call.",
+    "The pages turn easily even with gloves on.",
+    "I bought matching notebooks for our wedding vows.",
+    "The grid fits my quilting patterns perfectly.",
+    "It’s nice to find a notebook without a big logo.",
+    "I got to feel the different papers in the shop.",
+    "The corners haven’t curled in my tote.",
+    "My order shipped the same afternoon.",
+    "The lines are spaced just right for learning cursive.",
+    "The elastic is wide enough to hold my pen in place.",
+    "The smaller size leaves room for my lunch in my bag.",
+    "My highlighter dries without smearing.",
+    "I turned the blue notebook into a travel diary.",
+    "The paper feels smooth even with a fine nib.",
+    "Support found my old order so I could buy the same color.",
+    "One page fits my entire shift handover.",
+    "The cover took a coffee splash and wiped clean.",
+    "I draw floor plans across the fold with no trouble.",
+    "My parents use theirs to record the birds at their feeder.",
+    "The binding holds up to my habit of folding pages back.",
+    "They mailed a replacement as soon as I sent a photo.",
+    "I’ve ordered three times and the paper feels the same every time.",
+    "The simple layout lets me start a planner in any month.",
+    "I can fit my whole knitting pattern on a single spread.",
+    "My new journal fits the leather sleeve I already own.",
+    "The grid lines are fine enough for small diagrams.",
+    "There was plenty of parking when I picked up my order.",
+    "I use mine to keep track of repairs around the house.",
+    "The shade of yellow makes me smile every morning.",
+    "My ink stamps leave a crisp edge on these pages.",
+    "I wrote for an hour without fighting the spine.",
+    "The size guide helped me choose the right one first time.",
+    "The paper has enough texture for soft graphite.",
+    "My sister liked hers so much she ordered one for a friend.",
+    "The slim cover slides neatly under my laptop.",
+    "My field notes stayed legible even after a damp hike.",
+    "These are light enough to mail as gifts.",
+    "I like having a blank cover for my own collage.",
+    "I’ve already filled two of these with song ideas.",
+    "My package arrived flat with every corner intact.",
+    "The lines show up well in my dimly lit classroom.",
+    "I can fit a ticket stub and a photo in the back pocket.",
+    "The cloth cover feels good in my hands.",
+    "The pages don’t stick together when I turn them.",
+    "This is the only pocket notebook I can write in standing up.",
+    "The online photos made it easy to compare the different grids.",
+    "My favorite purple ink really stands out on the cream pages.",
+    "I use the red cover for work and the blue one at home.",
+    "The notebook arrived in time for my first day at a new job.",
+    "I found a place for every seed packet in my garden journal.",
+  ]);
+  comments(4, [
+    "Lovely cover but I’d prefer slightly darker lines.",
+    "The paper is smooth enough for my pen but a bit slick for pencil.",
+    "I wish the small size came in more colors.",
+    "It was worth the extra day I waited for shipping.",
+    "The notebook is sturdy enough to justify the price.",
+    "I like the size but could use a second ribbon.",
+    "The elastic started out tight and loosened up after a week.",
+    "I would buy this again if the pages tore out cleanly.",
+    "The grid works for my notes but looks a little dark in scans.",
+    "The box was dented but the notebook inside was fine.",
+    "It feels heavier than expected in my bag.",
+    "I’d love this same cover on a thicker notebook.",
+    "The dots are a little hard to see in low light.",
+    "The first few pages took some effort to lay flat.",
+    "The store was busy but the staff took time to help me.",
+    "I would love an option to add my initials.",
+    "I’m happy with the book but wish tracking started sooner.",
+    "The price sticker left a little glue on the back cover.",
+    "This size works well for lists but feels small for sketches.",
+    "It took a minute to find the lined version on the website.",
+    "The ribbon frayed a little after a few months.",
+    "A pen loop would make this just about perfect.",
+    "The cover picks up dust but brushes clean easily.",
+    "I wish the pocket held a folded sheet of letter paper.",
+    "My brush pen shows through a little on the darkest strokes.",
+    "It arrived on time but the wrapping was loose.",
+    "I like the warm paper color more than I expected.",
+    "The shop could use a bigger pickup sign.",
+  ]);
+  comments(3, [
+    "My pen ink takes a while to dry on these pages.",
+    "The cover showed scratches after a week in my tote.",
+    "The size was smaller than I pictured from the photos.",
+    "I waited in line for twenty minutes to collect my order.",
+    "The pages are good but the ribbon came loose.",
+    "The spacing is too narrow for my handwriting.",
+    "The parcel arrived late and the tracking link never updated.",
+    "My notebook doesn’t stay open near the back.",
+    "The binding feels tight when I draw across the center.",
+    "The paper looks more yellow than it did online.",
+    "I expected a few more sheets for the price.",
+  ]);
+  comments(2, [
+    "The elastic snapped on the third day.",
+    "My order came in the wrong color twice.",
+    "Several sheets were creased down the middle.",
+    "The cover started peeling at the corners after a week.",
+  ]);
+  comments(1, [
+    "My package never arrived and I’m still waiting for a refund.",
+    "The binding came apart on the first day of class.",
+  ]);
+
+  const sources = ["Google", "Shop", "Google", "Yelp", "Shop", "Google"];
+  const count = earlier.length;
+  for (let i = 0; i < count; i++) {
+    const pick = Math.floor(random() * earlier.length);
+    const [comment] = earlier.splice(pick, 1);
+    const day = 149 - Math.floor((i + random()) * 150 / count);
+    const source = sources[Math.floor(random() * sources.length)];
+    reviews.push({ date: days[day].date, ...comment, source, replied: true });
+  }
+  const names = ("Maya Owen Nina Leo Clara Ben Jules Grace Tara Martin Hana Dana Nora Ray Erin " +
+    "Kai Sarah Joy Victor Irene Finn Ren Tess Paul Iris Elena Felix Max Ida Lucy Amy Sam " +
+    "Imani Lee Ella Lina Omar Devon Mina Ana Ravi Zara Jude Theo Alex Mia Nadia").split(" ");
+  reviews.forEach((review, i) => {
+    review.id = reviews.length - i;
+    const initial = String.fromCharCode(65 + (7 * i + Math.floor(i / names.length) + 11) % 26);
+    review.name = names[i % names.length] + " " + initial + ".";
+  });
+
+  const pages = [
+    { path: "/", title: "Birch Paper", issue: "", action: "", weight: 28 },
+    { path: "/notebooks", title: "All notebooks", issue: "Missing page title",
+      action: "Use “Lined, dotted and blank notebooks | Birch Paper” as the page title.", weight: 24 },
+    { path: "/notebooks/dotted", title: "Dotted notebooks", issue: "Missing search description",
+      action: "Describe the dot spacing, page sizes and cover colors in the search description.", weight: 15 },
+    { path: "/notebooks/lined", title: "Lined notebooks", issue: "", action: "", weight: 12 },
+    { path: "/notebooks/pocket", title: "Pocket notebooks", issue: "The heading says “Products”",
+      action: "Change the main heading to “Pocket notebooks” so shoppers know what’s on the page.", weight: 9 },
+    { path: "/notebooks/blank", title: "Blank notebooks", issue: "", action: "", weight: 7 },
+    { path: "/size-guide", title: "Notebook size guide", issue: "", action: "", weight: 5 },
+  ];
+  return { days, reviews, pages };
+}
+
+
+function tileIcon(k){
+ const [,glyph,index]=metrics[k], [ink,tint]=tones[index];
+ return html`<span class="symbol" style="--tone:${ink};--soft:${tint}">${icon(glyph,18)}</span>`;
+}
+function spark(k,idx){
+ const color=tones[metrics[k][2]][0],src=now.ds,step=src.length===7?1:src.length/15;
+ const trend=Array.from({length:src.length/step},(_,i)=>{
+   // Equal search intervals. Review points use full trailing weeks, including earlier days at the start.
+   const end=days.length-src.length+(i+1)*step;
+   return totals(days.slice(end-(searchKeys.includes(k)?step:7),end))[k];
+ }).filter(v=>v!=null);
+ if(trend.length<2)return '';
+ const hi=Math.max(...trend),lo=Math.min(...trend);
+ const points=trend.map((v,i)=>[i*112/(trend.length-1),hi===lo?22:37-31*(v-lo)/(hi-lo)]);
+ const d='M'+points.join(' L');
+ return html`<svg class="spark" viewBox="0 0 112 48" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="fade${idx}" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${color}" stop-opacity=".26"/><stop offset="1" stop-color="${color}" stop-opacity=".015"/></linearGradient></defs>
+ <path d="${d} V50 H0 Z" fill="url(#fade${idx})"/><path d="${d}" fill="none" stroke="${color}" stroke-linejoin="round" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function cards(){
+ const items=state.boards[state.tab].cards;
+ if(!items.length)return html`<div class="panel empty"><h2>Choose a number to track</h2><button class="btn main" ${action('add')}>${icon('plus')}Choose a KPI</button></div>`;
+ return html`<section aria-label="Key numbers" class="cards" style="--cols:${Math.min(4,items.length)}">${items.map((k,i)=>html`
+ <button class="panel card" ${action('metric',k)}><span class="metricHead">${tileIcon(k)}${metrics[k][0]}<span class="go">${icon('rising',16)}</span></span>
+ <span class="metricNum">${fmt(k,now[k])}${k==='rating'&&html`<small>/ 5</small>`}</span>
+ ${change(k)}${spark(k,i)}</button>`)}</section>`;
+}
+function chart(){
+ const k=state.chart;
+ return html`<section class="panel chartPanel">
+ <div class="between panelTitle"><div><h2>${metrics[k][0]}</h2><small>${k==='position'?'A lower position number is better':'From organic search'}</small></div>
+ <div class="seg" role="group" aria-label="Chart style">${[['bars','Bar chart'],['line','Line chart'],['table','View daily values']].map(([key,label])=>html`<button ${action('plot',key)} title="${label}" aria-label="${label}" aria-pressed="${String(state.view===key)}">${icon(key,16)}</button>`)}</div></div>
+ <div class="between chartLabel"><div class="row"><b class="chartNum">${fmt(k,now[k])}</b>${change(k)}</div>
+ <div class="legend"><span>${dot('#3461fc')}Selected</span><span>${dot('#a7b6e8')}Previous</span></div></div>
+ <div class="plot extra" id="plot" role="group" aria-label="Daily ${metrics[k][0]}. Use arrow keys to inspect dates."><svg aria-hidden="true"></svg><div class="tip" role="status"></div></div></section>`;
+}
+function dailyTable(){
+ const k=state.chart;
+ openDialog('Daily '+metrics[k][0].toLowerCase(),html`<div class="tableWrap"><table><thead><tr><th>Selected</th><th>Value</th><th>Previous</th><th>Value</th></tr></thead>
+ <tbody>${now.ds.map((d,i)=>html`<tr><td>${date(d.date)}</td><td>${fmt(k,totals([d])[k])}</td><td>${date(prev.ds[i].date)}</td><td>${fmt(k,totals([prev.ds[i]])[k])}</td></tr>`)}</tbody></table></div>`);
+}
+function draw(){
+ const plot=$('plot');
+ if(!plot)return;
+ const W=plot.clientWidth,H=plot.clientHeight,k=state.chart;
+ if(!W||!H)return;
+ const end=H-27,left=k==='impressions'?45:36,top=9,wide=W-left-6;
+ const step=wide/now.ds.length;
+ const current=now.ds.map(d=>totals([d])[k]),previous=prev.ds.map(d=>totals([d])[k]);
+ const max=Math.max(...current,...previous), unit=Math.pow(10,Math.floor(Math.log10(max/4)));
+ const tick=Math.ceil(max/4/unit*2)/2*unit;
+ const y=v=>end-v/(4*tick)*(end-top), x=i=>left+(i+.5)*step;
+ const width=Math.min(30,step*.7);
+ const d=state.depth?Math.min(3.8,width*.24):0;
+ const count=Math.min(now.ds.length,Math.max(2,Math.floor(wide/63)));
+ const line=(values)=>'M'+values.map((v,i)=>[x(i),y(v)]).join(' L');
+ const grid=Array.from({length:5},(_,i)=>html`<line x1="${left}" x2="${W}" y1="${y(i*tick)}" y2="${y(i*tick)}" stroke="#d8e1f4" stroke-dasharray="${i?'4 4':'none'}"/>
+ <text x="${left-8}" y="${y(i*tick)+4}" text-anchor="end">${number(i*tick)}${k==='rate'?'%':''}</text>`);
+ const labels=Array.from({length:count},(_,j)=>{
+  const idx=Math.round(j*(current.length-1)/(count-1));
+  return html`<text x="${Math.max(left+7,Math.min(x(idx),W-23))}" y="${H-3}" text-anchor="middle">${date(now.ds[idx].date)}</text>`;
+ });
+ function column(value,i){
+   const barX=x(i)-width/2,barY=y(value),w=width-d;
+   return html`<rect x="${barX}" y="${barY}" width="${w}" height="${end-barY}" rx="${Math.min(3,w*.22)}" fill="url(#blueBar)"/>
+    ${d>0&&html`<path d="M${barX+w-1} ${barY+1} l${d+1} ${-d} V${end-d}l${-d-1} ${d}Z" fill="#2149c6"/>
+    <path d="M${barX} ${barY+1}l${d} ${-d}h${w}l${-d} ${d}Z" fill="#87afff"/>`}`;
+ }
+ const content=html`<defs>
+ <linearGradient id="blueBar" x1="0%" x2="20%" y1="0%" y2="100%"><stop stop-color="#6995ff"/><stop offset="1" stop-color="#2956ed"/></linearGradient>
+ <linearGradient id="blueWash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#4e7fff" stop-opacity=".35"/><stop offset="1" stop-color="#4e7fff" stop-opacity=".01"/></linearGradient></defs>
+ <g fill="#536481" font-size="11.5" font-weight="500">${grid}${labels}</g>
+ ${state.view==='bars'?current.map(column):html`<path d="${line(current)} V${end}H${x(0)}Z" fill="url(#blueWash)"/>`}
+ <path d="${line(previous)}" stroke="#94a5d7" stroke-width="2.4" stroke-dasharray="5 4" stroke-linejoin="round" fill="none"/>
+ ${state.view==='line'&&html`<path d="${line(current)}" stroke="#305df1" stroke-width="3" stroke-linejoin="round" fill="none"/>`}
+ <g id="marker" visibility="hidden"><path d="M0 0 V${end}" stroke="#33477c" stroke-dasharray="3 3"/><circle r="5" fill="#285af6" stroke="white" stroke-width="2"/></g>`;
+ const svg=plot.querySelector('svg'),tip=plot.querySelector('.tip');
+ display(svg,content);
+ let cursor=-1;
+ function show(i){
+   cursor=Math.max(0,Math.min(current.length-1,i));
+   const marker=$('marker');
+   marker.setAttribute('visibility','visible');
+   marker.setAttribute('transform','translate('+x(cursor)+' 0)');
+   marker.lastElementChild.setAttribute('cy',y(current[cursor]));
+   display(tip,html`<b>${date(now.ds[cursor].date)} · ${fmt(k,current[cursor])}</b><small>${date(prev.ds[cursor].date)} · ${fmt(k,previous[cursor])}</small>`);
+   tip.style.left=Math.max(80,Math.min(x(cursor),W-80))+'px';
+   tip.style.top=Math.max(50,y(current[cursor])-9)+'px';
+ }
+ const hide=()=>{tip.replaceChildren();$('marker').setAttribute('visibility','hidden')};
+ plot.tabIndex=0;
+ plot.onpointermove=plot.onpointerdown=e=>show(Math.floor((e.clientX-plot.getBoundingClientRect().left-left)/step));
+ plot.onpointerleave=hide;
+ plot.onblur=hide;
+ plot.onkeydown=e=>{
+   if(e.key==='Escape')hide();
+   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+     e.preventDefault();show(cursor+(e.key==='ArrowRight'?1:-1));
+   }
+ };
+}
+const observer=new ResizeObserver(draw);
+function sources(){
+ const colors=['#588dff','#b090ff','#36d7c2'];
+ const dark=['#1543c3','#6339be','#088891'];
+ const bySource=platforms.map(p=>now.list.filter(r=>r.source===p));
+ const sizes=bySource.map(list=>list.length);
+ const ratings=bySource.map(list=>list.length?fmt('rating',sum(list,'stars')/list.length):'—');
+ const pi=Math.PI,tilt=state.depth ? .81 : 1,depth=state.depth?14:0;
+ const xy=(a,r)=>[133+Math.cos(a)*r,92+Math.sin(a)*r*tilt];
+ let angle=-pi*.54;
+ const slices=sizes.map((n,i)=>{
+   const start=angle+.018;
+   angle+=n*2*pi/(now.reviews||1);
+   const stop=angle-.018,large=stop-start>pi?1:0;
+   return n?`M${xy(start,87)} A87 ${87*tilt} 0 ${large} 1 ${xy(stop,87)} L${xy(stop,58)} A58 ${58*tilt} 0 ${large} 0 ${xy(start,58)}Z`:'';
+ });
+ return html`<section class="panel night"><div class="between panelTitle"><div><h2>Review sources</h2><small>Review count and average stars</small></div>
+ <button class="link" ${action('go',1)} aria-label="See all reviews">${icon('arrow',21)}</button></div>
+ <div class="donut"><svg viewBox="0 0 266 188" aria-hidden="true">
+ <defs>${colors.map((c,i)=>html`<linearGradient id="ring${i}" x1="10%" y1="0%" x2="60%" y2="100%"><stop stop-color="${['#abc6ff','#dfd2ff','#a2fff4'][i]}"/><stop offset=".62" stop-color="${c}"/><stop offset="1" stop-color="${['#3572fc','#9b70ff','#18bea9'][i]}"/></linearGradient>`)}</defs>
+ ${Array.from({length:depth},(_,j)=>slices.map((s,i)=>s&&html`<path d="${s}" transform="translate(0 ${depth-j})" fill="${dark[i]}"/>`))}
+ ${slices.map((s,i)=>s&&html`<path d="${s}" fill="url(#ring${i})" stroke="${colors[i]}" stroke-width=".6"/>`)}
+ <text x="133" y="97" text-anchor="middle" font-size="34" font-weight="700" fill="white">${now.reviews}</text>
+ <text x="133" y="116" text-anchor="middle" font-size="13" fill="#dae5ff">reviews</text></svg></div>
+ <div class="sourceList">${platforms.map((p,i)=>html`<button ${action('source',p)}><span class="row">${dot(colors[i])}${p}</span><b>${sizes[i]}</b><small aria-label="Average stars ${ratings[i]}">${ratings[i]} ★</small></button>`)}</div></section>`;
+}
+
+
+function starsView(n){
+ return html`<span class="stars" aria-label="${n} out of 5 stars">${Array.from({length:5},(_,i)=>html`<span class="${i>=n?'dim':''}">${icon('star',14,true)}</span>`)}</span>`;
+}
+function avatar(r){
+ const [ink,bg]=tones[r.id%4];
+ return html`<span class="avatar" style="color:${ink};background:${bg}">${r.name.split(' ').map(w=>w[0]).join('')}</span>`;
+}
+function reviewRow(r){
+ return html`<button class="listRow" ${action('review',r.id)}>${avatar(r)}<span class="grow">
+ <span class="row revInfo"><b>${r.name}</b>${starsView(r.stars)}<small>${r.source} · ${date(r.date)}</small></span>
+ <span class="comment">${r.text}</span></span>
+ ${replied(r)?html`<span class="pill">Replied</span>`:html`<span class="pill warn">Needs reply</span>`}${icon('right',16)}</button>`;
+}
+function reviewStatus(){
+ const matches=now.list.filter(r=>(!platform||platform===r.source)&&(!stars||(stars==='low'?r.stars<=2:r.stars===stars)));
+ const pending=matches.filter(r=>!replied(r));
+ const list=filter==='all'?matches:filter==='open'?pending:matches.filter(replied);
+ return html`<section class="panel reviews" tabindex="-1" aria-label="Customer reviews"><div class="between panelTitle"><h2>Customer reviews</h2><small>${list.length} of ${now.reviews}</small></div>
+ <div class="filters">${[['all','All'],['open','Needs reply · '+pending.length],['sent','Replied']].map(([v,n])=>html`<button class="filter" ${action('filter',v)} aria-pressed="${String(filter===v)}">${n}</button>`)}
+ <select class="filter" id="platform" aria-label="Review source">${['',...platforms].map(p=>html`<option value="${p}" ${platform===p&&html`selected`}>${p||'All sources'}</option>`)}</select>
+ ${!!stars&&html`<button class="filter row" ${action('stars',0)}>${stars==='low'?'1–2':stars} ${stars===1?'star':'stars'} ${icon('close',14)}</button>`}</div>
+ <div class="reviewList">${list.length?list.map(reviewRow):html`<div class="empty">No reviews match these filters.<button class="btn" ${action('go',1)}>Show all reviews</button></div>`}</div></section>`;
+}
+function ratings(){
+ return html`<section class="panel ratings"><h2>Rating breakdown</h2><div class="row extra"><b class="chartNum">${fmt('rating',now.rating)}</b><span class="stars">${icon('star',18,true)}</span><small>out of 5</small></div>
+ <p class="small extra">Choose a rating to filter reviews.</p>
+ ${[5,4,3,2,1].map(n=>{
+   const count=now.list.filter(r=>r.stars===n).length;
+   return html`<button class="row dist" ${action('stars',n)} aria-label="${n} ${n===1?'star':'stars'}, ${count} ${count===1?'review':'reviews'}" aria-pressed="${String(stars===n)}">${n} ${icon('star',15)}<span class="progress"><i style="width:${100*count/(now.reviews||1)}%"></i></span><small>${count}</small></button>`;
+ })}
+ ${now.awaiting?html`<button class="link" ${action('unanswered')}>View all unanswered (${now.awaiting}) ${icon('arrow',16)}</button>`:html`<p class="small">All caught up</p>`}</section>`;
+}
+function reviewDetail(id){
+ const r=reviews.find(item=>item.id===id);
+ openDialog('Customer review',html`<div class="stack">
+ <div class="row">${avatar(r)}<div class="grow"><h3>${r.name}</h3><small>${r.source} · ${date(r.date,true)}, 2026</small></div>${starsView(r.stars)}</div>
+ <p class="quote">“${r.text}”</p>
+ <div class="note"><b>${replied(r)?'Reply recorded':'Needs a reply'}</b>${replied(r)?'This review is counted in your reply rate.':r.stars<=3?'Acknowledge the problem and offer a private way to resolve it.':'Thank the customer and mention one detail from their review.'}</div>
+ <p class="small">This is a fictional review. Changing its status only updates this sample. No message is sent.</p>
+ ${r.replied?html`<button class="btn" ${action('dismiss')}>Close</button>`:html`<button class="btn main" ${action('respond',id)}>${state.answered.includes(id)?'Undo reply status':'Mark as replied'}</button>`}</div>`);
+}
+function recent(){
+ return html`<section class="panel reviews"><div class="between panelTitle">
+ <div><h2>Latest reviews</h2><small>${now.awaiting} awaiting a reply</small></div>${link('go','View all',1)}</div>
+ <div>${now.list.slice(0,4).map(reviewRow)}</div></section>`;
+}
+const issues=pages.map((p,i)=>p.issue?i:-1).filter(i=>i>=0);
+function seoChecks(){
+ const healthy=pages.length-issues.length;
+ return html`<section class="panel seoCheck"><div class="between panelTitle"><div><h2>SEO page checks</h2><small>Latest check · June 30</small></div>
+ <button class="pill warn" ${action('issues')}>${issues.length} issues ${icon('right',14)}</button></div>
+ <div class="progress"><i style="width:${healthy*100/pages.length}%;--fill:#00aa93"></i></div>
+ <p class="small extra">${healthy} of ${pages.length} pages passed the sample checks.</p>
+ <div>${issues.map(i=>html`<button class="listRow" ${action('issue',i)}><span class="symbol">${icon('file',16)}</span><span class="grow"><b>${pages[i].title}</b><span class="comment">${pages[i].issue}</span></span>
+ ${state.checked.includes(i)?html`<span class="pill lav">Reviewed</span>`:icon('right',16)}</button>`)}</div></section>`;
+}
+function issueDetail(i){
+ const p=pages[i];
+ openDialog(p.title,html`<div class="stack"><p class="small">${p.path} · Checked June 30</p>
+ <h3>${p.issue||'No issues found in the sample checks'}</h3>${p.action&&html`<div class="note"><b>Suggested change</b>${p.action}</div>`}
+ <p>These checks look at the page title, description and main heading. They can’t predict where a page will rank.</p>
+ ${p.issue&&html`<p class="small">Marking a suggestion as reviewed doesn’t change the site. Check the page again after a fix.</p><button class="btn main" ${action('reviewed',i)}>${state.checked.includes(i)?'Undo review':'Mark as reviewed'}</button>`}
+ </div>`);
+}
+function splitTotal(n,weights){
+ let sum=0;
+ return weights.map(w=>{
+   const start=Math.round(sum*n/100);
+   sum+=w;
+   return Math.round(sum*n/100)-start;
+ });
+}
+function landing(){
+ const clicks=splitTotal(now.clicks,pages.map(p=>p.weight)),seen=splitTotal(now.impressions,[24,25,17,12,10,6,6]);
+ return html`<section class="panel"><div class="between panelTitle"><div><h2>Pages people found</h2><small>Search activity for the selected dates · Select a page for its latest check</small><small class="scrollHint">Swipe the table to see more columns.</small></div></div>
+ <div class="tableWrap"><table><thead><tr><th>Page</th><th>Clicks</th><th>Impressions</th><th>Click rate</th><th>Page check</th></tr></thead>
+ <tbody>${pages.map((p,i)=>html`<tr><td><button ${action('issue',i)}>${p.title}</button></td><td>${number(clicks[i])}</td><td>${number(seen[i])}</td>
+ <td>${fmt('rate',100*clicks[i]/seen[i])}</td><td>${p.issue||'Passed'}</td></tr>`)}</tbody></table></div></section>`;
+}
+function metricInfo(k){
+ const [label,,,detail]=metrics[k];
+ const search=searchKeys.includes(k);
+ openDialog(label,html`<div class="stack"><div class="row">${tileIcon(k)}<span class="chartNum">${fmt(k,now[k])}</span>${change(k)}</div>
+ <p>${detail}</p><div class="note"><b>${period(now.ds)} · ${fmt(k,now[k])}</b>${period(prev.ds)} · ${fmt(k,prev[k])} in the previous period</div>
+ <p class="small">${search?'Fictional organic search report. The chart compares equal periods.':'Fictional reviews from Google, Shop and Yelp. Each point on the small chart covers the seven days ending on that date.'}</p>
+ <button class="btn main" ${action('inspect',k)}>${search?'Show on search chart':k==='awaiting'?'See unanswered reviews':'See reviews'} ${icon('arrow')}</button></div>`);
+}
+function page(){
+ const tab=state.tab;
+ const mainRows=tab===0?html`<div class="columns">${chart()}${sources()}</div><div class="columns">${recent()}${seoChecks()}</div>`:
+   tab===1?html`<div class="columns reviewLayout">${ratings()}${reviewStatus()}</div>`:
+   tab===2?html`<div class="columns">${chart()}${seoChecks()}</div>${landing()}`:
+   html`<div class="panel"><h2>My dashboard</h2><p class="small extra">Select a number for the details. Use Edit to organize your cards, then save a copy to keep this page.</p></div>`;
+ return html`${heading()}${cards()}${mainRows}`;
+}
+function render(animate=false,focusId=''){
+ calc();
+ document.body.dataset.depth=String(state.depth);
+ observer.disconnect();
+ header();
+ display($('page'),page());
+ $('page').className=animate?'arrive':'';
+ if($('plot')){draw();observer.observe($('plot'))}
+ if(focusId){
+   const destination=document.querySelector(focusId)||document.querySelector('.filter[aria-pressed=true]');
+   focusReturn(destination);
+   if(destination&&destination.closest('.reviewList'))destination.scrollIntoView({block:'nearest'});
+ }
+}
+
+
+const dialog=$('dialog');
+const focusReturn=el=>{
+ if(el?.isConnected)el.focus({preventScroll:true});
+ else $('title').focus({preventScroll:true});
+};
+function openDialog(title,body){
+ if(!dialog.open)backFocus=document.activeElement;
+ display(dialog,html`<section><div class="between"><h2 id="modalTitle">${title}</h2>${iconBtn('dismiss','Close window','close')}</div>
+ <div class="dialogContent">${body}</div></section>`);
+ if(!dialog.open)dialog.showModal();
+ dialog.scrollTop=0;
+ (dialog.querySelector('input')||dialog.querySelector('button')).focus({preventScroll:true});
+}
+function dismiss(){
+ if(dialog.open&&dialog.querySelector('[data-do=confirm]')){edit();return}
+ if(dialog.open){dialog.close();focusReturn(backFocus)}
+}
+dialog.oncancel=e=>{e.preventDefault();dismiss()};
+dialog.onclick=e=>{if(e.target===dialog)dismiss()};
+let timer;
+function notify(message){
+ clearTimeout(timer);$('notice').textContent=message;
+ timer=setTimeout(()=>$('notice').textContent='',3000);
+}
+function picker(){
+ const chosen=state.boards[state.tab].cards;
+ openDialog('Add KPI',html`<p class="small">Choose a number for ${navTitle()}. Try any of these sample measures.</p>
+ <div class="extra">${Object.entries(metrics).map(([k,[label]])=>html`<div class="listRow">${tileIcon(k)}<div class="grow"><b>${label}</b><div class="small">${fmt(k,now[k])} · ${state.range} days</div></div>
+ ${chosen.includes(k)?html`<span class="pill">${icon('check',15)}Added</span>`:html`<button class="btn" ${action('insert',k)} aria-label="Add ${label}">${icon('plus',15)}Add</button>`}</div>`)}</div>`);
+}
+const nameField=value=>html`<label class="field">Page name<input id="newName" value="${value}" maxlength="36" autocomplete="off" required placeholder="For example, Weekly check-in"></label>
+ <span class="error small" role="alert" id="problem"></span>`;
+function getName(){
+ const name=$('newName').value.trim();
+ if(!name||state.boards.some((b,i)=>(!draft||i!==state.tab)&&b.name.toLowerCase()===name.toLowerCase())){
+   $('problem').textContent=name?'Choose a different page name.':'Give the page a name.';
+   $('newName').focus();return '';
+ }
+ return name;
+}
+function edit(){
+ const custom=state.tab>2;
+ openDialog('Edit dashboard',html`<div class="stack">
+ ${custom?nameField(draft.name):html`<p>Choose the order of the cards on ${navTitle()}. Removed cards stay in Add KPI.</p>`}
+ <div id="order"></div>
+ <div class="between">${custom?html`<button class="link danger" ${action('delete')}>Delete page</button>`:html`<button class="link" ${action('dismiss')}>Cancel</button>`}
+ <button class="btn main" ${action('apply')}>Apply changes</button></div></div>`);
+ editRows();
+}
+function editRows(){
+ display($('order'),html`${draft.cards.length?draft.cards.map((k,i)=>{
+   const name=metrics[k][0];
+   return html`<div class="row editRow">${tileIcon(k)}<b class="grow">${name}</b>${iconBtn('moveUp','Move '+name+' up','up',i,i===0)}
+   ${iconBtn('moveDown','Move '+name+' down','down',i,i===draft.cards.length-1)}${iconBtn('remove','Remove '+name,'remove',i)}</div>`;
+ }):html`<p class="small">No cards selected. Use Add KPI after closing this window.</p>`}`);
+}
+function searchResults(){
+ const term=$('query').value.trim().toLowerCase();
+ const items=[];
+ function collect(text,info,task,key){
+   if((text+' '+info).toLowerCase().includes(term))items.push(html`<button class="listRow" ${action(task,key)}>
+    <span class="grow"><b>${text}</b><span class="comment">${info}</span></span>${icon('right',16)}</button>`);
+ }
+ state.boards.forEach((b,i)=>collect(b.name,'Dashboard page','go',i));
+ Object.keys(metrics).forEach(k=>collect(metrics[k][0],'KPI · '+fmt(k,now[k]),'metric',k));
+ pages.forEach((p,i)=>collect(p.title,'SEO · '+p.path+' '+p.issue,'issue',i));
+ now.list.forEach(r=>collect(r.name,r.source+' · '+r.text,'review',r.id));
+ display($('matches'),html`${items.length?items:html`<p class="empty">No results for these dates.</p>`}`);
+}
+function search(){
+ openDialog('Search dashboard',html`<label class="field">Search the selected ${state.range} days<input id="query" type="search" placeholder="Try a review, page or KPI" autocomplete="off"></label><div class="extra" id="matches"></div>`);
+ $('query').oninput=searchResults;searchResults();
+}
+function save(){
+ const copy=document.documentElement.cloneNode(true);
+ for(const id of ['top','page','rail','notice','dialog'])copy.querySelector('#'+id).replaceChildren();
+ copy.querySelector('#dialog').removeAttribute('open');
+ copy.querySelector('#preferences').textContent=JSON.stringify(state).replaceAll('<','\\u003c').replaceAll('>','\\u003e').replaceAll('&','\\u0026');
+ const bytes=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(bytes);
+ a.download='Birch-Paper-dashboard.html';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ notify('Open your downloaded copy to check your layout.');
+}
+function menu(open){
+ document.body.classList.toggle('menuOpen',open);
+ $('page').inert=open;
+ $('top').inert=open;
+ $('foot').inert=open;
+ if(open)$('rail').querySelector('[aria-current]').focus();
+ else document.querySelector('[data-do=menu]').focus();
+}
+function showReviews(){
+ const section=document.querySelector('.reviewLayout .reviews');
+ if(section&&matchMedia('(max-width:850px)').matches){
+   section.focus({preventScroll:true});
+   section.scrollIntoView({block:'start'});
+ }
+}
+function go(i,opts={}){
+ dismiss();filter=opts.filter||'all';stars=opts.stars||0;platform=opts.platform||'';
+ state.tab=i;render(true,'#title');window.scrollTo(0,0);
+ if(i===1&&(stars||platform||opts.filter))showReviews();
+}
+function toggle(list,key){if(list.includes(key))list.splice(list.indexOf(key),1);else list.push(key)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-do]');
+ if(!b||b.disabled)return;
+ const task=b.dataset.do,key=b.dataset.key,i=Number(key);
+ if(document.body.classList.contains('menuOpen'))menu(false);
+ const focus=()=>render(false,`[data-do="${task}"][data-key="${key}"]`);
+ switch(task){
+ case 'go':go(i);break;
+ case 'menu':menu(true);break;
+ case 'depth':state.depth=!state.depth;focus();break;
+ case 'range':state.range=i;focus();break;
+ case 'plot':if(key==='table')dailyTable();else{state.view=key;focus()}break;
+ case 'metric':metricInfo(key);break;
+ case 'inspect':
+   if(searchKeys.includes(key)){state.chart=key;go(2)}
+   else go(1,{filter:key==='awaiting'?'open':key==='answered'?'sent':'all',stars:key==='low'?'low':key==='five'?5:0});
+   break;
+ case 'source':go(1,{platform:key});break;
+ case 'review':reviewDetail(i);break;
+ case 'filter':filter=key;focus();break;
+ case 'stars':stars=stars===i?0:i;render(false,i?`[data-do=stars][data-key="${i}"]`:'.filter[aria-pressed=true]');showReviews();break;
+ case 'unanswered':go(1,{filter:'open'});break;
+ case 'respond':
+   toggle(state.answered,i);dismiss();render(false,`[data-do=review][data-key="${i}"]`);
+   notify(state.answered.includes(i)?'Marked as replied in the sample.':'Reply status restored.');break;
+ case 'issues':openDialog('SEO page checks',html`<p class="small">Select a page to see what needs attention.</p>
+   ${issues.map(index=>html`<button class="listRow" ${action('issue',index)}><span class="grow"><b>${pages[index].title}</b><span class="comment">${pages[index].issue}</span></span>${icon('right',16)}</button>`)}`);break;
+ case 'issue':issueDetail(i);break;
+ case 'reviewed':toggle(state.checked,i);dismiss();render(false,`[data-do=issue][data-key="${i}"]`);notify('Sample review status updated.');break;
+ case 'add':picker();break;
+ case 'insert':
+   if(!state.boards[state.tab].cards.includes(key))state.boards[state.tab].cards.push(key);
+   dismiss();render(false,`[data-do=metric][data-key="${key}"]`);notify(metrics[key][0]+' added to '+navTitle()+'.');break;
+ case 'new':
+   if(state.boards.length>=15){notify('You have 12 custom pages. Edit a page to make room.');break}
+   draft=null;
+   openDialog('Add page',html`<div class="stack">${nameField('')}<button class="btn main" ${action('create')}>Create page</button></div>`);break;
+ case 'create':{
+   const name=getName();
+   if(name){state.boards.push({name,cards:[]});go(state.boards.length-1)}
+   break;
+ }
+ case 'edit':draft=structuredClone(state.boards[state.tab]);edit();break;
+ case 'moveUp':case 'moveDown':case 'remove':{
+   const next=i+(task==='moveUp'?-1:1);
+   const [k]=draft.cards.splice(i,1);
+   if(task!=='remove')draft.cards.splice(next,0,k);
+   editRows();$('order').querySelectorAll('.editRow')[task==='remove'?Math.min(i,draft.cards.length-1):next]?.querySelector('button:enabled')?.focus();break;
+ }
+ case 'apply':
+   if(state.tab>2){
+     const name=getName();if(!name)break;
+     draft.name=name;
+   }
+   state.boards[state.tab]=draft;dismiss();render(false,'#title');notify('Layout updated. Save a copy to keep it.');break;
+ case 'delete':
+   if(state.tab<=2)break;
+   draft.name=$('newName').value;
+   openDialog('Remove this page?',html`<div class="stack"><p>${navTitle()} will be removed from this sample. All numbers will still be in Add KPI.</p>
+   <div class="between"><button class="btn" ${action('dismiss')}>Cancel</button><button class="btn main" ${action('confirm')}>Remove page</button></div></div>`);break;
+ case 'confirm':if(state.tab>2){dialog.close();state.boards.splice(state.tab,1);go(0)}break;
+ case 'search':search();break;
+ case 'dismiss':dismiss();break;
+ case 'save':save();break;
+ case 'connect':openDialog('Use your own numbers',html`<div class="stack"><p>This offline sample has no connection to your accounts.</p>
+   <div class="note"><b>Ask your AI assistant</b>“Use my current setup to build a private dashboard for customer reviews and search performance. Start with one source and check it with me.”</div>
+   <p>Choose a review report or search report you’re allowed to use. Compare one complete day before adding the next source.</p><p>Use your normal sign-in page. Keep passwords, keys and customer messages out of chat.</p>
+   <button class="btn main" ${action('dismiss')}>Got it</button></div>`);break;
+ case 'help':openDialog('How it works',html`<div class="stack">
+   <p><b>Start with a question.</b> Select a card to see how it’s counted. The arrows compare the selected dates with the previous period of the same length.</p>
+   <p><b>Reviews.</b> Choose a source or a star rating, then open a comment. Marking it as replied only changes the sample.</p>
+   <p><b>Search & SEO.</b> See how customers find the shop and which pages need work. Select a card to change the chart.</p>
+   <p><b>Make it yours.</b> Try Add page, Add KPI and Edit. Save a copy to keep your changes. Anyone with the file can see every page.</p>
+   <button class="btn main" ${action('connect')}>Use my own numbers</button></div>`);break;
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='platform'){platform=e.target.value;render(false,'#platform')}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('menuOpen'))menu(false);
+ if(e.key==='Enter'&&e.target.id==='newName'){e.preventDefault();dialog.querySelector('[data-do=create],[data-do=apply]').click()}
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){
+   e.preventDefault();if(dialog.open)return;
+   if(document.body.classList.contains('menuOpen'))menu(false);
+   search();
+ }
+});
+matchMedia('(min-width:1111px)').addEventListener('change',e=>{
+ if(e.matches&&document.body.classList.contains('menuOpen'))menu(false);
+});
+render(true);
+
+</script>
+</body>
+</html>

@@ -6,6 +6,8 @@
 
 **New here?** [Try the store dashboard](EXAMPLES.md#try-the-store). You can add a number, change a chart and save your own copy using fictional data.
 
+**Want to track reviews or search traffic?** [Try the interactive dashboard](EXAMPLES.md#try-reviews-and-search) or turn to page 3 of the [store owner’s guide (PDF)](web-kpi-system.pdf).
+
 | Say this to your assistant | See how it works |
 | --- | --- |
 | **Build my dashboard** | [Choose your first numbers](BEGINNERS-GUIDE.md) |

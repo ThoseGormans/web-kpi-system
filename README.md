@@ -12,7 +12,7 @@
 <a id="start-a-review"></a>
 <a id="try-an-example-without-connecting-anything"></a>
 
-**[Try the demo](docs/EXAMPLES.md#try-the-store)** · **[Install the skill](docs/INSTALL.md)**
+**[Try the store](docs/EXAMPLES.md#try-the-store)** · **[Try reviews & SEO](docs/EXAMPLES.md#try-reviews-and-search)** · **[Install the skill](docs/INSTALL.md)**
 
 Birch Paper, a fictional notebook store, took 20 more paid orders in June than in May. Yet the share of checkouts that ended in a sale fell from **70% to 60%**. Where did shoppers stop?
 
@@ -61,6 +61,16 @@ Try a different chart, rename a widget or give each team its own page. Save a co
 
 ![Phases 5 and 6. The editable store dashboard has Overview and Checkout pages. June shows 90 paid orders, 1,600 dollars in net sales and a 60 percent paid checkout rate.](docs/assets/store-dashboard.png)
 
+## Which reviews need a reply?
+
+Birch Paper earned **4.6 out of 5 stars** in June. One customer ordered lined notebooks and got blank pages. Open **Reviews** and select **Needs reply** to find that two-star review and **4 others** still waiting for a response.
+
+![Birch Paper’s June dashboard shows 32 reviews, average ratings by source and 11,988 clicks from search.](docs/assets/reviews-and-search.jpg)
+
+**How are people finding the store?** Open **Search & SEO** to compare clicks over time. Select **3 issues** to see which pages need attention and what to change.
+
+**[Try the reviews and search dashboard](docs/EXAMPLES.md#try-reviews-and-search)** · Switch **3D** on or off, add a page and choose your own widgets. The sample works offline with fictional data.
+
 <a id="when-your-app-grows"></a>
 <a id="phase-7--maintenance"></a>
 
@@ -103,7 +113,7 @@ For example, your app might run on Vercel, with sales in Azure and activity in l
 
 ![The private setup plan uses Vercel, with three KPIs from Azure and one from activity logs. All four setup questions are reviewed. Zero of four live connections are verified.](docs/assets/connection-plan.png)
 
-In the sample, select **Set up live data**. Choose **Help me decide** if you’re unsure where to start. Select **Save setup plan** to get a private file and a message to copy into chat.
+In the [store sample](docs/EXAMPLES.md#try-the-store), select **Set up live data**. Choose **Help me decide** if you’re unsure where to start. Select **Save setup plan** to get a private file and a message to copy into chat.
 
 ![The download explains how to ask an AI assistant to review your current setup and show you a plan before making changes.](docs/assets/live-ai.png)
 
